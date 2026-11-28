@@ -6,7 +6,7 @@
  * name is ambiguous. Both are curated by hand; the build fails if a name belongs to two
  * commands, so a mistake cannot silently attach the wrong history to a command.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import type { Lineage } from '../../app/core/catalog/types.ts';
@@ -30,7 +30,14 @@ export function loadNames(): Record<string, string[]> {
   }
   return out;
 }
-export const loadOverrides = (): Override[] => (parse(readFileSync(join(CENSUS_DIR, 'overrides.yaml'), 'utf8')) ?? []) as Override[];
+/** catalog/census/overrides.yaml, then every file in catalog/census/overrides/ (one per review batch), in name order. */
+export function loadOverrides(): Override[] {
+  const out = (parse(readFileSync(join(CENSUS_DIR, 'overrides.yaml'), 'utf8')) ?? []) as Override[];
+  const dir = join(CENSUS_DIR, 'overrides');
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.yaml')).sort()) out.push(...((parse(readFileSync(join(dir, f), 'utf8')) ?? []) as Override[]));
+  return out;
+}
 
 export interface Match { source: CensusFile; item: CensusItem; command: string }
 
