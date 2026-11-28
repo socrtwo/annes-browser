@@ -844,7 +844,7 @@
 # ---- generated from the rule table for dumped menus (one line per item; each rule was checked against the item's menu and status text) ----
 - { source: vivaldi-3.4-linux, key: COMMAND_OPEN_PAGE, command: file.open-location }
 - { source: vivaldi-3.4-linux, key: COMMAND_FOCUS_ADDRESSFIELD, command: file.edit-url }
-- { source: vivaldi-3.4-linux, key: COMMAND_START_CHROMECAST, command: tab.send-to-device }
+- { source: vivaldi-3.4-linux, key: COMMAND_START_CHROMECAST, command: page.cast }
 - { source: vivaldi-3.4-linux, key: COMMAND_IMPORT_DATA, command: tools.import-settings }
 - { source: vivaldi-3.4-linux, key: COMMAND_EXPORT_DATA, command: bookmark.export }
 - { source: vivaldi-3.4-linux, key: COMMAND_OPEN_SESSION, command: history.load-session }
@@ -902,7 +902,7 @@
 - { source: vivaldi-3.4-linux, key: CONTEXT_OPEN_IN_PRIVATE_WINDOW, command: tab.open-link-private-window }
 - { source: vivaldi-6.9-linux, key: COMMAND_OPEN_PAGE, command: file.open-location }
 - { source: vivaldi-6.9-linux, key: COMMAND_FOCUS_ADDRESSFIELD, command: file.edit-url }
-- { source: vivaldi-6.9-linux, key: COMMAND_START_CHROMECAST, command: tab.send-to-device }
+- { source: vivaldi-6.9-linux, key: COMMAND_START_CHROMECAST, command: page.cast }
 - { source: vivaldi-6.9-linux, key: COMMAND_IMPORT_DATA, command: tools.import-settings }
 - { source: vivaldi-6.9-linux, key: COMMAND_EXPORT_DATA, command: bookmark.export }
 - { source: vivaldi-6.9-linux, key: COMMAND_OPEN_SESSION, command: history.load-session }
@@ -981,7 +981,7 @@
 - { source: vivaldi-6.9-linux, key: DOCUMENT_SEND_LINK_BY_MAIL, command: file.send-link }
 - { source: vivaldi-6.9-linux, key: COMMAND_ADD_BOOKMARK, command: bookmark.toggle }
 - { source: vivaldi-6.9-linux, key: DOCUMENT_SEND_BY_MAIL, command: file.send-link }
-- { source: vivaldi-6.9-linux, key: DOCUMENT_CAST, command: tab.send-to-device }
+- { source: vivaldi-6.9-linux, key: DOCUMENT_CAST, command: page.cast }
 - { source: vivaldi-6.9-linux, key: DOCUMENT_QR_CODE, command: page.link-qr-code }
 - { source: vivaldi-6.9-linux, key: DOCUMENT_OPEN_IMAGE_IN_NEW_BACKGROUND_TAB, command: tab.open-image }
 - { source: vivaldi-6.9-linux, key: DOCUMENT_OPEN_IMAGE_IN_PRIVATE_WINDOW, command: tab.open-link-private-window }
@@ -1242,7 +1242,7 @@
 - { source: edge-158-macos, key: "View/Refresh This Page", command: nav.reload }
 - { source: edge-158-macos, key: "View/Fit to Page", command: none, why: "Edge's PDF viewer: fits the document to the window" }
 - { source: edge-158-macos, key: "View/Rotate", command: none, why: "Edge's PDF viewer: rotates the document" }
-- { source: edge-158-macos, key: "View/Cast Media to Device…", command: tab.send-to-device }
+- { source: edge-158-macos, key: "View/Cast Media to Device…", command: page.cast }
 - { source: edge-158-macos, key: "View > Developer/Developer Tools…", command: tools.dev-tools }
 - { source: edge-158-macos, key: "View > Developer/Inspect Elements", command: tools.inspect-element }
 - { source: edge-158-macos, key: "View > Developer/JavaScript Console", command: tools.dev-tools-console }

@@ -1,0 +1,906 @@
+# Chromium (chrome/app/chrome_command_ids.h) and Brave (app/brave_command_ids.h) command ids.
+# Sources: chrome-current, chrome-50, chrome-10, chrome-3, brave-current. Reviewed 2026-11-28.
+# The same id gets the same decision in every Chrome version.
+
+# ---- chrome-current ----
+- { source: chrome-current, key: "IDC_MinimumLabelValue", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-current, key: "IDC_NEW_ISOLATED_WINDOW", command: none, why: "Chromium in-development 'isolated' window feature with no description in the header" }
+- { source: chrome-current, key: "IDC_CYCLE_TO_NEXT_TAB", command: tab.next }
+- { source: chrome-current, key: "IDC_CYCLE_TO_PREV_TAB", command: tab.previous }
+- { source: chrome-current, key: "IDC_SHOW_AS_TAB", command: none, why: "system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type" }
+- { source: chrome-current, key: "IDC_NAME_WINDOW", command: app.name-window }
+- { source: chrome-current, key: "IDC_TOGGLE_MULTITASK_MENU", command: none, why: "ChromeOS-only system integration (window multitask menu)" }
+- { source: chrome-current, key: "IDC_USE_SYSTEM_TITLE_BAR", command: none, why: "Linux preference to use the window manager's title bar; display preference" }
+- { source: chrome-current, key: "IDC_RESTORE_WINDOW", command: none, why: "OS window-manager item (system menu or macOS Window menu) handled by the OS" }
+- { source: chrome-current, key: "IDC_MOVE_WINDOW", command: none, why: "OS window-manager item (system menu or macOS Window menu) handled by the OS" }
+- { source: chrome-current, key: "IDC_SIZE_WINDOW", command: none, why: "OS window-manager item (system menu or macOS Window menu) handled by the OS" }
+- { source: chrome-current, key: "IDC_OPEN_IN_PWA_WINDOW", command: none, why: "command of an installed web app's own window, not of the browser" }
+- { source: chrome-current, key: "IDC_VERTICAL_TABS_SEND_FEEDBACK", command: help.feedback }
+- { source: chrome-current, key: "IDC_TOGGLE_VERTICAL_TABS_EXPAND_ON_HOVER", command: tab.collapse-vertical }
+- { source: chrome-current, key: "IDC_TOGGLE_VERTICAL_TABS_COLLAPSE", command: tab.collapse-vertical }
+- { source: chrome-current, key: "IDC_TOGGLE_MULTISELECT", command: none, why: "Chromium in-development tab multi-select mode toggle with no description in the header" }
+- { source: chrome-current, key: "IDC_OPEN_TAB_STRIP_CONTEXT_MENU", command: none, why: "keyboard id that opens the tab strip's context menu; a menu, not a command" }
+- { source: chrome-current, key: "IDC_REORDER_TAB_STRIP_ITEM_LEFT", command: tab.move-left }
+- { source: chrome-current, key: "IDC_REORDER_TAB_STRIP_ITEM_RIGHT", command: tab.move-right }
+- { source: chrome-current, key: "IDC_OPEN_IN_CHROME", command: none, why: "command of an installed web app's own window, not of the browser" }
+- { source: chrome-current, key: "IDC_WEB_APP_SETTINGS", command: none, why: "command of an installed web app's own window, not of the browser" }
+- { source: chrome-current, key: "IDC_WEB_APP_MENU_APP_INFO", command: none, why: "command of an installed web app's own window, not of the browser" }
+- { source: chrome-current, key: "IDC_WEB_APP_UPGRADE_DIALOG", command: none, why: "command of an installed web app's own window, not of the browser" }
+- { source: chrome-current, key: "IDC_UNINSTALL_WEB_APP", command: none, why: "command of an installed web app's own window, not of the browser" }
+- { source: chrome-current, key: "IDC_VISIT_DESKTOP_OF_LRU_USER_2", command: none, why: "ChromeOS-only system integration (move window to another signed-in user's desktop)" }
+- { source: chrome-current, key: "IDC_VISIT_DESKTOP_OF_LRU_USER_3", command: none, why: "ChromeOS-only system integration (move window to another signed-in user's desktop)" }
+- { source: chrome-current, key: "IDC_VISIT_DESKTOP_OF_LRU_USER_4", command: none, why: "ChromeOS-only system integration (move window to another signed-in user's desktop)" }
+- { source: chrome-current, key: "IDC_VISIT_DESKTOP_OF_LRU_USER_5", command: none, why: "ChromeOS-only system integration (move window to another signed-in user's desktop)" }
+- { source: chrome-current, key: "IDC_ADD_NEW_TAB_TO_GROUP", command: tab.new-in-group }
+- { source: chrome-current, key: "IDC_CREATE_NEW_TAB_GROUP", command: tab.new-group }
+- { source: chrome-current, key: "IDC_FOCUS_NEXT_TAB_GROUP", command: tab.next-group }
+- { source: chrome-current, key: "IDC_FOCUS_PREV_TAB_GROUP", command: tab.next-group }
+- { source: chrome-current, key: "IDC_CLOSE_TAB_GROUP", command: tab.close-group }
+- { source: chrome-current, key: "IDC_GROUP_UNGROUPED_TABS", command: tab.group-tabs }
+- { source: chrome-current, key: "IDC_ADD_NEW_TAB_RECENT_GROUP", command: tab.new-in-group }
+- { source: chrome-current, key: "IDC_SAVE_CREDIT_CARD_FOR_PAGE", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-current, key: "IDC_SHOW_TRANSLATE", command: page.translate }
+- { source: chrome-current, key: "IDC_MANAGE_PASSWORDS_FOR_PAGE", command: tools.view-passwords }
+- { source: chrome-current, key: "IDC_ROUTE_MEDIA", command: page.cast }
+- { source: chrome-current, key: "IDC_WINDOW_GROUP_TAB", command: none, why: "tab-targeted plumbing id with no description in the header; not a menu command" }
+- { source: chrome-current, key: "IDC_FOCUS_THIS_TAB", command: none, why: "tab-targeted plumbing id used by the tab strip, not a menu command" }
+- { source: chrome-current, key: "IDC_FAKE_PAGE_ACTION_FOR_DEBUG", command: none, why: "developer debug command of Chromium" }
+- { source: chrome-current, key: "IDC_QRCODE_GENERATOR", command: page.link-qr-code }
+- { source: chrome-current, key: "IDC_SAVE_AUTOFILL_ADDRESS", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-current, key: "IDC_OFFERS_AND_REWARDS_FOR_PAGE", command: none, why: "Google Pay merchant offers; vendor service" }
+- { source: chrome-current, key: "IDC_SHARING_HUB", command: file.share }
+- { source: chrome-current, key: "IDC_FILLED_CARD_INFORMATION", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-current, key: "IDC_SHARING_HUB_SCREENSHOT", command: tools.take-screenshot }
+- { source: chrome-current, key: "IDC_VIRTUAL_CARD_ENROLL", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-current, key: "IDC_SAVE_IBAN_FOR_PAGE", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-current, key: "IDC_AUTOFILL_MANDATORY_REAUTH", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-current, key: "IDC_SHOW_PASSWORD_MANAGER", command: tools.view-passwords }
+- { source: chrome-current, key: "IDC_SHOW_PAYMENT_METHODS", command: tools.autofill-data }
+- { source: chrome-current, key: "IDC_SHOW_OFFERS_AND_LOYALTY_CARDS", command: none, why: "Google Wallet offers and loyalty cards; vendor service" }
+- { source: chrome-current, key: "IDC_ORGANIZE_TABS", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_SEND_SHARED_TAB_GROUP_FEEDBACK", command: help.feedback }
+- { source: chrome-current, key: "IDC_SHOW_IDENTITY_DOCS", command: tools.autofill-data }
+- { source: chrome-current, key: "IDC_SHOW_TRAVEL", command: tools.autofill-data }
+- { source: chrome-current, key: "IDC_SHOW_CONTACT_INFO", command: tools.autofill-data }
+- { source: chrome-current, key: "IDC_GROUP_TARGET_TAB", command: tab.new-group }
+- { source: chrome-current, key: "IDC_CUSTOMIZE_CHROME", command: view.theme }
+- { source: chrome-current, key: "IDC_CLOSE_PROFILE", command: none, why: "closes every window of one Chrome profile; done here by closing those windows" }
+- { source: chrome-current, key: "IDC_MANAGE_GOOGLE_ACCOUNT", command: none, why: "Google account or Google web service item; vendor service" }
+- { source: chrome-current, key: "IDC_SHOW_SYNC_SETTINGS", command: tools.sync }
+- { source: chrome-current, key: "IDC_TURN_ON_SYNC", command: tools.sync }
+- { source: chrome-current, key: "IDC_SHOW_SIGNIN_WHEN_PAUSED", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-current, key: "IDC_OPEN_GUEST_PROFILE", command: app.guest-window }
+- { source: chrome-current, key: "IDC_ADD_NEW_PROFILE", command: app.new-profile }
+- { source: chrome-current, key: "IDC_MANAGE_CHROME_PROFILES", command: app.manage-profiles }
+- { source: chrome-current, key: "IDC_SHOW_SIGNIN", command: tools.sync }
+- { source: chrome-current, key: "IDC_SHOW_SYNC_PASSPHRASE_DIALOG", command: none, why: "sync passphrase dialog Chromium opens when sync needs it; not a menu command" }
+- { source: chrome-current, key: "IDC_FOCUS_INACTIVE_POPUP_FOR_ACCESSIBILITY", command: none, why: "keyboard-accessibility focus hop to an inactive Chromium bubble; internal" }
+- { source: chrome-current, key: "IDC_DEV_TOOLS_DEVICES", command: none, why: "opens chrome://inspect to debug remote devices; developer page of Chromium" }
+- { source: chrome-current, key: "IDC_HELP_PAGE_VIA_KEYBOARD", command: help.contents }
+- { source: chrome-current, key: "IDC_HELP_PAGE_VIA_MENU", command: help.contents }
+- { source: chrome-current, key: "IDC_SHOW_APP_MENU", command: input.focus-menubar }
+- { source: chrome-current, key: "IDC_UPGRADE_DIALOG", command: help.check-for-updates }
+- { source: chrome-current, key: "IDC_SHOW_HISTORY_CLUSTERS_SIDE_PANEL", command: history.show }
+- { source: chrome-current, key: "IDC_SCHEDULED_RESTART_DIALOG", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-current, key: "IDC_PROFILING_ENABLED", command: none, why: "developer debug command of Chromium (performance profiling)" }
+- { source: chrome-current, key: "IDC_EXTENSION_ERRORS", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-current, key: "IDC_SHOW_AVATAR_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_EXTENSION_INSTALL_ERROR_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-current, key: "IDC_TOGGLE_REQUEST_TABLET_SITE", command: tools.user-agent }
+- { source: chrome-current, key: "IDC_TOGGLE_FULLSCREEN_TOOLBAR", command: none, why: "macOS preference to keep the toolbar visible in full screen; display preference" }
+- { source: chrome-current, key: "IDC_CUSTOMIZE_TOUCH_BAR", command: none, why: "customizes the MacBook Touch Bar; OS hardware integration" }
+- { source: chrome-current, key: "IDC_SHOW_BETA_FORUM", command: none, why: "Google Chrome beta forum web page; vendor web link" }
+- { source: chrome-current, key: "IDC_TOGGLE_JAVASCRIPT_APPLE_EVENTS", command: none, why: "macOS developer preference allowing AppleScript to run JavaScript" }
+- { source: chrome-current, key: "IDC_INSTALL_PWA", command: tools.create-shortcut }
+- { source: chrome-current, key: "IDC_SHOW_MANAGEMENT_PAGE", command: none, why: "shows enterprise device-management policy page; administrative info" }
+- { source: chrome-current, key: "IDC_CHROME_TIPS", command: none, why: "Google 'Chrome tips' web page; vendor web link" }
+- { source: chrome-current, key: "IDC_CHROME_WHATS_NEW", command: help.whats-new }
+- { source: chrome-current, key: "IDC_PERFORMANCE", command: tools.preferences }
+- { source: chrome-current, key: "IDC_EXTENSIONS_SUBMENU_MANAGE_EXTENSIONS", command: tools.manage-extensions }
+- { source: chrome-current, key: "IDC_EXTENSIONS_SUBMENU_VISIT_CHROME_WEB_STORE", command: none, why: "link to the Chrome Web Store; vendor web link" }
+- { source: chrome-current, key: "IDC_READING_LIST_MENU_ADD_TAB", command: bookmark.add-to-reading-list }
+- { source: chrome-current, key: "IDC_READING_LIST_MENU_SHOW_UI", command: view.reading-list }
+- { source: chrome-current, key: "IDC_SHOW_READING_MODE", command: view.reader-mode }
+- { source: chrome-current, key: "IDC_SHOW_BOOKMARK_SIDE_PANEL", command: bookmark.show }
+- { source: chrome-current, key: "IDC_SHOW_CHROME_LABS", command: none, why: "Chrome Labs list of experimental flags; experiment toggles, not a command" }
+- { source: chrome-current, key: "IDC_OPEN_RECENT_TAB", command: tab.reopen-closed }
+- { source: chrome-current, key: "IDC_OPEN_SAFETY_HUB", command: tools.preferences }
+- { source: chrome-current, key: "IDC_SAFETY_HUB_SHOW_PASSWORD_CHECKUP", command: tools.view-passwords }
+- { source: chrome-current, key: "IDC_SAFETY_HUB_MANAGE_EXTENSIONS", command: tools.manage-extensions }
+- { source: chrome-current, key: "IDC_SHOW_GOOGLE_LENS_SHORTCUT", command: none, why: "toolbar display option for the Google Lens button; display preference" }
+- { source: chrome-current, key: "IDC_SHOW_CUSTOMIZE_CHROME_SIDE_PANEL", command: view.theme }
+- { source: chrome-current, key: "IDC_SHOW_CUSTOMIZE_CHROME_TOOLBAR", command: view.customize-toolbar }
+- { source: chrome-current, key: "IDC_TASK_MANAGER_APP_MENU", command: tools.task-manager }
+- { source: chrome-current, key: "IDC_TASK_MANAGER_CONTEXT_MENU", command: tools.task-manager }
+- { source: chrome-current, key: "IDC_SHOW_HISTORY_SIDE_PANEL", command: history.show }
+- { source: chrome-current, key: "IDC_OPEN_GLIC", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_FIND_EXTENSIONS", command: none, why: "link to the Chrome Web Store; vendor web link" }
+- { source: chrome-current, key: "IDC_SHOW_SEARCH_TOOLS", command: none, why: "Chromium in-development id with no description in the header" }
+- { source: chrome-current, key: "IDC_SHOW_COMMENTS_SIDE_PANEL", command: none, why: "comments on Google-account shared tab groups; vendor service" }
+- { source: chrome-current, key: "IDC_RECENT_TABS_SEE_DEVICE_TABS", command: history.other-devices }
+- { source: chrome-current, key: "IDC_SHOW_AI_MODE_OMNIBOX_BUTTON", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_INSPECTELEMENT_WITH_DEVTOOLS", command: tools.inspect-element }
+- { source: chrome-current, key: "IDC_SHOW_READING_MODE_KEYBOARD", command: view.reader-mode }
+- { source: chrome-current, key: "IDC_SHOW_TABS_FROM_OTHER_DEVICES_SIDE_PANEL", command: history.other-devices }
+- { source: chrome-current, key: "IDC_CHROME_ENTERPRISE_RELEASE_NOTES", command: none, why: "Google web page of enterprise release notes; vendor web link" }
+- { source: chrome-current, key: "IDC_SHOW_TTC_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_OPEN_OTHER_DEVICE_TAB", command: history.other-devices }
+- { source: chrome-current, key: "IDC_SPELLCHECK_SUGGESTION_0", command: edit.replace-misspelling }
+- { source: chrome-current, key: "IDC_SPELLCHECK_LANGUAGES_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-current, key: "IDC_SPELLCHECK_MULTI_LINGUAL", command: none, why: "spell-check language preference (use all languages), set in settings" }
+- { source: chrome-current, key: "IDC_SPELLCHECK_REMOVE_FROM_DICTIONARY", command: none, why: "undoes Add to Dictionary for a word already added; offered only inside the spelling submenu" }
+- { source: chrome-current, key: "IDC_WRITING_DIRECTION_LTR", command: edit.text-direction }
+- { source: chrome-current, key: "IDC_WRITING_DIRECTION_RTL", command: edit.text-direction }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_CUSTOM_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-current, key: "IDC_EXTENSIONS_CONTEXT_CUSTOM_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENLINKNEWTAB", command: tab.open-link }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENLINKNEWWINDOW", command: tab.open-link-in-window }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENLINKOFFTHERECORD", command: tab.open-link-private-window }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SAVELINKAS", command: file.save-link }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_COPYLINKLOCATION", command: edit.copy-link }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_COPYLINKTEXT", command: edit.copy-link-text }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENLINKINPROFILE", command: app.open-as-profile }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENLINKBOOKMARKAPP", command: none, why: "opens a link in an installed web app's window; web apps are a separate program" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENLINKSPLITVIEW", command: tab.split-horizontal }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_ADD_LINK_TO_READING_LIST", command: bookmark.add-to-reading-list }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENLINK_ISOLATED", command: none, why: "Chromium in-development 'isolated' window feature with no description in the header" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SAVEIMAGEAS", command: file.save-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_COPYIMAGELOCATION", command: edit.copy-image-location }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_COPYIMAGE", command: edit.copy-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENIMAGENEWTAB", command: tab.open-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SEARCHWEBFORIMAGE", command: page.search-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPEN_ORIGINAL_IMAGE_NEW_TAB", command: tab.open-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_LOAD_IMAGE", command: page.reload-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SEARCHLENSFORIMAGE", command: page.search-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_GLICSHAREIMAGE", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_VIDEO_FRAME", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SAVEVIDEOFRAMEAS", command: page.capture-video-frame }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SAVEAVAS", command: file.save-media }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_COPYAVLOCATION", command: edit.copy-media-url }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_COPYVIDEOFRAME", command: page.capture-video-frame }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SEARCHLENSFORVIDEOFRAME", command: page.search-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SEARCHWEBFORVIDEOFRAME", command: page.search-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENAVNEWTAB", command: tab.open-media }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_PICTUREINPICTURE", command: page.picture-in-picture }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_LOOP", command: page.media-loop }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_CONTROLS", command: page.media-controls }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_ROTATECW", command: none, why: "rotates a plugin's content (the PDF viewer); a command of the plugin, not the browser" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_ROTATECCW", command: none, why: "rotates a plugin's content (the PDF viewer); a command of the plugin, not the browser" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_COPY", command: edit.copy }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_CUT", command: edit.cut }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_PASTE", command: edit.paste }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_DELETE", command: edit.delete }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_UNDO", command: edit.undo }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_REDO", command: edit.redo }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SELECTALL", command: edit.select-all }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_PASTE_AND_MATCH_STYLE", command: edit.paste-match-style }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_COPYLINKTOTEXT", command: edit.copy-link-to-highlight }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_RESHARELINKTOTEXT", command: edit.copy-link-to-highlight }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_REMOVELINKTOTEXT", command: none, why: "removes the text-fragment highlight a link-to-text opened; a side action of edit.copy-link-to-highlight" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_TRANSLATE", command: page.translate }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_INSPECTELEMENT", command: tools.inspect-element }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_LANGUAGE_SETTINGS", command: tools.preferences }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_LOOK_UP", command: page.look-up }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SPELLING_SUGGESTION", command: edit.replace-misspelling }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SPELLING_TOGGLE", command: edit.spell-check }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPEN_IN_READING_MODE", command: view.reader-mode }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SAVEPLUGINAS", command: file.save-page-as }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_INSPECTBACKGROUNDPAGE", command: none, why: "inspects an extension's background page; extension-developer item" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_RELOAD_PACKAGED_APP", command: none, why: "Chrome packaged-app command; Chrome apps are not supported" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_RESTART_PACKAGED_APP", command: none, why: "Chrome packaged-app command; Chrome apps are not supported" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_LENS_REGION_SEARCH", command: page.search-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_WEB_REGION_SEARCH", command: page.search-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_GENERATEPASSWORD", command: edit.suggest-password }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_EXIT_FULLSCREEN", command: view.full-screen }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SAVE_TO_MEMORY_BANKS", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_BROWSE_MEMORY_BANKS", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SHOWALLSAVEDPASSWORDS", command: tools.view-passwords }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_PARTIAL_TRANSLATE", command: page.translate }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_RELOADFRAME", command: page.reload-frame }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_VIEWFRAMESOURCE", command: page.view-frame-source }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_GOTOURL", command: tab.open-selection }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SEARCHWEBFOR", command: page.search-selection }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SEARCHWEBFORNEWTAB", command: page.search-selection }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_LENS_OVERLAY", command: page.search-image }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_USE_PASSKEY_FROM_ANOTHER_DEVICE", command: none, why: "starts a sign-in with a passkey held on a phone; part of the web-authentication flow, not a browser command" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_LISTEN_TO_THIS_PAGE", command: page.speak }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPEN_WITH1", command: file.open-external }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_EMOJI", command: none, why: "opens the operating system's emoji picker" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_DICTATION", command: none, why: "opens the operating system's dictation input method" }
+- { source: chrome-current, key: "IDC_CONTEXT_COMPOSE", command: none, why: "Google 'Help me write' AI writing service; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_RELOAD_GLIC", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_ARCHIVE_GLIC", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_GLIC", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_GLIC_SMART_SUGGESTION", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_INDIGO", command: none, why: "Google 'Try it on' virtual clothing try-on; vendor service" }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_OPEN_ALL", command: bookmark.open-all }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_OPEN_ALL_NEW_WINDOW", command: bookmark.open-all }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_OPEN_ALL_INCOGNITO", command: bookmark.open-all }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_OPEN_INCOGNITO", command: tab.open-link-private-window }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_OPEN_ALL_NEW_TAB_GROUP", command: bookmark.open-all }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_RENAME_FOLDER", command: bookmark.properties }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_EDIT", command: bookmark.properties }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_REMOVE", command: bookmark.remove }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_UNDO", command: edit.undo }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_REDO", command: edit.redo }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_ADD_NEW_BOOKMARK", command: bookmark.toggle }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_NEW_FOLDER", command: bookmark.new-folder }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_SHOW_APPS_SHORTCUT", command: none, why: "bookmarks-bar display option for Chrome's Apps shortcut; Chrome apps are not supported" }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_SHOW_MANAGED_BOOKMARKS", command: none, why: "bookmarks-bar display option for enterprise-managed bookmarks" }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_TRACK_PRICE_FOR_SHOPPING_BOOKMARK", command: none, why: "Google Shopping price tracking; vendor service" }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_UNTRACK_PRICE_FOR_SHOPPING_BOOKMARK", command: none, why: "Google Shopping price tracking; vendor service" }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_ADD_TO_BOOKMARKS_BAR", command: none, why: "moves an existing bookmark into the bookmarks-bar folder; a bookmark edit done in bookmark.properties" }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_REMOVE_FROM_BOOKMARKS_BAR", command: none, why: "moves a bookmark out of the bookmarks-bar folder; a bookmark edit done in bookmark.properties" }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_TOGGLE_SHOW_TAB_GROUPS", command: none, why: "bookmarks-bar display option for saved tab groups; display preference" }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_MOVE", command: bookmark.properties }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_OPEN_SPLIT_VIEW", command: tab.split-horizontal }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_SUBMENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_SUBMENU_ALWAYS_HIDE", command: view.toggle-bookmarks-bar }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_SUBMENU_ALWAYS_SHOW", command: view.toggle-bookmarks-bar }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_SUBMENU_ONLY_ON_NTP", command: view.toggle-bookmarks-bar }
+- { source: chrome-current, key: "IDC_BOOKMARK_BAR_OPEN_ALL_ISOLATED", command: bookmark.open-all }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_GENERATE_QR_CODE", command: page.link-qr-code }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SHARING_SUBMENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SEND_TAB_TO_SELF_DEVICE1", command: tab.send-to-device }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SEND_TAB_TO_SELF_MANAGE_DEVICES", command: none, why: "link to Google account device management; vendor web link" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SEND_TAB_TO_SELF_SIGN_IN", command: none, why: "sign-in prompt shown in place of the device list when signed out" }
+- { source: chrome-current, key: "IDC_CONTENT_PASTE_FROM_CLIPBOARD", command: edit.paste }
+- { source: chrome-current, key: "IDC_STATUS_TRAY_KEEP_CHROME_RUNNING_IN_BACKGROUND", command: none, why: "status-tray icon menu item of a background service" }
+- { source: chrome-current, key: "IDC_STATUS_TRAY_KEEP_CHROME_RUNNING_IN_BACKGROUND_SETTING", command: none, why: "status-tray icon menu item of a background service" }
+- { source: chrome-current, key: "IDC_MEDIA_ROUTER_ABOUT", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-current, key: "IDC_MEDIA_ROUTER_HELP", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-current, key: "IDC_MEDIA_ROUTER_LEARN_MORE", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-current, key: "IDC_MEDIA_ROUTER_TOGGLE_MEDIA_REMOTING", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-current, key: "IDC_MEDIA_TOOLBAR_CONTEXT_REPORT_CAST_ISSUE", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-current, key: "IDC_MEDIA_TOOLBAR_CONTEXT_SHOW_OTHER_SESSIONS", command: none, why: "option of Chromium's global media controls button; display preference" }
+- { source: chrome-current, key: "IDC_UPDATE_SIDE_PANEL_PIN_STATE", command: view.customize-toolbar }
+- { source: chrome-current, key: "IDC_MEDIA_CONTEXT_MEDIA_STREAM_CAPTURE_LIST_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_PROTOCOL_HANDLER_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_PROTOCOL_HANDLER_SETTINGS", command: tools.preferences }
+- { source: chrome-current, key: "IDC_OPEN_LINK_IN_PROFILE_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_START_SMART_SELECTION_ACTION1", command: none, why: "ChromeOS-only system integration (Android-app smart-selection actions)" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_TOGGLE", command: none, why: "turns on Google's image-description service; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_TOGGLE_ONCE", command: none, why: "uses Google's image-description service once; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_QUICK_ANSWERS_INLINE_ANSWER", command: none, why: "ChromeOS-only system integration (Quick Answers)" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_QUICK_ANSWERS_INLINE_QUERY", command: none, why: "ChromeOS-only system integration (Quick Answers)" }
+- { source: chrome-current, key: "IDC_TAB_SEARCH", command: tab.search }
+- { source: chrome-current, key: "IDC_TAB_SEARCH_CLOSE", command: none, why: "closes the tab-search bubble; part of tab.search's own UI" }
+- { source: chrome-current, key: "IDC_DEBUG_TOGGLE_TABLET_MODE", command: none, why: "developer debug command of Chromium" }
+- { source: chrome-current, key: "IDC_DEBUG_PRINT_VIEW_TREE", command: none, why: "developer debug command of Chromium" }
+- { source: chrome-current, key: "IDC_DEBUG_PRINT_VIEW_TREE_DETAILS", command: none, why: "developer debug command of Chromium" }
+- { source: chrome-current, key: "IDC_DEBUG_PRINT_WINDOW_HIERARCHY", command: none, why: "developer debug command of Chromium" }
+- { source: chrome-current, key: "IDC_DEBUG_PRINT_LAYER_HIERARCHY", command: none, why: "developer debug command of Chromium" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_AUTOFILL_FEEDBACK", command: help.feedback }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_AUTOFILL_FALLBACK_PASSWORDS_SELECT_PASSWORD", command: edit.autofill }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_AUTOFILL_FALLBACK_PASSWORDS_IMPORT_PASSWORDS", command: tools.import-settings }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_AUTOFILL_FALLBACK_PASSWORDS_SUGGEST_PASSWORD", command: edit.suggest-password }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_AUTOFILL_FALLBACK_PASSWORDS_USE_PASSKEY_FROM_ANOTHER_DEVICE", command: none, why: "starts a sign-in with a passkey held on a phone; part of the web-authentication flow, not a browser command" }
+- { source: chrome-current, key: "IDC_DEVICE_SYSTEM_TRAY_ICON_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-current, key: "IDC_GLIC_STATUS_ICON_MENU_CUSTOMIZE_KEYBOARD_SHORTCUT", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_GLIC_STATUS_ICON_MENU_REMOVE_ICON", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_GLIC_STATUS_ICON_MENU_SETTINGS", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_GLIC_STATUS_ICON_MENU_EXIT", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_GLIC_STATUS_ICON_MENU_TOGGLE", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_GLIC_TOGGLE_PIN", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_TAB_SEARCH_TOGGLE_PIN", command: view.customize-toolbar }
+- { source: chrome-current, key: "IDC_EVERYTHING_MENU_TOGGLE_PIN", command: view.customize-toolbar }
+- { source: chrome-current, key: "IDC_TAB_SCROLL_BUTTONS_TOGGLE_PIN", command: view.customize-toolbar }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_ADD_IMAGE", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_ADD_FILE", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_CREATE_IMAGES", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_DEEP_RESEARCH", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_CANVAS", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_SET_MODEL_AUTO", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_SET_MODEL_THINKING", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_SET_MODEL_REGULAR", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_SET_MODEL_PRO_NO_GEN_UI", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_SHARED_TABS_SUBMENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_SMART_TAB_SHARING", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_CONTEXT_SINGLE_TAB", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_MANAGE_SKILLS", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_BROWSE_SKILLS", command: none, why: "Gemini in Chrome (glic), Google's AI assistant service; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_EVERYWHERE_STATUS_ICON_MENU_TOGGLE", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_EVERYWHERE_STATUS_ICON_MENU_CUSTOMIZE_KEYBOARD_SHORTCUT", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_EVERYWHERE_STATUS_ICON_MENU_SETTINGS", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_OMNIBOX_EVERYWHERE_STATUS_ICON_MENU_EXIT", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_ASK_GOOGLE_ABOUT_THIS_PAGE", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_ASK_GOOGLE_ABOUT_THIS_PAGE", command: none, why: "Google AI Mode/omnibox AI feature; vendor service" }
+- { source: chrome-current, key: "IDC_EDIT_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_ZOOM_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_PASSWORDS_AND_AUTOFILL_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_FIND_AND_EDIT_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_SAVE_AND_SHARE_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_RECENT_TABS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_SHARING_HUB_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_PROFILE_MENU_IN_APP_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_READING_LIST_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_EXTENSIONS_SUBMENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_BOOKMARKS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_SAVED_TAB_GROUPS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_MORE_TOOLS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_HELP_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_SKILLS_AND_EXTENSIONS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_CONTEXTUAL_TASKS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_OTHER_DEVICE_TABS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_SPELLCHECK_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_WRITING_DIRECTION_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_VIEW_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_FILE_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_CHROME_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_HISTORY_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_TAB_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_PROFILE_MAIN_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_WINDOW_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_ALL_WINDOWS_FRONT", command: none, why: "OS window-manager item (system menu or macOS Window menu) handled by the OS" }
+- { source: chrome-current, key: "IDC_INPUT_METHODS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_DEVELOPER_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_FIND_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_OPENLINKWITH", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_SHARING_CLICK_TO_CALL_MULTIPLE_DEVICES", command: none, why: "Click to Call to an Android phone via Google account; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_ACCESSIBILITY_LABELS", command: none, why: "Google image-description service submenu; vendor service" }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_NO_SPELLING_SUGGESTIONS", command: none, why: "disabled placeholder shown when there are no spelling suggestions" }
+- { source: chrome-current, key: "IDC_RECENT_TABS_NO_DEVICE_TABS", command: none, why: "disabled placeholder shown when no other device has tabs" }
+- { source: chrome-current, key: "IDC_WRITING_DIRECTION_DEFAULT", command: edit.text-direction }
+- { source: chrome-current, key: "IDC_CONTENT_CONTEXT_CONTEXTUAL_TASKS_SUBMENU", command: none, why: "menu or submenu container id, not a command" }
+
+# ---- chrome-50 ----
+- { source: chrome-50, key: "IDC_MinimumLabelValue", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_Messages", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-50, key: "IDC_MessagesAll", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-50, key: "IDC_MessagesNone", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-50, key: "IDC_RELOAD_IGNORING_CACHE", command: nav.reload-hard }
+- { source: chrome-50, key: "IDC_LOAD_NEW_TAB_PAGE", command: none, why: "internal id that loads the New Tab page into the current tab; no menu item" }
+- { source: chrome-50, key: "IDC_PIN_TO_START_SCREEN", command: tools.create-shortcut }
+- { source: chrome-50, key: "IDC_ALWAYS_ON_TOP", command: app.always-on-top }
+- { source: chrome-50, key: "IDC_SHOW_AS_TAB", command: none, why: "system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type" }
+- { source: chrome-50, key: "IDC_DEBUG_FRAME_TOGGLE", command: none, why: "developer debug command of Chromium" }
+- { source: chrome-50, key: "IDC_PRESENTATION_MODE", command: view.full-screen }
+- { source: chrome-50, key: "IDC_WINDOW_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_ALL_WINDOWS_FRONT", command: none, why: "OS window-manager item (system menu or macOS Window menu) handled by the OS" }
+- { source: chrome-50, key: "IDC_VISIT_DESKTOP_OF_LRU_USER_2", command: none, why: "ChromeOS-only system integration (move window to another signed-in user's desktop)" }
+- { source: chrome-50, key: "IDC_VISIT_DESKTOP_OF_LRU_USER_3", command: none, why: "ChromeOS-only system integration (move window to another signed-in user's desktop)" }
+- { source: chrome-50, key: "IDC_USE_SYSTEM_TITLE_BAR", command: none, why: "Linux preference to use the window manager's title bar; display preference" }
+- { source: chrome-50, key: "IDC_ENCODING_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_SAVE_CREDIT_CARD_FOR_PAGE", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-50, key: "IDC_MANAGE_PASSWORDS_FOR_PAGE", command: tools.view-passwords }
+- { source: chrome-50, key: "IDC_ROUTE_MEDIA", command: page.cast }
+- { source: chrome-50, key: "IDC_ENCODING_AUTO_DETECT", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_UTF8", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_UTF16LE", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_WINDOWS1252", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_GBK", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_GB18030", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_BIG5", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_KOREAN", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_SHIFTJIS", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO2022JP", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_EUCJP", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_THAI", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO885915", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_MACINTOSH", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO88592", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_WINDOWS1250", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO88595", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_WINDOWS1251", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_KOI8R", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_KOI8U", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO88597", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_WINDOWS1253", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO88594", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO885913", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_WINDOWS1257", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO88593", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO885910", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO885914", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO885916", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_WINDOWS1254", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO88596", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_WINDOWS1256", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO88598", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_WINDOWS1255", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_WINDOWS1258", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_ISO88598I", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_ENCODING_IBM866", command: view.repair-text-encoding }
+- { source: chrome-50, key: "IDC_EDIT_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_FIND_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_ZOOM_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_ZOOM_PERCENT_DISPLAY", command: none, why: "label showing the zoom percentage in the menu, not a command" }
+- { source: chrome-50, key: "IDC_FOCUS_INFOBARS", command: none, why: "keyboard-accessibility focus hop to Chromium's infobars; this browser has no infobar strip" }
+- { source: chrome-50, key: "IDC_CREATE_SHORTCUTS", command: tools.create-shortcut }
+- { source: chrome-50, key: "IDC_CREATE_HOSTED_APP", command: tools.create-shortcut }
+- { source: chrome-50, key: "IDC_DEVELOPER_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_DEV_TOOLS_DEVICES", command: none, why: "opens chrome://inspect to debug remote devices; developer page of Chromium" }
+- { source: chrome-50, key: "IDC_HELP_PAGE_VIA_KEYBOARD", command: help.contents }
+- { source: chrome-50, key: "IDC_HELP_PAGE_VIA_MENU", command: help.contents }
+- { source: chrome-50, key: "IDC_SHOW_APP_MENU", command: input.focus-menubar }
+- { source: chrome-50, key: "IDC_UPGRADE_DIALOG", command: help.check-for-updates }
+- { source: chrome-50, key: "IDC_VIEW_INCOMPATIBILITIES", command: none, why: "Windows about:conflicts list of injected third-party modules; diagnostic page" }
+- { source: chrome-50, key: "IDC_SHOW_KEYBOARD_OVERLAY", command: tools.keyboard-shortcuts }
+- { source: chrome-50, key: "IDC_PROFILING_ENABLED", command: none, why: "developer debug command of Chromium (performance profiling)" }
+- { source: chrome-50, key: "IDC_BOOKMARKS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_SHOW_SYNC_SETUP", command: tools.sync }
+- { source: chrome-50, key: "IDC_SHOW_SIGNIN", command: tools.sync }
+- { source: chrome-50, key: "IDC_EXTENSION_ERRORS", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-50, key: "IDC_SHOW_SIGNIN_ERROR", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-50, key: "IDC_SHOW_SETTINGS_CHANGE_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_SHOW_SETTINGS_CHANGE_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_SHOW_AVATAR_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_EXTENSION_INSTALL_ERROR_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_EXTENSION_INSTALL_ERROR_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_TOGGLE_REQUEST_TABLET_SITE", command: tools.user-agent }
+- { source: chrome-50, key: "IDC_RECENT_TABS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_RECENT_TABS_NO_DEVICE_TABS", command: none, why: "disabled placeholder shown when no other device has tabs" }
+- { source: chrome-50, key: "IDC_SHOW_SETTINGS_RESET_BUBBLE", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-50, key: "IDC_SHOW_SYNC_ERROR", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-50, key: "IDC_HELP_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_EXTENSIONS_OVERFLOW_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_SHOW_SRT_BUBBLE", command: none, why: "internal id that shows a prompt or error bubble when Chromium decides to; not a user command" }
+- { source: chrome-50, key: "IDC_ELEVATED_RECOVERY_DIALOG", command: none, why: "Windows updater recovery dialog shown by Chromium; not a user command" }
+- { source: chrome-50, key: "IDC_MORE_TOOLS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_SHOW_FAST_USER_SWITCHER", command: app.open-as-profile }
+- { source: chrome-50, key: "IDC_TOGGLE_FULLSCREEN_TOOLBAR", command: none, why: "macOS preference to keep the toolbar visible in full screen; display preference" }
+- { source: chrome-50, key: "IDC_SPELLCHECK_SUGGESTION_0", command: edit.replace-misspelling }
+- { source: chrome-50, key: "IDC_SPELLCHECK_SUGGESTION_1", command: edit.replace-misspelling }
+- { source: chrome-50, key: "IDC_SPELLCHECK_SUGGESTION_2", command: edit.replace-misspelling }
+- { source: chrome-50, key: "IDC_SPELLCHECK_SUGGESTION_3", command: edit.replace-misspelling }
+- { source: chrome-50, key: "IDC_SPELLCHECK_SUGGESTION_4", command: edit.replace-misspelling }
+- { source: chrome-50, key: "IDC_SPELLCHECK_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_SPELLCHECK_LANGUAGES_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_SPELLCHECK_LANGUAGES_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_SPELLPANEL_TOGGLE", command: edit.check-spelling-now }
+- { source: chrome-50, key: "IDC_SPELLCHECK_MULTI_LINGUAL", command: none, why: "spell-check language preference (use all languages), set in settings" }
+- { source: chrome-50, key: "IDC_WRITING_DIRECTION_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_WRITING_DIRECTION_DEFAULT", command: edit.text-direction }
+- { source: chrome-50, key: "IDC_WRITING_DIRECTION_LTR", command: edit.text-direction }
+- { source: chrome-50, key: "IDC_WRITING_DIRECTION_RTL", command: edit.text-direction }
+- { source: chrome-50, key: "IDC_TRANSLATE_ORIGINAL_LANGUAGE_BASE", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_TRANSLATE_TARGET_LANGUAGE_BASE", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_VIEW_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_FILE_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_CHROME_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_HISTORY_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_PROFILE_MAIN_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_INPUT_METHODS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_TOUCH_HUD_PROJECTION_TOGGLE", command: none, why: "developer debug command of Chromium" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_CUSTOM_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_CUSTOM_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_EXTENSIONS_CONTEXT_CUSTOM_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_EXTENSIONS_CONTEXT_CUSTOM_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_OPENLINKNEWTAB", command: tab.open-link }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_OPENLINKNEWWINDOW", command: tab.open-link-in-window }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_OPENLINKOFFTHERECORD", command: tab.open-link-private-window }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SAVELINKAS", command: file.save-link }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_COPYLINKLOCATION", command: edit.copy-link }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_COPYEMAILADDRESS", command: edit.copy-link }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_OPENLINKWITH", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_COPYLINKTEXT", command: edit.copy-link-text }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_OPENLINKINPROFILE", command: app.open-as-profile }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SAVEIMAGEAS", command: file.save-image }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_COPYIMAGELOCATION", command: edit.copy-image-location }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_COPYIMAGE", command: edit.copy-image }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_OPENIMAGENEWTAB", command: tab.open-image }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SEARCHWEBFORIMAGE", command: page.search-image }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_OPEN_ORIGINAL_IMAGE_NEW_TAB", command: tab.open-image }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_LOAD_ORIGINAL_IMAGE", command: page.reload-image }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SAVEAVAS", command: file.save-media }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_COPYAVLOCATION", command: edit.copy-media-url }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_OPENAVNEWTAB", command: tab.open-media }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_PLAYPAUSE", command: page.media-play-pause }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_MUTE", command: page.media-mute }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_LOOP", command: page.media-loop }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_CONTROLS", command: page.media-controls }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_ROTATECW", command: none, why: "rotates a plugin's content (the PDF viewer); a command of the plugin, not the browser" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_ROTATECCW", command: none, why: "rotates a plugin's content (the PDF viewer); a command of the plugin, not the browser" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_COPY", command: edit.copy }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_CUT", command: edit.cut }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_PASTE", command: edit.paste }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_DELETE", command: edit.delete }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_UNDO", command: edit.undo }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_REDO", command: edit.redo }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SELECTALL", command: edit.select-all }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_PASTE_AND_MATCH_STYLE", command: edit.paste-match-style }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_TRANSLATE", command: page.translate }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_INSPECTELEMENT", command: tools.inspect-element }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_VIEWPAGEINFO", command: page.info }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_LANGUAGE_SETTINGS", command: tools.preferences }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_LOOK_UP", command: page.look-up }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_NO_SPELLING_SUGGESTIONS", command: none, why: "disabled placeholder shown when there are no spelling suggestions" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SPELLING_SUGGESTION", command: edit.replace-misspelling }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SPELLING_TOGGLE", command: edit.spell-check }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SPEECH_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SPEECH_START_SPEAKING", command: page.speak }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SPEECH_STOP_SPEAKING", command: page.stop-speaking }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_INSPECTBACKGROUNDPAGE", command: none, why: "inspects an extension's background page; extension-developer item" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_RELOAD_PACKAGED_APP", command: none, why: "Chrome packaged-app command; Chrome apps are not supported" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_RESTART_PACKAGED_APP", command: none, why: "Chrome packaged-app command; Chrome apps are not supported" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_FORCESAVEPASSWORD", command: none, why: "password-manager plumbing: saves a password the form detector missed" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_GENERATEPASSWORD", command: edit.suggest-password }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_RELOADFRAME", command: page.reload-frame }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_VIEWFRAMESOURCE", command: page.view-frame-source }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_VIEWFRAMEINFO", command: page.info }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_GOTOURL", command: tab.open-selection }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_SEARCHWEBFOR", command: page.search-selection }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_OPEN_ALL", command: bookmark.open-all }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_OPEN_ALL_NEW_WINDOW", command: bookmark.open-all }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_OPEN_ALL_INCOGNITO", command: bookmark.open-all }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_OPEN_INCOGNITO", command: tab.open-link-private-window }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_RENAME_FOLDER", command: bookmark.properties }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_EDIT", command: bookmark.properties }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_REMOVE", command: bookmark.remove }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_ADD_NEW_BOOKMARK", command: bookmark.toggle }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_NEW_FOLDER", command: bookmark.new-folder }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_SHOW_APPS_SHORTCUT", command: none, why: "bookmarks-bar display option for Chrome's Apps shortcut; Chrome apps are not supported" }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_UNDO", command: edit.undo }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_REDO", command: edit.redo }
+- { source: chrome-50, key: "IDC_BOOKMARK_BAR_SHOW_MANAGED_BOOKMARKS", command: none, why: "bookmarks-bar display option for enterprise-managed bookmarks" }
+- { source: chrome-50, key: "IDC_STATUS_TRAY_KEEP_CHROME_RUNNING_IN_BACKGROUND", command: none, why: "status-tray icon menu item of a background service" }
+- { source: chrome-50, key: "IDC_MEDIA_ROUTER_ABOUT", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-50, key: "IDC_MEDIA_ROUTER_HELP", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-50, key: "IDC_MEDIA_ROUTER_LEARN_MORE", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-50, key: "IDC_MEDIA_ROUTER_REPORT_ISSUE", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-50, key: "IDC_MEDIA_ROUTER_REMOVE_TOOLBAR_ACTION", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-50, key: "IDC_MEDIA_ROUTER_CLOUD_SERVICES_TOGGLE", command: none, why: "item inside Chromium's Cast dialog (help, report, settings); covered by page.cast" }
+- { source: chrome-50, key: "IDC_MEDIA_STREAM_DEVICE_STATUS_TRAY", command: none, why: "status-tray icon menu item of a background service" }
+- { source: chrome-50, key: "IDC_MEDIA_CONTEXT_MEDIA_STREAM_CAPTURE_LIST_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_MEDIA_CONTEXT_MEDIA_STREAM_CAPTURE_LIST_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_MEDIA_STREAM_DEVICE_ALWAYS_ALLOW", command: none, why: "camera/microphone status-tray menu item; permission plumbing" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_PROTOCOL_HANDLER_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_PROTOCOL_HANDLER_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_CONTENT_CONTEXT_PROTOCOL_HANDLER_SETTINGS", command: tools.preferences }
+- { source: chrome-50, key: "IDC_OPEN_LINK_IN_PROFILE_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_OPEN_LINK_IN_PROFILE_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-50, key: "IDC_FIRST_BOOKMARK_MENU", command: none, why: "range marker for dynamically numbered ids, not a command" }
+
+# ---- chrome-10 ----
+- { source: chrome-10, key: "IDC_MinimumLabelValue", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-10, key: "IDC_Messages", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-10, key: "IDC_MessagesAll", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-10, key: "IDC_MessagesNone", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-10, key: "IDC_RELOAD_IGNORING_CACHE", command: nav.reload-hard }
+- { source: chrome-10, key: "IDC_ALWAYS_ON_TOP", command: app.always-on-top }
+- { source: chrome-10, key: "IDC_SHOW_AS_TAB", command: none, why: "system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type" }
+- { source: chrome-10, key: "IDC_TABPOSE", command: tab.show-all }
+- { source: chrome-10, key: "IDC_ENCODING_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_ENCODING_AUTO_DETECT", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_UTF8", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_UTF16LE", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO88591", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_WINDOWS1252", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_GBK", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_GB18030", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_BIG5", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_BIG5HKSCS", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_KOREAN", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_SHIFTJIS", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO2022JP", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_EUCJP", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_THAI", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO885915", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_MACINTOSH", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO88592", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_WINDOWS1250", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO88595", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_WINDOWS1251", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_KOI8R", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_KOI8U", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO88597", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_WINDOWS1253", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO88594", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO885913", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_WINDOWS1257", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO88593", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO885910", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO885914", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO885916", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_WINDOWS1254", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO88596", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_WINDOWS1256", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO88598", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_WINDOWS1255", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_WINDOWS1258", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_ENCODING_ISO88598I", command: view.repair-text-encoding }
+- { source: chrome-10, key: "IDC_EDIT_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_ZOOM_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_ZOOM_PERCENT_DISPLAY", command: none, why: "label showing the zoom percentage in the menu, not a command" }
+- { source: chrome-10, key: "IDC_FOCUS_CHROMEOS_STATUS", command: none, why: "ChromeOS-only system integration" }
+- { source: chrome-10, key: "IDC_CREATE_SHORTCUTS", command: tools.create-shortcut }
+- { source: chrome-10, key: "IDC_DEVELOPER_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_HELP_PAGE", command: help.contents }
+- { source: chrome-10, key: "IDC_SHOW_APP_MENU", command: input.focus-menubar }
+- { source: chrome-10, key: "IDC_AUTOFILL_DEFAULT", command: edit.autofill }
+- { source: chrome-10, key: "IDC_UPGRADE_DIALOG", command: help.check-for-updates }
+- { source: chrome-10, key: "IDC_VIEW_INCOMPATIBILITIES", command: none, why: "Windows about:conflicts list of injected third-party modules; diagnostic page" }
+- { source: chrome-10, key: "IDC_VIEW_BACKGROUND_PAGES", command: none, why: "Chrome 10 list of extension background pages; extension-internals view" }
+- { source: chrome-10, key: "IDC_SHOW_KEYBOARD_OVERLAY", command: tools.keyboard-shortcuts }
+- { source: chrome-10, key: "IDC_SPELLCHECK_SUGGESTION_0", command: edit.replace-misspelling }
+- { source: chrome-10, key: "IDC_SPELLCHECK_SUGGESTION_1", command: edit.replace-misspelling }
+- { source: chrome-10, key: "IDC_SPELLCHECK_SUGGESTION_2", command: edit.replace-misspelling }
+- { source: chrome-10, key: "IDC_SPELLCHECK_SUGGESTION_3", command: edit.replace-misspelling }
+- { source: chrome-10, key: "IDC_SPELLCHECK_SUGGESTION_4", command: edit.replace-misspelling }
+- { source: chrome-10, key: "IDC_SPELLCHECK_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_SPELLCHECK_LANGUAGES_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-10, key: "IDC_SPELLCHECK_LANGUAGES_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-10, key: "IDC_CHECK_SPELLING_OF_THIS_FIELD", command: edit.spell-check }
+- { source: chrome-10, key: "IDC_SYNC_BOOKMARKS", command: tools.sync }
+- { source: chrome-10, key: "IDC_SPELLPANEL_TOGGLE", command: edit.check-spelling-now }
+- { source: chrome-10, key: "IDC_WRITING_DIRECTION_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_WRITING_DIRECTION_DEFAULT", command: edit.text-direction }
+- { source: chrome-10, key: "IDC_WRITING_DIRECTION_LTR", command: edit.text-direction }
+- { source: chrome-10, key: "IDC_WRITING_DIRECTION_RTL", command: edit.text-direction }
+- { source: chrome-10, key: "IDC_REMOTING_SETUP", command: none, why: "Chrome Remote Desktop setup; Google remote-access service" }
+- { source: chrome-10, key: "IDC_TRANSLATE_OPTIONS_ALWAYS", command: none, why: "per-language preference in the translate bar's options, not a command" }
+- { source: chrome-10, key: "IDC_TRANSLATE_OPTIONS_NEVER_TRANSLATE_LANG", command: none, why: "per-language preference in the translate bar's options, not a command" }
+- { source: chrome-10, key: "IDC_TRANSLATE_OPTIONS_NEVER_TRANSLATE_SITE", command: none, why: "per-site preference in the translate bar's options, not a command" }
+- { source: chrome-10, key: "IDC_TRANSLATE_REPORT_BAD_LANGUAGE_DETECTION", command: none, why: "report link for Google's language detection; vendor service" }
+- { source: chrome-10, key: "IDC_TRANSLATE_OPTIONS_ABOUT", command: none, why: "help link in the translate bar's options; vendor web link" }
+- { source: chrome-10, key: "IDC_TRANSLATE_ORIGINAL_LANGUAGE_BASE", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-10, key: "IDC_TRANSLATE_TARGET_LANGUAGE_BASE", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-10, key: "IDC_BOOKMARK_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_VIEW_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_SYSTEM_OPTIONS", command: none, why: "ChromeOS-only system integration (system options)" }
+- { source: chrome-10, key: "IDC_INTERNET_OPTIONS", command: none, why: "ChromeOS-only system integration (system options)" }
+- { source: chrome-10, key: "IDC_LANGUAGE_OPTIONS", command: none, why: "ChromeOS-only system integration (system options)" }
+- { source: chrome-10, key: "IDC_HISTORY_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_INPUT_METHODS_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_CUSTOM_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_CUSTOM_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-10, key: "IDC_EXTENSIONS_CONTEXT_CUSTOM_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-10, key: "IDC_EXTENSIONS_CONTEXT_CUSTOM_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_OPENLINKNEWTAB", command: tab.open-link }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_OPENLINKNEWWINDOW", command: tab.open-link-in-window }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_OPENLINKOFFTHERECORD", command: tab.open-link-private-window }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_SAVELINKAS", command: file.save-link }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_COPYLINKLOCATION", command: edit.copy-link }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_COPYEMAILADDRESS", command: edit.copy-link }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_SAVEIMAGEAS", command: file.save-image }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_COPYIMAGELOCATION", command: edit.copy-image-location }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_COPYIMAGE", command: edit.copy-image }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_OPENIMAGENEWTAB", command: tab.open-image }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_SAVEAVAS", command: file.save-media }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_COPYAVLOCATION", command: edit.copy-media-url }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_OPENAVNEWTAB", command: tab.open-media }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_PLAYPAUSE", command: page.media-play-pause }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_MUTE", command: page.media-mute }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_LOOP", command: page.media-loop }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_CONTROLS", command: page.media-controls }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_COPY", command: edit.copy }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_CUT", command: edit.cut }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_PASTE", command: edit.paste }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_DELETE", command: edit.delete }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_UNDO", command: edit.undo }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_REDO", command: edit.redo }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_SELECTALL", command: edit.select-all }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_TRANSLATE", command: page.translate }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_INSPECTELEMENT", command: tools.inspect-element }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_VIEWPAGEINFO", command: page.info }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_LANGUAGE_SETTINGS", command: tools.preferences }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_LOOK_UP_IN_DICTIONARY", command: page.look-up }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_RELOADFRAME", command: page.reload-frame }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_VIEWFRAMESOURCE", command: page.view-frame-source }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_VIEWFRAMEINFO", command: page.info }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_GOTOURL", command: tab.open-selection }
+- { source: chrome-10, key: "IDC_CONTENT_CONTEXT_SEARCHWEBFOR", command: page.search-selection }
+- { source: chrome-10, key: "IDC_BOOKMARK_BAR_OPEN_ALL", command: bookmark.open-all }
+- { source: chrome-10, key: "IDC_BOOKMARK_BAR_OPEN_ALL_NEW_WINDOW", command: bookmark.open-all }
+- { source: chrome-10, key: "IDC_BOOKMARK_BAR_OPEN_ALL_INCOGNITO", command: bookmark.open-all }
+- { source: chrome-10, key: "IDC_BOOKMARK_BAR_OPEN_INCOGNITO", command: tab.open-link-private-window }
+- { source: chrome-10, key: "IDC_BOOKMARK_BAR_RENAME_FOLDER", command: bookmark.properties }
+- { source: chrome-10, key: "IDC_BOOKMARK_BAR_EDIT", command: bookmark.properties }
+- { source: chrome-10, key: "IDC_BOOKMARK_BAR_REMOVE", command: bookmark.remove }
+- { source: chrome-10, key: "IDC_BOOKMARK_BAR_ADD_NEW_BOOKMARK", command: bookmark.toggle }
+- { source: chrome-10, key: "IDC_BOOKMARK_BAR_NEW_FOLDER", command: bookmark.new-folder }
+
+# ---- chrome-3 ----
+- { source: chrome-3, key: "IDC_ViewHost", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_Plugin", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_PluginHost", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_NPObject", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_PluginProcess", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_PluginProcessHost", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_ViewAll", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_ViewNone", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_ViewHostAll", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_ViewHostNone", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_PluginAll", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_PluginNone", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_NPObjectAll", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_NPObjectNone", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_PluginHostAll", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_PluginHostNone", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_DevToolsAgent", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_DevToolsClient", command: none, why: "message-category id of Chromium's IPC debug logging viewer, not a command" }
+- { source: chrome-3, key: "IDC_PROFILE_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-3, key: "IDC_NEW_WINDOW_PROFILE_0", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_NEW_WINDOW_PROFILE_1", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_NEW_WINDOW_PROFILE_2", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_NEW_WINDOW_PROFILE_3", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_NEW_WINDOW_PROFILE_4", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_NEW_WINDOW_PROFILE_5", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_NEW_WINDOW_PROFILE_6", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_NEW_WINDOW_PROFILE_7", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_NEW_WINDOW_PROFILE_8", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_ALWAYS_ON_TOP", command: app.always-on-top }
+- { source: chrome-3, key: "IDC_SHOW_AS_TAB", command: none, why: "system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type" }
+- { source: chrome-3, key: "IDC_STAR", command: bookmark.toggle }
+- { source: chrome-3, key: "IDC_CLOSE_POPUPS", command: none, why: "Chrome 3 id for closing constrained pop-up windows, removed later; pop-up handling is privacy.popups" }
+- { source: chrome-3, key: "IDC_ENCODING_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-3, key: "IDC_ENCODING_AUTO_DETECT", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_UTF8", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_UTF16LE", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO88591", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_WINDOWS1252", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_GBK", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_GB18030", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_BIG5", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_BIG5HKSCS", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_KOREAN", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_SHIFTJIS", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO2022JP", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_EUCJP", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_THAI", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO885915", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_MACINTOSH", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO88592", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_WINDOWS1250", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO88595", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_WINDOWS1251", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_KOI8R", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_KOI8U", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO88597", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_WINDOWS1253", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO88594", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO885913", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_WINDOWS1257", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO88593", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO885910", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO885914", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO885916", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_WINDOWS1254", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO88596", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_WINDOWS1256", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO88598", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_WINDOWS1255", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_WINDOWS1258", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ENCODING_ISO88598I", command: view.repair-text-encoding }
+- { source: chrome-3, key: "IDC_ZOOM_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-3, key: "IDC_CREATE_SHORTCUTS", command: tools.create-shortcut }
+- { source: chrome-3, key: "IDC_DEVELOPER_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-3, key: "IDC_JS_CONSOLE", command: tools.dev-tools-console }
+- { source: chrome-3, key: "IDC_SELECT_PROFILE", command: app.open-as-profile }
+- { source: chrome-3, key: "IDC_NEW_PROFILE", command: app.new-profile }
+- { source: chrome-3, key: "IDC_REPORT_BUG", command: help.feedback }
+- { source: chrome-3, key: "IDC_HELP_PAGE", command: help.contents }
+- { source: chrome-3, key: "IDC_SPELLCHECK_SUGGESTION_0", command: edit.replace-misspelling }
+- { source: chrome-3, key: "IDC_SPELLCHECK_SUGGESTION_1", command: edit.replace-misspelling }
+- { source: chrome-3, key: "IDC_SPELLCHECK_SUGGESTION_2", command: edit.replace-misspelling }
+- { source: chrome-3, key: "IDC_SPELLCHECK_SUGGESTION_3", command: edit.replace-misspelling }
+- { source: chrome-3, key: "IDC_SPELLCHECK_SUGGESTION_4", command: edit.replace-misspelling }
+- { source: chrome-3, key: "IDC_SPELLCHECK_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-3, key: "IDC_SPELLCHECK_LANGUAGES_FIRST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-3, key: "IDC_SPELLCHECK_LANGUAGES_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: chrome-3, key: "IDC_CHECK_SPELLING_OF_THIS_FIELD", command: edit.spell-check }
+- { source: chrome-3, key: "IDC_P13N_INFO", command: none, why: "Chrome 3 personalization-service debug id" }
+- { source: chrome-3, key: "IDC_BOOKMARK_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-3, key: "IDC_VIEW_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: chrome-3, key: "IDC_CONTROL_PANEL", command: none, why: "Chrome 3 Linux id reserved for a platform options panel; platform plumbing" }
+
+# ---- brave-current ----
+- { source: brave-current, key: "IDC_BRAVE_COMMANDS_START", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: brave-current, key: "IDC_SHOW_BRAVE_REWARDS", command: none, why: "Brave Rewards, Brave's advertising-payment service; vendor service" }
+- { source: brave-current, key: "IDC_NEW_TOR_CONNECTION_FOR_SITE", command: none, why: "requests a new Tor circuit for the site; this browser has no Tor support" }
+- { source: brave-current, key: "IDC_NEW_OFFTHERECORD_WINDOW_TOR", command: app.new-private-window }
+- { source: brave-current, key: "IDC_CONTENT_CONTEXT_OPENLINKTOR", command: tab.open-link-private-window }
+- { source: brave-current, key: "IDC_SHOW_BRAVE_SYNC", command: tools.sync }
+- { source: brave-current, key: "IDC_SHOW_BRAVE_WALLET", command: none, why: "Brave Wallet, Brave's cryptocurrency wallet; vendor service" }
+- { source: brave-current, key: "IDC_TOGGLE_AI_CHAT", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_SHOW_BRAVE_WEBCOMPAT_REPORTER", command: help.report-broken-site }
+- { source: brave-current, key: "IDC_SPEEDREADER_ICON_ONCLICK", command: view.reader-mode }
+- { source: brave-current, key: "IDC_SIDEBAR_SHOW_OPTION_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: brave-current, key: "IDC_SIDEBAR_SHOW_OPTION_ALWAYS", command: view.toggle-sidebar }
+- { source: brave-current, key: "IDC_SIDEBAR_SHOW_OPTION_MOUSEOVER", command: view.toggle-sidebar }
+- { source: brave-current, key: "IDC_SIDEBAR_SHOW_OPTION_NEVER", command: view.toggle-sidebar }
+- { source: brave-current, key: "IDC_SHOW_BRAVE_WALLET_PANEL", command: none, why: "Brave Wallet, Brave's cryptocurrency wallet; vendor service" }
+- { source: brave-current, key: "IDC_CLOSE_BRAVE_WALLET_PANEL", command: none, why: "Brave Wallet, Brave's cryptocurrency wallet; vendor service" }
+- { source: brave-current, key: "IDC_SHOW_BRAVE_VPN_PANEL", command: none, why: "Brave VPN, Brave's paid VPN service; vendor service" }
+- { source: brave-current, key: "IDC_BRAVE_VPN_MENU", command: none, why: "menu or submenu container id, not a command" }
+- { source: brave-current, key: "IDC_TOGGLE_BRAVE_VPN_TOOLBAR_BUTTON", command: none, why: "Brave VPN, Brave's paid VPN service; vendor service" }
+- { source: brave-current, key: "IDC_SEND_BRAVE_VPN_FEEDBACK", command: none, why: "Brave VPN, Brave's paid VPN service; vendor service" }
+- { source: brave-current, key: "IDC_ABOUT_BRAVE_VPN", command: none, why: "Brave VPN, Brave's paid VPN service; vendor service" }
+- { source: brave-current, key: "IDC_MANAGE_BRAVE_VPN_PLAN", command: none, why: "Brave VPN, Brave's paid VPN service; vendor service" }
+- { source: brave-current, key: "IDC_TOGGLE_BRAVE_VPN", command: none, why: "Brave VPN, Brave's paid VPN service; vendor service" }
+- { source: brave-current, key: "IDC_CONTENT_CONTEXT_FORCE_PASTE", command: edit.paste }
+- { source: brave-current, key: "IDC_COPY_CLEAN_LINK", command: edit.copy-link }
+- { source: brave-current, key: "IDC_TOGGLE_TAB_MUTE", command: tab.mute }
+- { source: brave-current, key: "IDC_SIDEBAR_TOGGLE_POSITION", command: none, why: "moves Brave's sidebar between the left and right edge; a layout preference" }
+- { source: brave-current, key: "IDC_CONTENT_CONTEXT_COPY_TEXT_FROM_IMAGE", command: edit.copy-text-from-image }
+- { source: brave-current, key: "IDC_FORCE_PASTE", command: edit.paste }
+- { source: brave-current, key: "IDC_TOGGLE_VERTICAL_TABS_WINDOW_TITLE", command: none, why: "shows the window title above Brave's vertical tab strip; display preference" }
+- { source: brave-current, key: "IDC_CONFIGURE_BRAVE_NEWS", command: none, why: "Brave News, Brave's curated news-feed service; vendor service" }
+- { source: brave-current, key: "IDC_CONFIGURE_SHORTCUTS", command: tools.keyboard-shortcuts }
+- { source: brave-current, key: "IDC_SHOW_BRAVE_TALK", command: none, why: "Brave Talk, Brave's video-call service; vendor service" }
+- { source: brave-current, key: "IDC_TOGGLE_BRAVE_VPN_TRAY_ICON", command: none, why: "Brave VPN, Brave's paid VPN service; vendor service" }
+- { source: brave-current, key: "IDC_CONTENT_CONTEXT_IMPORT_IPNS_KEYS_START", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: brave-current, key: "IDC_CONTENT_CONTEXT_IMPORT_IPNS_KEYS_END", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: brave-current, key: "IDC_TOGGLE_SHIELDS", command: privacy.content-blocking }
+- { source: brave-current, key: "IDC_TOGGLE_JAVASCRIPT", command: privacy.javascript }
+- { source: brave-current, key: "IDC_SHOW_PLAYLIST_BUBBLE", command: none, why: "Brave Playlist, Brave's own media-saving feature" }
+- { source: brave-current, key: "IDC_GROUP_TABS_ON_CURRENT_ORIGIN", command: tab.group-tabs }
+- { source: brave-current, key: "IDC_MOVE_GROUP_TO_NEW_WINDOW", command: tab.move-group-to-new-window }
+- { source: brave-current, key: "IDC_CLOSE_DUPLICATE_TABS", command: tab.close-duplicates }
+- { source: brave-current, key: "IDC_WINDOW_CLOSE_TABS_TO_LEFT", command: tab.close-left }
+- { source: brave-current, key: "IDC_WINDOW_CLOSE_UNPINNED_TABS", command: tab.close-unpinned }
+- { source: brave-current, key: "IDC_WINDOW_ADD_ALL_TABS_TO_NEW_GROUP", command: tab.group-tabs }
+- { source: brave-current, key: "IDC_CLOSE_ALL_DUPLICATE_TABS", command: tab.close-duplicates }
+- { source: brave-current, key: "IDC_TOGGLE_VERTICAL_TABS_EXPANDED", command: tab.collapse-vertical }
+- { source: brave-current, key: "IDC_WINDOW_MUTE_ALL_TABS", command: tab.mute-all }
+- { source: brave-current, key: "IDC_WINDOW_MUTE_OTHER_TABS", command: tab.mute-all }
+- { source: brave-current, key: "IDC_WINDOW_UNMUTE_ALL_TABS", command: tab.mute-all }
+- { source: brave-current, key: "IDC_SCROLL_TAB_TO_TOP", command: view.scroll-top }
+- { source: brave-current, key: "IDC_SCROLL_TAB_TO_BOTTOM", command: view.scroll-bottom }
+- { source: brave-current, key: "IDC_BRAVE_SEND_TAB_TO_SELF", command: tab.send-to-device }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_SUMMARIZE_TEXT", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_LEO_TOOLS", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_EXPLAIN", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_PARAPHRASE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_CREATE_TAGLINE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_CREATE_SOCIAL_MEDIA_POST", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_CREATE_SOCIAL_MEDIA_COMMENT_SHORT", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_CREATE_SOCIAL_MEDIA_COMMENT_LONG", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_CHANGE_LENGTH", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_IMPROVE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_PERSUASIVE_TONE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_CHANGE_TONE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_ACADEMICIZE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_PROFESSIONALIZE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_CASUALIZE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_FUNNY_TONE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_SHORTEN", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_EXPAND", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_AI_CHAT_CONTEXT_REWRITE", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_OPEN_FULL_PAGE_CHAT", command: none, why: "Brave Leo, Brave's AI assistant service; vendor service" }
+- { source: brave-current, key: "IDC_TOGGLE_ALL_BOOKMARKS_BUTTON_VISIBILITY", command: none, why: "shows or hides the All Bookmarks button on the bookmarks bar; display preference" }
+- { source: brave-current, key: "IDC_EXPORT_ALL_BOOKMARKS", command: bookmark.export }
+- { source: brave-current, key: "IDC_COMMANDER", command: app.command-palette }
+- { source: brave-current, key: "IDC_WINDOW_GROUP_UNGROUPED_TABS", command: tab.group-tabs }
+- { source: brave-current, key: "IDC_WINDOW_UNGROUP_GROUP", command: tab.ungroup }
+- { source: brave-current, key: "IDC_WINDOW_REMOVE_TAB_FROM_GROUP", command: tab.ungroup }
+- { source: brave-current, key: "IDC_WINDOW_UNGROUP_ALL_TABS", command: tab.ungroup }
+- { source: brave-current, key: "IDC_WINDOW_NAME_GROUP", command: tab.rename-group }
+- { source: brave-current, key: "IDC_WINDOW_NEW_TAB_IN_GROUP", command: tab.new-in-group }
+- { source: brave-current, key: "IDC_WINDOW_TOGGLE_GROUP_EXPANDED", command: tab.collapse-group }
+- { source: brave-current, key: "IDC_WINDOW_CLOSE_UNGROUPED_TABS", command: tab.close-outside-group }
+- { source: brave-current, key: "IDC_WINDOW_CLOSE_TABS_NOT_IN_CURRENT_GROUP", command: tab.close-outside-group }
+- { source: brave-current, key: "IDC_WINDOW_CLOSE_GROUP", command: tab.close-group }
+- { source: brave-current, key: "IDC_WINDOW_BRING_ALL_TABS", command: app.merge-windows }
+- { source: brave-current, key: "IDC_NEW_SPLIT_VIEW", command: tab.split-horizontal }
+- { source: brave-current, key: "IDC_TILE_TABS", command: tab.split-horizontal }
+- { source: brave-current, key: "IDC_BREAK_TILE", command: tab.close-split }
+- { source: brave-current, key: "IDC_SWAP_SPLIT_VIEW", command: tab.swap-split }
+- { source: brave-current, key: "IDC_SHOW_WAYBACK_MACHINE_BUBBLE", command: none, why: "Internet Archive Wayback Machine prompt; third-party web service" }
+- { source: brave-current, key: "IDC_ADBLOCK_CONTEXT_BLOCK_ELEMENTS", command: page.hide-distracting-items }
+- { source: brave-current, key: "IDC_SHOW_APPS_PAGE", command: none, why: "opens the chrome://apps page of installed web apps; Chrome apps are not supported" }
+- { source: brave-current, key: "IDC_OPEN_IN_CONTAINER", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_OPEN_IN_CONTAINER_START", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: brave-current, key: "IDC_OPEN_IN_CONTAINER_END", command: none, why: "range marker for dynamically numbered ids, not a command" }
+- { source: brave-current, key: "IDC_OPEN_CONTAINERS_SETTING", command: tools.preferences }
+- { source: brave-current, key: "IDC_NEW_EMAIL_ALIAS", command: none, why: "Brave email-alias service; vendor service" }
+- { source: brave-current, key: "IDC_SHOW_EMAIL_ALIASES", command: none, why: "Brave email-alias service; vendor service" }
+- { source: brave-current, key: "IDC_TOGGLE_FOCUS_MODE", command: none, why: "Brave focus mode, which hides toolbars; no description in the header" }
+- { source: brave-current, key: "IDC_NEW_TEMPORARY_CONTAINER", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_PSST_DONT_SHOW_FOR_THIS_SITE", command: none, why: "option of Brave's privacy-settings-tuning prompt; prompt plumbing" }
+- { source: brave-current, key: "IDC_PSST_DISABLE_PRIVACY_SETTINGS_TUNING", command: none, why: "option of Brave's privacy-settings-tuning prompt; prompt plumbing" }
+- { source: brave-current, key: "IDC_TOGGLE_BOOKMARKS_SIDE_PANEL", command: bookmark.show }
+- { source: brave-current, key: "IDC_TOGGLE_READING_LIST_SIDE_PANEL", command: view.reading-list }
+- { source: brave-current, key: "IDC_TOGGLE_PLAYLIST_SIDE_PANEL", command: none, why: "Brave Playlist, Brave's own media-saving feature" }
+- { source: brave-current, key: "IDC_TOGGLE_BRAVE_NEWS_SIDE_PANEL", command: none, why: "Brave News, Brave's curated news-feed service; vendor service" }
+- { source: brave-current, key: "IDC_BLOCK_ELEMENTS", command: page.hide-distracting-items }
+- { source: brave-current, key: "IDC_NEW_TAB_IN_CONTAINER_1", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_NEW_TAB_IN_CONTAINER_2", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_NEW_TAB_IN_CONTAINER_3", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_NEW_TAB_IN_CONTAINER_4", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_NEW_TAB_IN_CONTAINER_5", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_NEW_TAB_IN_CONTAINER_6", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_NEW_TAB_IN_CONTAINER_7", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_NEW_TAB_IN_CONTAINER_8", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_NEW_TAB_IN_CONTAINER_9", command: tab.new-in-container }
+- { source: brave-current, key: "IDC_BRAVE_COMMANDS_LAST", command: none, why: "range marker for dynamically numbered ids, not a command" }

@@ -7,8 +7,8 @@ The census records which commands real browsers offered, read from their own sou
 ## Summary
 
 - **53 browser versions** from **28 browsers**, **7623 items** read.
-- **4409 items (58%)** are linked to a canonical command; **1816** were read and deliberately not linked; **1398** are not yet linked (work queue: [census-unlinked.tsv](census-unlinked.tsv)).
-- **363 canonical commands**: 357 have lineage read from source, 2 have only lineage written from memory (marked *recalled*), 4 have none yet.
+- **4911 items (64%)** are linked to a canonical command; **2207** were read and deliberately not linked; **505** are not yet linked (work queue: [census-unlinked.tsv](census-unlinked.tsv)).
+- **396 canonical commands**: 391 have lineage read from source, 2 have only lineage written from memory (marked *recalled*), 3 have none yet.
 
 ## What a census entry proves, and what it does not
 
@@ -34,11 +34,11 @@ The census records which commands real browsers offered, read from their own sou
 | `elinks-current` | ELinks | development snapshot | 2026 | [rkd77/elinks@e142a85bf4](https://github.com/rkd77/elinks/tree/e142a85bf40f4b73084045357a2479dbc27947e6) | 192 | 117 (61%) | 75 | 0 |
 | `dillo-2.0` | Dillo | 2.0 | 2008 | [dillo-browser/dillo@ce8e972a10](https://github.com/dillo-browser/dillo/tree/ce8e972a10c9340312f21511de053242dad3f5db) | 23 | 17 (74%) | 6 | 0 |
 | `dillo-current` | Dillo | development snapshot | 2026 | [dillo-browser/dillo@6856c5016d](https://github.com/dillo-browser/dillo/tree/6856c5016de8cc15d077ec8d785bac1a38b4a813) | 40 | 33 (83%) | 7 | 0 |
-| `chrome-3` | Google Chrome | 3.0.195.25 | 2009 | [chromium/chromium@05197078e4](https://github.com/chromium/chromium/tree/05197078e4761dde56f8dc8884050bf862344425) | 148 | 56 (38%) | 0 | 92 |
-| `chrome-10` | Google Chrome | 10.0.648.204 | 2011 | [chromium/chromium@3dd8afedfe](https://github.com/chromium/chromium/tree/3dd8afedfe2bce2c470f863243713fcf599c9a0f) | 210 | 73 (35%) | 0 | 137 |
-| `chrome-50` | Google Chrome | 50.0.2661.102 | 2016 | [chromium/chromium@496034c629](https://github.com/chromium/chromium/tree/496034c629901db4564ba5613e2d736635eeb082) | 287 | 81 (28%) | 0 | 206 |
-| `chrome-current` | Chromium | development snapshot | 2026 | [chromium/chromium@0e39800c5b](https://github.com/chromium/chromium/tree/0e39800c5bb162ad810ac450980e2689188a8251) | 444 | 105 (24%) | 0 | 339 |
-| `brave-current` | Brave | development snapshot | 2026 | [brave/brave-core@f3f1af0ba3](https://github.com/brave/brave-core/tree/f3f1af0ba31f3a0dc35490cc1eed8c64e5db61f1) | 120 | 1 (1%) | 0 | 119 |
+| `chrome-3` | Google Chrome | 3.0.195.25 | 2009 | [chromium/chromium@05197078e4](https://github.com/chromium/chromium/tree/05197078e4761dde56f8dc8884050bf862344425) | 148 | 117 (79%) | 31 | 0 |
+| `chrome-10` | Google Chrome | 10.0.648.204 | 2011 | [chromium/chromium@3dd8afedfe](https://github.com/chromium/chromium/tree/3dd8afedfe2bce2c470f863243713fcf599c9a0f) | 210 | 174 (83%) | 36 | 0 |
+| `chrome-50` | Google Chrome | 50.0.2661.102 | 2016 | [chromium/chromium@496034c629](https://github.com/chromium/chromium/tree/496034c629901db4564ba5613e2d736635eeb082) | 287 | 201 (70%) | 86 | 0 |
+| `chrome-current` | Chromium | development snapshot | 2026 | [chromium/chromium@0e39800c5b](https://github.com/chromium/chromium/tree/0e39800c5bb162ad810ac450980e2689188a8251) | 444 | 262 (59%) | 182 | 0 |
+| `brave-current` | Brave | development snapshot | 2026 | [brave/brave-core@f3f1af0ba3](https://github.com/brave/brave-core/tree/f3f1af0ba31f3a0dc35490cc1eed8c64e5db61f1) | 120 | 64 (53%) | 56 | 0 |
 | `seamonkey-2.0` | SeaMonkey | 2.0rc2 | 2009 | [mozilla/releases-comm-central@dfb257cf8b](https://github.com/mozilla/releases-comm-central/tree/dfb257cf8b7ff3c0cbd00c7b0b9faf79f65381ba) | 57 | 42 (74%) | 0 | 15 |
 | `seamonkey-current` | SeaMonkey | development snapshot | 2026 | [mozilla/releases-comm-central@f1b9c81071](https://github.com/mozilla/releases-comm-central/tree/f1b9c81071c6c47b65a88be42748d291bcb7abaa) | 70 | 51 (73%) | 0 | 19 |
 | `firefox-current` | Firefox | development snapshot | 2026 | [mozilla/gecko-dev@5836a06272](https://github.com/mozilla/gecko-dev/tree/5836a062726f715fda621338a17b51aff30d0a8c) | 79 | 61 (77%) | 0 | 18 |
@@ -331,6 +331,397 @@ These cannot be read from the build environment, so they have **no census lineag
 | `dillo-current` | `validate-url-with-w3c-validator-html-4-01-and-older-` | sends the address to an external validator web service |
 | `dillo-current` | `about-bug-meter` | explains Dillo's bug meter |
 | `dillo-current` | `panel-size` | submenu title |
+| `chrome-3` | `IDC_ViewHost` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_Plugin` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_PluginHost` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_NPObject` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_PluginProcess` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_PluginProcessHost` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_ViewAll` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_ViewNone` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_ViewHostAll` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_ViewHostNone` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_PluginAll` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_PluginNone` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_NPObjectAll` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_NPObjectNone` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_PluginHostAll` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_PluginHostNone` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_DevToolsAgent` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_DevToolsClient` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-3` | `IDC_PROFILE_MENU` | menu or submenu container id, not a command |
+| `chrome-3` | `IDC_SHOW_AS_TAB` | system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type |
+| `chrome-3` | `IDC_CLOSE_POPUPS` | Chrome 3 id for closing constrained pop-up windows, removed later; pop-up handling is privacy.popups |
+| `chrome-3` | `IDC_ENCODING_MENU` | menu or submenu container id, not a command |
+| `chrome-3` | `IDC_ZOOM_MENU` | menu or submenu container id, not a command |
+| `chrome-3` | `IDC_DEVELOPER_MENU` | menu or submenu container id, not a command |
+| `chrome-3` | `IDC_SPELLCHECK_MENU` | menu or submenu container id, not a command |
+| `chrome-3` | `IDC_SPELLCHECK_LANGUAGES_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-3` | `IDC_SPELLCHECK_LANGUAGES_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-3` | `IDC_P13N_INFO` | Chrome 3 personalization-service debug id |
+| `chrome-3` | `IDC_BOOKMARK_MENU` | menu or submenu container id, not a command |
+| `chrome-3` | `IDC_VIEW_MENU` | menu or submenu container id, not a command |
+| `chrome-3` | `IDC_CONTROL_PANEL` | Chrome 3 Linux id reserved for a platform options panel; platform plumbing |
+| `chrome-10` | `IDC_MinimumLabelValue` | range marker for dynamically numbered ids, not a command |
+| `chrome-10` | `IDC_Messages` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-10` | `IDC_MessagesAll` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-10` | `IDC_MessagesNone` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-10` | `IDC_SHOW_AS_TAB` | system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type |
+| `chrome-10` | `IDC_ENCODING_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_EDIT_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_ZOOM_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_ZOOM_PERCENT_DISPLAY` | label showing the zoom percentage in the menu, not a command |
+| `chrome-10` | `IDC_FOCUS_CHROMEOS_STATUS` | ChromeOS-only system integration |
+| `chrome-10` | `IDC_DEVELOPER_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_VIEW_INCOMPATIBILITIES` | Windows about:conflicts list of injected third-party modules; diagnostic page |
+| `chrome-10` | `IDC_VIEW_BACKGROUND_PAGES` | Chrome 10 list of extension background pages; extension-internals view |
+| `chrome-10` | `IDC_SPELLCHECK_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_SPELLCHECK_LANGUAGES_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-10` | `IDC_SPELLCHECK_LANGUAGES_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-10` | `IDC_WRITING_DIRECTION_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_REMOTING_SETUP` | Chrome Remote Desktop setup; Google remote-access service |
+| `chrome-10` | `IDC_TRANSLATE_OPTIONS_ALWAYS` | per-language preference in the translate bar's options, not a command |
+| `chrome-10` | `IDC_TRANSLATE_OPTIONS_NEVER_TRANSLATE_LANG` | per-language preference in the translate bar's options, not a command |
+| `chrome-10` | `IDC_TRANSLATE_OPTIONS_NEVER_TRANSLATE_SITE` | per-site preference in the translate bar's options, not a command |
+| `chrome-10` | `IDC_TRANSLATE_REPORT_BAD_LANGUAGE_DETECTION` | report link for Google's language detection; vendor service |
+| `chrome-10` | `IDC_TRANSLATE_OPTIONS_ABOUT` | help link in the translate bar's options; vendor web link |
+| `chrome-10` | `IDC_TRANSLATE_ORIGINAL_LANGUAGE_BASE` | range marker for dynamically numbered ids, not a command |
+| `chrome-10` | `IDC_TRANSLATE_TARGET_LANGUAGE_BASE` | range marker for dynamically numbered ids, not a command |
+| `chrome-10` | `IDC_BOOKMARK_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_VIEW_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_SYSTEM_OPTIONS` | ChromeOS-only system integration (system options) |
+| `chrome-10` | `IDC_INTERNET_OPTIONS` | ChromeOS-only system integration (system options) |
+| `chrome-10` | `IDC_LANGUAGE_OPTIONS` | ChromeOS-only system integration (system options) |
+| `chrome-10` | `IDC_HISTORY_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_INPUT_METHODS_MENU` | menu or submenu container id, not a command |
+| `chrome-10` | `IDC_CONTENT_CONTEXT_CUSTOM_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-10` | `IDC_CONTENT_CONTEXT_CUSTOM_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-10` | `IDC_EXTENSIONS_CONTEXT_CUSTOM_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-10` | `IDC_EXTENSIONS_CONTEXT_CUSTOM_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_MinimumLabelValue` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_Messages` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-50` | `IDC_MessagesAll` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-50` | `IDC_MessagesNone` | message-category id of Chromium's IPC debug logging viewer, not a command |
+| `chrome-50` | `IDC_LOAD_NEW_TAB_PAGE` | internal id that loads the New Tab page into the current tab; no menu item |
+| `chrome-50` | `IDC_SHOW_AS_TAB` | system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type |
+| `chrome-50` | `IDC_DEBUG_FRAME_TOGGLE` | developer debug command of Chromium |
+| `chrome-50` | `IDC_WINDOW_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_ALL_WINDOWS_FRONT` | OS window-manager item (system menu or macOS Window menu) handled by the OS |
+| `chrome-50` | `IDC_VISIT_DESKTOP_OF_LRU_USER_2` | ChromeOS-only system integration (move window to another signed-in user's desktop) |
+| `chrome-50` | `IDC_VISIT_DESKTOP_OF_LRU_USER_3` | ChromeOS-only system integration (move window to another signed-in user's desktop) |
+| `chrome-50` | `IDC_USE_SYSTEM_TITLE_BAR` | Linux preference to use the window manager's title bar; display preference |
+| `chrome-50` | `IDC_ENCODING_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_SAVE_CREDIT_CARD_FOR_PAGE` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-50` | `IDC_EDIT_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_FIND_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_ZOOM_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_ZOOM_PERCENT_DISPLAY` | label showing the zoom percentage in the menu, not a command |
+| `chrome-50` | `IDC_FOCUS_INFOBARS` | keyboard-accessibility focus hop to Chromium's infobars; this browser has no infobar strip |
+| `chrome-50` | `IDC_DEVELOPER_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_DEV_TOOLS_DEVICES` | opens chrome://inspect to debug remote devices; developer page of Chromium |
+| `chrome-50` | `IDC_VIEW_INCOMPATIBILITIES` | Windows about:conflicts list of injected third-party modules; diagnostic page |
+| `chrome-50` | `IDC_PROFILING_ENABLED` | developer debug command of Chromium (performance profiling) |
+| `chrome-50` | `IDC_BOOKMARKS_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_EXTENSION_ERRORS` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-50` | `IDC_SHOW_SIGNIN_ERROR` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-50` | `IDC_SHOW_SETTINGS_CHANGE_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_SHOW_SETTINGS_CHANGE_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_SHOW_AVATAR_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_EXTENSION_INSTALL_ERROR_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_EXTENSION_INSTALL_ERROR_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_RECENT_TABS_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_RECENT_TABS_NO_DEVICE_TABS` | disabled placeholder shown when no other device has tabs |
+| `chrome-50` | `IDC_SHOW_SETTINGS_RESET_BUBBLE` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-50` | `IDC_SHOW_SYNC_ERROR` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-50` | `IDC_HELP_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_EXTENSIONS_OVERFLOW_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_SHOW_SRT_BUBBLE` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-50` | `IDC_ELEVATED_RECOVERY_DIALOG` | Windows updater recovery dialog shown by Chromium; not a user command |
+| `chrome-50` | `IDC_MORE_TOOLS_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_TOGGLE_FULLSCREEN_TOOLBAR` | macOS preference to keep the toolbar visible in full screen; display preference |
+| `chrome-50` | `IDC_SPELLCHECK_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_SPELLCHECK_LANGUAGES_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_SPELLCHECK_LANGUAGES_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_SPELLCHECK_MULTI_LINGUAL` | spell-check language preference (use all languages), set in settings |
+| `chrome-50` | `IDC_WRITING_DIRECTION_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_TRANSLATE_ORIGINAL_LANGUAGE_BASE` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_TRANSLATE_TARGET_LANGUAGE_BASE` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_VIEW_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_FILE_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_CHROME_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_HISTORY_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_PROFILE_MAIN_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_INPUT_METHODS_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_TOUCH_HUD_PROJECTION_TOGGLE` | developer debug command of Chromium |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_CUSTOM_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_CUSTOM_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_EXTENSIONS_CONTEXT_CUSTOM_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_EXTENSIONS_CONTEXT_CUSTOM_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_OPENLINKWITH` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_ROTATECW` | rotates a plugin's content (the PDF viewer); a command of the plugin, not the browser |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_ROTATECCW` | rotates a plugin's content (the PDF viewer); a command of the plugin, not the browser |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_NO_SPELLING_SUGGESTIONS` | disabled placeholder shown when there are no spelling suggestions |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_SPEECH_MENU` | menu or submenu container id, not a command |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_INSPECTBACKGROUNDPAGE` | inspects an extension's background page; extension-developer item |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_RELOAD_PACKAGED_APP` | Chrome packaged-app command; Chrome apps are not supported |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_RESTART_PACKAGED_APP` | Chrome packaged-app command; Chrome apps are not supported |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_FORCESAVEPASSWORD` | password-manager plumbing: saves a password the form detector missed |
+| `chrome-50` | `IDC_BOOKMARK_BAR_SHOW_APPS_SHORTCUT` | bookmarks-bar display option for Chrome's Apps shortcut; Chrome apps are not supported |
+| `chrome-50` | `IDC_BOOKMARK_BAR_SHOW_MANAGED_BOOKMARKS` | bookmarks-bar display option for enterprise-managed bookmarks |
+| `chrome-50` | `IDC_STATUS_TRAY_KEEP_CHROME_RUNNING_IN_BACKGROUND` | status-tray icon menu item of a background service |
+| `chrome-50` | `IDC_MEDIA_ROUTER_ABOUT` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-50` | `IDC_MEDIA_ROUTER_HELP` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-50` | `IDC_MEDIA_ROUTER_LEARN_MORE` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-50` | `IDC_MEDIA_ROUTER_REPORT_ISSUE` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-50` | `IDC_MEDIA_ROUTER_REMOVE_TOOLBAR_ACTION` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-50` | `IDC_MEDIA_ROUTER_CLOUD_SERVICES_TOGGLE` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-50` | `IDC_MEDIA_STREAM_DEVICE_STATUS_TRAY` | status-tray icon menu item of a background service |
+| `chrome-50` | `IDC_MEDIA_CONTEXT_MEDIA_STREAM_CAPTURE_LIST_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_MEDIA_CONTEXT_MEDIA_STREAM_CAPTURE_LIST_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_MEDIA_STREAM_DEVICE_ALWAYS_ALLOW` | camera/microphone status-tray menu item; permission plumbing |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_PROTOCOL_HANDLER_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_CONTENT_CONTEXT_PROTOCOL_HANDLER_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_OPEN_LINK_IN_PROFILE_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_OPEN_LINK_IN_PROFILE_LAST` | range marker for dynamically numbered ids, not a command |
+| `chrome-50` | `IDC_FIRST_BOOKMARK_MENU` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_MinimumLabelValue` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_NEW_ISOLATED_WINDOW` | Chromium in-development 'isolated' window feature with no description in the header |
+| `chrome-current` | `IDC_SHOW_AS_TAB` | system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type |
+| `chrome-current` | `IDC_TOGGLE_MULTITASK_MENU` | ChromeOS-only system integration (window multitask menu) |
+| `chrome-current` | `IDC_USE_SYSTEM_TITLE_BAR` | Linux preference to use the window manager's title bar; display preference |
+| `chrome-current` | `IDC_RESTORE_WINDOW` | OS window-manager item (system menu or macOS Window menu) handled by the OS |
+| `chrome-current` | `IDC_MOVE_WINDOW` | OS window-manager item (system menu or macOS Window menu) handled by the OS |
+| `chrome-current` | `IDC_SIZE_WINDOW` | OS window-manager item (system menu or macOS Window menu) handled by the OS |
+| `chrome-current` | `IDC_OPEN_IN_PWA_WINDOW` | command of an installed web app's own window, not of the browser |
+| `chrome-current` | `IDC_TOGGLE_MULTISELECT` | Chromium in-development tab multi-select mode toggle with no description in the header |
+| `chrome-current` | `IDC_OPEN_TAB_STRIP_CONTEXT_MENU` | keyboard id that opens the tab strip's context menu; a menu, not a command |
+| `chrome-current` | `IDC_OPEN_IN_CHROME` | command of an installed web app's own window, not of the browser |
+| `chrome-current` | `IDC_WEB_APP_SETTINGS` | command of an installed web app's own window, not of the browser |
+| `chrome-current` | `IDC_WEB_APP_MENU_APP_INFO` | command of an installed web app's own window, not of the browser |
+| `chrome-current` | `IDC_WEB_APP_UPGRADE_DIALOG` | command of an installed web app's own window, not of the browser |
+| `chrome-current` | `IDC_UNINSTALL_WEB_APP` | command of an installed web app's own window, not of the browser |
+| `chrome-current` | `IDC_VISIT_DESKTOP_OF_LRU_USER_2` | ChromeOS-only system integration (move window to another signed-in user's desktop) |
+| `chrome-current` | `IDC_VISIT_DESKTOP_OF_LRU_USER_3` | ChromeOS-only system integration (move window to another signed-in user's desktop) |
+| `chrome-current` | `IDC_VISIT_DESKTOP_OF_LRU_USER_4` | ChromeOS-only system integration (move window to another signed-in user's desktop) |
+| `chrome-current` | `IDC_VISIT_DESKTOP_OF_LRU_USER_5` | ChromeOS-only system integration (move window to another signed-in user's desktop) |
+| `chrome-current` | `IDC_SAVE_CREDIT_CARD_FOR_PAGE` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-current` | `IDC_WINDOW_GROUP_TAB` | tab-targeted plumbing id with no description in the header; not a menu command |
+| `chrome-current` | `IDC_FOCUS_THIS_TAB` | tab-targeted plumbing id used by the tab strip, not a menu command |
+| `chrome-current` | `IDC_FAKE_PAGE_ACTION_FOR_DEBUG` | developer debug command of Chromium |
+| `chrome-current` | `IDC_SAVE_AUTOFILL_ADDRESS` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-current` | `IDC_OFFERS_AND_REWARDS_FOR_PAGE` | Google Pay merchant offers; vendor service |
+| `chrome-current` | `IDC_FILLED_CARD_INFORMATION` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-current` | `IDC_VIRTUAL_CARD_ENROLL` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-current` | `IDC_SAVE_IBAN_FOR_PAGE` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-current` | `IDC_AUTOFILL_MANDATORY_REAUTH` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-current` | `IDC_SHOW_OFFERS_AND_LOYALTY_CARDS` | Google Wallet offers and loyalty cards; vendor service |
+| `chrome-current` | `IDC_ORGANIZE_TABS` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_CLOSE_PROFILE` | closes every window of one Chrome profile; done here by closing those windows |
+| `chrome-current` | `IDC_MANAGE_GOOGLE_ACCOUNT` | Google account or Google web service item; vendor service |
+| `chrome-current` | `IDC_SHOW_SIGNIN_WHEN_PAUSED` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-current` | `IDC_SHOW_SYNC_PASSPHRASE_DIALOG` | sync passphrase dialog Chromium opens when sync needs it; not a menu command |
+| `chrome-current` | `IDC_FOCUS_INACTIVE_POPUP_FOR_ACCESSIBILITY` | keyboard-accessibility focus hop to an inactive Chromium bubble; internal |
+| `chrome-current` | `IDC_DEV_TOOLS_DEVICES` | opens chrome://inspect to debug remote devices; developer page of Chromium |
+| `chrome-current` | `IDC_SCHEDULED_RESTART_DIALOG` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-current` | `IDC_PROFILING_ENABLED` | developer debug command of Chromium (performance profiling) |
+| `chrome-current` | `IDC_EXTENSION_ERRORS` | internal id that shows a prompt or error bubble when Chromium decides to; not a user command |
+| `chrome-current` | `IDC_SHOW_AVATAR_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_EXTENSION_INSTALL_ERROR_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_TOGGLE_FULLSCREEN_TOOLBAR` | macOS preference to keep the toolbar visible in full screen; display preference |
+| `chrome-current` | `IDC_CUSTOMIZE_TOUCH_BAR` | customizes the MacBook Touch Bar; OS hardware integration |
+| `chrome-current` | `IDC_SHOW_BETA_FORUM` | Google Chrome beta forum web page; vendor web link |
+| `chrome-current` | `IDC_TOGGLE_JAVASCRIPT_APPLE_EVENTS` | macOS developer preference allowing AppleScript to run JavaScript |
+| `chrome-current` | `IDC_SHOW_MANAGEMENT_PAGE` | shows enterprise device-management policy page; administrative info |
+| `chrome-current` | `IDC_CHROME_TIPS` | Google 'Chrome tips' web page; vendor web link |
+| `chrome-current` | `IDC_EXTENSIONS_SUBMENU_VISIT_CHROME_WEB_STORE` | link to the Chrome Web Store; vendor web link |
+| `chrome-current` | `IDC_SHOW_CHROME_LABS` | Chrome Labs list of experimental flags; experiment toggles, not a command |
+| `chrome-current` | `IDC_SHOW_GOOGLE_LENS_SHORTCUT` | toolbar display option for the Google Lens button; display preference |
+| `chrome-current` | `IDC_OPEN_GLIC` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_FIND_EXTENSIONS` | link to the Chrome Web Store; vendor web link |
+| `chrome-current` | `IDC_SHOW_SEARCH_TOOLS` | Chromium in-development id with no description in the header |
+| `chrome-current` | `IDC_SHOW_COMMENTS_SIDE_PANEL` | comments on Google-account shared tab groups; vendor service |
+| `chrome-current` | `IDC_SHOW_AI_MODE_OMNIBOX_BUTTON` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_CHROME_ENTERPRISE_RELEASE_NOTES` | Google web page of enterprise release notes; vendor web link |
+| `chrome-current` | `IDC_SHOW_TTC_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_SPELLCHECK_LANGUAGES_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_SPELLCHECK_MULTI_LINGUAL` | spell-check language preference (use all languages), set in settings |
+| `chrome-current` | `IDC_SPELLCHECK_REMOVE_FROM_DICTIONARY` | undoes Add to Dictionary for a word already added; offered only inside the spelling submenu |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_CUSTOM_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_EXTENSIONS_CONTEXT_CUSTOM_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_OPENLINKBOOKMARKAPP` | opens a link in an installed web app's window; web apps are a separate program |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_OPENLINK_ISOLATED` | Chromium in-development 'isolated' window feature with no description in the header |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_GLICSHAREIMAGE` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_VIDEO_FRAME` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_ROTATECW` | rotates a plugin's content (the PDF viewer); a command of the plugin, not the browser |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_ROTATECCW` | rotates a plugin's content (the PDF viewer); a command of the plugin, not the browser |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_REMOVELINKTOTEXT` | removes the text-fragment highlight a link-to-text opened; a side action of edit.copy-link-to-highlight |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_INSPECTBACKGROUNDPAGE` | inspects an extension's background page; extension-developer item |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_RELOAD_PACKAGED_APP` | Chrome packaged-app command; Chrome apps are not supported |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_RESTART_PACKAGED_APP` | Chrome packaged-app command; Chrome apps are not supported |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_SAVE_TO_MEMORY_BANKS` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_BROWSE_MEMORY_BANKS` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_USE_PASSKEY_FROM_ANOTHER_DEVICE` | starts a sign-in with a passkey held on a phone; part of the web-authentication flow, not a browser command |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_EMOJI` | opens the operating system's emoji picker |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_DICTATION` | opens the operating system's dictation input method |
+| `chrome-current` | `IDC_CONTEXT_COMPOSE` | Google 'Help me write' AI writing service; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_RELOAD_GLIC` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_ARCHIVE_GLIC` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_GLIC` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_GLIC_SMART_SUGGESTION` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_INDIGO` | Google 'Try it on' virtual clothing try-on; vendor service |
+| `chrome-current` | `IDC_BOOKMARK_BAR_SHOW_APPS_SHORTCUT` | bookmarks-bar display option for Chrome's Apps shortcut; Chrome apps are not supported |
+| `chrome-current` | `IDC_BOOKMARK_BAR_SHOW_MANAGED_BOOKMARKS` | bookmarks-bar display option for enterprise-managed bookmarks |
+| `chrome-current` | `IDC_BOOKMARK_BAR_TRACK_PRICE_FOR_SHOPPING_BOOKMARK` | Google Shopping price tracking; vendor service |
+| `chrome-current` | `IDC_BOOKMARK_BAR_UNTRACK_PRICE_FOR_SHOPPING_BOOKMARK` | Google Shopping price tracking; vendor service |
+| `chrome-current` | `IDC_BOOKMARK_BAR_ADD_TO_BOOKMARKS_BAR` | moves an existing bookmark into the bookmarks-bar folder; a bookmark edit done in bookmark.properties |
+| `chrome-current` | `IDC_BOOKMARK_BAR_REMOVE_FROM_BOOKMARKS_BAR` | moves a bookmark out of the bookmarks-bar folder; a bookmark edit done in bookmark.properties |
+| `chrome-current` | `IDC_BOOKMARK_BAR_TOGGLE_SHOW_TAB_GROUPS` | bookmarks-bar display option for saved tab groups; display preference |
+| `chrome-current` | `IDC_BOOKMARK_BAR_SUBMENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_SHARING_SUBMENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_SEND_TAB_TO_SELF_MANAGE_DEVICES` | link to Google account device management; vendor web link |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_SEND_TAB_TO_SELF_SIGN_IN` | sign-in prompt shown in place of the device list when signed out |
+| `chrome-current` | `IDC_STATUS_TRAY_KEEP_CHROME_RUNNING_IN_BACKGROUND` | status-tray icon menu item of a background service |
+| `chrome-current` | `IDC_STATUS_TRAY_KEEP_CHROME_RUNNING_IN_BACKGROUND_SETTING` | status-tray icon menu item of a background service |
+| `chrome-current` | `IDC_MEDIA_ROUTER_ABOUT` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-current` | `IDC_MEDIA_ROUTER_HELP` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-current` | `IDC_MEDIA_ROUTER_LEARN_MORE` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-current` | `IDC_MEDIA_ROUTER_TOGGLE_MEDIA_REMOTING` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-current` | `IDC_MEDIA_TOOLBAR_CONTEXT_REPORT_CAST_ISSUE` | item inside Chromium's Cast dialog (help, report, settings); covered by page.cast |
+| `chrome-current` | `IDC_MEDIA_TOOLBAR_CONTEXT_SHOW_OTHER_SESSIONS` | option of Chromium's global media controls button; display preference |
+| `chrome-current` | `IDC_MEDIA_CONTEXT_MEDIA_STREAM_CAPTURE_LIST_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_PROTOCOL_HANDLER_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_OPEN_LINK_IN_PROFILE_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_START_SMART_SELECTION_ACTION1` | ChromeOS-only system integration (Android-app smart-selection actions) |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_TOGGLE` | turns on Google's image-description service; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_TOGGLE_ONCE` | uses Google's image-description service once; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_QUICK_ANSWERS_INLINE_ANSWER` | ChromeOS-only system integration (Quick Answers) |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_QUICK_ANSWERS_INLINE_QUERY` | ChromeOS-only system integration (Quick Answers) |
+| `chrome-current` | `IDC_TAB_SEARCH_CLOSE` | closes the tab-search bubble; part of tab.search's own UI |
+| `chrome-current` | `IDC_DEBUG_TOGGLE_TABLET_MODE` | developer debug command of Chromium |
+| `chrome-current` | `IDC_DEBUG_PRINT_VIEW_TREE` | developer debug command of Chromium |
+| `chrome-current` | `IDC_DEBUG_PRINT_VIEW_TREE_DETAILS` | developer debug command of Chromium |
+| `chrome-current` | `IDC_DEBUG_PRINT_WINDOW_HIERARCHY` | developer debug command of Chromium |
+| `chrome-current` | `IDC_DEBUG_PRINT_LAYER_HIERARCHY` | developer debug command of Chromium |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_AUTOFILL_FALLBACK_PASSWORDS_USE_PASSKEY_FROM_ANOTHER_DEVICE` | starts a sign-in with a passkey held on a phone; part of the web-authentication flow, not a browser command |
+| `chrome-current` | `IDC_DEVICE_SYSTEM_TRAY_ICON_FIRST` | range marker for dynamically numbered ids, not a command |
+| `chrome-current` | `IDC_GLIC_STATUS_ICON_MENU_CUSTOMIZE_KEYBOARD_SHORTCUT` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_GLIC_STATUS_ICON_MENU_REMOVE_ICON` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_GLIC_STATUS_ICON_MENU_SETTINGS` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_GLIC_STATUS_ICON_MENU_EXIT` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_GLIC_STATUS_ICON_MENU_TOGGLE` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_GLIC_TOGGLE_PIN` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_ADD_IMAGE` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_ADD_FILE` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_CREATE_IMAGES` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_DEEP_RESEARCH` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_CANVAS` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_SET_MODEL_AUTO` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_SET_MODEL_THINKING` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_SET_MODEL_REGULAR` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_SET_MODEL_PRO_NO_GEN_UI` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_SHARED_TABS_SUBMENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_SMART_TAB_SHARING` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_CONTEXT_SINGLE_TAB` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_MANAGE_SKILLS` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_BROWSE_SKILLS` | Gemini in Chrome (glic), Google's AI assistant service; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_EVERYWHERE_STATUS_ICON_MENU_TOGGLE` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_EVERYWHERE_STATUS_ICON_MENU_CUSTOMIZE_KEYBOARD_SHORTCUT` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_EVERYWHERE_STATUS_ICON_MENU_SETTINGS` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_OMNIBOX_EVERYWHERE_STATUS_ICON_MENU_EXIT` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_ASK_GOOGLE_ABOUT_THIS_PAGE` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_ASK_GOOGLE_ABOUT_THIS_PAGE` | Google AI Mode/omnibox AI feature; vendor service |
+| `chrome-current` | `IDC_EDIT_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_ZOOM_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_PASSWORDS_AND_AUTOFILL_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_FIND_AND_EDIT_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_SAVE_AND_SHARE_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_RECENT_TABS_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_SHARING_HUB_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_PROFILE_MENU_IN_APP_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_READING_LIST_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_EXTENSIONS_SUBMENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_BOOKMARKS_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_SAVED_TAB_GROUPS_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_MORE_TOOLS_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_HELP_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_SKILLS_AND_EXTENSIONS_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_CONTEXTUAL_TASKS_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_OTHER_DEVICE_TABS_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_SPELLCHECK_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_WRITING_DIRECTION_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_VIEW_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_FILE_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_CHROME_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_HISTORY_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_TAB_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_PROFILE_MAIN_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_WINDOW_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_ALL_WINDOWS_FRONT` | OS window-manager item (system menu or macOS Window menu) handled by the OS |
+| `chrome-current` | `IDC_INPUT_METHODS_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_DEVELOPER_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_FIND_MENU` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_OPENLINKWITH` | menu or submenu container id, not a command |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_SHARING_CLICK_TO_CALL_MULTIPLE_DEVICES` | Click to Call to an Android phone via Google account; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_ACCESSIBILITY_LABELS` | Google image-description service submenu; vendor service |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_NO_SPELLING_SUGGESTIONS` | disabled placeholder shown when there are no spelling suggestions |
+| `chrome-current` | `IDC_RECENT_TABS_NO_DEVICE_TABS` | disabled placeholder shown when no other device has tabs |
+| `chrome-current` | `IDC_CONTENT_CONTEXT_CONTEXTUAL_TASKS_SUBMENU` | menu or submenu container id, not a command |
+| `brave-current` | `IDC_BRAVE_COMMANDS_START` | range marker for dynamically numbered ids, not a command |
+| `brave-current` | `IDC_SHOW_BRAVE_REWARDS` | Brave Rewards, Brave's advertising-payment service; vendor service |
+| `brave-current` | `IDC_NEW_TOR_CONNECTION_FOR_SITE` | requests a new Tor circuit for the site; this browser has no Tor support |
+| `brave-current` | `IDC_SHOW_BRAVE_WALLET` | Brave Wallet, Brave's cryptocurrency wallet; vendor service |
+| `brave-current` | `IDC_TOGGLE_AI_CHAT` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_SIDEBAR_SHOW_OPTION_MENU` | menu or submenu container id, not a command |
+| `brave-current` | `IDC_SHOW_BRAVE_WALLET_PANEL` | Brave Wallet, Brave's cryptocurrency wallet; vendor service |
+| `brave-current` | `IDC_CLOSE_BRAVE_WALLET_PANEL` | Brave Wallet, Brave's cryptocurrency wallet; vendor service |
+| `brave-current` | `IDC_SHOW_BRAVE_VPN_PANEL` | Brave VPN, Brave's paid VPN service; vendor service |
+| `brave-current` | `IDC_BRAVE_VPN_MENU` | menu or submenu container id, not a command |
+| `brave-current` | `IDC_TOGGLE_BRAVE_VPN_TOOLBAR_BUTTON` | Brave VPN, Brave's paid VPN service; vendor service |
+| `brave-current` | `IDC_SEND_BRAVE_VPN_FEEDBACK` | Brave VPN, Brave's paid VPN service; vendor service |
+| `brave-current` | `IDC_ABOUT_BRAVE_VPN` | Brave VPN, Brave's paid VPN service; vendor service |
+| `brave-current` | `IDC_MANAGE_BRAVE_VPN_PLAN` | Brave VPN, Brave's paid VPN service; vendor service |
+| `brave-current` | `IDC_TOGGLE_BRAVE_VPN` | Brave VPN, Brave's paid VPN service; vendor service |
+| `brave-current` | `IDC_SIDEBAR_TOGGLE_POSITION` | moves Brave's sidebar between the left and right edge; a layout preference |
+| `brave-current` | `IDC_TOGGLE_VERTICAL_TABS_WINDOW_TITLE` | shows the window title above Brave's vertical tab strip; display preference |
+| `brave-current` | `IDC_CONFIGURE_BRAVE_NEWS` | Brave News, Brave's curated news-feed service; vendor service |
+| `brave-current` | `IDC_SHOW_BRAVE_TALK` | Brave Talk, Brave's video-call service; vendor service |
+| `brave-current` | `IDC_TOGGLE_BRAVE_VPN_TRAY_ICON` | Brave VPN, Brave's paid VPN service; vendor service |
+| `brave-current` | `IDC_CONTENT_CONTEXT_IMPORT_IPNS_KEYS_START` | range marker for dynamically numbered ids, not a command |
+| `brave-current` | `IDC_CONTENT_CONTEXT_IMPORT_IPNS_KEYS_END` | range marker for dynamically numbered ids, not a command |
+| `brave-current` | `IDC_SHOW_PLAYLIST_BUBBLE` | Brave Playlist, Brave's own media-saving feature |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_SUMMARIZE_TEXT` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_LEO_TOOLS` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_EXPLAIN` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_PARAPHRASE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_CREATE_TAGLINE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_CREATE_SOCIAL_MEDIA_POST` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_CREATE_SOCIAL_MEDIA_COMMENT_SHORT` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_CREATE_SOCIAL_MEDIA_COMMENT_LONG` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_CHANGE_LENGTH` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_IMPROVE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_PERSUASIVE_TONE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_CHANGE_TONE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_ACADEMICIZE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_PROFESSIONALIZE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_CASUALIZE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_FUNNY_TONE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_SHORTEN` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_EXPAND` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_AI_CHAT_CONTEXT_REWRITE` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_OPEN_FULL_PAGE_CHAT` | Brave Leo, Brave's AI assistant service; vendor service |
+| `brave-current` | `IDC_TOGGLE_ALL_BOOKMARKS_BUTTON_VISIBILITY` | shows or hides the All Bookmarks button on the bookmarks bar; display preference |
+| `brave-current` | `IDC_SHOW_WAYBACK_MACHINE_BUBBLE` | Internet Archive Wayback Machine prompt; third-party web service |
+| `brave-current` | `IDC_SHOW_APPS_PAGE` | opens the chrome://apps page of installed web apps; Chrome apps are not supported |
+| `brave-current` | `IDC_OPEN_IN_CONTAINER_START` | range marker for dynamically numbered ids, not a command |
+| `brave-current` | `IDC_OPEN_IN_CONTAINER_END` | range marker for dynamically numbered ids, not a command |
+| `brave-current` | `IDC_NEW_EMAIL_ALIAS` | Brave email-alias service; vendor service |
+| `brave-current` | `IDC_SHOW_EMAIL_ALIASES` | Brave email-alias service; vendor service |
+| `brave-current` | `IDC_TOGGLE_FOCUS_MODE` | Brave focus mode, which hides toolbars; no description in the header |
+| `brave-current` | `IDC_PSST_DONT_SHOW_FOR_THIS_SITE` | option of Brave's privacy-settings-tuning prompt; prompt plumbing |
+| `brave-current` | `IDC_PSST_DISABLE_PRIVACY_SETTINGS_TUNING` | option of Brave's privacy-settings-tuning prompt; prompt plumbing |
+| `brave-current` | `IDC_TOGGLE_PLAYLIST_SIDE_PANEL` | Brave Playlist, Brave's own media-saving feature |
+| `brave-current` | `IDC_TOGGLE_BRAVE_NEWS_SIDE_PANEL` | Brave News, Brave's curated news-feed service; vendor service |
+| `brave-current` | `IDC_BRAVE_COMMANDS_LAST` | range marker for dynamically numbered ids, not a command |
 | `qutebrowser-current` | `adblock-update` | downloads fresh block lists; maintenance of privacy.content-blocking, not a command of its own |
 | `qutebrowser-current` | `bookmarks-reload` | rereads the bookmarks file from disk |
 | `qutebrowser-current` | `clear-keychain` | clears the partly typed key sequence |
@@ -1919,18 +2310,14 @@ These cannot be read from the build environment, so they have **no census lineag
 
 ## Work queue
 
-1398 items are not yet linked. They fall into these groups:
+505 items are not yet linked. They fall into these groups:
 
 | Group | Items |
 |---|---|
-| Other Chromium and Brave ids | 569 |
 | Other | 505 |
-| Chromium page context menu entries | 212 |
-| Chromium developer, cast, spelling and assistant entries | 64 |
-| Chromium bookmark bar menu entries | 48 |
 
 To work through it: read an item in [census-unlinked.tsv](census-unlinked.tsv), find or create the canonical command, add its normalized name to a file in `catalog/census/names/` (or an entry in `overrides.yaml` for an ambiguous word), then run `npm run catalog`. The build fails if a name would belong to two commands.
 
 ## Commands without census lineage
 
-`view.keymap`, `help.menu-archaeology`, `legacy.flash`, `edit.replace-misspelling`
+`view.keymap`, `help.menu-archaeology`, `legacy.flash`

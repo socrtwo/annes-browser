@@ -1,0 +1,51 @@
+# New commands from the Chromium and Brave command-id census (chrome-current, chrome-50, chrome-10, chrome-3,
+# brave-current), added 2026-11-28 while settling catalog/census/overrides/chromium.yaml.
+
+# ---- app ----
+- { id: app.open-as-profile, label: Open Window as Profile, aliases: [Switch Profile, Open Link as Profile], category: app, description: "Open a new window, or the link under the pointer, in another of your profiles.", status: implement, phase: 5, platforms: [desktop] }
+- { id: app.manage-profiles, label: Manage Profiles, category: app, description: "List your profiles to open, rename or delete them.", status: implement, phase: 5, platforms: [desktop] }
+- { id: app.guest-window, label: Open Guest Window, aliases: [Guest Mode, Guest Profile], category: app, description: "Open a window with a temporary profile that sees none of your bookmarks, history or passwords.", status: implement, phase: 5, platforms: [desktop] }
+- { id: app.name-window, label: Name Window, category: app, description: "Give this window a name of its own, shown in window lists.", status: implement, phase: 5, platforms: [desktop] }
+- { id: app.merge-windows, label: Merge All Windows, aliases: [Bring All Tabs to This Window], category: app, description: "Move the tabs of every window into this one.", status: implement, phase: 5, platforms: [desktop] }
+
+# ---- edit ----
+- { id: edit.copy-link-text, label: Copy Link Text, category: edit, description: "Copy the visible text of a link.", status: implement, phase: 3, platforms: [desktop], requires: [clipboard] }
+- { id: edit.copy-text-from-image, label: Copy Text from Image, category: edit, description: "Recognise the text in an image and copy it.", status: implement, phase: 7, platforms: [desktop], requires: [clipboard] }
+- { id: edit.suggest-password, label: Suggest Strong Password, aliases: [Generate Password], category: edit, description: "Fill a new-password field with a strong random password and save it.", status: implement, phase: 5, platforms: [desktop, android] }
+
+# ---- view ----
+- { id: view.theme, label: Themes and Colors, aliases: [Customize Chrome, Appearance], category: view, description: "Choose the browser's colours, theme and new-tab background.", status: implement, phase: 5, platforms: [desktop] }
+
+# ---- tab ----
+- { id: tab.group-tabs, label: Group Tabs, aliases: [Group Ungrouped Tabs, Group Tabs from This Site, Add All Tabs to New Group], category: tab, description: "Put several tabs into one new tab group: the ungrouped tabs, all tabs, or the tabs of the current site.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.new-in-group, label: New Tab in Group, category: tab, description: "Open a new tab inside this tab's group.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.rename-group, label: Name Tab Group, category: tab, description: "Name a tab group.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.collapse-group, label: Collapse Tab Group, aliases: [Expand Tab Group], category: tab, description: "Fold a tab group into its label in the tab strip, or unfold it.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.ungroup, label: Ungroup Tabs, aliases: [Remove from Group, Ungroup All Tabs], category: tab, description: "Take this tab, or every tab of a group, out of its tab group.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.close-group, label: Close Tab Group, category: tab, description: "Close every tab of a tab group.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.move-group-to-new-window, label: Move Group to New Window, category: tab, description: "Move a whole tab group into a window of its own.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.next-group, label: Next Tab Group, aliases: [Previous Tab Group], category: tab, description: "Move to the next or previous tab group in the tab strip.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.close-duplicates, label: Close Duplicate Tabs, category: tab, description: "Close tabs that show the same address as another open tab.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.close-unpinned, label: Close Unpinned Tabs, category: tab, description: "Close every tab that is not pinned.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.close-outside-group, label: Close Tabs Outside Group, aliases: [Close Ungrouped Tabs], category: tab, description: "Close every tab that is not in this tab's group, or every tab that is in no group.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.mute-all, label: Mute All Tabs, aliases: [Mute Other Tabs, Unmute All Tabs], category: tab, description: "Mute or unmute the sound of every tab in the window, or of every tab but this one.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.collapse-vertical, label: Collapse Vertical Tabs, aliases: [Expand Vertical Tabs, Expand on Hover], category: tab, description: "Narrow the vertical tab strip to icons, or widen it, optionally widening it while the pointer is over it.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.swap-split, label: Swap Split View, category: tab, description: "Exchange the two pages of a split view.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.new-in-container, label: New Tab in Container, aliases: [Open Link in Container, New Temporary Container], category: tab, description: "Open a tab, or a link, in a container: a separate set of cookies and site data inside the same profile.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.open-media, label: Open Video in New Tab, aliases: [Open Audio in New Tab], category: tab, description: "Open a video or sound by itself in a new tab.", status: implement, phase: 3, platforms: [desktop] }
+
+# ---- bookmark ----
+- { id: bookmark.open-all, label: Open All Bookmarks, aliases: [Open All in New Window, Open All in Tab Group, Open All in Private Window], category: bookmark, description: "Open every bookmark of a folder, in tabs, a new window, a tab group or a private window.", status: implement, phase: 3, platforms: [desktop] }
+
+# ---- history ----
+- { id: history.other-devices, label: Tabs from Other Devices, aliases: [Synced Tabs], category: history, description: "List the tabs open on your other signed-in devices and open one here.", status: implement, phase: 5, platforms: [desktop, android], requires: [network] }
+
+# ---- page ----
+- { id: page.search-image, label: Search for Image, aliases: [Search Image with Lens, Search Region], category: page, description: "Search the web for an image, a video frame or a selected region of the page.", status: implement, phase: 5, platforms: [desktop], requires: [network] }
+- { id: page.capture-video-frame, label: Copy Video Frame, aliases: [Save Video Frame As], category: page, description: "Copy the current frame of a video as an image, or save it to a file.", status: implement, phase: 5, platforms: [desktop] }
+- { id: page.picture-in-picture, label: Picture in Picture, category: page, description: "Play the video in a small window that floats above other windows.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: page.cast, label: Cast, aliases: [Cast Tab, Cast Media], category: page, description: "Show this tab or its video on a TV or other screen on the network.", status: implement, phase: 5, platforms: [desktop, android], requires: [network] }
+
+# ---- tools ----
+- { id: tools.sync, label: Sync, aliases: [Turn On Sync, Sync Settings, Sign In], category: tools, description: "Sign in to sync bookmarks, history, passwords and open tabs between your devices, and choose what is synced.", status: implement, phase: 5, platforms: [desktop, android], requires: [network] }
+- { id: tools.autofill-data, label: Addresses and Payment Methods, aliases: [Payment Methods, Addresses and More], category: tools, description: "Show and edit the addresses, cards and other details saved for filling forms.", status: implement, phase: 5, platforms: [desktop, android] }
