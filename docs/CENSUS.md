@@ -7,8 +7,8 @@ The census records which commands real browsers offered, read from their own sou
 ## Summary
 
 - **53 browser versions** from **28 browsers**, **7623 items** read.
-- **3353 items (44%)** are linked to a canonical command; **155** were read and deliberately not linked; **4115** are not yet linked (work queue: [census-unlinked.tsv](census-unlinked.tsv)).
-- **338 canonical commands**: 327 have lineage read from source, 4 have only lineage written from memory (marked *recalled*), 7 have none yet.
+- **3616 items (47%)** are linked to a canonical command; **1004** were read and deliberately not linked; **3003** are not yet linked (work queue: [census-unlinked.tsv](census-unlinked.tsv)).
+- **353 canonical commands**: 342 have lineage read from source, 4 have only lineage written from memory (marked *recalled*), 7 have none yet.
 
 ## What a census entry proves, and what it does not
 
@@ -26,14 +26,14 @@ The census records which commands real browsers offered, read from their own sou
 
 | Source | Browser | Version | Year | Commit | Items | Linked | Reviewed, not linked | Not yet linked |
 |---|---|---|---|---|---|---|---|---|
-| `mosaic-2.7` | NCSA Mosaic | 2.7b5 | 1996 | [alandipert/ncsa-mosaic@d786f715f0](https://github.com/alandipert/ncsa-mosaic/tree/d786f715f0fb6af6914711841804ff68a2ac78cf) | 97 | 57 (59%) | 0 | 40 |
-| `lynx-2.7.1` | Lynx | 2.7.1 | 1996 | [ThomasDickey/lynx-snapshots@f516402375](https://github.com/ThomasDickey/lynx-snapshots/tree/f5164023758fc99afb2d4a6e03540e946d995c62) | 65 | 33 (51%) | 0 | 32 |
-| `lynx-2.8` | Lynx | 2.8.0 (2-8rel_3) | 1998 | [ThomasDickey/lynx-snapshots@b9268037e8](https://github.com/ThomasDickey/lynx-snapshots/tree/b9268037e810ae1e75d2d320d146db0efc314524) | 71 | 36 (51%) | 0 | 35 |
-| `lynx-current` | Lynx | development snapshot | 2026 | [ThomasDickey/lynx-snapshots@7f670781d7](https://github.com/ThomasDickey/lynx-snapshots/tree/7f670781d769903d5a32a4b9eb68175f2e687a26) | 103 | 49 (48%) | 2 | 52 |
-| `w3m-current` | w3m | development snapshot | 2026 | [tats/w3m@ee66aabc39](https://github.com/tats/w3m/tree/ee66aabc3987000c2851bce6ade4dcbb0b037d81) | 150 | 74 (49%) | 4 | 72 |
-| `elinks-current` | ELinks | development snapshot | 2026 | [rkd77/elinks@e142a85bf4](https://github.com/rkd77/elinks/tree/e142a85bf40f4b73084045357a2479dbc27947e6) | 192 | 79 (41%) | 0 | 113 |
-| `dillo-2.0` | Dillo | 2.0 | 2008 | [dillo-browser/dillo@ce8e972a10](https://github.com/dillo-browser/dillo/tree/ce8e972a10c9340312f21511de053242dad3f5db) | 23 | 12 (52%) | 0 | 11 |
-| `dillo-current` | Dillo | development snapshot | 2026 | [dillo-browser/dillo@6856c5016d](https://github.com/dillo-browser/dillo/tree/6856c5016de8cc15d077ec8d785bac1a38b4a813) | 40 | 20 (50%) | 0 | 20 |
+| `mosaic-2.7` | NCSA Mosaic | 2.7b5 | 1996 | [alandipert/ncsa-mosaic@d786f715f0](https://github.com/alandipert/ncsa-mosaic/tree/d786f715f0fb6af6914711841804ff68a2ac78cf) | 97 | 64 (66%) | 33 | 0 |
+| `lynx-2.7.1` | Lynx | 2.7.1 | 1996 | [ThomasDickey/lynx-snapshots@f516402375](https://github.com/ThomasDickey/lynx-snapshots/tree/f5164023758fc99afb2d4a6e03540e946d995c62) | 65 | 48 (74%) | 17 | 0 |
+| `lynx-2.8` | Lynx | 2.8.0 (2-8rel_3) | 1998 | [ThomasDickey/lynx-snapshots@b9268037e8](https://github.com/ThomasDickey/lynx-snapshots/tree/b9268037e810ae1e75d2d320d146db0efc314524) | 71 | 52 (73%) | 19 | 0 |
+| `lynx-current` | Lynx | development snapshot | 2026 | [ThomasDickey/lynx-snapshots@7f670781d7](https://github.com/ThomasDickey/lynx-snapshots/tree/7f670781d769903d5a32a4b9eb68175f2e687a26) | 103 | 74 (72%) | 29 | 0 |
+| `w3m-current` | w3m | development snapshot | 2026 | [tats/w3m@ee66aabc39](https://github.com/tats/w3m/tree/ee66aabc3987000c2851bce6ade4dcbb0b037d81) | 150 | 105 (70%) | 45 | 0 |
+| `elinks-current` | ELinks | development snapshot | 2026 | [rkd77/elinks@e142a85bf4](https://github.com/rkd77/elinks/tree/e142a85bf40f4b73084045357a2479dbc27947e6) | 192 | 117 (61%) | 75 | 0 |
+| `dillo-2.0` | Dillo | 2.0 | 2008 | [dillo-browser/dillo@ce8e972a10](https://github.com/dillo-browser/dillo/tree/ce8e972a10c9340312f21511de053242dad3f5db) | 23 | 17 (74%) | 6 | 0 |
+| `dillo-current` | Dillo | development snapshot | 2026 | [dillo-browser/dillo@6856c5016d](https://github.com/dillo-browser/dillo/tree/6856c5016de8cc15d077ec8d785bac1a38b4a813) | 40 | 33 (83%) | 7 | 0 |
 | `chrome-3` | Google Chrome | 3.0.195.25 | 2009 | [chromium/chromium@05197078e4](https://github.com/chromium/chromium/tree/05197078e4761dde56f8dc8884050bf862344425) | 148 | 56 (38%) | 0 | 92 |
 | `chrome-10` | Google Chrome | 10.0.648.204 | 2011 | [chromium/chromium@3dd8afedfe](https://github.com/chromium/chromium/tree/3dd8afedfe2bce2c470f863243713fcf599c9a0f) | 210 | 73 (35%) | 0 | 137 |
 | `chrome-50` | Google Chrome | 50.0.2661.102 | 2016 | [chromium/chromium@496034c629](https://github.com/chromium/chromium/tree/496034c629901db4564ba5613e2d736635eeb082) | 287 | 81 (28%) | 0 | 206 |
@@ -47,10 +47,10 @@ The census records which commands real browsers offered, read from their own sou
 | `konqueror-current` | Konqueror | development snapshot | 2026 | [KDE/konqueror@ad22111de0](https://github.com/KDE/konqueror/tree/ad22111de095543d68b14083a99cf60c7d610f4c) | 49 | 37 (76%) | 0 | 12 |
 | `otter-0.0.01` | Otter Browser | 0.0.01 | 2013 | [OtterBrowser/otter-browser@dcce6d6fbb](https://github.com/OtterBrowser/otter-browser/tree/dcce6d6fbbf3e47f49b4a44fb4de02e3f25d1290) | 47 | 44 (94%) | 0 | 3 |
 | `otter-current` | Otter Browser | development snapshot | 2026 | [OtterBrowser/otter-browser@0d71a94773](https://github.com/OtterBrowser/otter-browser/tree/0d71a94773cb071b3c203ff40043e1d93efddc1b) | 185 | 138 (75%) | 0 | 47 |
-| `vimium-current` | Vimium | development snapshot | 2026 | [philc/vimium@4046615ae4](https://github.com/philc/vimium/tree/4046615ae4128d485fce3335fc1032e6f87c630a) | 74 | 69 (93%) | 0 | 5 |
-| `qutebrowser-current` | qutebrowser | development snapshot | 2026 | [qutebrowser/qutebrowser@a2a9c9dd88](https://github.com/qutebrowser/qutebrowser/tree/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c) | 172 | 64 (37%) | 1 | 107 |
-| `netscape-1.1-manual` | Netscape Navigator | 1.1 | 1995 | manual (OCR): [archive.org/mac_Netscape_gator_v_1.1_1995](https://archive.org/details/mac_Netscape_gator_v_1.1_1995) | 30 | 20 (67%) | 8 | 2 |
-| `netscape-3.0-manual` | Netscape Navigator | 3.0 | 1996 | manual (OCR): [archive.org/mac_Netscape_gator_3.0_Book_Macintosh_Edition_1996](https://archive.org/details/mac_Netscape_gator_3.0_Book_Macintosh_Edition_1996) | 21 | 7 (33%) | 2 | 12 |
+| `vimium-current` | Vimium | development snapshot | 2026 | [philc/vimium@4046615ae4](https://github.com/philc/vimium/tree/4046615ae4128d485fce3335fc1032e6f87c630a) | 74 | 74 (100%) | 0 | 0 |
+| `qutebrowser-current` | qutebrowser | development snapshot | 2026 | [qutebrowser/qutebrowser@a2a9c9dd88](https://github.com/qutebrowser/qutebrowser/tree/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c) | 172 | 78 (45%) | 94 | 0 |
+| `netscape-1.1-manual` | Netscape Navigator | 1.1 | 1995 | manual (OCR): [archive.org/mac_Netscape_gator_v_1.1_1995](https://archive.org/details/mac_Netscape_gator_v_1.1_1995) | 30 | 21 (70%) | 9 | 0 |
+| `netscape-3.0-manual` | Netscape Navigator | 3.0 | 1996 | manual (OCR): [archive.org/mac_Netscape_gator_3.0_Book_Macintosh_Edition_1996](https://archive.org/details/mac_Netscape_gator_3.0_Book_Macintosh_Edition_1996) | 21 | 11 (52%) | 10 | 0 |
 | `netscape-4.5-manual` | Netscape Communicator | 4.5 | 1998 | manual (OCR): [archive.org/micro_IA41153318_0020](https://archive.org/details/micro_IA41153318_0020) | 7 | 2 (29%) | 5 | 0 |
 | `wine-ie-recreation` | Wine re-creation of Internet Explorer | development snapshot | 2026 | [wine-mirror/wine@274fcfa969](https://github.com/wine-mirror/wine/tree/274fcfa9691bf3b7f24c0833ad33e9d57c3df65f) | 13 | 13 (100%) | 0 | 0 |
 | `safari-5-webkit` | Safari (WebKit context menu) | 5.0 (WebKit 533.16) | 2010 | [apple-oss-distributions/WebKit@0c0e67aa15](https://github.com/apple-oss-distributions/WebKit/tree/0c0e67aa1536fa31e575605d4da1309f50d765ad) | 54 | 26 (48%) | 0 | 28 |
@@ -58,10 +58,10 @@ The census records which commands real browsers offered, read from their own sou
 | `netscape-0.92-screenshot` | Netscape | 0.92 Beta | 1994 | screenshot: [Commons Netscape_0.92_Screenshot.png](https://commons.wikimedia.org/wiki/File:Netscape_0.92_Screenshot.png) | 22 | 14 (64%) | 8 | 0 |
 | `netscape-4.8-screenshot` | Netscape Communicator | 4.8 | 2002 | screenshot: [Commons Netscape_Communicator_4.8_Screenshot.png](https://commons.wikimedia.org/wiki/File:Netscape_Communicator_4.8_Screenshot.png) | 26 | 10 (38%) | 16 | 0 |
 | `netscape-0.91-win32` | Mosaic Netscape | 0.91 beta | 1994 | program's own menus: [archive.org/n32e091](https://archive.org/details/n32e091) | 51 | 49 (96%) | 2 | 0 |
-| `netscape-2.02-win32` | Netscape Navigator | 2.02 | 1996 | program's own menus: [archive.org/n32e202](https://archive.org/details/n32e202) | 172 | 80 (47%) | 1 | 91 |
-| `netscape-3.0-win32` | Netscape Navigator | 3.0 | 1996 | program's own menus: [archive.org/n32e30](https://archive.org/details/n32e30) | 187 | 93 (50%) | 0 | 94 |
-| `netscape-4.05-win32` | Netscape Communicator | 4.05 | 1998 | program's own menus: [archive.org/cp32e405_exe_Netscape](https://archive.org/details/cp32e405_exe_Netscape) | 297 | 78 (26%) | 9 | 210 |
-| `netscape-4.7-win32` | Netscape Communicator | 4.7 | 1999 | program's own menus: [archive.org/cp32e47](https://archive.org/details/cp32e47) | 314 | 90 (29%) | 8 | 216 |
+| `netscape-2.02-win32` | Netscape Navigator | 2.02 | 1996 | program's own menus: [archive.org/n32e202](https://archive.org/details/n32e202) | 172 | 88 (51%) | 84 | 0 |
+| `netscape-3.0-win32` | Netscape Navigator | 3.0 | 1996 | program's own menus: [archive.org/n32e30](https://archive.org/details/n32e30) | 187 | 101 (54%) | 86 | 0 |
+| `netscape-4.05-win32` | Netscape Communicator | 4.05 | 1998 | program's own menus: [archive.org/cp32e405_exe_Netscape](https://archive.org/details/cp32e405_exe_Netscape) | 297 | 116 (39%) | 181 | 0 |
+| `netscape-4.7-win32` | Netscape Communicator | 4.7 | 1999 | program's own menus: [archive.org/cp32e47](https://archive.org/details/cp32e47) | 314 | 125 (40%) | 189 | 0 |
 | `ie-4.0-win32` | Internet Explorer | 4.0 | 1997 | program's own menus: [archive.org/ie4.0](https://archive.org/details/ie4.0) | 218 | 106 (49%) | 23 | 89 |
 | `ie-5.0-win32` | Internet Explorer | 5.0 | 1999 | program's own menus: [archive.org/internet-explorer-5_202407](https://archive.org/details/internet-explorer-5_202407) | 226 | 116 (51%) | 22 | 88 |
 | `ie-7-win32` | Internet Explorer | 7 | 2006 | program's own menus: [archive.org/ie7windowsxpx86enu_201102](https://archive.org/details/ie7windowsxpx86enu_201102) | 330 | 158 (48%) | 11 | 161 |
@@ -100,13 +100,332 @@ These cannot be read from the build environment, so they have **no census lineag
 
 | Source | Item | Why |
 |---|---|---|
+| `mosaic-2.7` | `mo_cci` | Common Client Interface, a protocol for other programs to drive Mosaic |
+| `mosaic-2.7` | `mo_dtm_open_outport` | NCSA Data Transfer Mechanism collaboration link; not a browser command |
+| `mosaic-2.7` | `mo_dtm_send_document` | NCSA Data Transfer Mechanism collaboration link; not a browser command |
+| `mosaic-2.7` | `mo_kerberosv4_login` | Kerberos login for authenticated servers; out of scope |
+| `mosaic-2.7` | `mo_kerberosv5_login` | Kerberos login for authenticated servers; out of scope |
+| `mosaic-2.7` | `mo_binary_transfer` | mode that saves every followed link to disk instead of showing it |
+| `mosaic-2.7` | `mo_table_support` | turns rendering of HTML tables on or off; tables are always on |
+| `mosaic-2.7` | `mo_image_view_internal` | chooses an internal or external image viewer |
+| `mosaic-2.7` | `mo_re_init` | rereads configuration files |
+| `mosaic-2.7` | `mo_all_hotlist_to_rbm` | copies the hotlist into the right-button popup menu; a menu customization |
+| `mosaic-2.7` | `mo_all_hotlist_from_rbm` | removes the hotlist from the right-button popup menu; a menu customization |
+| `mosaic-2.7` | `mo_mosaic_demopage` | link to NCSA's demo web page |
+| `mosaic-2.7` | `mo_news_fmt0` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_fmt1` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_next` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_prev` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_nextt` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_prevt` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_index` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_groups` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_post` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_follow` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_sub` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_unsub` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_grp0` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_grp1` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_grp2` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_art0` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_art1` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_mread` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_munread` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_maunread` | a command of the Mosaic news reader; news is out of scope |
+| `mosaic-2.7` | `mo_news_flush` | a command of the Mosaic news reader; news is out of scope |
+| `lynx-2.7.1` | `INDEX_SEARCH` | queries an ISINDEX search document; an obsolete HTML feature |
+| `lynx-2.7.1` | `TRACE_TOGGLE` | turns on Lynx debug tracing |
+| `lynx-2.7.1` | `IMAGE_TOGGLE` | text-mode toggle that shows every image as a link |
+| `lynx-2.7.1` | `INLINE_TOGGLE` | text-mode toggle of placeholders for images with no ALT text |
+| `lynx-2.7.1` | `TOGGLE_HELP` | switches the help line at the bottom of Lynx's screen |
+| `lynx-2.7.1` | `TOOLBAR` | jumps to the navigation links at the top of the document |
+| `lynx-2.7.1` | `HISTORICAL` | HTML comment parsing mode |
+| `lynx-2.7.1` | `MINIMAL` | HTML comment parsing mode |
+| `lynx-2.7.1` | `SOFT_DQUOTES` | HTML attribute parsing mode |
+| `lynx-2.7.1` | `RAW_TOGGLE` | text-mode toggle of raw 8-bit or CJK character output to the terminal |
+| `lynx-2.7.1` | `DIRED_MENU` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.7.1` | `CREATE` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.7.1` | `REMOVE` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.7.1` | `MODIFY` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.7.1` | `TAG_LINK` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.7.1` | `UPLOAD` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.7.1` | `INSTALL` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.8` | `INDEX_SEARCH` | queries an ISINDEX search document; an obsolete HTML feature |
+| `lynx-2.8` | `TRACE_TOGGLE` | turns on Lynx debug tracing |
+| `lynx-2.8` | `TRACE_LOG` | shows Lynx's debug trace log |
+| `lynx-2.8` | `IMAGE_TOGGLE` | text-mode toggle that shows every image as a link |
+| `lynx-2.8` | `INLINE_TOGGLE` | text-mode toggle of placeholders for images with no ALT text |
+| `lynx-2.8` | `TOGGLE_HELP` | switches the help line at the bottom of Lynx's screen |
+| `lynx-2.8` | `TOOLBAR` | jumps to the navigation links at the top of the document |
+| `lynx-2.8` | `HISTORICAL` | HTML comment parsing mode |
+| `lynx-2.8` | `MINIMAL` | HTML comment parsing mode |
+| `lynx-2.8` | `SOFT_DQUOTES` | HTML attribute parsing mode |
+| `lynx-2.8` | `RAW_TOGGLE` | text-mode toggle of raw 8-bit or CJK character output to the terminal |
+| `lynx-2.8` | `SWITCH_DTD` | HTML parser strictness mode |
+| `lynx-2.8` | `DIRED_MENU` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.8` | `CREATE` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.8` | `REMOVE` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.8` | `MODIFY` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.8` | `TAG_LINK` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.8` | `UPLOAD` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-2.8` | `INSTALL` | a command of Lynx's local file manager (DIRED), not a browser command |
 | `lynx-current` | `FIRST_LINK` | makes the first link on the current line current, not the first link on the page |
 | `lynx-current` | `LAST_LINK` | makes the last link on the current line current, not the last link on the page |
+| `lynx-current` | `MOUSE_SUBMIT` | internal action for mouse clicks; the source says DO NOT MAP |
+| `lynx-current` | `INDEX_SEARCH` | queries an ISINDEX search document; an obsolete HTML feature |
+| `lynx-current` | `TRACE_TOGGLE` | turns on Lynx debug tracing |
+| `lynx-current` | `TRACE_LOG` | shows Lynx's debug trace log |
+| `lynx-current` | `IMAGE_TOGGLE` | text-mode toggle that shows every image as a link |
+| `lynx-current` | `INLINE_TOGGLE` | text-mode toggle of placeholders for images with no ALT text |
+| `lynx-current` | `TOGGLE_HELP` | switches the help line at the bottom of Lynx's screen |
+| `lynx-current` | `TOOLBAR` | jumps to the navigation links at the top of the document |
+| `lynx-current` | `HISTORICAL` | HTML comment parsing mode |
+| `lynx-current` | `MINIMAL` | HTML comment parsing mode |
+| `lynx-current` | `SOFT_DQUOTES` | HTML attribute parsing mode |
+| `lynx-current` | `RAW_TOGGLE` | text-mode toggle of raw 8-bit or CJK character output to the terminal |
+| `lynx-current` | `SWITCH_DTD` | HTML parser strictness mode |
+| `lynx-current` | `CHANGE_LINK` | recomputes which link is current after the screen changes |
+| `lynx-current` | `GROWTEXTAREA` | adds blank lines to a text area in the terminal form editor |
+| `lynx-current` | `INSERTFILE` | inserts a file into a text area in the terminal form editor |
+| `lynx-current` | `DIRED_MENU` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-current` | `CREATE` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-current` | `REMOVE` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-current` | `MODIFY` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-current` | `TAG_LINK` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-current` | `UPLOAD` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-current` | `INSTALL` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-current` | `CHANGE_CENTER` | text-mode toggle of centring in tables |
+| `lynx-current` | `CHDIR` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-current` | `PWD` | a command of Lynx's local file manager (DIRED), not a browser command |
+| `lynx-current` | `NESTED_TABLES` | text-mode toggle of nested-table parsing |
+| `w3m-current` | `ACCESSKEY` | lists the page's accesskey shortcuts to choose one |
+| `w3m-current` | `ALARM` | runs any w3m function after a delay; a general timer, not a page reload |
+| `w3m-current` | `CENTER_H` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `CENTER_V` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `CURSOR_TOP` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `CURSOR_MIDDLE` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `CURSOR_BOTTOM` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `DELETE_PREVBUF` | drops the previous page from w3m's buffer stack |
+| `w3m-current` | `EDIT_SCREEN` | opens the rendered text, not the source, in a text editor |
+| `w3m-current` | `FRAME` | text-mode toggle of frameset rendering |
+| `w3m-current` | `GOTO_LINE` | moves the terminal cursor to a line number |
 | `w3m-current` | `INTERRUPT` | w3m INTERRUPT suspends w3m to the background (see SUSPEND) |
+| `w3m-current` | `LINE_BEGIN` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `LINE_END` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `LINE_INFO` | shows the cursor line number and position in the document |
+| `w3m-current` | `LINK_MENU` | lists the LINK elements in the page head |
+| `w3m-current` | `MARK_MID` | turns Message-ID-like text into links; w3m-specific |
+| `w3m-current` | `MARK_URL` | turns URL-like text into links; w3m-specific |
+| `w3m-current` | `MARK_WORD` | turns the word at the cursor into a link; w3m-specific |
+| `w3m-current` | `MENU_MOUSE` | opens the menu at the mouse pointer; the menu is not itself a command |
+| `w3m-current` | `MOUSE_TOGGLE` | toggles mouse support in the terminal |
+| `w3m-current` | `MOVE_DOWN` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `MOVE_DOWN1` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `MOVE_LEFT` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `MOVE_LEFT1` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `MOVE_MOUSE` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `MOVE_RIGHT` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `MOVE_RIGHT1` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `MOVE_UP` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `MOVE_UP1` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `MSGS` | shows w3m's own error message log |
+| `w3m-current` | `NEXT_WORD` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `w3m-current` | `NOTHING` | does nothing; used to unbind keys |
+| `w3m-current` | `NULL` | does nothing; used to unbind keys |
+| `w3m-current` | `PEEK` | shows the page address on the status line; the address bar shows it |
+| `w3m-current` | `PEEK_IMG` | shows the image address on the status line |
+| `w3m-current` | `PEEK_LINK` | shows the link address on the status line; a graphical browser shows it on hover |
+| `w3m-current` | `PREV_WORD` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
 | `w3m-current` | `REDO` | w3m's REDO cancels the last UNDO of a cursor movement |
+| `w3m-current` | `REG_MARK` | marks every match of a pattern as a cursor stop |
+| `w3m-current` | `REINIT` | rereads the configuration file |
+| `w3m-current` | `SETENV` | sets an environment variable for programs w3m runs |
+| `w3m-current` | `STOP_IMAGE` | stops loading and drawing inline images in the terminal |
 | `w3m-current` | `UNDO` | w3m's UNDO cancels the last cursor movement; it is not text-editing undo |
 | `w3m-current` | `WRAP_TOGGLE` | wraps searches around the document; not line wrapping |
+| `elinks-current` | `main:backspace-prefix` | edits the numeric count prefix typed before a key command |
+| `elinks-current` | `main:cache-minimize` | frees unused in-memory cache entries; housekeeping, not clearing the cache |
+| `elinks-current` | `main:clean-temporary-files` | removes temporary files ELinks made for external viewers |
+| `elinks-current` | `main:cookies-load` | rereads the cookie file from disk |
+| `elinks-current` | `main:kill-backgrounded-connections` | ends connections ELinks keeps running in the background |
+| `elinks-current` | `main:link-info` | shows the highlighted link address in a dialog; a graphical browser shows it in the status bar |
+| `elinks-current` | `main:link-menu` | opens the context menu of the highlighted link; the menu is not itself a command |
+| `elinks-current` | `main:link-form-menu` | lists the form fields of the page to jump to one; text-mode field navigation |
+| `elinks-current` | `main:lua-console` | a console for ELinks' own Lua scripting hooks |
+| `elinks-current` | `main:mark-clipboard` | marks a corner of a rectangle of terminal text to copy |
+| `elinks-current` | `main:move-current-top` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `elinks-current` | `main:move-cursor-down` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `elinks-current` | `main:move-cursor-left` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `elinks-current` | `main:move-cursor-line-end` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `elinks-current` | `main:move-cursor-line-start` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `elinks-current` | `main:move-cursor-right` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `elinks-current` | `main:move-cursor-up` | moves the text cursor of the terminal screen; a graphical page has no such cursor |
+| `elinks-current` | `main:onload-oneshot` | internal text run by ELinks exmode after a page loads |
+| `elinks-current` | `main:open-onion-location` | opens the Tor onion address a site advertises; Tor is out of scope |
+| `elinks-current` | `main:refresh-view` | internal refresh of the screen for ELinks exmode |
+| `elinks-current` | `main:save-options` | writes ELinks' option file; settings save themselves here |
+| `elinks-current` | `main:show-term-options` | terminal type and colour options of the text-mode display |
+| `elinks-current` | `main:tab-menu` | opens the context menu of the tab; the menu is not itself a command |
+| `elinks-current` | `main:terminal-resize` | resizes the terminal window |
+| `elinks-current` | `main:toggle-display-images` | text-mode toggle that shows images as links in the text |
+| `elinks-current` | `main:toggle-display-kitty` | toggles drawing images with the kitty terminal graphics protocol |
+| `elinks-current` | `main:toggle-display-sixel` | toggles drawing images with the sixel terminal graphics protocol |
+| `elinks-current` | `main:toggle-display-tables` | text-mode toggle of table rendering |
+| `elinks-current` | `main:toggle-document-width` | text-mode toggle of using the document width for rendering |
+| `elinks-current` | `main:toggle-ecmascript-keys` | toggles whether scripts receive key presses in the text-mode browser |
+| `elinks-current` | `main:toggle-mouse` | toggles mouse handling in the terminal |
+| `elinks-current` | `main:toggle-plain-compress-empty-lines` | text-mode toggle of the plain-text renderer |
+| `elinks-current` | `menu:cancel` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:delete` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:down` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:end` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:enter` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:expand` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:home` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:left` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:mark-item` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:next-item` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:page-down` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:page-up` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:previous-item` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:redraw` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:right` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:search` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:select` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:unexpand` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `menu:up` | a key of ELinks' menu and list-box keymap, not a browser command |
+| `elinks-current` | `edit:auto-complete` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:auto-complete-file` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:auto-complete-unambiguous` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:backspace` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:beginning-of-buffer` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:cancel` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:delete` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:down` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:end` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:end-of-buffer` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:enter` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:home` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:kill-to-bol` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:kill-to-eol` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:kill-word-back` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:left` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:move-backward-word` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:move-forward-word` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:next-item` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:previous-item` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:redraw` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:right` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:search-toggle-regex` | a line-editing key of ELinks' text-field keymap |
+| `elinks-current` | `edit:up` | a line-editing key of ELinks' text-field keymap |
+| `dillo-2.0` | `view-page-bugs` | lists the HTML errors Dillo's parser found |
+| `dillo-2.0` | `jump-to` | submenu listing the page's named anchors |
+| `dillo-2.0` | `link-menu` | submenu title |
+| `dillo-2.0` | `validate-url-with-w3c` | sends the address to an external validator web service |
+| `dillo-2.0` | `validate-url-with-wdg` | sends the address to an external validator web service |
+| `dillo-2.0` | `about-bug-meter` | explains Dillo's bug meter |
+| `dillo-current` | `view-page-bugs` | lists the HTML errors Dillo's parser found |
+| `dillo-current` | `view-stylesheets` | submenu listing the page's style sheets |
+| `dillo-current` | `link-menu` | submenu title |
+| `dillo-current` | `validate-url-with-w3c-nu-validator-html5-only-` | sends the address to an external validator web service |
+| `dillo-current` | `validate-url-with-w3c-validator-html-4-01-and-older-` | sends the address to an external validator web service |
+| `dillo-current` | `about-bug-meter` | explains Dillo's bug meter |
+| `dillo-current` | `panel-size` | submenu title |
+| `qutebrowser-current` | `adblock-update` | downloads fresh block lists; maintenance of privacy.content-blocking, not a command of its own |
+| `qutebrowser-current` | `bookmarks-reload` | rereads the bookmarks file from disk |
+| `qutebrowser-current` | `clear-keychain` | clears the partly typed key sequence |
+| `qutebrowser-current` | `clear-messages` | clears status-bar notifications |
+| `qutebrowser-current` | `click-element` | scripting command that clicks an element by selector |
+| `qutebrowser-current` | `cmd-edit` | edits the command line in an external editor |
+| `qutebrowser-current` | `cmd-later` | scripting command that runs another command after a delay |
+| `qutebrowser-current` | `cmd-repeat` | scripting command that runs another command several times |
+| `qutebrowser-current` | `cmd-repeat-last` | repeats the last command, like vi's dot; a keyboard-mode convenience |
+| `qutebrowser-current` | `cmd-run-with-count` | scripting command that passes a count to another command |
+| `qutebrowser-current` | `cmd-set-text` | fills the command line with text; a key-binding helper |
+| `qutebrowser-current` | `config-cycle` | config-file command that cycles an option through values |
+| `qutebrowser-current` | `config-dict-add` | config-file command for dictionary options |
+| `qutebrowser-current` | `config-dict-remove` | config-file command for dictionary options |
+| `qutebrowser-current` | `config-diff` | lists options changed from their defaults; config-file plumbing |
+| `qutebrowser-current` | `config-edit` | opens config.py in a text editor |
+| `qutebrowser-current` | `config-list-add` | config-file command for list options |
+| `qutebrowser-current` | `config-list-remove` | config-file command for list options |
+| `qutebrowser-current` | `config-source` | reads a config.py file |
+| `qutebrowser-current` | `config-unset` | config-file command that removes one option |
+| `qutebrowser-current` | `config-write-py` | writes the settings to a config.py file |
+| `qutebrowser-current` | `devtools-focus` | moves focus between the page and a docked developer tools pane |
+| `qutebrowser-current` | `fake-key` | scripting command that sends synthetic key presses |
+| `qutebrowser-current` | `greasemonkey-reload` | rereads user scripts from disk |
+| `qutebrowser-current` | `insert-text` | scripting command that types text at the cursor |
+| `qutebrowser-current` | `message-error` | scripting command that shows a status-bar message |
+| `qutebrowser-current` | `message-info` | scripting command that shows a status-bar message |
+| `qutebrowser-current` | `message-warning` | scripting command that shows a status-bar message |
+| `qutebrowser-current` | `messages` | shows qutebrowser's own log of status messages |
+| `qutebrowser-current` | `mode-enter` | generic mode switch; the user-facing modes are their own commands |
+| `qutebrowser-current` | `nop` | does nothing; used to unbind keys |
+| `qutebrowser-current` | `process` | lists programs qutebrowser started and their output |
+| `qutebrowser-current` | `quickmarks-reload` | rereads the quickmarks file from disk |
 | `qutebrowser-current` | `save` | saves qutebrowser's configuration and state, not the page |
+| `qutebrowser-current` | `scroll-to-anchor` | scripting command that scrolls to a named anchor |
+| `qutebrowser-current` | `tab-take` | pulls a tab from another window into this one; no catalog command moves tabs between existing windows |
+| `qutebrowser-current` | `command-accept` | a key of the command line |
+| `qutebrowser-current` | `command-history-next` | a key of the command line |
+| `qutebrowser-current` | `command-history-prev` | a key of the command line |
+| `qutebrowser-current` | `completion-item-del` | a key of the completion menu |
+| `qutebrowser-current` | `completion-item-focus` | a key of the completion menu |
+| `qutebrowser-current` | `completion-item-yank` | a key of the completion menu |
+| `qutebrowser-current` | `hint-follow` | a key inside hint mode; the hint commands are linked |
+| `qutebrowser-current` | `mode-leave` | leaves the current key mode, like pressing Escape |
+| `qutebrowser-current` | `move-to-end-of-document` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-end-of-line` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-end-of-next-block` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-end-of-prev-block` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-end-of-word` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-next-char` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-next-line` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-next-word` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-prev-char` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-prev-line` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-prev-word` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-start-of-document` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-start-of-line` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-start-of-next-block` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `move-to-start-of-prev-block` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `prompt-accept` | a key of the prompt bar |
+| `qutebrowser-current` | `prompt-fileselect-external` | uses an external file picker in the prompt bar |
+| `qutebrowser-current` | `prompt-item-focus` | a key of the prompt bar |
+| `qutebrowser-current` | `prompt-yank` | a key of the prompt bar that copies the address it asks about |
+| `qutebrowser-current` | `rl-backward-char` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-backward-delete-char` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-backward-kill-word` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-backward-word` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-beginning-of-line` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-delete-char` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-end-of-line` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-filename-rubout` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-forward-char` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-forward-word` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-kill-line` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-kill-word` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-rubout` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-unix-line-discard` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `rl-yank` | a readline line-editing key of the command line or prompt |
+| `qutebrowser-current` | `selection-drop` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `selection-reverse` | a motion inside caret/visual mode, which input.caret-mode covers as a whole |
+| `qutebrowser-current` | `debug-all-objects` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-cache-stats` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-clear-ssl-errors` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-console` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-crash` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-dump-history` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-dump-page` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-keytester` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-log-capacity` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-log-filter` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-pyeval` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-set-fake-clipboard` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-trace` | a qutebrowser debugging command |
+| `qutebrowser-current` | `debug-webaction` | a qutebrowser debugging command |
+| `netscape-1.1-manual` | `Options/Save Options` | wrote the Options menu's choices to the preferences file; settings here are saved as they change |
 | `netscape-1.1-manual` | `File/Print` | appears in the chapter on helper programs; not certain it is Netscape's own menu |
 | `netscape-1.1-manual` | `File/Open` | the sentence is about SoundApp, a helper program, not Netscape |
 | `netscape-1.1-manual` | `View/Articles` | Adobe Acrobat Reader's menu, not Netscape's |
@@ -115,7 +434,15 @@ These cannot be read from the build environment, so they have **no census lineag
 | `netscape-1.1-manual` | `Edit/Copy` | Adobe Acrobat Reader's menu, not Netscape's |
 | `netscape-1.1-manual` | `Tools/Select Graphics` | Adobe Acrobat Reader's menu, not Netscape's |
 | `netscape-1.1-manual` | `Options/Prefer` | the word Preferences broken across two lines; Options/Preferences is recorded separately |
+| `netscape-3.0-manual` | `Options/Save Options` | wrote the Options menu's choices to the preferences file; settings here are saved as they change |
+| `netscape-3.0-manual` | `Options/Mail and News Preferences` | the preferences of the mail and news programs; mail and news are out of scope |
+| `netscape-3.0-manual` | `View/Newsgroups` | context is the message composition window (choosing newsgroups to post to); news is out of scope |
+| `netscape-3.0-manual` | `View/Sort` | context is the Netscape News window, sorting articles; news is out of scope |
+| `netscape-3.0-manual` | `Options/Show All Newsgroups` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-manual` | `Options/Show New Newsgroups` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
 | `netscape-3.0-manual` | `File/Save As` | saves a newsgroup article from the Netscape News window, not a web page |
+| `netscape-3.0-manual` | `File/Send Now` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-manual` | `File/New News Message` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
 | `netscape-3.0-manual` | `File/Get Info` | the Macintosh Finder's menu, not Netscape's |
 | `netscape-4.5-manual` | `Edit/Displays the Find on Page` | OCR merged two table columns; not a command name |
 | `netscape-4.5-manual` | `Bookmarks/Selects the URL` | OCR merged two table columns; not a command name |
@@ -149,20 +476,542 @@ These cannot be read from the build environment, so they have **no census lineag
 | `netscape-0.91-win32` | `32841` | switched FTP listings between short and long form; listings are always shown in full |
 | `netscape-0.91-win32` | `32839` | saved settings and window positions by hand; settings are saved as they change |
 | `netscape-2.02-win32` | `32839` | saved settings and window positions by hand; settings are saved as they change |
+| `netscape-2.02-win32` | `34336` | an OLE server verb: updates a Netscape document embedded in another Windows program |
+| `netscape-2.02-win32` | `34008` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34001` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34100` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34007` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34011` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34009` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34013` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34112` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34354` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34024` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34025` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34026` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34111` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34048` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34049` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34050` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34051` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34052` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34364` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34055` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34355` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34356` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34108` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34109` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34319` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34120` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34121` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34125` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34126` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34322` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34032` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34033` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34127` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34034` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34104` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34102` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34043` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34103` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34101` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34323` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34324` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34325` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34119` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34335` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34054` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-2.02-win32` | `34084` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34085` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34086` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34067` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34300` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34365` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34301` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34302` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34303` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34304` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34305` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34306` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34307` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34308` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34358` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34359` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-2.02-win32` | `34116` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34087` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34088` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34312` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34313` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34315` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34117` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34118` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34105` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34106` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34098` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34091` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34092` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34093` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34349` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34350` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-2.02-win32` | `34134` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-2.02-win32` | `34138` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-2.02-win32` | `34135` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-2.02-win32` | `34136` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-2.02-win32` | `34137` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-3.0-win32` | `34336` | an OLE server verb: updates a Netscape document embedded in another Windows program |
+| `netscape-3.0-win32` | `34008` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34001` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34100` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34007` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34011` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34009` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34112` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34354` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34024` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34025` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34026` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34111` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34048` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34049` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34050` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34051` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34052` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34364` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34378` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34055` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34355` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34356` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34108` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34109` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34319` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34120` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34121` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34125` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34126` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34322` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34032` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34033` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34127` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34034` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34104` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34102` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34043` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34103` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34101` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34323` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34324` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34325` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34119` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34335` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34054` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34367` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34368` | a command of Netscape Messenger, the mail program; mail is out of scope |
+| `netscape-3.0-win32` | `34084` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34085` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34086` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34139` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34300` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34365` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34301` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34302` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34303` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34304` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34305` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34306` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34307` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34308` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34358` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34359` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-3.0-win32` | `34116` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34087` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34088` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34312` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34313` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34315` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34117` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34118` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34105` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34106` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34098` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34091` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34092` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34093` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34349` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `34350` | a command of the Netscape News reader (Collabra in 4.x); news is out of scope |
+| `netscape-3.0-win32` | `65022` | help about Usenet news, from the news window's Help menu; news is out of scope |
+| `netscape-3.0-win32` | `34134` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-3.0-win32` | `34138` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-3.0-win32` | `34135` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-3.0-win32` | `34136` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-3.0-win32` | `34137` | a command of the Netscape Address Book; the address book is out of scope |
 | `netscape-4.05-win32` | `62429` | opened Netscape Conference, a separate voice and whiteboard program |
 | `netscape-4.05-win32` | `62414` | Communicator's component bar switched between its own programs (mail, news, editor) |
+| `netscape-4.05-win32` | `62415` | a placeholder for the list of bookmark folders, filled in at run time |
 | `netscape-4.05-win32` | `65000` | an empty slot that Communicator filled at run time |
 | `netscape-4.05-win32` | `65200` | an empty slot that Communicator filled at run time |
+| `netscape-4.05-win32` | `34008` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34000` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34570` | searches LDAP directories of people, a feature of the address book |
 | `netscape-4.05-win32` | `34057` | opened a page of the web server's own administration tools |
+| `netscape-4.05-win32` | `34370` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `22784` | a placeholder item the program replaces with a list at run time |
+| `netscape-4.05-win32` | `42422` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34455` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34011` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34010` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34006` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42522` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42532` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42376` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34007` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34521` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34022` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34024` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34025` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34352` | searches mail and news messages (the item read is Messenger's Search Messages); mail and news are out of scope |
+| `netscape-4.05-win32` | `42539` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42510` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34380` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42372` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42505` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42423` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34050` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42525` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34364` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34448` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34052` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42530` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42528` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34051` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34449` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42535` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34049` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42524` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42039` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34568` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34567` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34566` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34569` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34469` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34468` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34467` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34355` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34356` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34394` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34496` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34410` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34412` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42415` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34563` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42537` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42504` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42417` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42418` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34411` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34441` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42414` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42416` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34029` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34415` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34435` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34436` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34319` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34453` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34454` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `20736` | a placeholder item the program replaces with a list at run time |
+| `netscape-4.05-win32` | `34121` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34120` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34579` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42536` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34526` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34576` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34584` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34125` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34126` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34564` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34565` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42322` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42323` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42324` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42325` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42270` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42357` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42434` | searches LDAP directories of people, a feature of the address book |
+| `netscape-4.05-win32` | `42004` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42005` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42291` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42134` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42108` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42100` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42101` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42317` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42318` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42319` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42320` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42109` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42102` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42105` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36479` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36319` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42010` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42011` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42363` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42015` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42013` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42014` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42016` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42012` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `950` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42017` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36005` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36006` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36007` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36008` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36009` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36010` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36101` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36013` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36017` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36038` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36025` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36026` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42527` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42180` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42181` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36024` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36022` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
 | `netscape-4.05-win32` | `36021` | Composer's Format > List > Menu sets an HTML list style |
+| `netscape-4.05-win32` | `42092` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42094` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42093` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42097` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42098` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42075` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42332` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42082` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `42549` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.05-win32` | `36429` | Composer's editor plug-in list; Composer's plug-ins are out of scope |
+| `netscape-4.05-win32` | `36420` | stops a Composer editor plug-in; Composer's plug-ins are out of scope |
+| `netscape-4.05-win32` | `34060` | a placeholder for the list of open windows, filled in at run time |
+| `netscape-4.05-win32` | `704` | shows extra fields in the history window; window layout, not a command |
+| `netscape-4.05-win32` | `705` | hides extra fields in the history window; window layout, not a command |
+| `netscape-4.05-win32` | `34484` | opens the address set as Composer's publishing location; publishing settings belong to Composer |
+| `netscape-4.05-win32` | `42529` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42545` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `34406` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.05-win32` | `42427` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42448` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42449` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42458` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `59405` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42455` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42456` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42457` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42534` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42441` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42006` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42447` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42445` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `42446` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.05-win32` | `34135` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.05-win32` | `34136` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.05-win32` | `34138` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.05-win32` | `42378` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.05-win32` | `34516` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.05-win32` | `42543` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.05-win32` | `34137` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.05-win32` | `42499` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.05-win32` | `42533` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
 | `netscape-4.05-win32` | `32700` | settings of Communicator's floating component bar |
 | `netscape-4.05-win32` | `32702` | settings of Communicator's floating component bar |
 | `netscape-4.05-win32` | `32701` | settings of Communicator's floating component bar |
+| `netscape-4.7-win32` | `62415` | a placeholder for the list of bookmark folders, filled in at run time |
 | `netscape-4.7-win32` | `65000` | an empty slot that Communicator filled at run time |
 | `netscape-4.7-win32` | `34057` | opened a page of the web server's own administration tools |
 | `netscape-4.7-win32` | `65200` | an empty slot that Communicator filled at run time |
+| `netscape-4.7-win32` | `34008` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34000` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
 | `netscape-4.7-win32` | `62414` | Communicator's component bar switched between its own programs (mail, news, editor) |
+| `netscape-4.7-win32` | `22784` | a placeholder item the program replaces with a list at run time |
+| `netscape-4.7-win32` | `34437` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `10304` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34006` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42522` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34007` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42545` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34521` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34455` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34011` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34010` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42532` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42376` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34017` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34024` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34025` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34352` | searches mail and news messages (the item read is Messenger's Search Messages); mail and news are out of scope |
+| `netscape-4.7-win32` | `34380` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42372` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42423` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34444` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34050` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42525` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34448` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34052` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42530` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42528` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34051` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34449` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42535` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34364` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34049` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42524` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34566` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42039` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34568` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34567` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34569` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34469` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34468` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34467` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `10005` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34496` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34572` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42416` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34410` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34412` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42415` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34563` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42417` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42418` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34411` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34441` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42414` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `10032` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `10033` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `10211` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34435` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `10212` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34436` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34321` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34319` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34031` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42422` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `20736` | a placeholder item the program replaces with a list at run time |
+| `netscape-4.7-win32` | `21760` | a placeholder item the program replaces with a list at run time |
+| `netscape-4.7-win32` | `34453` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34454` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34120` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34579` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34576` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34526` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34125` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34564` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `34565` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42322` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42323` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42324` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42325` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42270` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42357` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42004` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42005` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42291` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42134` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42108` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42100` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42101` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42317` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42318` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42319` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42320` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42109` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42102` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42105` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36479` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36319` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42009` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42010` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42011` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42015` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42013` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42014` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42016` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42012` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `950` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42017` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36005` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36006` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36007` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36008` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36009` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36010` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36101` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36013` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36017` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36038` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36025` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36026` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42527` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42180` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42181` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36024` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36022` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42092` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42094` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42093` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42097` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42098` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42075` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42332` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42082` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `42549` | a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope |
+| `netscape-4.7-win32` | `36429` | Composer's editor plug-in list; Composer's plug-ins are out of scope |
+| `netscape-4.7-win32` | `36420` | stops a Composer editor plug-in; Composer's plug-ins are out of scope |
+| `netscape-4.7-win32` | `704` | shows extra fields in the history window; window layout, not a command |
+| `netscape-4.7-win32` | `705` | hides extra fields in the history window; window layout, not a command |
+| `netscape-4.7-win32` | `34484` | opens the address set as Composer's publishing location; publishing settings belong to Composer |
 | `netscape-4.7-win32` | `62429` | opened Netscape Conference, a separate voice and whiteboard program |
+| `netscape-4.7-win32` | `34406` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42539` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `10017` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `10018` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42510` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
+| `netscape-4.7-win32` | `42426` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42427` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42455` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42456` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42534` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42448` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42449` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42458` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `59405` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42441` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42551` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42550` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42006` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42447` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42445` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `42446` | a command of the Messenger message composition window; mail is out of scope |
+| `netscape-4.7-win32` | `34135` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `34136` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `34145` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `34156` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `42378` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `34138` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `1351` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `42543` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `34137` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `10004` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `34598` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `42553` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `42554` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `42555` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `42556` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `42557` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `42558` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `42559` | a command of the Netscape Address Book; the address book is out of scope |
+| `netscape-4.7-win32` | `34022` | a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope |
 | `netscape-4.7-win32` | `32700` | settings of Communicator's floating component bar |
 | `netscape-4.7-win32` | `32702` | settings of Communicator's floating component bar |
 | `netscape-4.7-win32` | `32701` | settings of Communicator's floating component bar |
@@ -258,19 +1107,15 @@ These cannot be read from the build environment, so they have **no census lineag
 
 ## Work queue
 
-4115 items are not yet linked. They fall into these groups:
+3003 items are not yet linked. They fall into these groups:
 
 | Group | Items |
 |---|---|
-| Other | 3055 |
+| Other | 2110 |
 | Other Chromium and Brave ids | 569 |
 | Chromium page context menu entries | 212 |
-| qutebrowser caret, readline, config, debug and prompt commands | 69 |
 | Chromium developer, cast, spelling and assistant entries | 64 |
 | Chromium bookmark bar menu entries | 48 |
-| w3m cursor, link, mark and buffer navigation | 40 |
-| ELinks cursor movement, macros, frames and toggles | 37 |
-| Mosaic Usenet news reader | 21 |
 
 To work through it: read an item in [census-unlinked.tsv](census-unlinked.tsv), find or create the canonical command, add its normalized name to a file in `catalog/census/names/` (or an entry in `overrides.yaml` for an ambiguous word), then run `npm run catalog`. The build fails if a name would belong to two commands.
 

@@ -1,0 +1,628 @@
+# Census review batch: Netscape 2.02, 3.0, 4.05 and 4.7 (program menus, win32) and the 1.1 and 3.0 manuals.
+# Sources: netscape-4.7-win32, netscape-4.05-win32, netscape-3.0-win32, netscape-2.02-win32, netscape-3.0-manual, netscape-1.1-manual.
+# Reviewed 2026-11-28 against each item's status-bar text (win32) or evidence line (manuals).
+- { source: netscape-1.1-manual, key: "Options/Save Options", command: none, why: "wrote the Options menu's choices to the preferences file; settings here are saved as they change" }
+- { source: netscape-1.1-manual, key: "Directory/Go to Newsgroups", command: module.read-news }
+- { source: netscape-3.0-manual, key: "Options/Save Options", command: none, why: "wrote the Options menu's choices to the preferences file; settings here are saved as they change" }
+- { source: netscape-3.0-manual, key: "Options/Mail and News Preferences", command: none, why: "the preferences of the mail and news programs; mail and news are out of scope" }
+- { source: netscape-3.0-manual, key: "File/New Mail Message", command: module.compose-mail }
+- { source: netscape-3.0-manual, key: "View/Newsgroups", command: none, why: "context is the message composition window (choosing newsgroups to post to); news is out of scope" }
+- { source: netscape-3.0-manual, key: "View/Sort", command: none, why: "context is the Netscape News window, sorting articles; news is out of scope" }
+- { source: netscape-3.0-manual, key: "Options/Show All Newsgroups", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-manual, key: "Window/Netscape News", command: module.read-news }
+- { source: netscape-3.0-manual, key: "Options/Show New Newsgroups", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-manual, key: "File/Send Now", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-manual, key: "File/New News Message", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-manual, key: "Options/Network Preferences", command: tools.preferences }
+- { source: netscape-3.0-manual, key: "Options/Security Preferences", command: tools.preferences }
+- { source: netscape-2.02-win32, key: "34336", command: none, why: "an OLE server verb: updates a Netscape document embedded in another Windows program" }
+- { source: netscape-2.02-win32, key: "34008", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34001", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34100", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34007", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34011", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34009", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34013", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34112", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34354", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34024", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34025", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34026", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34111", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34048", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34049", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34050", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34051", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34052", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34364", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34055", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34355", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34356", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34108", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34109", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34319", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34120", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34121", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34125", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34126", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34322", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34032", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34033", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34127", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34034", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34104", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34102", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34043", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34103", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34101", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34323", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34324", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34325", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34119", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34335", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34054", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34084", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34085", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34086", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34067", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34300", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34365", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34301", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34302", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34303", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34304", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34305", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34306", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34307", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34308", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34358", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34359", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-2.02-win32, key: "34116", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34087", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34088", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34312", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34313", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34315", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34117", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34118", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34105", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34106", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34098", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34091", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34092", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34093", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34349", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34350", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-2.02-win32, key: "34134", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-2.02-win32, key: "34138", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-2.02-win32, key: "34135", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-2.02-win32, key: "34136", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-2.02-win32, key: "34137", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-2.02-win32, key: "34346", command: bookmark.open }
+- { source: netscape-2.02-win32, key: "34339", command: bookmark.sort }
+- { source: netscape-2.02-win32, key: "34343", command: bookmark.new-bookmark }
+- { source: netscape-2.02-win32, key: "34344", command: bookmark.new-folder }
+- { source: netscape-2.02-win32, key: "34345", command: bookmark.new-separator }
+- { source: netscape-2.02-win32, key: "34340", command: bookmark.make-alias }
+- { source: netscape-2.02-win32, key: "34341", command: bookmark.set-special-folder }
+- { source: netscape-2.02-win32, key: "34342", command: bookmark.set-special-folder }
+- { source: netscape-3.0-win32, key: "34336", command: none, why: "an OLE server verb: updates a Netscape document embedded in another Windows program" }
+- { source: netscape-3.0-win32, key: "34008", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34001", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34100", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34007", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34011", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34009", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34112", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34354", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34024", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34025", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34026", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34111", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34048", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34049", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34050", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34051", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34052", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34364", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34378", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34055", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34355", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34356", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34108", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34109", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34319", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34120", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34121", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34125", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34126", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34322", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34032", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34033", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34127", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34034", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34104", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34102", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34043", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34103", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34101", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34323", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34324", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34325", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34119", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34335", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34054", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34367", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34368", command: none, why: "a command of Netscape Messenger, the mail program; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34084", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34085", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34086", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34139", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34300", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34365", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34301", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34302", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34303", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34304", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34305", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34306", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34307", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34308", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34358", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34359", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-3.0-win32, key: "34116", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34087", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34088", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34312", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34313", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34315", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34117", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34118", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34105", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34106", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34098", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34091", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34092", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34093", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34349", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "34350", command: none, why: "a command of the Netscape News reader (Collabra in 4.x); news is out of scope" }
+- { source: netscape-3.0-win32, key: "65022", command: none, why: "help about Usenet news, from the news window's Help menu; news is out of scope" }
+- { source: netscape-3.0-win32, key: "34134", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-3.0-win32, key: "34138", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-3.0-win32, key: "34135", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-3.0-win32, key: "34136", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-3.0-win32, key: "34137", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-3.0-win32, key: "34346", command: bookmark.open }
+- { source: netscape-3.0-win32, key: "34339", command: bookmark.sort }
+- { source: netscape-3.0-win32, key: "34343", command: bookmark.new-bookmark }
+- { source: netscape-3.0-win32, key: "34344", command: bookmark.new-folder }
+- { source: netscape-3.0-win32, key: "34345", command: bookmark.new-separator }
+- { source: netscape-3.0-win32, key: "34340", command: bookmark.make-alias }
+- { source: netscape-3.0-win32, key: "34341", command: bookmark.set-special-folder }
+- { source: netscape-3.0-win32, key: "34342", command: bookmark.set-special-folder }
+- { source: netscape-4.05-win32, key: "62415", command: none, why: "a placeholder for the list of bookmark folders, filled in at run time" }
+- { source: netscape-4.05-win32, key: "34008", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34000", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "32879", command: module.compose-mail }
+- { source: netscape-4.05-win32, key: "62431", command: file.save-frame-as }
+- { source: netscape-4.05-win32, key: "62432", command: page.edit-in-composer }
+- { source: netscape-4.05-win32, key: "42509", command: tools.work-offline }
+- { source: netscape-4.05-win32, key: "32910", command: nav.search-page }
+- { source: netscape-4.05-win32, key: "34570", command: none, why: "searches LDAP directories of people, a feature of the address book" }
+- { source: netscape-4.05-win32, key: "62377", command: view.address-bar }
+- { source: netscape-4.05-win32, key: "62378", command: view.toggle-bookmarks-bar }
+- { source: netscape-4.05-win32, key: "62537", command: view.text-size }
+- { source: netscape-4.05-win32, key: "62538", command: view.text-size }
+- { source: netscape-4.05-win32, key: "32804", command: view.load-images }
+- { source: netscape-4.05-win32, key: "32783", command: view.redraw }
+- { source: netscape-4.05-win32, key: "32795", command: nav.stop }
+- { source: netscape-4.05-win32, key: "34370", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "22784", command: none, why: "a placeholder item the program replaces with a list at run time" }
+- { source: netscape-4.05-win32, key: "42422", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34455", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34011", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34010", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34006", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42522", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42532", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42376", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34007", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34521", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34022", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34024", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34025", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34338", command: edit.select-all }
+- { source: netscape-4.05-win32, key: "32818", command: edit.find }
+- { source: netscape-4.05-win32, key: "34352", command: none, why: "searches mail and news messages (the item read is Messenger's Search Messages); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42539", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42510", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34380", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42372", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42505", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42423", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34050", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42525", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34364", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34448", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34052", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42530", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42528", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34051", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34449", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42535", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34049", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42524", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42039", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34568", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34567", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34566", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34569", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34469", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34468", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34467", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34355", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34356", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34394", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34496", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34410", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34412", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42415", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34563", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42537", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42504", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42417", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42418", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34411", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34441", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42414", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42416", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34029", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34415", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34435", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34436", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34319", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34453", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34454", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "20736", command: none, why: "a placeholder item the program replaces with a list at run time" }
+- { source: netscape-4.05-win32, key: "34121", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34120", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34579", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42536", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34526", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34576", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34584", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34125", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34126", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34564", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34565", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42216", command: module.publish-page }
+- { source: netscape-4.05-win32, key: "42022", command: module.preview-page }
+- { source: netscape-4.05-win32, key: "42322", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42323", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42324", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42325", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42270", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42357", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42434", command: none, why: "searches LDAP directories of people, a feature of the address book" }
+- { source: netscape-4.05-win32, key: "42217", command: page.edit-source }
+- { source: netscape-4.05-win32, key: "42004", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42005", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42291", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42134", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42108", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42100", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42101", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42317", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42318", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42319", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42320", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42109", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42102", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42105", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36479", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36319", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42010", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42011", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42363", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42015", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42013", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42014", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42016", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42012", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "950", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42017", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36005", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36006", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36007", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36008", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36009", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36010", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36101", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36013", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36017", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36038", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36025", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36026", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42527", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42180", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42181", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36024", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36022", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42092", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42094", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42093", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42097", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42098", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42075", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42332", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42082", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "42549", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.05-win32, key: "36429", command: none, why: "Composer's editor plug-in list; Composer's plug-ins are out of scope" }
+- { source: netscape-4.05-win32, key: "36420", command: none, why: "stops a Composer editor plug-in; Composer's plug-ins are out of scope" }
+- { source: netscape-4.05-win32, key: "43020", command: bookmark.add-to-toolbar }
+- { source: netscape-4.05-win32, key: "34547", command: history.sort }
+- { source: netscape-4.05-win32, key: "34548", command: history.sort }
+- { source: netscape-4.05-win32, key: "34549", command: history.sort }
+- { source: netscape-4.05-win32, key: "34550", command: history.sort }
+- { source: netscape-4.05-win32, key: "34551", command: history.sort }
+- { source: netscape-4.05-win32, key: "34552", command: history.sort }
+- { source: netscape-4.05-win32, key: "34553", command: history.sort }
+- { source: netscape-4.05-win32, key: "34554", command: history.sort }
+- { source: netscape-4.05-win32, key: "34060", command: none, why: "a placeholder for the list of open windows, filled in at run time" }
+- { source: netscape-4.05-win32, key: "704", command: none, why: "shows extra fields in the history window; window layout, not a command" }
+- { source: netscape-4.05-win32, key: "705", command: none, why: "hides extra fields in the history window; window layout, not a command" }
+- { source: netscape-4.05-win32, key: "34484", command: none, why: "opens the address set as Composer's publishing location; publishing settings belong to Composer" }
+- { source: netscape-4.05-win32, key: "42529", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42545", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "34406", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42427", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42448", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42449", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42458", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "59405", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42455", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42456", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42457", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42534", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42441", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42006", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42447", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42445", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "42446", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.05-win32, key: "34135", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.05-win32, key: "34136", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.05-win32, key: "34138", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.05-win32, key: "42378", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.05-win32, key: "34516", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.05-win32, key: "42543", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.05-win32, key: "34137", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.05-win32, key: "42499", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.05-win32, key: "34343", command: bookmark.new-bookmark }
+- { source: netscape-4.05-win32, key: "34344", command: bookmark.new-folder }
+- { source: netscape-4.05-win32, key: "34345", command: bookmark.new-separator }
+- { source: netscape-4.05-win32, key: "57601", command: bookmark.open-file }
+- { source: netscape-4.05-win32, key: "34346", command: bookmark.open }
+- { source: netscape-4.05-win32, key: "42538", command: tools.work-offline }
+- { source: netscape-4.05-win32, key: "57636", command: bookmark.search }
+- { source: netscape-4.05-win32, key: "34337", command: bookmark.check-updates }
+- { source: netscape-4.05-win32, key: "42500", command: bookmark.set-special-folder }
+- { source: netscape-4.05-win32, key: "34341", command: bookmark.set-special-folder }
+- { source: netscape-4.05-win32, key: "34342", command: bookmark.set-special-folder }
+- { source: netscape-4.05-win32, key: "42533", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.05-win32, key: "42432", command: edit.find }
+- { source: netscape-4.7-win32, key: "62415", command: none, why: "a placeholder for the list of bookmark folders, filled in at run time" }
+- { source: netscape-4.7-win32, key: "34008", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34000", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "32879", command: module.compose-mail }
+- { source: netscape-4.7-win32, key: "62431", command: file.save-frame-as }
+- { source: netscape-4.7-win32, key: "62432", command: page.edit-in-composer }
+- { source: netscape-4.7-win32, key: "32910", command: nav.search-page }
+- { source: netscape-4.7-win32, key: "62537", command: view.text-size }
+- { source: netscape-4.7-win32, key: "62538", command: view.text-size }
+- { source: netscape-4.7-win32, key: "32804", command: view.load-images }
+- { source: netscape-4.7-win32, key: "32783", command: view.redraw }
+- { source: netscape-4.7-win32, key: "32795", command: nav.stop }
+- { source: netscape-4.7-win32, key: "22784", command: none, why: "a placeholder item the program replaces with a list at run time" }
+- { source: netscape-4.7-win32, key: "34437", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "10304", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34006", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42522", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34007", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42545", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34521", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34455", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34011", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34010", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42532", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42376", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34017", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34338", command: edit.select-all }
+- { source: netscape-4.7-win32, key: "34024", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34025", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34352", command: none, why: "searches mail and news messages (the item read is Messenger's Search Messages); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34380", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42372", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42423", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34444", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34050", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42525", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34448", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34052", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42530", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42528", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34051", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34449", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42535", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34364", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34049", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42524", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34566", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42039", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34568", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34567", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34569", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34469", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34468", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34467", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "10005", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34496", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34572", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42416", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34410", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34412", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42415", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34563", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42417", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42418", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34411", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34441", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42414", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "10032", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "10033", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "10211", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34435", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "10212", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34436", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34321", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34319", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34031", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42422", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "20736", command: none, why: "a placeholder item the program replaces with a list at run time" }
+- { source: netscape-4.7-win32, key: "21760", command: none, why: "a placeholder item the program replaces with a list at run time" }
+- { source: netscape-4.7-win32, key: "34453", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34454", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34120", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34579", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34576", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34526", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34125", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34564", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "34565", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42216", command: module.publish-page }
+- { source: netscape-4.7-win32, key: "42022", command: module.preview-page }
+- { source: netscape-4.7-win32, key: "42322", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42323", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42324", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42325", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42270", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42357", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42217", command: page.edit-source }
+- { source: netscape-4.7-win32, key: "42004", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42005", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42291", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42134", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42108", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42100", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42101", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42317", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42318", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42319", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42320", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42109", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42102", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42105", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36479", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36319", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42009", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42010", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42011", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42015", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42013", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42014", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42016", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42012", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "950", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42017", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36005", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36006", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36007", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36008", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36009", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36010", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36101", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36013", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36017", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36038", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36025", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36026", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42527", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42180", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42181", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36024", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36022", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42092", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42094", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42093", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42097", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42098", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42075", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42332", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42082", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "42549", command: none, why: "a Composer (HTML editor) editing or formatting command; HTML-editor formatting is out of scope" }
+- { source: netscape-4.7-win32, key: "36429", command: none, why: "Composer's editor plug-in list; Composer's plug-ins are out of scope" }
+- { source: netscape-4.7-win32, key: "36420", command: none, why: "stops a Composer editor plug-in; Composer's plug-ins are out of scope" }
+- { source: netscape-4.7-win32, key: "43020", command: bookmark.add-to-toolbar }
+- { source: netscape-4.7-win32, key: "34547", command: history.sort }
+- { source: netscape-4.7-win32, key: "34548", command: history.sort }
+- { source: netscape-4.7-win32, key: "34549", command: history.sort }
+- { source: netscape-4.7-win32, key: "34550", command: history.sort }
+- { source: netscape-4.7-win32, key: "34551", command: history.sort }
+- { source: netscape-4.7-win32, key: "34552", command: history.sort }
+- { source: netscape-4.7-win32, key: "34553", command: history.sort }
+- { source: netscape-4.7-win32, key: "34554", command: history.sort }
+- { source: netscape-4.7-win32, key: "704", command: none, why: "shows extra fields in the history window; window layout, not a command" }
+- { source: netscape-4.7-win32, key: "705", command: none, why: "hides extra fields in the history window; window layout, not a command" }
+- { source: netscape-4.7-win32, key: "34484", command: none, why: "opens the address set as Composer's publishing location; publishing settings belong to Composer" }
+- { source: netscape-4.7-win32, key: "34421", command: module.read-news }
+- { source: netscape-4.7-win32, key: "34406", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42539", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "10017", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "10018", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42510", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }
+- { source: netscape-4.7-win32, key: "42426", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42427", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42455", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42456", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42534", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42448", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42449", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42458", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "59405", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42441", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42551", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42550", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42006", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42447", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42445", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "42446", command: none, why: "a command of the Messenger message composition window; mail is out of scope" }
+- { source: netscape-4.7-win32, key: "34135", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "34136", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "34145", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "34156", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "42378", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "34138", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "1351", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "42543", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "34137", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "10004", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "34598", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "42553", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "42554", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "42555", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "42556", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "42557", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "42558", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "42559", command: none, why: "a command of the Netscape Address Book; the address book is out of scope" }
+- { source: netscape-4.7-win32, key: "34343", command: bookmark.new-bookmark }
+- { source: netscape-4.7-win32, key: "34344", command: bookmark.new-folder }
+- { source: netscape-4.7-win32, key: "34345", command: bookmark.new-separator }
+- { source: netscape-4.7-win32, key: "57601", command: bookmark.open-file }
+- { source: netscape-4.7-win32, key: "34346", command: bookmark.open }
+- { source: netscape-4.7-win32, key: "42536", command: bookmark.add-to-toolbar }
+- { source: netscape-4.7-win32, key: "42538", command: tools.work-offline }
+- { source: netscape-4.7-win32, key: "57636", command: bookmark.search }
+- { source: netscape-4.7-win32, key: "34337", command: bookmark.check-updates }
+- { source: netscape-4.7-win32, key: "42500", command: bookmark.set-special-folder }
+- { source: netscape-4.7-win32, key: "34341", command: bookmark.set-special-folder }
+- { source: netscape-4.7-win32, key: "34342", command: bookmark.set-special-folder }
+- { source: netscape-4.7-win32, key: "34022", command: none, why: "a command of Netscape Messenger/Collabra (mail and news); mail and news are out of scope" }

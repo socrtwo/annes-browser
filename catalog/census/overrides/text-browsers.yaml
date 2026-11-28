@@ -1,0 +1,489 @@
+# Overrides for group text-browsers: elinks-current, qutebrowser-current, w3m-current, lynx-current, lynx-2.8,
+# lynx-2.7.1, mosaic-2.7, dillo-current, dillo-2.0, vimium-current. Reviewed 2026-11-28.
+- { source: mosaic-2.7, key: "mo_cci", command: none, why: "Common Client Interface, a protocol for other programs to drive Mosaic" }
+- { source: mosaic-2.7, key: "mo_dtm_open_outport", command: none, why: "NCSA Data Transfer Mechanism collaboration link; not a browser command" }
+- { source: mosaic-2.7, key: "mo_dtm_send_document", command: none, why: "NCSA Data Transfer Mechanism collaboration link; not a browser command" }
+- { source: mosaic-2.7, key: "mo_kerberosv4_login", command: none, why: "Kerberos login for authenticated servers; out of scope" }
+- { source: mosaic-2.7, key: "mo_kerberosv5_login", command: none, why: "Kerberos login for authenticated servers; out of scope" }
+- { source: mosaic-2.7, key: "mo_binary_transfer", command: none, why: "mode that saves every followed link to disk instead of showing it" }
+- { source: mosaic-2.7, key: "mo_table_support", command: none, why: "turns rendering of HTML tables on or off; tables are always on" }
+- { source: mosaic-2.7, key: "mo_image_view_internal", command: none, why: "chooses an internal or external image viewer" }
+- { source: mosaic-2.7, key: "mo_re_init", command: none, why: "rereads configuration files" }
+- { source: mosaic-2.7, key: "mo_all_hotlist_to_rbm", command: none, why: "copies the hotlist into the right-button popup menu; a menu customization" }
+- { source: mosaic-2.7, key: "mo_all_hotlist_from_rbm", command: none, why: "removes the hotlist from the right-button popup menu; a menu customization" }
+- { source: mosaic-2.7, key: "mo_mosaic_demopage", command: none, why: "link to NCSA's demo web page" }
+- { source: mosaic-2.7, key: "mo_help_onversion", command: help.whats-new, why: "release notes of this version" }
+- { source: mosaic-2.7, key: "mo_help_onwindow", command: help.contents }
+- { source: mosaic-2.7, key: "mo_help_html", command: help.contents, why: "the manual section on HTML" }
+- { source: mosaic-2.7, key: "mo_help_url", command: help.contents, why: "the manual section on URLs" }
+- { source: mosaic-2.7, key: "mo_techsupport", command: help.feedback, why: "mails a problem report to NCSA" }
+- { source: mosaic-2.7, key: "mo_cc", command: help.feedback, why: "a form for comments to NCSA" }
+- { source: mosaic-2.7, key: "mo_audio_annotate", command: page.annotate, why: "records a spoken annotation" }
+- { source: mosaic-2.7, key: "mo_news_fmt0", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_fmt1", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_next", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_prev", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_nextt", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_prevt", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_index", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_groups", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_post", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_follow", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_sub", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_unsub", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_grp0", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_grp1", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_grp2", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_art0", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_art1", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_mread", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_munread", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_maunread", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: mosaic-2.7, key: "mo_news_flush", command: none, why: "a command of the Mosaic news reader; news is out of scope" }
+- { source: lynx-2.7.1, key: "PIPE", command: tools.run-external, why: "sends the page to a program on this computer" }
+- { source: lynx-2.7.1, key: "ABORT", command: app.quit, why: "quits without asking" }
+- { source: lynx-2.7.1, key: "UP_TWO", command: view.scroll-up }
+- { source: lynx-2.7.1, key: "DOWN_TWO", command: view.scroll-down }
+- { source: lynx-2.7.1, key: "UP_LINK", command: input.previous-link }
+- { source: lynx-2.7.1, key: "DOWN_LINK", command: input.next-link }
+- { source: lynx-2.7.1, key: "RIGHT_LINK", command: input.next-link }
+- { source: lynx-2.7.1, key: "LEFT_LINK", command: input.previous-link }
+- { source: lynx-2.7.1, key: "INDEX", command: legacy.directory-pages, why: "opens the configured index of useful documents, by default Lynx's own" }
+- { source: lynx-2.7.1, key: "NOCACHE", command: input.follow-link, why: "follows the link or submits the form, fetching the target fresh" }
+- { source: lynx-2.7.1, key: "INDEX_SEARCH", command: none, why: "queries an ISINDEX search document; an obsolete HTML feature" }
+- { source: lynx-2.7.1, key: "COMMENT", command: module.compose-mail, why: "starts a message to the author the page names" }
+- { source: lynx-2.7.1, key: "VLINKS", command: history.show, why: "lists pages visited in this session" }
+- { source: lynx-2.7.1, key: "TRACE_TOGGLE", command: none, why: "turns on Lynx debug tracing" }
+- { source: lynx-2.7.1, key: "IMAGE_TOGGLE", command: none, why: "text-mode toggle that shows every image as a link" }
+- { source: lynx-2.7.1, key: "INLINE_TOGGLE", command: none, why: "text-mode toggle of placeholders for images with no ALT text" }
+- { source: lynx-2.7.1, key: "HEAD", command: page.show-http-headers, why: "asks the server for the headers of the page or link" }
+- { source: lynx-2.7.1, key: "TOGGLE_HELP", command: none, why: "switches the help line at the bottom of Lynx's screen" }
+- { source: lynx-2.7.1, key: "JUMP", command: bookmark.quick-open, why: "opens a page from a short name in the jump file" }
+- { source: lynx-2.7.1, key: "KEYMAP", command: tools.keyboard-shortcuts }
+- { source: lynx-2.7.1, key: "TOOLBAR", command: none, why: "jumps to the navigation links at the top of the document" }
+- { source: lynx-2.7.1, key: "HISTORICAL", command: none, why: "HTML comment parsing mode" }
+- { source: lynx-2.7.1, key: "MINIMAL", command: none, why: "HTML comment parsing mode" }
+- { source: lynx-2.7.1, key: "SOFT_DQUOTES", command: none, why: "HTML attribute parsing mode" }
+- { source: lynx-2.7.1, key: "RAW_TOGGLE", command: none, why: "text-mode toggle of raw 8-bit or CJK character output to the terminal" }
+- { source: lynx-2.7.1, key: "DIRED_MENU", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.7.1, key: "CREATE", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.7.1, key: "REMOVE", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.7.1, key: "MODIFY", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.7.1, key: "TAG_LINK", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.7.1, key: "UPLOAD", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.7.1, key: "INSTALL", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.8, key: "PIPE", command: tools.run-external, why: "sends the page to a program on this computer" }
+- { source: lynx-2.8, key: "ABORT", command: app.quit, why: "quits without asking" }
+- { source: lynx-2.8, key: "UP_TWO", command: view.scroll-up }
+- { source: lynx-2.8, key: "DOWN_TWO", command: view.scroll-down }
+- { source: lynx-2.8, key: "UP_LINK", command: input.previous-link }
+- { source: lynx-2.8, key: "DOWN_LINK", command: input.next-link }
+- { source: lynx-2.8, key: "RIGHT_LINK", command: input.next-link }
+- { source: lynx-2.8, key: "LEFT_LINK", command: input.previous-link }
+- { source: lynx-2.8, key: "INDEX", command: legacy.directory-pages, why: "opens the configured index of useful documents, by default Lynx's own" }
+- { source: lynx-2.8, key: "NOCACHE", command: input.follow-link, why: "follows the link or submits the form, fetching the target fresh" }
+- { source: lynx-2.8, key: "INDEX_SEARCH", command: none, why: "queries an ISINDEX search document; an obsolete HTML feature" }
+- { source: lynx-2.8, key: "COMMENT", command: module.compose-mail, why: "starts a message to the author the page names" }
+- { source: lynx-2.8, key: "VLINKS", command: history.show, why: "lists pages visited in this session" }
+- { source: lynx-2.8, key: "TRACE_TOGGLE", command: none, why: "turns on Lynx debug tracing" }
+- { source: lynx-2.8, key: "TRACE_LOG", command: none, why: "shows Lynx's debug trace log" }
+- { source: lynx-2.8, key: "IMAGE_TOGGLE", command: none, why: "text-mode toggle that shows every image as a link" }
+- { source: lynx-2.8, key: "INLINE_TOGGLE", command: none, why: "text-mode toggle of placeholders for images with no ALT text" }
+- { source: lynx-2.8, key: "HEAD", command: page.show-http-headers, why: "asks the server for the headers of the page or link" }
+- { source: lynx-2.8, key: "TOGGLE_HELP", command: none, why: "switches the help line at the bottom of Lynx's screen" }
+- { source: lynx-2.8, key: "JUMP", command: bookmark.quick-open, why: "opens a page from a short name in the jump file" }
+- { source: lynx-2.8, key: "KEYMAP", command: tools.keyboard-shortcuts }
+- { source: lynx-2.8, key: "TOOLBAR", command: none, why: "jumps to the navigation links at the top of the document" }
+- { source: lynx-2.8, key: "HISTORICAL", command: none, why: "HTML comment parsing mode" }
+- { source: lynx-2.8, key: "MINIMAL", command: none, why: "HTML comment parsing mode" }
+- { source: lynx-2.8, key: "SOFT_DQUOTES", command: none, why: "HTML attribute parsing mode" }
+- { source: lynx-2.8, key: "RAW_TOGGLE", command: none, why: "text-mode toggle of raw 8-bit or CJK character output to the terminal" }
+- { source: lynx-2.8, key: "SWITCH_DTD", command: none, why: "HTML parser strictness mode" }
+- { source: lynx-2.8, key: "ELGOTO", command: file.edit-url, why: "edits the highlighted link's address rather than the page's, then goes there" }
+- { source: lynx-2.8, key: "DIRED_MENU", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.8, key: "CREATE", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.8, key: "REMOVE", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.8, key: "MODIFY", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.8, key: "TAG_LINK", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.8, key: "UPLOAD", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-2.8, key: "INSTALL", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "COMMAND", command: app.command-palette, why: "prompts for a command by name and runs it" }
+- { source: lynx-current, key: "ABORT", command: app.quit, why: "quits without asking" }
+- { source: lynx-current, key: "UP_TWO", command: view.scroll-up }
+- { source: lynx-current, key: "DOWN_TWO", command: view.scroll-down }
+- { source: lynx-current, key: "LPOS_PREV_LINK", command: input.previous-link }
+- { source: lynx-current, key: "LPOS_NEXT_LINK", command: input.next-link }
+- { source: lynx-current, key: "FASTBACKW_LINK", command: input.previous-link }
+- { source: lynx-current, key: "FASTFORW_LINK", command: input.next-link }
+- { source: lynx-current, key: "UP_LINK", command: input.previous-link }
+- { source: lynx-current, key: "DOWN_LINK", command: input.next-link }
+- { source: lynx-current, key: "RIGHT_LINK", command: input.next-link }
+- { source: lynx-current, key: "LEFT_LINK", command: input.previous-link }
+- { source: lynx-current, key: "MOUSE_SUBMIT", command: none, why: "internal action for mouse clicks; the source says DO NOT MAP" }
+- { source: lynx-current, key: "SUBMIT", command: page.submit-form }
+- { source: lynx-current, key: "RESET", command: page.reset-form }
+- { source: lynx-current, key: "INDEX", command: legacy.directory-pages, why: "opens the configured index of useful documents, by default Lynx's own" }
+- { source: lynx-current, key: "NOCACHE", command: input.follow-link, why: "follows the link or submits the form, fetching the target fresh" }
+- { source: lynx-current, key: "INDEX_SEARCH", command: none, why: "queries an ISINDEX search document; an obsolete HTML feature" }
+- { source: lynx-current, key: "COMMENT", command: module.compose-mail, why: "starts a message to the author the page names" }
+- { source: lynx-current, key: "VLINKS", command: history.show, why: "lists pages visited in this session" }
+- { source: lynx-current, key: "TRACE_TOGGLE", command: none, why: "turns on Lynx debug tracing" }
+- { source: lynx-current, key: "TRACE_LOG", command: none, why: "shows Lynx's debug trace log" }
+- { source: lynx-current, key: "IMAGE_TOGGLE", command: none, why: "text-mode toggle that shows every image as a link" }
+- { source: lynx-current, key: "INLINE_TOGGLE", command: none, why: "text-mode toggle of placeholders for images with no ALT text" }
+- { source: lynx-current, key: "HEAD", command: page.show-http-headers, why: "asks the server for the headers of the page or link" }
+- { source: lynx-current, key: "TOGGLE_HELP", command: none, why: "switches the help line at the bottom of Lynx's screen" }
+- { source: lynx-current, key: "JUMP", command: bookmark.quick-open, why: "opens a page from a short name in the jump file" }
+- { source: lynx-current, key: "EDITMAP", command: tools.keyboard-shortcuts, why: "shows the line-editing keys" }
+- { source: lynx-current, key: "KEYMAP", command: tools.keyboard-shortcuts }
+- { source: lynx-current, key: "TOOLBAR", command: none, why: "jumps to the navigation links at the top of the document" }
+- { source: lynx-current, key: "HISTORICAL", command: none, why: "HTML comment parsing mode" }
+- { source: lynx-current, key: "MINIMAL", command: none, why: "HTML comment parsing mode" }
+- { source: lynx-current, key: "SOFT_DQUOTES", command: none, why: "HTML attribute parsing mode" }
+- { source: lynx-current, key: "RAW_TOGGLE", command: none, why: "text-mode toggle of raw 8-bit or CJK character output to the terminal" }
+- { source: lynx-current, key: "SWITCH_DTD", command: none, why: "HTML parser strictness mode" }
+- { source: lynx-current, key: "ELGOTO", command: file.edit-url, why: "edits the highlighted link's address rather than the page's, then goes there" }
+- { source: lynx-current, key: "CHANGE_LINK", command: none, why: "recomputes which link is current after the screen changes" }
+- { source: lynx-current, key: "GROWTEXTAREA", command: none, why: "adds blank lines to a text area in the terminal form editor" }
+- { source: lynx-current, key: "INSERTFILE", command: none, why: "inserts a file into a text area in the terminal form editor" }
+- { source: lynx-current, key: "DIRED_MENU", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "CREATE", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "REMOVE", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "MODIFY", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "TAG_LINK", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "UPLOAD", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "INSTALL", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "CHANGE_CENTER", command: none, why: "text-mode toggle of centring in tables" }
+- { source: lynx-current, key: "CHDIR", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "PWD", command: none, why: "a command of Lynx's local file manager (DIRED), not a browser command" }
+- { source: lynx-current, key: "NESTED_TABLES", command: none, why: "text-mode toggle of nested-table parsing" }
+- { source: lynx-current, key: "CACHE_JAR", command: tools.view-cache }
+- { source: lynx-current, key: "MAXSCREEN_TOGGLE", command: app.maximize-window, why: "switches the console window between maximum and normal size" }
+- { source: w3m-current, key: "ABORT", command: app.quit, why: "quits without asking" }
+- { source: w3m-current, key: "ACCESSKEY", command: none, why: "lists the page's accesskey shortcuts to choose one" }
+- { source: w3m-current, key: "ALARM", command: none, why: "runs any w3m function after a delay; a general timer, not a page reload" }
+- { source: w3m-current, key: "CENTER_H", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "CENTER_V", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "CLOSE_TAB_MOUSE", command: tab.close }
+- { source: w3m-current, key: "COMMAND", command: app.command-palette, why: "prompts for w3m functions by name and runs them" }
+- { source: w3m-current, key: "CURSOR_TOP", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "CURSOR_MIDDLE", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "CURSOR_BOTTOM", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "DEFAULT_CHARSET", command: view.repair-text-encoding, why: "redisplays the page with another default character encoding" }
+- { source: w3m-current, key: "DEFINE_KEY", command: tools.keyboard-shortcuts }
+- { source: w3m-current, key: "DELETE_PREVBUF", command: none, why: "drops the previous page from w3m's buffer stack" }
+- { source: w3m-current, key: "DICT_WORD", command: page.look-up }
+- { source: w3m-current, key: "DICT_WORD_AT", command: page.look-up }
+- { source: w3m-current, key: "EDIT_SCREEN", command: none, why: "opens the rendered text, not the source, in a text editor" }
+- { source: w3m-current, key: "FRAME", command: none, why: "text-mode toggle of frameset rendering" }
+- { source: w3m-current, key: "GOTO_LINE", command: none, why: "moves the terminal cursor to a line number" }
+- { source: w3m-current, key: "GOTO_RELATIVE", command: nav.go, why: "the address is resolved against the current page" }
+- { source: w3m-current, key: "LINE_BEGIN", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "LINE_END", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "LINE_INFO", command: none, why: "shows the cursor line number and position in the document" }
+- { source: w3m-current, key: "LINK_MENU", command: none, why: "lists the LINK elements in the page head" }
+- { source: w3m-current, key: "LIST_MENU", command: page.links-list }
+- { source: w3m-current, key: "LOAD", command: file.open-file }
+- { source: w3m-current, key: "MARK", command: input.set-mark, why: "marks the cursor position in the page" }
+- { source: w3m-current, key: "MARK_MID", command: none, why: "turns Message-ID-like text into links; w3m-specific" }
+- { source: w3m-current, key: "MARK_URL", command: none, why: "turns URL-like text into links; w3m-specific" }
+- { source: w3m-current, key: "MARK_WORD", command: none, why: "turns the word at the cursor into a link; w3m-specific" }
+- { source: w3m-current, key: "MENU_MOUSE", command: none, why: "opens the menu at the mouse pointer; the menu is not itself a command" }
+- { source: w3m-current, key: "MOUSE_TOGGLE", command: none, why: "toggles mouse support in the terminal" }
+- { source: w3m-current, key: "MOVE_DOWN", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "MOVE_DOWN1", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "MOVE_LEFT", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "MOVE_LEFT1", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "MOVE_LIST_MENU", command: page.links-list }
+- { source: w3m-current, key: "MOVE_MOUSE", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "MOVE_RIGHT", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "MOVE_RIGHT1", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "MOVE_UP", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "MOVE_UP1", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "MSGS", command: none, why: "shows w3m's own error message log" }
+- { source: w3m-current, key: "NEXT_DOWN", command: input.next-link }
+- { source: w3m-current, key: "NEXT_LEFT", command: input.previous-link }
+- { source: w3m-current, key: "NEXT_LEFT_UP", command: input.previous-link }
+- { source: w3m-current, key: "NEXT_MARK", command: input.jump-mark, why: "goes to the next mark" }
+- { source: w3m-current, key: "NEXT_RIGHT", command: input.next-link }
+- { source: w3m-current, key: "NEXT_RIGHT_DOWN", command: input.next-link }
+- { source: w3m-current, key: "NEXT_UP", command: input.previous-link }
+- { source: w3m-current, key: "NEXT_VISITED", command: input.next-link, why: "stops only on visited links" }
+- { source: w3m-current, key: "NEXT_WORD", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "NOTHING", command: none, why: "does nothing; used to unbind keys" }
+- { source: w3m-current, key: "NULL", command: none, why: "does nothing; used to unbind keys" }
+- { source: w3m-current, key: "PEEK", command: none, why: "shows the page address on the status line; the address bar shows it" }
+- { source: w3m-current, key: "PEEK_IMG", command: none, why: "shows the image address on the status line" }
+- { source: w3m-current, key: "PEEK_LINK", command: none, why: "shows the link address on the status line; a graphical browser shows it on hover" }
+- { source: w3m-current, key: "PIPE_BUF", command: tools.run-external, why: "sends the page through a shell command and shows the output" }
+- { source: w3m-current, key: "PREV_MARK", command: input.jump-mark, why: "goes to the previous mark" }
+- { source: w3m-current, key: "PREV_VISITED", command: input.previous-link, why: "stops only on visited links" }
+- { source: w3m-current, key: "PREV_WORD", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: w3m-current, key: "REG_MARK", command: none, why: "marks every match of a pattern as a cursor stop" }
+- { source: w3m-current, key: "REINIT", command: none, why: "rereads the configuration file" }
+- { source: w3m-current, key: "RESHAPE", command: view.redraw }
+- { source: w3m-current, key: "SELECT", command: tab.show-all, why: "lists the open buffers, which the tab commands cover" }
+- { source: w3m-current, key: "SELECT_MENU", command: tab.show-all, why: "lists the open buffers, which the tab commands cover" }
+- { source: w3m-current, key: "SETENV", command: none, why: "sets an environment variable for programs w3m runs" }
+- { source: w3m-current, key: "SET_OPTION", command: tools.preferences }
+- { source: w3m-current, key: "STOP_IMAGE", command: none, why: "stops loading and drawing inline images in the terminal" }
+- { source: w3m-current, key: "SUBMIT", command: page.submit-form }
+- { source: w3m-current, key: "TAB_GOTO_RELATIVE", command: file.open-location-new-tab, why: "the address is resolved against the current page" }
+- { source: w3m-current, key: "TAB_MENU", command: tab.show-all }
+- { source: w3m-current, key: "TAB_MOUSE", command: tab.select }
+- { source: elinks-current, key: "main:auth-manager", command: tools.view-passwords, why: "lists the user names and passwords given to HTTP authentication" }
+- { source: elinks-current, key: "main:backspace-prefix", command: none, why: "edits the numeric count prefix typed before a key command" }
+- { source: elinks-current, key: "main:cache-manager", command: tools.view-cache }
+- { source: elinks-current, key: "main:cache-minimize", command: none, why: "frees unused in-memory cache entries; housekeeping, not clearing the cache" }
+- { source: elinks-current, key: "main:clean-temporary-files", command: none, why: "removes temporary files ELinks made for external viewers" }
+- { source: elinks-current, key: "main:cookies-load", command: none, why: "rereads the cookie file from disk" }
+- { source: elinks-current, key: "main:file-menu", command: input.focus-menubar, why: "opens the File menu of the text-mode menu bar" }
+- { source: elinks-current, key: "main:formhist-manager", command: tools.view-passwords, why: "ELinks form history keeps the values typed into login forms" }
+- { source: elinks-current, key: "main:frame-external-command", command: tools.run-external }
+- { source: elinks-current, key: "main:frame-maximize", command: page.show-only-frame }
+- { source: elinks-current, key: "main:frame-next", command: input.focus-next-pane, why: "moves focus to the next frame" }
+- { source: elinks-current, key: "main:frame-prev", command: input.focus-previous-pane, why: "moves focus to the previous frame" }
+- { source: elinks-current, key: "main:kill-backgrounded-connections", command: none, why: "ends connections ELinks keeps running in the background" }
+- { source: elinks-current, key: "main:link-dialog", command: input.follow-link-number, why: "asks for a link number and goes to that link" }
+- { source: elinks-current, key: "main:link-download-resume", command: tools.download-retry, why: "resumes an interrupted download of the link" }
+- { source: elinks-current, key: "main:link-external-command", command: tools.run-external }
+- { source: elinks-current, key: "main:link-follow-reload", command: input.follow-link, why: "follows the link, fetching the target fresh" }
+- { source: elinks-current, key: "main:link-info", command: none, why: "shows the highlighted link address in a dialog; a graphical browser shows it in the status bar" }
+- { source: elinks-current, key: "main:link-menu", command: none, why: "opens the context menu of the highlighted link; the menu is not itself a command" }
+- { source: elinks-current, key: "main:link-form-menu", command: none, why: "lists the form fields of the page to jump to one; text-mode field navigation" }
+- { source: elinks-current, key: "main:lua-console", command: none, why: "a console for ELinks' own Lua scripting hooks" }
+- { source: elinks-current, key: "main:macro-0", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:macro-1", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:macro-2", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:macro-3", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:macro-4", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:macro-5", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:macro-6", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:macro-7", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:macro-8", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:macro-9", command: tools.macro-run, why: "runs the macro bound to this number" }
+- { source: elinks-current, key: "main:mark-clipboard", command: none, why: "marks a corner of a rectangle of terminal text to copy" }
+- { source: elinks-current, key: "main:move-current-top", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: elinks-current, key: "main:move-cursor-down", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: elinks-current, key: "main:move-cursor-left", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: elinks-current, key: "main:move-cursor-line-end", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: elinks-current, key: "main:move-cursor-line-start", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: elinks-current, key: "main:move-cursor-right", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: elinks-current, key: "main:move-cursor-up", command: none, why: "moves the text cursor of the terminal screen; a graphical page has no such cursor" }
+- { source: elinks-current, key: "main:move-link-down", command: input.next-link }
+- { source: elinks-current, key: "main:move-link-down-line", command: input.next-link }
+- { source: elinks-current, key: "main:move-link-left", command: input.previous-link }
+- { source: elinks-current, key: "main:move-link-left-line", command: input.previous-link }
+- { source: elinks-current, key: "main:move-link-right", command: input.next-link }
+- { source: elinks-current, key: "main:move-link-right-line", command: input.next-link }
+- { source: elinks-current, key: "main:move-link-up", command: input.previous-link }
+- { source: elinks-current, key: "main:move-link-up-line", command: input.previous-link }
+- { source: elinks-current, key: "main:onload-oneshot", command: none, why: "internal text run by ELinks exmode after a page loads" }
+- { source: elinks-current, key: "main:open-onion-location", command: none, why: "opens the Tor onion address a site advertises; Tor is out of scope" }
+- { source: elinks-current, key: "main:refresh-view", command: none, why: "internal refresh of the screen for ELinks exmode" }
+- { source: elinks-current, key: "main:resource-info", command: tools.task-manager, why: "shows memory, connection and cache use" }
+- { source: elinks-current, key: "main:save-options", command: none, why: "writes ELinks' option file; settings save themselves here" }
+- { source: elinks-current, key: "main:show-term-options", command: none, why: "terminal type and colour options of the text-mode display" }
+- { source: elinks-current, key: "main:submit-form-reload", command: page.submit-form, why: "submits the form, fetching the result fresh" }
+- { source: elinks-current, key: "main:tab-external-command", command: tools.run-external }
+- { source: elinks-current, key: "main:tab-menu", command: none, why: "opens the context menu of the tab; the menu is not itself a command" }
+- { source: elinks-current, key: "main:terminal-resize", command: none, why: "resizes the terminal window" }
+- { source: elinks-current, key: "main:toggle-display-images", command: none, why: "text-mode toggle that shows images as links in the text" }
+- { source: elinks-current, key: "main:toggle-display-kitty", command: none, why: "toggles drawing images with the kitty terminal graphics protocol" }
+- { source: elinks-current, key: "main:toggle-display-sixel", command: none, why: "toggles drawing images with the sixel terminal graphics protocol" }
+- { source: elinks-current, key: "main:toggle-display-tables", command: none, why: "text-mode toggle of table rendering" }
+- { source: elinks-current, key: "main:toggle-document-width", command: none, why: "text-mode toggle of using the document width for rendering" }
+- { source: elinks-current, key: "main:toggle-ecmascript-keys", command: none, why: "toggles whether scripts receive key presses in the text-mode browser" }
+- { source: elinks-current, key: "main:toggle-mouse", command: none, why: "toggles mouse handling in the terminal" }
+- { source: elinks-current, key: "main:toggle-plain-compress-empty-lines", command: none, why: "text-mode toggle of the plain-text renderer" }
+- { source: elinks-current, key: "main:view-image-in-document", command: view.load-images, why: "draws the held-back image inside the page" }
+- { source: elinks-current, key: "menu:cancel", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:delete", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:down", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:end", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:enter", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:expand", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:home", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:left", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:mark-item", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:next-item", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:page-down", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:page-up", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:previous-item", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:redraw", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:right", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:search", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:select", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:unexpand", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "menu:up", command: none, why: "a key of ELinks' menu and list-box keymap, not a browser command" }
+- { source: elinks-current, key: "edit:auto-complete", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:auto-complete-file", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:auto-complete-unambiguous", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:backspace", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:beginning-of-buffer", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:cancel", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:copy-clipboard", command: edit.copy }
+- { source: elinks-current, key: "edit:cut-clipboard", command: edit.cut }
+- { source: elinks-current, key: "edit:delete", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:down", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:end", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:end-of-buffer", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:enter", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:home", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:kill-to-bol", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:kill-to-eol", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:kill-word-back", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:left", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:move-backward-word", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:move-forward-word", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:next-item", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:open-external", command: edit.external-editor }
+- { source: elinks-current, key: "edit:paste-clipboard", command: edit.paste }
+- { source: elinks-current, key: "edit:previous-item", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:redraw", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:right", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:search-toggle-regex", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: elinks-current, key: "edit:up", command: none, why: "a line-editing key of ELinks' text-field keymap" }
+- { source: dillo-2.0, key: "view-page-source", command: view.page-source }
+- { source: dillo-2.0, key: "view-page-bugs", command: none, why: "lists the HTML errors Dillo's parser found" }
+- { source: dillo-2.0, key: "find-text", command: edit.find }
+- { source: dillo-2.0, key: "jump-to", command: none, why: "submenu listing the page's named anchors" }
+- { source: dillo-2.0, key: "isolate-image", command: tab.open-image, why: "opens the image by itself in the same tab" }
+- { source: dillo-2.0, key: "load-image", command: view.load-images }
+- { source: dillo-2.0, key: "bookmark-this-image", command: bookmark.link, why: "bookmarks the image's address" }
+- { source: dillo-2.0, key: "link-menu", command: none, why: "submenu title" }
+- { source: dillo-2.0, key: "validate-url-with-w3c", command: none, why: "sends the address to an external validator web service" }
+- { source: dillo-2.0, key: "validate-url-with-wdg", command: none, why: "sends the address to an external validator web service" }
+- { source: dillo-2.0, key: "about-bug-meter", command: none, why: "explains Dillo's bug meter" }
+- { source: dillo-current, key: "view-page-source", command: view.page-source }
+- { source: dillo-current, key: "view-page-bugs", command: none, why: "lists the HTML errors Dillo's parser found" }
+- { source: dillo-current, key: "view-stylesheets", command: none, why: "submenu listing the page's style sheets" }
+- { source: dillo-current, key: "find-text", command: edit.find }
+- { source: dillo-current, key: "isolate-image", command: tab.open-image, why: "opens the image by itself in the same tab" }
+- { source: dillo-current, key: "load-image", command: view.load-images }
+- { source: dillo-current, key: "bookmark-this-image", command: bookmark.link, why: "bookmarks the image's address" }
+- { source: dillo-current, key: "link-menu", command: none, why: "submenu title" }
+- { source: dillo-current, key: "close", command: tab.close }
+- { source: dillo-current, key: "exit-dillo", command: app.quit }
+- { source: dillo-current, key: "validate-url-with-w3c-nu-validator-html5-only-", command: none, why: "sends the address to an external validator web service" }
+- { source: dillo-current, key: "validate-url-with-w3c-validator-html-4-01-and-older-", command: none, why: "sends the address to an external validator web service" }
+- { source: dillo-current, key: "about-bug-meter", command: none, why: "explains Dillo's bug meter" }
+- { source: dillo-current, key: "use-remote-css", command: view.page-style-none, why: "turned off, the page is shown without its linked style sheets" }
+- { source: dillo-current, key: "use-embedded-css", command: view.page-style-none, why: "turned off, the page is shown without its embedded styles" }
+- { source: dillo-current, key: "panel-size", command: none, why: "submenu title" }
+- { source: dillo-current, key: "tiny", command: view.customize-toolbar, why: "toolbar size" }
+- { source: dillo-current, key: "small", command: view.customize-toolbar, why: "toolbar size" }
+- { source: dillo-current, key: "medium", command: view.customize-toolbar, why: "toolbar size" }
+- { source: dillo-current, key: "small-icons", command: view.customize-toolbar, why: "toolbar icon size" }
+- { source: vimium-current, key: "enterVisualLineMode", command: input.caret-mode, why: "visual line mode selects whole lines with the keyboard" }
+- { source: vimium-current, key: "nextFrame", command: input.focus-next-pane, why: "moves focus to the next frame" }
+- { source: vimium-current, key: "mainFrame", command: input.focus-content, why: "moves focus back to the main page" }
+- { source: vimium-current, key: "Vomnibar.activateBookmarks", command: bookmark.open }
+- { source: vimium-current, key: "Vomnibar.activateBookmarksInNewTab", command: bookmark.open, why: "the same, in a new tab" }
+- { source: qutebrowser-current, key: "adblock-update", command: none, why: "downloads fresh block lists; maintenance of privacy.content-blocking, not a command of its own" }
+- { source: qutebrowser-current, key: "bind", command: tools.keyboard-shortcuts }
+- { source: qutebrowser-current, key: "bookmark-load", command: bookmark.open }
+- { source: qutebrowser-current, key: "bookmarks-reload", command: none, why: "rereads the bookmarks file from disk" }
+- { source: qutebrowser-current, key: "clear-keychain", command: none, why: "clears the partly typed key sequence" }
+- { source: qutebrowser-current, key: "clear-messages", command: none, why: "clears status-bar notifications" }
+- { source: qutebrowser-current, key: "click-element", command: none, why: "scripting command that clicks an element by selector" }
+- { source: qutebrowser-current, key: "close", command: app.close-window }
+- { source: qutebrowser-current, key: "cmd-edit", command: none, why: "edits the command line in an external editor" }
+- { source: qutebrowser-current, key: "cmd-later", command: none, why: "scripting command that runs another command after a delay" }
+- { source: qutebrowser-current, key: "cmd-repeat", command: none, why: "scripting command that runs another command several times" }
+- { source: qutebrowser-current, key: "cmd-repeat-last", command: none, why: "repeats the last command, like vi's dot; a keyboard-mode convenience" }
+- { source: qutebrowser-current, key: "cmd-run-with-count", command: none, why: "scripting command that passes a count to another command" }
+- { source: qutebrowser-current, key: "cmd-set-text", command: none, why: "fills the command line with text; a key-binding helper" }
+- { source: qutebrowser-current, key: "config-clear", command: tools.reset-settings }
+- { source: qutebrowser-current, key: "config-cycle", command: none, why: "config-file command that cycles an option through values" }
+- { source: qutebrowser-current, key: "config-dict-add", command: none, why: "config-file command for dictionary options" }
+- { source: qutebrowser-current, key: "config-dict-remove", command: none, why: "config-file command for dictionary options" }
+- { source: qutebrowser-current, key: "config-diff", command: none, why: "lists options changed from their defaults; config-file plumbing" }
+- { source: qutebrowser-current, key: "config-edit", command: none, why: "opens config.py in a text editor" }
+- { source: qutebrowser-current, key: "config-list-add", command: none, why: "config-file command for list options" }
+- { source: qutebrowser-current, key: "config-list-remove", command: none, why: "config-file command for list options" }
+- { source: qutebrowser-current, key: "config-source", command: none, why: "reads a config.py file" }
+- { source: qutebrowser-current, key: "config-unset", command: none, why: "config-file command that removes one option" }
+- { source: qutebrowser-current, key: "config-write-py", command: none, why: "writes the settings to a config.py file" }
+- { source: qutebrowser-current, key: "devtools-focus", command: none, why: "moves focus between the page and a docked developer tools pane" }
+- { source: qutebrowser-current, key: "fake-key", command: none, why: "scripting command that sends synthetic key presses" }
+- { source: qutebrowser-current, key: "greasemonkey-reload", command: none, why: "rereads user scripts from disk" }
+- { source: qutebrowser-current, key: "insert-text", command: none, why: "scripting command that types text at the cursor" }
+- { source: qutebrowser-current, key: "message-error", command: none, why: "scripting command that shows a status-bar message" }
+- { source: qutebrowser-current, key: "message-info", command: none, why: "scripting command that shows a status-bar message" }
+- { source: qutebrowser-current, key: "message-warning", command: none, why: "scripting command that shows a status-bar message" }
+- { source: qutebrowser-current, key: "messages", command: none, why: "shows qutebrowser's own log of status messages" }
+- { source: qutebrowser-current, key: "mode-enter", command: none, why: "generic mode switch; the user-facing modes are their own commands" }
+- { source: qutebrowser-current, key: "navigate", command: nav.next-page, why: "with prev/next it follows the page's previous or next link; up and increment are variants" }
+- { source: qutebrowser-current, key: "nop", command: none, why: "does nothing; used to unbind keys" }
+- { source: qutebrowser-current, key: "process", command: none, why: "lists programs qutebrowser started and their output" }
+- { source: qutebrowser-current, key: "quickmarks-reload", command: none, why: "rereads the quickmarks file from disk" }
+- { source: qutebrowser-current, key: "scroll", command: view.scroll-down, why: "scrolls in the direction given as an argument" }
+- { source: qutebrowser-current, key: "scroll-page", command: view.scroll-page-down, why: "scrolls by whole pages in the direction given" }
+- { source: qutebrowser-current, key: "scroll-px", command: view.scroll-down, why: "scrolls by a pixel amount in the direction given" }
+- { source: qutebrowser-current, key: "scroll-to-anchor", command: none, why: "scripting command that scrolls to a named anchor" }
+- { source: qutebrowser-current, key: "selection-follow", command: input.follow-link, why: "follows the link containing the selection" }
+- { source: qutebrowser-current, key: "set", command: tools.preferences, why: "without arguments it opens the settings page" }
+- { source: qutebrowser-current, key: "tab-move", command: tab.move-right, why: "moves the tab by an offset or to a position" }
+- { source: qutebrowser-current, key: "tab-take", command: none, why: "pulls a tab from another window into this one; no catalog command moves tabs between existing windows" }
+- { source: qutebrowser-current, key: "unbind", command: tools.keyboard-shortcuts }
+- { source: qutebrowser-current, key: "yank", command: edit.copy-page-url, why: "by default copies the page address" }
+- { source: qutebrowser-current, key: "command-accept", command: none, why: "a key of the command line" }
+- { source: qutebrowser-current, key: "command-history-next", command: none, why: "a key of the command line" }
+- { source: qutebrowser-current, key: "command-history-prev", command: none, why: "a key of the command line" }
+- { source: qutebrowser-current, key: "completion-item-del", command: none, why: "a key of the completion menu" }
+- { source: qutebrowser-current, key: "completion-item-focus", command: none, why: "a key of the completion menu" }
+- { source: qutebrowser-current, key: "completion-item-yank", command: none, why: "a key of the completion menu" }
+- { source: qutebrowser-current, key: "hint-follow", command: none, why: "a key inside hint mode; the hint commands are linked" }
+- { source: qutebrowser-current, key: "mode-leave", command: none, why: "leaves the current key mode, like pressing Escape" }
+- { source: qutebrowser-current, key: "move-to-end-of-document", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-end-of-line", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-end-of-next-block", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-end-of-prev-block", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-end-of-word", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-next-char", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-next-line", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-next-word", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-prev-char", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-prev-line", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-prev-word", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-start-of-document", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-start-of-line", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-start-of-next-block", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "move-to-start-of-prev-block", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "prompt-accept", command: none, why: "a key of the prompt bar" }
+- { source: qutebrowser-current, key: "prompt-fileselect-external", command: none, why: "uses an external file picker in the prompt bar" }
+- { source: qutebrowser-current, key: "prompt-item-focus", command: none, why: "a key of the prompt bar" }
+- { source: qutebrowser-current, key: "prompt-open-download", command: tools.download-open, why: "opens the download from its save prompt" }
+- { source: qutebrowser-current, key: "prompt-yank", command: none, why: "a key of the prompt bar that copies the address it asks about" }
+- { source: qutebrowser-current, key: "rl-backward-char", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-backward-delete-char", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-backward-kill-word", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-backward-word", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-beginning-of-line", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-delete-char", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-end-of-line", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-filename-rubout", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-forward-char", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-forward-word", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-kill-line", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-kill-word", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-rubout", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-unix-line-discard", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "rl-yank", command: none, why: "a readline line-editing key of the command line or prompt" }
+- { source: qutebrowser-current, key: "selection-drop", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "selection-reverse", command: none, why: "a motion inside caret/visual mode, which input.caret-mode covers as a whole" }
+- { source: qutebrowser-current, key: "debug-all-objects", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-cache-stats", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-clear-ssl-errors", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-console", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-crash", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-dump-history", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-dump-page", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-keytester", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-log-capacity", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-log-filter", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-pyeval", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-set-fake-clipboard", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-trace", command: none, why: "a qutebrowser debugging command" }
+- { source: qutebrowser-current, key: "debug-webaction", command: none, why: "a qutebrowser debugging command" }
