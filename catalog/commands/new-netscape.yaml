@@ -6,14 +6,14 @@
 
 # ---- bookmark ----
 - { id: bookmark.new-bookmark, label: New Bookmark, aliases: [Insert Bookmark], category: bookmark, description: "Add a bookmark in the bookmark manager by typing its name and address.", status: implement, phase: 3, platforms: [desktop, android] }
-- { id: bookmark.new-folder, label: New Bookmark Folder, aliases: [Insert Folder, New Folder], category: bookmark, description: "Create a folder in the bookmark manager.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: bookmark.new-folder, label: New Bookmark Folder, aliases: [Insert Folder, New Folder, Create New Folder], category: bookmark, description: "Create a folder in the bookmark manager.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: bookmark.new-separator, label: New Separator, aliases: [Insert Separator], category: bookmark, description: "Insert a separator line between bookmarks.", status: implement, phase: 3, platforms: [desktop] }
-- { id: bookmark.sort, label: Sort Bookmarks, category: bookmark, description: "Sort the bookmarks in the current folder by name.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: bookmark.sort, label: Sort Bookmarks, aliases: [Sort by Name], category: bookmark, description: "Sort the bookmarks in the current folder by name.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: bookmark.add-to-toolbar, label: Add to Bookmarks Bar, aliases: [Add Page to Toolbar, Add Selection to Toolbar], category: bookmark, description: "Put the selected bookmark or history page on the bookmarks bar.", status: implement, phase: 3, platforms: [desktop] }
 - { id: bookmark.make-alias, label: Make Alias, category: bookmark, description: "Make a second entry for a bookmark, kept in step with the original, so it can appear in another folder.", status: implement, phase: 6, platforms: [desktop] }
 - { id: bookmark.set-special-folder, label: Set Special Bookmark Folder, aliases: [Set as Toolbar Folder, Set as New Bookmarks Folder, Set as Bookmark Menu], category: bookmark, description: "Make the selected folder the one shown on the bookmarks bar, the one shown as the Bookmarks menu, or the one new bookmarks go into.", status: implement, phase: 6, platforms: [desktop] }
 - { id: bookmark.open-file, label: Open Bookmarks File, category: bookmark, description: "Use a different bookmarks file, such as one saved from another profile.", status: implement, phase: 6, platforms: [desktop], requires: [filesystem] }
-- { id: bookmark.check-updates, label: Update Bookmarks, aliases: [What's New, Check Bookmarks for Changes], category: bookmark, description: "Check which bookmarked pages have changed since you last visited them, and mark them.", status: implement, phase: 6, platforms: [desktop], requires: [network] }
+- { id: bookmark.check-updates, label: Update Bookmarks, aliases: [Check Bookmarks for Changes], category: bookmark, description: "Check which bookmarked pages have changed since you last visited them, and mark them.", status: implement, phase: 6, platforms: [desktop], requires: [network] }
 
 # ---- history ----
 - { id: history.sort, label: Sort History, aliases: [by Title, by Location, by First Visited, by Last Visited, by Visit Count, Sort Ascending, Sort Descending], category: history, description: "Sort the history list by title, address, first or last visit, or visit count.", status: implement, phase: 3, platforms: [desktop] }

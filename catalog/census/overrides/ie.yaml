@@ -1,0 +1,730 @@
+# Census decisions for Internet Explorer: ie-11-win32, ie-8-win32, ie-7-win32, ie-4.0-win32, ie-5.0-win32.
+# Menus dumped from Internet Explorer's own resources (catalog/census/transcriptions/ie-*-win32-menus.txt).
+# Written 2026-11-28. New commands named here are in catalog/commands/new-ie.yaml.
+- { source: ie-4.0-win32, key: "41265", command: tools.update-offline-pages }
+- { source: ie-4.0-win32, key: "41334", command: tools.update-offline-pages }
+- { source: ie-4.0-win32, key: "393", command: none, why: "an Outlook item type that Outlook adds to Internet Explorer's File > New menu" }
+- { source: ie-4.0-win32, key: "41476", command: view.toolbar }
+- { source: ie-4.0-win32, key: "41477", command: view.address-bar }
+- { source: ie-4.0-win32, key: "41479", command: view.customize-toolbar }
+- { source: ie-4.0-win32, key: "41481", command: view.full-screen }
+- { source: ie-4.0-win32, key: "1", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-4.0-win32, key: "6", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-4.0-win32, key: "8", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-4.0-win32, key: "3", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-4.0-win32, key: "4", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-4.0-win32, key: "2", command: none, why: "a menu of the Channel Bar on the Active Desktop, which this browser omits (see the roadmap)" }
+- { source: ie-4.0-win32, key: "5", command: none, why: "a menu of the Channel Bar on the Active Desktop, which this browser omits (see the roadmap)" }
+- { source: ie-4.0-win32, key: "41826", command: none, why: "a menu of the Active Desktop, which this browser omits (see the roadmap)" }
+- { source: ie-4.0-win32, key: "41832", command: none, why: "a menu of the Active Desktop, which this browser omits (see the roadmap)" }
+- { source: ie-4.0-win32, key: "41833", command: none, why: "a menu of the Active Desktop, which this browser omits (see the roadmap)" }
+- { source: ie-4.0-win32, key: "4294967295", command: none, why: "a placeholder filled at run time with a list" }
+- { source: ie-4.0-win32, key: "3334", command: tools.dev-tools }
+- { source: ie-4.0-win32, key: "3335", command: tools.dev-tools }
+- { source: ie-4.0-win32, key: "0", command: history.open }
+- { source: ie-4.0-win32, key: "10", command: history.show }
+- { source: ie-4.0-win32, key: "11", command: history.show }
+- { source: ie-4.0-win32, key: "12", command: history.show }
+- { source: ie-4.0-win32, key: "13", command: history.show }
+- { source: ie-4.0-win32, key: "20", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-4.0-win32, key: "21", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-4.0-win32, key: "22", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-4.0-win32, key: "23", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-4.0-win32, key: "24", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-4.0-win32, key: "25", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-4.0-win32, key: "26", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-4.0-win32, key: "17", command: edit.delete }
+- { source: ie-4.0-win32, key: "2124", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2128", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2125", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2130", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2132", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2133", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2136", command: input.follow-link }
+- { source: ie-4.0-win32, key: "2137", command: tab.open-link-in-window }
+- { source: ie-4.0-win32, key: "28", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2150", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2151", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2152", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2153", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2154", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2155", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2177", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2156", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2182", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2170", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2161", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2162", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2163", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2164", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2165", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2166", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2167", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2168", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2158", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "90", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2186", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2187", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2220", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-4.0-win32, key: "2222", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-4.0-win32, key: "2221", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-4.0-win32, key: "2292", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2310", command: tools.dev-tools }
+- { source: ie-4.0-win32, key: "2311", command: tools.dev-tools }
+- { source: ie-4.0-win32, key: "2126", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2120", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2206", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2207", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2208", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2209", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2211", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "2210", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-4.0-win32, key: "6042", command: nav.reload }
+- { source: ie-4.0-win32, key: "2274", command: page.media-play-pause }
+- { source: ie-4.0-win32, key: "2290", command: none, why: "a drag-and-drop choice of MSHTML's editing host, not a browser command" }
+- { source: ie-4.0-win32, key: "2291", command: none, why: "a drag-and-drop choice of MSHTML's editing host, not a browser command" }
+- { source: ie-4.0-win32, key: "89", command: none, why: "a drag-and-drop choice of MSHTML's editing host, not a browser command" }
+- { source: ie-4.0-win32, key: "9000", command: none, why: "the image-map editor of MSHTML's HTML-editing host, not the browser" }
+- { source: ie-4.0-win32, key: "9001", command: none, why: "the image-map editor of MSHTML's HTML-editing host, not the browser" }
+- { source: ie-4.0-win32, key: "9002", command: none, why: "the image-map editor of MSHTML's HTML-editing host, not the browser" }
+- { source: ie-4.0-win32, key: "9005", command: none, why: "the image-map editor of MSHTML's HTML-editing host, not the browser" }
+- { source: ie-4.0-win32, key: "9003", command: none, why: "the image-map editor of MSHTML's HTML-editing host, not the browser" }
+- { source: ie-4.0-win32, key: "9006", command: none, why: "the image-map editor of MSHTML's HTML-editing host, not the browser" }
+- { source: ie-5.0-win32, key: "393", command: none, why: "an Outlook item type that Outlook adds to Internet Explorer's File > New menu" }
+- { source: ie-5.0-win32, key: "3334", command: tools.dev-tools }
+- { source: ie-5.0-win32, key: "3335", command: tools.dev-tools }
+- { source: ie-5.0-win32, key: "17", command: edit.delete }
+- { source: ie-5.0-win32, key: "2124", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2128", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2125", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2130", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2132", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2133", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2136", command: input.follow-link }
+- { source: ie-5.0-win32, key: "2137", command: tab.open-link-in-window }
+- { source: ie-5.0-win32, key: "28", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2150", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2151", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2152", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2153", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2154", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2155", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2177", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2156", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2182", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2170", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2161", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2162", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2163", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2164", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2165", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2166", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2167", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2168", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2158", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "25", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "90", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2186", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2187", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2220", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-5.0-win32, key: "2222", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-5.0-win32, key: "2221", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-5.0-win32, key: "2292", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2310", command: tools.dev-tools }
+- { source: ie-5.0-win32, key: "2311", command: tools.dev-tools }
+- { source: ie-5.0-win32, key: "2350", command: view.page-direction }
+- { source: ie-5.0-win32, key: "2351", command: view.page-direction }
+- { source: ie-5.0-win32, key: "1", command: bookmark.open }
+- { source: ie-5.0-win32, key: "5", command: bookmark.new-folder }
+- { source: ie-5.0-win32, key: "7", command: tab.open-link-in-window }
+- { source: ie-5.0-win32, key: "4", command: none, why: "shows the Windows shell's property sheet for a history entry, not a browser command" }
+- { source: ie-5.0-win32, key: "10", command: history.show }
+- { source: ie-5.0-win32, key: "11", command: history.show }
+- { source: ie-5.0-win32, key: "12", command: history.show }
+- { source: ie-5.0-win32, key: "13", command: history.show }
+- { source: ie-5.0-win32, key: "20", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-5.0-win32, key: "21", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-5.0-win32, key: "22", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-5.0-win32, key: "23", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-5.0-win32, key: "24", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-5.0-win32, key: "2126", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2120", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2206", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2207", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2208", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2209", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2211", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "2210", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-5.0-win32, key: "6004", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6005", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6006", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6007", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6008", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6009", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6010", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6015", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6016", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6013", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6014", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "2127", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-5.0-win32, key: "6042", command: nav.reload }
+- { source: ie-5.0-win32, key: "2274", command: page.media-play-pause }
+- { source: ie-5.0-win32, key: "0", command: none, why: "a drag-and-drop choice of MSHTML's editing host, not a browser command" }
+- { source: ie-5.0-win32, key: "8", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-5.0-win32, key: "41476", command: view.toolbar }
+- { source: ie-5.0-win32, key: "41477", command: view.address-bar }
+- { source: ie-5.0-win32, key: "41481", command: view.full-screen }
+- { source: ie-5.0-win32, key: "41501", command: view.customize-toolbar }
+- { source: ie-5.0-win32, key: "41479", command: view.customize-toolbar }
+- { source: ie-5.0-win32, key: "41483", command: view.customize-toolbar }
+- { source: ie-5.0-win32, key: "4633", command: none, why: "a placeholder for the list of encodings, filled at run time" }
+- { source: ie-7-win32, key: "2", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-7-win32, key: "1", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-7-win32, key: "3", command: none, why: "an administrator lock set with the Internet Explorer Administration Kit, not a user command" }
+- { source: ie-7-win32, key: "4", command: none, why: "an administrator lock set with the Internet Explorer Administration Kit, not a user command" }
+- { source: ie-7-win32, key: "6", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-7-win32, key: "8", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-7-win32, key: "376", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "377", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "4633", command: none, why: "a placeholder for the list of encodings, filled at run time" }
+- { source: ie-7-win32, key: "41521", command: page.info }
+- { source: ie-7-win32, key: "41507", command: page.info }
+- { source: ie-7-win32, key: "380", command: input.panning-hand }
+- { source: ie-7-win32, key: "41266", command: none, why: "runs the Windows network diagnostics, not a browser command" }
+- { source: ie-7-win32, key: "8808", command: module.manage-feeds }
+- { source: ie-7-win32, key: "8706", command: none, why: "a placeholder filled at run time with a list" }
+- { source: ie-7-win32, key: "342", command: none, why: "a Windows or Microsoft program entry, not a browser command" }
+- { source: ie-7-win32, key: "7", command: none, why: "part of the Windows desktop shell that Internet Explorer merged into its window, not a browser command" }
+- { source: ie-7-win32, key: "1536", command: file.edit-url }
+- { source: ie-7-win32, key: "1538", command: view.full-screen }
+- { source: ie-7-win32, key: "3334", command: tools.dev-tools }
+- { source: ie-7-win32, key: "3335", command: tools.dev-tools }
+- { source: ie-7-win32, key: "42432", command: view.menu-bar }
+- { source: ie-7-win32, key: "42433", command: view.toggle-bookmarks-bar }
+- { source: ie-7-win32, key: "42445", command: view.customize-toolbar }
+- { source: ie-7-win32, key: "42434", command: view.customize-toolbar }
+- { source: ie-7-win32, key: "42403", command: nav.reload }
+- { source: ie-7-win32, key: "42448", command: tab.select }
+- { source: ie-7-win32, key: "42452", command: tab.close }
+- { source: ie-7-win32, key: "42449", command: nav.reload }
+- { source: ie-7-win32, key: "42481", command: tools.search-engines }
+- { source: ie-7-win32, key: "42482", command: tools.search-engine }
+- { source: ie-7-win32, key: "17", command: edit.delete }
+- { source: ie-7-win32, key: "2124", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2128", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2125", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2130", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2132", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2133", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2136", command: input.follow-link }
+- { source: ie-7-win32, key: "2435", command: tab.open-link }
+- { source: ie-7-win32, key: "2137", command: tab.open-link-in-window }
+- { source: ie-7-win32, key: "28", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2150", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2151", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2152", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2153", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2154", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2155", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2177", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2156", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2182", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2170", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2161", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2162", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2163", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2164", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2165", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2166", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2167", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2168", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2158", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "25", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "90", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2186", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2187", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2220", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-7-win32, key: "2222", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-7-win32, key: "2221", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-7-win32, key: "2292", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2310", command: tools.dev-tools }
+- { source: ie-7-win32, key: "2311", command: tools.dev-tools }
+- { source: ie-7-win32, key: "2350", command: view.page-direction }
+- { source: ie-7-win32, key: "2351", command: view.page-direction }
+- { source: ie-7-win32, key: "9", command: none, why: "collapses a folder in the Favorites tree; a tree gesture, not a command" }
+- { source: ie-7-win32, key: "10", command: bookmark.sort }
+- { source: ie-7-win32, key: "4094", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "11", command: history.show }
+- { source: ie-7-win32, key: "12", command: history.show }
+- { source: ie-7-win32, key: "13", command: history.show }
+- { source: ie-7-win32, key: "20", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-7-win32, key: "21", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-7-win32, key: "22", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-7-win32, key: "23", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-7-win32, key: "24", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-7-win32, key: "2126", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2120", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2206", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2207", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2208", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2209", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2211", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "2210", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-7-win32, key: "6004", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6005", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6006", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6007", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6008", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6009", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6010", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6015", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6016", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6017", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6013", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6014", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "6012", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "2127", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-7-win32, key: "2389", command: view.scroll-left }
+- { source: ie-7-win32, key: "2390", command: view.scroll-right }
+- { source: ie-7-win32, key: "6042", command: nav.reload }
+- { source: ie-7-win32, key: "2274", command: page.media-play-pause }
+- { source: ie-7-win32, key: "0", command: none, why: "a drag-and-drop choice of MSHTML's editing host, not a browser command" }
+- { source: ie-7-win32, key: "37713", command: privacy.popups }
+- { source: ie-7-win32, key: "37730", command: privacy.popups }
+- { source: ie-7-win32, key: "37731", command: privacy.popups }
+- { source: ie-7-win32, key: "37733", command: privacy.popups }
+- { source: ie-7-win32, key: "37732", command: privacy.popups }
+- { source: ie-7-win32, key: "37665", command: legacy.activex }
+- { source: ie-7-win32, key: "37666", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37649", command: tools.downloads }
+- { source: ie-7-win32, key: "37650", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37697", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37745", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "37746", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37777", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "37778", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37761", command: legacy.activex }
+- { source: ie-7-win32, key: "37762", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37764", command: legacy.activex }
+- { source: ie-7-win32, key: "37765", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "38037", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37889", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "37905", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "37921", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "37937", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "37953", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "37985", command: legacy.activex }
+- { source: ie-7-win32, key: "37986", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "38001", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "38002", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37988", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "38008", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "38007", command: none, why: "a Windows Parental Controls (Family Safety) message, not a browser command" }
+- { source: ie-7-win32, key: "38010", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "38033", command: tools.reset-settings }
+- { source: ie-7-win32, key: "38034", command: tools.preferences }
+- { source: ie-7-win32, key: "38035", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "38004", command: privacy.site-preferences }
+- { source: ie-7-win32, key: "38005", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "38017", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-7-win32, key: "38018", command: tools.preferences }
+- { source: ie-7-win32, key: "38019", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "38417", command: tools.preferences }
+- { source: ie-7-win32, key: "38434", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-7-win32, key: "38451", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "38039", command: legacy.activex }
+- { source: ie-7-win32, key: "38041", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-7-win32, key: "38042", command: tools.preferences }
+- { source: ie-7-win32, key: "38044", command: privacy.popups }
+- { source: ie-7-win32, key: "37634", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37681", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-7-win32, key: "37969", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "2", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-8-win32, key: "1", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-8-win32, key: "3", command: none, why: "an administrator lock set with the Internet Explorer Administration Kit, not a user command" }
+- { source: ie-8-win32, key: "4", command: none, why: "an administrator lock set with the Internet Explorer Administration Kit, not a user command" }
+- { source: ie-8-win32, key: "6", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-8-win32, key: "8", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-8-win32, key: "42448", command: tools.manage-extensions }
+- { source: ie-8-win32, key: "1538", command: view.full-screen }
+- { source: ie-8-win32, key: "3334", command: tools.dev-tools }
+- { source: ie-8-win32, key: "3335", command: tools.dev-tools }
+- { source: ie-8-win32, key: "42432", command: view.menu-bar }
+- { source: ie-8-win32, key: "42433", command: view.toggle-bookmarks-bar }
+- { source: ie-8-win32, key: "42447", command: view.customize-toolbar }
+- { source: ie-8-win32, key: "42445", command: view.customize-toolbar }
+- { source: ie-8-win32, key: "42434", command: view.customize-toolbar }
+- { source: ie-8-win32, key: "42453", command: view.customize-toolbar }
+- { source: ie-8-win32, key: "41522", command: bookmark.show }
+- { source: ie-8-win32, key: "41526", command: module.read-feeds }
+- { source: ie-8-win32, key: "42452", command: tab.close }
+- { source: ie-8-win32, key: "42449", command: nav.reload }
+- { source: ie-8-win32, key: "42499", command: tools.manage-extensions }
+- { source: ie-8-win32, key: "42503", command: tools.manage-extensions }
+- { source: ie-8-win32, key: "285", command: app.new-session }
+- { source: ie-8-win32, key: "376", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "377", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "4633", command: none, why: "a placeholder for the list of encodings, filled at run time" }
+- { source: ie-8-win32, key: "41521", command: page.info }
+- { source: ie-8-win32, key: "41507", command: page.info }
+- { source: ie-8-win32, key: "380", command: input.panning-hand }
+- { source: ie-8-win32, key: "41266", command: none, why: "runs the Windows network diagnostics, not a browser command" }
+- { source: ie-8-win32, key: "41422", command: privacy.content-blocking }
+- { source: ie-8-win32, key: "8808", command: module.manage-feeds }
+- { source: ie-8-win32, key: "8706", command: none, why: "a placeholder filled at run time with a list" }
+- { source: ie-8-win32, key: "342", command: none, why: "a Windows or Microsoft program entry, not a browser command" }
+- { source: ie-8-win32, key: "41221", command: help.whats-new }
+- { source: ie-8-win32, key: "17", command: edit.delete }
+- { source: ie-8-win32, key: "2124", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2128", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2125", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2130", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2132", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2133", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2136", command: input.follow-link }
+- { source: ie-8-win32, key: "2435", command: tab.open-link }
+- { source: ie-8-win32, key: "2137", command: tab.open-link-in-window }
+- { source: ie-8-win32, key: "28", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2150", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2151", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2152", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2153", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2154", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2155", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2177", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2156", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2182", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2170", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2161", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2162", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2163", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2164", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2165", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2166", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2167", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2168", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2158", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "25", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "90", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2186", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2187", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2220", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-8-win32, key: "2222", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-8-win32, key: "2221", command: none, why: "help of MSHTML's editing host (Trident), not of the browser" }
+- { source: ie-8-win32, key: "2292", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2310", command: tools.dev-tools }
+- { source: ie-8-win32, key: "2311", command: tools.dev-tools }
+- { source: ie-8-win32, key: "2350", command: view.page-direction }
+- { source: ie-8-win32, key: "2351", command: view.page-direction }
+- { source: ie-8-win32, key: "9", command: none, why: "collapses a folder in the Favorites tree; a tree gesture, not a command" }
+- { source: ie-8-win32, key: "5", command: bookmark.new-folder }
+- { source: ie-8-win32, key: "10", command: bookmark.sort }
+- { source: ie-8-win32, key: "45056", command: view.page-style-none }
+- { source: ie-8-win32, key: "45057", command: view.page-style-basic }
+- { source: ie-8-win32, key: "45072", command: privacy.content-blocking }
+- { source: ie-8-win32, key: "45073", command: privacy.content-blocking }
+- { source: ie-8-win32, key: "45074", command: privacy.content-blocking }
+- { source: ie-8-win32, key: "45075", command: privacy.content-blocking }
+- { source: ie-8-win32, key: "4094", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "7", command: tab.open-link-in-window }
+- { source: ie-8-win32, key: "11", command: history.show }
+- { source: ie-8-win32, key: "12", command: history.show }
+- { source: ie-8-win32, key: "13", command: history.show }
+- { source: ie-8-win32, key: "20", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-8-win32, key: "21", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-8-win32, key: "22", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-8-win32, key: "23", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-8-win32, key: "24", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-8-win32, key: "2126", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2120", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2206", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2207", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2208", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2209", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2211", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "2210", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-8-win32, key: "6004", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6005", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6006", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6007", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6008", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6009", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "7103", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "7104", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6010", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6019", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6015", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6016", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6017", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6013", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6014", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "6012", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "2127", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-8-win32, key: "2389", command: view.scroll-left }
+- { source: ie-8-win32, key: "2390", command: view.scroll-right }
+- { source: ie-8-win32, key: "6042", command: nav.reload }
+- { source: ie-8-win32, key: "2274", command: page.media-play-pause }
+- { source: ie-8-win32, key: "0", command: none, why: "a drag-and-drop choice of MSHTML's editing host, not a browser command" }
+- { source: ie-8-win32, key: "37713", command: privacy.popups }
+- { source: ie-8-win32, key: "37730", command: privacy.popups }
+- { source: ie-8-win32, key: "37731", command: privacy.popups }
+- { source: ie-8-win32, key: "37733", command: privacy.popups }
+- { source: ie-8-win32, key: "37732", command: privacy.popups }
+- { source: ie-8-win32, key: "37667", command: legacy.activex }
+- { source: ie-8-win32, key: "37665", command: legacy.activex }
+- { source: ie-8-win32, key: "37666", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37649", command: tools.downloads }
+- { source: ie-8-win32, key: "37650", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37697", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37745", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "37746", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37777", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "37778", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37761", command: legacy.activex }
+- { source: ie-8-win32, key: "37762", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37764", command: legacy.activex }
+- { source: ie-8-win32, key: "37765", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37767", command: legacy.activex }
+- { source: ie-8-win32, key: "37768", command: legacy.activex }
+- { source: ie-8-win32, key: "37769", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38047", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37889", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "37905", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "37921", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "37937", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "37953", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "37985", command: legacy.activex }
+- { source: ie-8-win32, key: "37986", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37988", command: legacy.activex }
+- { source: ie-8-win32, key: "37989", command: legacy.activex }
+- { source: ie-8-win32, key: "37990", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38001", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "38002", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38008", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38007", command: none, why: "a Windows Parental Controls (Family Safety) message, not a browser command" }
+- { source: ie-8-win32, key: "38010", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38033", command: tools.reset-settings }
+- { source: ie-8-win32, key: "38034", command: tools.preferences }
+- { source: ie-8-win32, key: "38035", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38004", command: privacy.site-preferences }
+- { source: ie-8-win32, key: "38005", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38017", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-8-win32, key: "38018", command: tools.preferences }
+- { source: ie-8-win32, key: "38019", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38417", command: tools.preferences }
+- { source: ie-8-win32, key: "38434", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-8-win32, key: "38451", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38039", command: legacy.activex }
+- { source: ie-8-win32, key: "38041", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-8-win32, key: "38042", command: tools.preferences }
+- { source: ie-8-win32, key: "38044", command: privacy.popups }
+- { source: ie-8-win32, key: "38453", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37634", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37681", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "37969", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-8-win32, key: "38049", command: edit.find }
+- { source: ie-8-win32, key: "38050", command: edit.find }
+- { source: ie-8-win32, key: "38051", command: edit.find }
+- { source: ie-8-win32, key: "38052", command: edit.find }
+- { source: ie-8-win32, key: "38053", command: edit.find }
+- { source: ie-8-win32, key: "42756", command: privacy.content-blocking }
+- { source: ie-8-win32, key: "42760", command: privacy.content-blocking }
+- { source: ie-11-win32, key: "2", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-11-win32, key: "1", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-11-win32, key: "3", command: none, why: "an administrator lock set with the Internet Explorer Administration Kit, not a user command" }
+- { source: ie-11-win32, key: "4", command: none, why: "an administrator lock set with the Internet Explorer Administration Kit, not a user command" }
+- { source: ie-11-win32, key: "6", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-11-win32, key: "8", command: none, why: "a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command" }
+- { source: ie-11-win32, key: "42448", command: tools.manage-extensions }
+- { source: ie-11-win32, key: "42519", command: edit.paste-and-go }
+- { source: ie-11-win32, key: "42520", command: edit.paste-and-go }
+- { source: ie-11-win32, key: "42512", command: history.open }
+- { source: ie-11-win32, key: "42513", command: tab.open-link }
+- { source: ie-11-win32, key: "42515", command: history.remove }
+- { source: ie-11-win32, key: "42516", command: tools.create-shortcut }
+- { source: ie-11-win32, key: "42521", command: tools.create-shortcut }
+- { source: ie-11-win32, key: "1538", command: view.full-screen }
+- { source: ie-11-win32, key: "3334", command: tools.dev-tools }
+- { source: ie-11-win32, key: "3335", command: tools.dev-tools }
+- { source: ie-11-win32, key: "42432", command: view.menu-bar }
+- { source: ie-11-win32, key: "42433", command: view.toggle-bookmarks-bar }
+- { source: ie-11-win32, key: "42455", command: view.customize-toolbar }
+- { source: ie-11-win32, key: "42453", command: view.customize-toolbar }
+- { source: ie-11-win32, key: "42456", command: nav.set-home-page }
+- { source: ie-11-win32, key: "42457", command: nav.set-home-page }
+- { source: ie-11-win32, key: "42528", command: tools.manage-extensions }
+- { source: ie-11-win32, key: "41522", command: bookmark.show }
+- { source: ie-11-win32, key: "41526", command: module.read-feeds }
+- { source: ie-11-win32, key: "42499", command: tools.manage-extensions }
+- { source: ie-11-win32, key: "42503", command: tools.manage-extensions }
+- { source: ie-11-win32, key: "285", command: app.new-session }
+- { source: ie-11-win32, key: "385", command: none, why: "switches between the Windows 8 full-screen Internet Explorer app and the desktop one; a Windows shell mode" }
+- { source: ie-11-win32, key: "376", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "377", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "41253", command: nav.home }
+- { source: ie-11-win32, key: "3169", command: view.text-size }
+- { source: ie-11-win32, key: "3168", command: view.text-size }
+- { source: ie-11-win32, key: "3167", command: view.text-size }
+- { source: ie-11-win32, key: "3166", command: view.text-size }
+- { source: ie-11-win32, key: "3165", command: view.text-size }
+- { source: ie-11-win32, key: "4633", command: none, why: "a placeholder for the list of encodings, filled at run time" }
+- { source: ie-11-win32, key: "41521", command: page.info }
+- { source: ie-11-win32, key: "41421", command: legacy.ftp-open }
+- { source: ie-11-win32, key: "41507", command: page.info }
+- { source: ie-11-win32, key: "380", command: input.panning-hand }
+- { source: ie-11-win32, key: "41422", command: privacy.content-blocking }
+- { source: ie-11-win32, key: "41423", command: legacy.activex }
+- { source: ie-11-win32, key: "41266", command: none, why: "runs the Windows network diagnostics, not a browser command" }
+- { source: ie-11-win32, key: "41264", command: tools.create-shortcut }
+- { source: ie-11-win32, key: "41265", command: tools.create-shortcut }
+- { source: ie-11-win32, key: "41259", command: tools.downloads }
+- { source: ie-11-win32, key: "41271", command: none, why: "manages Windows media DRM licenses, which this browser does not keep" }
+- { source: ie-11-win32, key: "8808", command: module.manage-feeds }
+- { source: ie-11-win32, key: "8706", command: none, why: "a placeholder filled at run time with a list" }
+- { source: ie-11-win32, key: "342", command: none, why: "a Windows or Microsoft program entry, not a browser command" }
+- { source: ie-11-win32, key: "42560", command: tools.task-manager }
+- { source: ie-11-win32, key: "41530", command: tools.dev-tools }
+- { source: ie-11-win32, key: "41221", command: help.whats-new }
+- { source: ie-11-win32, key: "9", command: none, why: "collapses a folder in the Favorites tree; a tree gesture, not a command" }
+- { source: ie-11-win32, key: "5", command: bookmark.new-folder }
+- { source: ie-11-win32, key: "10", command: bookmark.sort }
+- { source: ie-11-win32, key: "45056", command: view.page-style-none }
+- { source: ie-11-win32, key: "45057", command: view.page-style-basic }
+- { source: ie-11-win32, key: "4094", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "7", command: tab.open-link-in-window }
+- { source: ie-11-win32, key: "11", command: history.show }
+- { source: ie-11-win32, key: "12", command: history.show }
+- { source: ie-11-win32, key: "13", command: history.show }
+- { source: ie-11-win32, key: "20", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-11-win32, key: "21", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-11-win32, key: "22", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-11-win32, key: "23", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-11-win32, key: "24", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-11-win32, key: "25", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-11-win32, key: "26", command: none, why: "sorts the Temporary Internet Files folder, a Windows shell folder view" }
+- { source: ie-11-win32, key: "2136", command: input.follow-link }
+- { source: ie-11-win32, key: "2435", command: tab.open-link }
+- { source: ie-11-win32, key: "2137", command: tab.open-link-in-window }
+- { source: ie-11-win32, key: "2126", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "2124", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "2168", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "28", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "2120", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "2206", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "2207", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "2208", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "2209", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "2211", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "2210", command: none, why: "MSHTML editing-host menu, not the browser" }
+- { source: ie-11-win32, key: "6004", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6005", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6006", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6007", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6008", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6009", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "7103", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "7104", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6010", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6015", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6016", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6017", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6013", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6014", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "6012", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "2127", command: none, why: "a debug menu of internal debug builds of MSHTML" }
+- { source: ie-11-win32, key: "2381", command: view.scroll-top }
+- { source: ie-11-win32, key: "2382", command: view.scroll-bottom }
+- { source: ie-11-win32, key: "2389", command: view.scroll-left }
+- { source: ie-11-win32, key: "2390", command: view.scroll-right }
+- { source: ie-11-win32, key: "2441", command: page.media-play-pause }
+- { source: ie-11-win32, key: "2442", command: page.media-mute }
+- { source: ie-11-win32, key: "2268", command: file.save-media }
+- { source: ie-11-win32, key: "2285", command: edit.paste-and-go }
+- { source: ie-11-win32, key: "2286", command: edit.paste-and-go }
+- { source: ie-11-win32, key: "2292", command: view.repair-text-encoding }
+- { source: ie-11-win32, key: "6042", command: nav.reload }
+- { source: ie-11-win32, key: "15207", command: file.share }
+- { source: ie-11-win32, key: "37713", command: privacy.popups }
+- { source: ie-11-win32, key: "37730", command: privacy.popups }
+- { source: ie-11-win32, key: "37731", command: privacy.popups }
+- { source: ie-11-win32, key: "37733", command: privacy.popups }
+- { source: ie-11-win32, key: "37732", command: privacy.popups }
+- { source: ie-11-win32, key: "37667", command: legacy.activex }
+- { source: ie-11-win32, key: "37665", command: legacy.activex }
+- { source: ie-11-win32, key: "37666", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37649", command: tools.downloads }
+- { source: ie-11-win32, key: "37650", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37745", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "37746", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37777", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "37778", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37761", command: legacy.activex }
+- { source: ie-11-win32, key: "37762", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37764", command: legacy.activex }
+- { source: ie-11-win32, key: "37765", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37767", command: legacy.activex }
+- { source: ie-11-win32, key: "37768", command: legacy.activex }
+- { source: ie-11-win32, key: "37769", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38047", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37889", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "37905", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "37921", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "37937", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "37953", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "37985", command: legacy.activex }
+- { source: ie-11-win32, key: "37986", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37988", command: legacy.activex }
+- { source: ie-11-win32, key: "37989", command: legacy.activex }
+- { source: ie-11-win32, key: "37990", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38001", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "38002", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38008", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38007", command: none, why: "a Windows Parental Controls (Family Safety) message, not a browser command" }
+- { source: ie-11-win32, key: "38010", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38033", command: tools.reset-settings }
+- { source: ie-11-win32, key: "38034", command: tools.preferences }
+- { source: ie-11-win32, key: "38035", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38004", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "38005", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38017", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-11-win32, key: "38018", command: tools.preferences }
+- { source: ie-11-win32, key: "38019", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38417", command: tools.preferences }
+- { source: ie-11-win32, key: "38434", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-11-win32, key: "38451", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38039", command: legacy.activex }
+- { source: ie-11-win32, key: "38041", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-11-win32, key: "38042", command: tools.preferences }
+- { source: ie-11-win32, key: "38044", command: privacy.popups }
+- { source: ie-11-win32, key: "38453", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38022", command: tools.manage-extensions }
+- { source: ie-11-win32, key: "38023", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-11-win32, key: "38112", command: none, why: "dismisses an Information Bar message; not a command of its own" }
+- { source: ie-11-win32, key: "38113", command: none, why: "switches between the Windows 8 full-screen Internet Explorer app and the desktop one; a Windows shell mode" }
+- { source: ie-11-win32, key: "37634", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "38114", command: none, why: "switches between the Windows 8 full-screen Internet Explorer app and the desktop one; a Windows shell mode" }
+- { source: ie-11-win32, key: "37681", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37969", command: none, why: "a help link on the Information Bar, not a command" }
+- { source: ie-11-win32, key: "37770", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "37771", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "37773", command: privacy.site-preferences }
+- { source: ie-11-win32, key: "38049", command: edit.find }
+- { source: ie-11-win32, key: "38050", command: edit.find }
+- { source: ie-11-win32, key: "38051", command: edit.find }
+- { source: ie-11-win32, key: "38052", command: edit.find }
+- { source: ie-11-win32, key: "38053", command: edit.find }
+- { source: ie-11-win32, key: "42756", command: privacy.content-blocking }
+- { source: ie-11-win32, key: "42760", command: privacy.content-blocking }
+- { source: ie-11-win32, key: "53410", command: tools.download-open }
+- { source: ie-11-win32, key: "53411", command: tools.download-open }
+- { source: ie-11-win32, key: "53412", command: tools.download-open }
+- { source: ie-11-win32, key: "53841", command: none, why: "an answer button of a one-time notification prompt, not a command" }
+- { source: ie-11-win32, key: "53842", command: none, why: "an answer button of a one-time notification prompt, not a command" }
+- { source: ie-11-win32, key: "54054", command: none, why: "an answer button of a one-time notification prompt, not a command" }
+- { source: ie-11-win32, key: "54055", command: none, why: "an answer button of a one-time notification prompt, not a command" }
+- { source: ie-11-win32, key: "54109", command: legacy.activex }
+- { source: ie-11-win32, key: "54110", command: privacy.content-blocking }
+- { source: ie-11-win32, key: "54111", command: privacy.content-blocking }
+- { source: ie-11-win32, key: "54113", command: privacy.content-blocking }
+- { source: ie-11-win32, key: "54114", command: legacy.activex }
+- { source: ie-11-win32, key: "54115", command: privacy.content-blocking }

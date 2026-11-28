@@ -1,0 +1,884 @@
+# Overrides for the Opera Presto menus: opera-8.01-win32 and opera-12.14-win32 (standard_menu.ini).
+# Reviewed 2026-11-28. One line per census item that was not linked by name.
+
+# ---- opera-8.01-win32 ----
+- { source: opera-8.01-win32, key: "53018", command: tab.open-link }
+- { source: opera-8.01-win32, key: "53019", command: tab.open-link-background }
+- { source: opera-8.01-win32, key: "67633", command: tab.open-link-in-window }
+- { source: opera-8.01-win32, key: "70463", command: bookmark.link }
+- { source: opera-8.01-win32, key: "50761", command: file.save-link }
+- { source: opera-8.01-win32, key: "67350", command: file.save-link }
+- { source: opera-8.01-win32, key: "67351", command: none, why: "pins the Links panel to one page; a detail of Opera's panel, not a command" }
+- { source: opera-8.01-win32, key: "67352", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67353", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26527", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67362", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69650", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67363", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69651", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67411", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69652", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67412", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69381", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "54006", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "68065", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "51145", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69366", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69367", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69368", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26529", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26530", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26531", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67364", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67355", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "140080", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "44004", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67354", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "70126", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "70382", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "44005", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69640", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69641", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67359", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67360", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67366", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67367", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67368", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26522", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26523", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67369", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67376", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67371", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67372", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67373", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67374", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67375", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69644", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69645", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67085", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67086", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67087", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67088", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67089", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67090", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67635", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67636", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67637", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67638", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67639", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67640", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69646", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69647", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69648", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69649", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67641", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67642", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67643", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "69653", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67378", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67053", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67379", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26524", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67098", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26582", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67100", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "67099", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26525", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26584", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "157500", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "26542", command: bookmark.toggle }
+- { source: opera-8.01-win32, key: "26543", command: bookmark.new-folder }
+- { source: opera-8.01-win32, key: "69654", command: bookmark.new-separator }
+- { source: opera-8.01-win32, key: "67644", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67645", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67646", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67380", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67381", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67382", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67383", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67384", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67385", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67386", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67387", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67388", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "54023", command: bookmark.properties }
+- { source: opera-8.01-win32, key: "70490", command: bookmark.add-all-tabs }
+- { source: opera-8.01-win32, key: "26545", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "26546", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "67392", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "67647", command: module.notes }
+- { source: opera-8.01-win32, key: "21199", command: module.notes }
+- { source: opera-8.01-win32, key: "65218", command: module.compose-mail }
+- { source: opera-8.01-win32, key: "69337", command: tab.select }
+- { source: opera-8.01-win32, key: "69338", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-8.01-win32, key: "69339", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-8.01-win32, key: "69340", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-8.01-win32, key: "69336", command: tab.close }
+- { source: opera-8.01-win32, key: "69884", command: tab.move-to-new-window }
+- { source: opera-8.01-win32, key: "67406", command: view.small-screen }
+- { source: opera-8.01-win32, key: "69655", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69656", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69657", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69658", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69659", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69660", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69662", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69663", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69664", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69665", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69666", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69667", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69668", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69543", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69671", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69672", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69673", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69674", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "69675", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "70044", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "70047", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "67659", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "50866", command: edit.copy }
+- { source: opera-8.01-win32, key: "70465", command: tools.validate-page }
+- { source: opera-8.01-win32, key: "70692", command: view.zoom-in }
+- { source: opera-8.01-win32, key: "70693", command: view.zoom-out }
+- { source: opera-8.01-win32, key: "70694", command: view.zoom-reset }
+- { source: opera-8.01-win32, key: "70695", command: none, why: "rendering-quality setting for SVG images in Opera; not a command" }
+- { source: opera-8.01-win32, key: "70696", command: page.media-play-pause }
+- { source: opera-8.01-win32, key: "70697", command: page.media-play-pause }
+- { source: opera-8.01-win32, key: "70698", command: page.media-play-pause }
+- { source: opera-8.01-win32, key: "67651", command: tab.open-image }
+- { source: opera-8.01-win32, key: "70486", command: page.reload-image }
+- { source: opera-8.01-win32, key: "50673", command: edit.copy-image-location }
+- { source: opera-8.01-win32, key: "50672", command: file.save-background-image }
+- { source: opera-8.01-win32, key: "70466", command: edit.copy-background-image }
+- { source: opera-8.01-win32, key: "70467_", command: page.set-desktop-background }
+- { source: opera-8.01-win32, key: "65244", command: page.image-properties }
+- { source: opera-8.01-win32, key: "67655", command: edit.delete }
+- { source: opera-8.01-win32, key: "1127000", command: tools.preferences }
+- { source: opera-8.01-win32, key: "70468", command: page.show-only-frame }
+- { source: opera-8.01-win32, key: "50668", command: edit.copy-page-url }
+- { source: opera-8.01-win32, key: "70494", command: page.speak }
+- { source: opera-8.01-win32, key: "65184", command: page.search-selection }
+- { source: opera-8.01-win32, key: "65187", command: page.look-up }
+- { source: opera-8.01-win32, key: "65188", command: page.search-selection }
+- { source: opera-8.01-win32, key: "67394", command: tab.open-selection }
+- { source: opera-8.01-win32, key: "17171", command: page.search-selection }
+- { source: opera-8.01-win32, key: "17187", command: page.search-selection }
+- { source: opera-8.01-win32, key: "17189", command: page.search-selection }
+- { source: opera-8.01-win32, key: "69676", command: page.search-selection }
+- { source: opera-8.01-win32, key: "69677", command: page.search-selection }
+- { source: opera-8.01-win32, key: "69678", command: page.search-selection }
+- { source: opera-8.01-win32, key: "69679", command: page.search-selection }
+- { source: opera-8.01-win32, key: "17174", command: page.search-selection }
+- { source: opera-8.01-win32, key: "69680", command: page.search-selection }
+- { source: opera-8.01-win32, key: "17176", command: page.search-selection }
+- { source: opera-8.01-win32, key: "17180", command: page.search-selection }
+- { source: opera-8.01-win32, key: "17181", command: page.search-selection }
+- { source: opera-8.01-win32, key: "67482", command: page.search-selection }
+- { source: opera-8.01-win32, key: "17188", command: page.search-selection }
+- { source: opera-8.01-win32, key: "17203", command: page.search-selection }
+- { source: opera-8.01-win32, key: "17182", command: page.search-selection }
+- { source: opera-8.01-win32, key: "65196", command: page.translate }
+- { source: opera-8.01-win32, key: "65197", command: page.translate }
+- { source: opera-8.01-win32, key: "65198", command: page.translate }
+- { source: opera-8.01-win32, key: "65199", command: page.translate }
+- { source: opera-8.01-win32, key: "65200", command: page.translate }
+- { source: opera-8.01-win32, key: "65202", command: page.translate }
+- { source: opera-8.01-win32, key: "65203", command: page.translate }
+- { source: opera-8.01-win32, key: "65204", command: page.translate }
+- { source: opera-8.01-win32, key: "65205", command: page.translate }
+- { source: opera-8.01-win32, key: "65206", command: page.translate }
+- { source: opera-8.01-win32, key: "65207", command: page.translate }
+- { source: opera-8.01-win32, key: "65208", command: page.translate }
+- { source: opera-8.01-win32, key: "65209", command: page.translate }
+- { source: opera-8.01-win32, key: "65210", command: page.translate }
+- { source: opera-8.01-win32, key: "65211", command: page.translate }
+- { source: opera-8.01-win32, key: "65212", command: page.translate }
+- { source: opera-8.01-win32, key: "65213", command: page.translate }
+- { source: opera-8.01-win32, key: "65214", command: page.translate }
+- { source: opera-8.01-win32, key: "65215", command: page.translate }
+- { source: opera-8.01-win32, key: "60242", command: none, why: "opens Opera's purchase page to remove the ad banner; vendor web link" }
+- { source: opera-8.01-win32, key: "50394", command: tools.preferences }
+- { source: opera-8.01-win32, key: "69242", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "50977", command: file.save-page-as }
+- { source: opera-8.01-win32, key: "69482", command: view.fit-to-width }
+- { source: opera-8.01-win32, key: "69682", command: view.toggle-sidebar }
+- { source: opera-8.01-win32, key: "145550", command: view.toolbar }
+- { source: opera-8.01-win32, key: "170510", command: view.toggle-bookmarks-bar }
+- { source: opera-8.01-win32, key: "170210", command: view.tab-bar }
+- { source: opera-8.01-win32, key: "145570", command: view.status-bar }
+- { source: opera-8.01-win32, key: "150740", command: view.address-bar }
+- { source: opera-8.01-win32, key: "67400", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "70470", command: view.customize-toolbar }
+- { source: opera-8.01-win32, key: "50059", command: file.open-location }
+- { source: opera-8.01-win32, key: "21504", command: bookmark.open }
+- { source: opera-8.01-win32, key: "67660", command: module.compose-mail }
+- { source: opera-8.01-win32, key: "70471", command: module.read-feeds }
+- { source: opera-8.01-win32, key: "70472", command: module.manage-feeds }
+- { source: opera-8.01-win32, key: "67410", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "51139", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "70473", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "51723", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "54070", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "70475", command: none, why: "Opera's mail and chat account manager; mail and chat are out of scope" }
+- { source: opera-8.01-win32, key: "69887", command: privacy.cookies }
+- { source: opera-8.01-win32, key: "69888", command: tools.view-passwords }
+- { source: opera-8.01-win32, key: "50838", command: help.about-plugins }
+- { source: opera-8.01-win32, key: "50835", command: none, why: "opens opera:cache, Opera's internal listing of cached files; no such page here" }
+- { source: opera-8.01-win32, key: "54122", command: legacy.java-console }
+- { source: opera-8.01-win32, key: "67476", command: tools.dev-tools-console }
+- { source: opera-8.01-win32, key: "69312", command: none, why: "Opera's voice-control feature (Windows speech engine); not part of this browser" }
+- { source: opera-8.01-win32, key: "51212", command: view.redraw }
+- { source: opera-8.01-win32, key: "52035", command: none, why: "Opera MDI feature pairing two page windows so links clicked in one open in the other; no equivalent planned" }
+- { source: opera-8.01-win32, key: "50567", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-8.01-win32, key: "50565", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-8.01-win32, key: "50545", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-8.01-win32, key: "69385", command: help.contents }
+- { source: opera-8.01-win32, key: "50015", command: help.about }
+- { source: opera-8.01-win32, key: "54013", command: tools.import-settings }
+- { source: opera-8.01-win32, key: "54010", command: tools.import-settings }
+- { source: opera-8.01-win32, key: "54015", command: bookmark.export }
+- { source: opera-8.01-win32, key: "54014", command: bookmark.export }
+- { source: opera-8.01-win32, key: "67664", command: bookmark.export }
+- { source: opera-8.01-win32, key: "67420", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "67667", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "67665", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "67666", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "70476", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "52250", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-8.01-win32, key: "52252", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "52257", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-8.01-win32, key: "52210", command: tools.user-agent }
+- { source: opera-8.01-win32, key: "70478", command: tools.user-agent }
+- { source: opera-8.01-win32, key: "70479", command: tools.user-agent }
+- { source: opera-8.01-win32, key: "52203", command: tools.quick-preferences }
+- { source: opera-8.01-win32, key: "52205", command: tools.quick-preferences }
+- { source: opera-8.01-win32, key: "52207", command: tools.quick-preferences }
+- { source: opera-8.01-win32, key: "11522", command: view.toggle-sidebar }
+- { source: opera-8.01-win32, key: "67425", command: bookmark.show }
+- { source: opera-8.01-win32, key: "67426", command: module.read-mail }
+- { source: opera-8.01-win32, key: "69944", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-8.01-win32, key: "67429", command: tools.downloads }
+- { source: opera-8.01-win32, key: "67428", command: history.show }
+- { source: opera-8.01-win32, key: "67431", command: tab.show-all }
+- { source: opera-8.01-win32, key: "67671", command: page.info }
+- { source: opera-8.01-win32, key: "65307", command: view.web-panel }
+- { source: opera-8.01-win32, key: "65310", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-8.01-win32, key: "69688", command: view.toggle-sidebar }
+- { source: opera-8.01-win32, key: "53053", command: view.sidebar-position }
+- { source: opera-8.01-win32, key: "53054", command: view.sidebar-position }
+- { source: opera-8.01-win32, key: "50845", command: view.sidebar-position }
+- { source: opera-8.01-win32, key: "53050", command: view.toggle-sidebar }
+- { source: opera-8.01-win32, key: "53051", command: view.sidebar-position }
+- { source: opera-8.01-win32, key: "53052", command: view.sidebar-position }
+- { source: opera-8.01-win32, key: "10222", command: none, why: "placement option for Opera's page-loading progress bar; not a command" }
+- { source: opera-8.01-win32, key: "67699", command: none, why: "placement option for Opera's page-loading progress bar; not a command" }
+- { source: opera-8.01-win32, key: "67433", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67434", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67435", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67436", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67437", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67438", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67439", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67440", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67441", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67442", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "67443", command: none, why: "tints Opera's skin (interface theme) with a colour; skins are not part of this browser" }
+- { source: opera-8.01-win32, key: "56073", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-8.01-win32, key: "51739", command: view.zoom-out }
+- { source: opera-8.01-win32, key: "51740", command: view.zoom-in }
+- { source: opera-8.01-win32, key: "51737", command: view.zoom-out }
+- { source: opera-8.01-win32, key: "51738", command: view.zoom-in }
+- { source: opera-8.01-win32, key: "70704", command: view.delay-images }
+- { source: opera-8.01-win32, key: "70705", command: view.delay-images }
+- { source: opera-8.01-win32, key: "70706", command: view.delay-images }
+- { source: opera-8.01-win32, key: "67445", command: view.user-style }
+- { source: opera-8.01-win32, key: "67446", command: view.user-style }
+- { source: opera-8.01-win32, key: "51750", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51751", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51752", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "67447", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "67448", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51754", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51767", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51771", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51753", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51755", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "67449", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51769", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51756", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51765", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51776", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51757", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51763", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51791", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51766", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51762", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51773", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51777", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51783", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "67450", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51788", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51758", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51768", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51785", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51770", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51792", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51760", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51772", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51759", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51775", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51761", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "67451", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51774", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51764", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51780", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "67452", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51790", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51782", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "67453", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51786", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "67454", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51778", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51779", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51781", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "51784", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "70480", command: view.repair-text-encoding }
+- { source: opera-8.01-win32, key: "56000", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "56001", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "67455", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "67456", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "67457", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "67458", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "67459", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "67460", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "67461", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "67462", command: nav.scheduled-reload }
+- { source: opera-8.01-win32, key: "67463", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67464", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67465", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67466", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67467", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67468", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67469", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67470", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67471", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67472", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67473", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67474", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "67475", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "69447", command: nav.site-navigation }
+- { source: opera-8.01-win32, key: "50525", command: help.contents }
+- { source: opera-8.01-win32, key: "50479", command: help.contents }
+- { source: opera-8.01-win32, key: "70493", command: help.contents }
+- { source: opera-8.01-win32, key: "69692", command: help.contents }
+- { source: opera-8.01-win32, key: "69388", command: help.contents }
+- { source: opera-8.01-win32, key: "69389", command: help.contents }
+- { source: opera-8.01-win32, key: "69390", command: help.contents }
+- { source: opera-8.01-win32, key: "67397", command: help.contents }
+- { source: opera-8.01-win32, key: "69693", command: help.contents }
+- { source: opera-8.01-win32, key: "69694", command: help.contents }
+- { source: opera-8.01-win32, key: "69391", command: help.contents }
+- { source: opera-8.01-win32, key: "69695", command: help.contents }
+- { source: opera-8.01-win32, key: "60240", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-8.01-win32, key: "60241", command: help.support }
+- { source: opera-8.01-win32, key: "60246", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-8.01-win32, key: "51131", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-8.01-win32, key: "69392", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-8.01-win32, key: "69393", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-8.01-win32, key: "69394", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-8.01-win32, key: "14134", command: tools.download-retry }
+- { source: opera-8.01-win32, key: "14136", command: tools.download-dismiss }
+- { source: opera-8.01-win32, key: "67477", command: tools.download-retry }
+- { source: opera-8.01-win32, key: "69422", command: tools.downloads-clear }
+- { source: opera-8.01-win32, key: "69696", command: tools.download-open }
+- { source: opera-8.01-win32, key: "69697", command: tools.download-show }
+- { source: opera-8.01-win32, key: "22109", command: none, why: "copies the details of a transfer from Opera's Transfers panel; not a separate command" }
+- { source: opera-8.01-win32, key: "67480", command: view.web-panel }
+- { source: opera-8.01-win32, key: "65309", command: view.web-panel }
+- { source: opera-8.01-win32, key: "67483", command: tab.close-all }
+- { source: opera-8.01-win32, key: "67481", command: bookmark.properties }
+- { source: opera-8.01-win32, key: "67488", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "70702", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "70703", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "54139", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67520", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-8.01-win32, key: "67674", command: none, why: "Opera's voice-control feature (Windows speech engine); not part of this browser" }
+- { source: opera-8.01-win32, key: "69886", command: none, why: "tray-icon item that brings Opera's window back; OS shell item" }
+- { source: opera-8.01-win32, key: "69896", command: app.hide }
+- { source: opera-8.01-win32, key: "70484", command: none, why: "clears the list kept by Opera's closed-pages trash button; not a separate command" }
+- { source: opera-8.01-win32, key: "25156", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "25159", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "25157", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "25164", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "25160", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "25161", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "25163", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "25165", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "68044", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "25162", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "25169", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "70446", command: privacy.clear-data }
+- { source: opera-8.01-win32, key: "68042", command: privacy.cookies }
+- { source: opera-8.01-win32, key: "68043", command: tools.view-passwords }
+
+# ---- opera-12.14-win32 ----
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_PAGEBAR_LINK_IN_NEW_PAGE", command: tab.open-link }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_PAGEBAR_LINK_IN_BG_PAGE", command: tab.open-link-background }
+- { source: opera-12.14-win32, key: "M_OPEN_BACKGROUND_WINDOW", command: tab.open-link-in-window }
+- { source: opera-12.14-win32, key: "M_LINKS_PANEL_BOOKMARK_LINK", command: bookmark.link }
+- { source: opera-12.14-win32, key: "MI_IDM_SAVELINKDOCAS", command: file.save-link }
+- { source: opera-12.14-win32, key: "M_SAVE_LINK_TO_DOWNLOAD_FOLDER", command: file.save-link }
+- { source: opera-12.14-win32, key: "M_PANEL_LOCK", command: none, why: "pins the Links panel to one page; a detail of Opera's panel, not a command" }
+- { source: opera-12.14-win32, key: "M_GETMAIL_ALL_ACCOUNTS", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_MAILTOOLBAR_GETMAIL", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INDEX_ITEM_POPUP_MENU_MARK_ALL_READ", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INDEX_ITEM_POPUP_MENU_EMPTY_SPAM", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INDEX_ITEM_POPUP_MENU_EMPTY_TRASH", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INDEX_ITEM_POPUP_MENU_NEW_FILTER", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_EXPORT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_HLITEM_PROPERTIES", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "SI_NEW_FOLDER_BUTTON_TEXT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_PREFERENCES_TOOLBARS_AND_MENUS_RENAME", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_NEW_ACCOUNT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_ALL_ACCOUNTS", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_ACCOUNTS", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_NEWS_ACCOUNTS", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MENU_BAR_FEEDS_SUBMENU", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_VIEW_ALL_HEADERS_AND_MESSAGE", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_FOLLOW_THREAD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_IGNORE_THREAD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_FOLLOW_CONTACT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_IGNORE_CONTACT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_MAILVIEWTOOLBAR_REPLY", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_MAILVIEWTOOLBAR_FORWARD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INDEX_ITEM_POPUP_MENU_REDIRECT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_ITEM_GOTO_NEXT_UNREAD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_ITEM_GOTO_PREV_UNREAD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_MAIL_FLAG_MESSAGE", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_INDEX_ITEM_POPUP_MENU_CANCEL_POST", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_Cut_PARENT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_MAIL_FETCH_COMPLETE_MESSAGE", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_MAILVIEWTOOLBAR_REPLY_TO_SENDER", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_MAILVIEWTOOLBAR_REPLY_TO_LIST", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_MAILVIEWTOOLBAR_REPLYALL", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_MarkAsRead", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_INDEX_ITEM_POPUP_MENU_NEXT_UNREAD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_INDEX_ITEM_POPUP_MENU_PREVIOUS_UNREAD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_MarkAsUnread", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_INDEX_ITEM_POPUP_MENU_MARK_AS_SPAM", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_INDEX_ITEM_POPUP_MENU_MARK_AS_NOT_SPAM", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_GO_TO_CONTACT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INDEX_ITEM_POPUP_MENU_NEW_FILTER_DIALOG", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_Open", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_COMPOSEWINDOW_M2_MENU_ADD_ATTACHMENT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_COMPOSEWINDOW_M2_MENU_REMOVE_ATTACHMENT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_SAVE_TO_DOWNLOAD_FOLDER", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_MAIL_EXPAND_MESSAGE", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_VIEW_OPTION_MENU_SHOW_READ", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_VIEW_OPTION_MENU_SHOW_TRASH", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_VIEW_OPTION_MENU_SHOW_SPAM", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_VIEW_OPTION_MENU_SHOW_MAILINGLIST", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_VIEW_OPTION_MENU_SHOW_NEWSGR", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_VIEW_OPTION_MENU_SHOW_NEWSFEEDS", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_VIEW_OPTION_MENU_SHOW_FILTERED", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_VIEW_OPTION_MENU_SHOW_SENT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_VIEW_OPTION_MENU_SHOW_DUPLICATES", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_TIME_TODAY", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_TIME_WEEK", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_TIME_MONTH", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_TIME_THREEMONTHS", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_TIME_YEAR", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_TIME_FOREVER", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_STAND_VIEW_MENU_FLAT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_STAND_VIEW_MENU_THREADED", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_GROUP_BY_NONE", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_GROUP_BY_READ", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_GROUP_BY_FLAG", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_GROUP_BY_DATE", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_FORWARD_MAIL_FORWARD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_REMOVE_FROM_VIEW", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_MOVE_TO_TRASH", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_DELETE_PERMANENTLY", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_GO_TO_THREAD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INDEX_ITEM_POPUP_MENU_MARK_THREAD_READ", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_INDEX_ITEM_POPUP_MENU_MARK_THREAD_NEXT_UNREAD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_MAIL_SUPPRESS_EXTERNAL_EMBEDS_CONTACT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_MAILVIEWTOOLBAR_ADDCONTACT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INDEX_ITEM_POPUP_MENU_READ", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_BOOKMARKTOOLBAR_NEW", command: bookmark.toggle }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_BOOKMARKTOOLBAR_NEW_FOLDER", command: bookmark.new-folder }
+- { source: opera-12.14-win32, key: "M_NEW_SEPARATOR", command: bookmark.new-separator }
+- { source: opera-12.14-win32, key: "M_FULL_VIEW", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_SPLIT_VIEW", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_SINGLE_FOLDER", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_BOOKM_PANEL_VIEW_MENU_SORT_BY_MY_ORDER", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_BOOKM_PANEL_VIEW_MENU_SORT_BY_NAME", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_BOOKM_PANEL_VIEW_MENU_SORT_BY_NICK", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_BOOKM_PANEL_VIEW_MENU_SORT_BY_ADDR", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_BOOKM_PANEL_VIEW_MENU_SORT_BY_DESCR", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_BOOKM_PANEL_VIEW_MENU_SORT_BY_CREATED", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_BOOKM_PANEL_VIEW_MENU_SORT_BY_VISITED", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_BOOKM_PANEL_VIEW_MENU_SORT_ASCENDING", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_BOOKM_PANEL_VIEW_MENU_SORT_DESCENDING", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "MI_IDM_HLITEM_SHOW_ON_BOOKMARKSBAR", command: bookmark.properties }
+- { source: opera-12.14-win32, key: "M_POPUP_MENU_BOOKMARK_ALL", command: bookmark.add-all-tabs }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_CONTACTSTOOLBAR_NEW", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_CONTACTSTOOLBAR_NEW_FOLDER", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "M_CONTACT_ITEM_POPUP_MENU_VISIT_HOMEPAGE", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "M_NEW_NOTE", command: module.notes }
+- { source: opera-12.14-win32, key: "MI_IDM_SELMAIL", command: module.compose-mail }
+- { source: opera-12.14-win32, key: "M_TIME_AND_SITE_VIEW_NAME", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_SITE_VIEW_NAME", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_TIME_VIEW_NAME", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_ACTIVATE_PAGE", command: tab.select }
+- { source: opera-12.14-win32, key: "M_RESTORE_PAGE", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-12.14-win32, key: "M_MINIMIZE_PAGE", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-12.14-win32, key: "M_PAGE_MAXIMIZE", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-12.14-win32, key: "M_LOCK_TAB", command: tab.pin }
+- { source: opera-12.14-win32, key: "M_CLOSE_PAGE", command: tab.close }
+- { source: opera-12.14-win32, key: "M_DETACH_PAGE", command: tab.move-to-new-window }
+- { source: opera-12.14-win32, key: "M_NEW_WIDGET", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "DI_IDBTN_GET", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_SYNC_ENABLE", command: none, why: "Opera Link account sync; no account service exists here" }
+- { source: opera-12.14-win32, key: "S_SYNC_HELP", command: none, why: "Opera Link account sync; no account service exists here" }
+- { source: opera-12.14-win32, key: "M_SYNC_MY_PAGE", command: none, why: "Opera Link account sync; no account service exists here" }
+- { source: opera-12.14-win32, key: "M_SYNC_CONFIGURE", command: none, why: "Opera Link account sync; no account service exists here" }
+- { source: opera-12.14-win32, key: "M_WEBSERVER_ENABLE", command: none, why: "Opera Unite, a web server built into Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "S_UNITE_HELP", command: none, why: "Opera Unite, a web server built into Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WEBSERVER_MY_PAGE", command: none, why: "Opera Unite, a web server built into Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WEBSERVER_CONFIGURE", command: none, why: "Opera Unite, a web server built into Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WEBSERVER_MANAGE_SERVICES", command: none, why: "Opera Unite, a web server built into Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_GOTO_PUBLIC_SERVICE_PAGE", command: none, why: "Opera Unite, a web server built into Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WEBSERVER_START_SERVICE", command: none, why: "Opera Unite, a web server built into Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_BROWSER_VIEW_MENU_SMALL_SCREEN", command: view.small-screen }
+- { source: opera-12.14-win32, key: "MI_IDM_Print", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ACCOUNT_STATUS_ONLINE", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ACCOUNT_STATUS_BUSY", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ACCOUNT_STATUS_BE_RIGHT_BACK", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ACCOUNT_STATUS_AWAY", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ACCOUNT_STATUS_ON_THE_PHONE", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ACCOUNT_STATUS_OUT_TO_LUNCH", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ACCOUNT_STATUS_OFFLINE", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ITEM_POPUP_MENU_LIST_ROOMS", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ITEM_POPUP_MENU_NEW_ROOM", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ITEM_POPUP_MENU_JOIN_ROOM", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_ITEM_POPUP_MENU_LEAVE_ROOM", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_USER_MENU_WHO_IS", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_USER_MENU_PRIVATE_CHAT", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "S_CHAT_SEND_FILE_TITLE", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_USER_CONTROL_MENU_GIVE_OPERATOR_STATUS", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_USER_CONTROL_MENU_REVOKE_OPERATOR_STATUS", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_USER_CONTROL_MENU_GIVE_VOICE", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_USER_CONTROL_MENU_REMOVE_VOICE", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_USER_CONTROL_MENU_KICK", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_USER_CONTROL_MENU_KICK_WITH_REASON", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_USER_CONTROL_MENU_BAN", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "M_ADD_CONTACT_HERE", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_SELSEARCH", command: page.search-selection }
+- { source: opera-12.14-win32, key: "MI_IDM_EDIT_COPY", command: edit.copy }
+- { source: opera-12.14-win32, key: "M_DOCUMENT_POPUP_MENU_VALIDATE", command: tools.validate-page }
+- { source: opera-12.14-win32, key: "M_SVG_POPUP_MENU_ZOOM_IN", command: view.zoom-in }
+- { source: opera-12.14-win32, key: "M_SVG_POPUP_MENU_ZOOM_OUT", command: view.zoom-out }
+- { source: opera-12.14-win32, key: "M_SVG_POPUP_MENU_TO_ORIGINAL_SIZE", command: view.zoom-reset }
+- { source: opera-12.14-win32, key: "M_SVG_POPUP_MENU_START_ANIMATION", command: page.media-play-pause }
+- { source: opera-12.14-win32, key: "M_SVG_POPUP_MENU_PAUSE_ANIMATION", command: page.media-play-pause }
+- { source: opera-12.14-win32, key: "M_SVG_POPUP_MENU_STOP_ANIMATION", command: page.media-play-pause }
+- { source: opera-12.14-win32, key: "M_MENU_RELOAD_IMAGE", command: page.reload-image }
+- { source: opera-12.14-win32, key: "MI_IDM_BACKGROUND_COPY_ADDRESS", command: edit.copy-image-location }
+- { source: opera-12.14-win32, key: "MI_IDM_BACKGROUND_SAVE", command: file.save-background-image }
+- { source: opera-12.14-win32, key: "M_DOCUMENT_BACKGROUND_MENU_USE_ON_DESKTOP_", command: page.set-desktop-background }
+- { source: opera-12.14-win32, key: "MI_IDM_BACKGROUND_IMAGE_PROPERTIES", command: page.image-properties }
+- { source: opera-12.14-win32, key: "M_MENU_TURBO_RELOAD_IMAGE", command: none, why: "Opera Turbo compresses pages through Opera's servers; no such proxy service exists here" }
+- { source: opera-12.14-win32, key: "M_CLEAR_ALL", command: none, why: "clears a folder field in Opera's installer" }
+- { source: opera-12.14-win32, key: "M_TRANSFERS_NOTIFY_POPUP_MENU_OPEN_FOLDER", command: none, why: "opens the folder named in a file-chooser field of a dialog" }
+- { source: opera-12.14-win32, key: "D_MAIL_CLEAR_FORMATTING", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_INDENT_TEXT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_OUTDENT_TEXT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_LEFT_ALIGN_TEXT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_CENTER_ALIGN_TEXT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_RIGHT_ALIGN_TEXT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_JUSTIFY_TEXT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_ORDERED_LIST", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_UNORDERED_LIST", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_SET_SUPERSCRIPT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_SET_SUBSCRIPT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_USE_HTML", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_OPEN_FONT_DIALOG", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_COMPOSE_WINDOW_SEND_MESSAGE", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_MAIL_DISCARD_DRAFT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INTERNAL_SPELLCHECK_ADD_WORD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INTERNAL_SPELLCHECK_IGNORE_WORD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_INTERNAL_SPELLCHECK_REMOVE_WORD", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_INSERT_NAME_PARENT_PARENT", command: tools.preferences }
+- { source: opera-12.14-win32, key: "M_FRAME_MENU_OPEN", command: page.show-only-frame }
+- { source: opera-12.14-win32, key: "MI_IDM_CopyFrameAddress", command: edit.copy-page-url }
+- { source: opera-12.14-win32, key: "MI_IDM_SELDICTIONARY", command: page.look-up }
+- { source: opera-12.14-win32, key: "MI_IDM_SELENCYCLOPED", command: page.search-selection }
+- { source: opera-12.14-win32, key: "M_HOTCLICK_POPUP_MENU_GOTO_URL", command: tab.open-selection }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_EN_RU", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_RU_EN", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_EN_ZH", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_ZH_EN", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_EN_FR", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_EN_DE", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_EN_IT", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_EN_PT", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_EN_ES", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_FR_EN", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_FR_DE", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_FR_IT", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_FR_PT", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_FR_ES", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_DE_EN", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_DE_FR", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_IT_EN", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_IT_FR", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_PT_EN", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_ES_EN", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_ES_FR", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_EN_JA", command: page.translate }
+- { source: opera-12.14-win32, key: "MI_IDM_SELTRANSLATE_JA_EN", command: page.translate }
+- { source: opera-12.14-win32, key: "M_IMAGE_MENU_USE_ON_SPEEDDIAL", command: bookmark.speed-dial-edit }
+- { source: opera-12.14-win32, key: "M_WIDGET_SETTINGS", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WIDGET_DOWNLOAD_MORE", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_ADD_LINK_TO_CONTACTS", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "M_TOOLS_MAIL_AND_CHAT", command: none, why: "Opera's mail and chat account manager; mail and chat are out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_Preferences", command: tools.preferences }
+- { source: opera-12.14-win32, key: "MI_IDM_REFRESH", command: view.redraw }
+- { source: opera-12.14-win32, key: "M_OPERA_DRAGONFLY", command: tools.dev-tools }
+- { source: opera-12.14-win32, key: "S_INFOPANEL_TITLE", command: page.info }
+- { source: opera-12.14-win32, key: "M_PAGE_SECURITY_INFORMATION", command: page.certificate-info }
+- { source: opera-12.14-win32, key: "MI_IDM_PluginsWindow", command: help.about-plugins }
+- { source: opera-12.14-win32, key: "MI_IDM_CacheWindow", command: none, why: "opens opera:cache, Opera's internal listing of cached files; no such page here" }
+- { source: opera-12.14-win32, key: "M_JAVASCRIPTCONSOLE", command: tools.dev-tools-console }
+- { source: opera-12.14-win32, key: "LITERAL_1242", command: none, why: "item of Opera's internal test menu" }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_PAGEBAR_NEW_PAGE", command: tab.new }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_NEW_PRIVATE_PAGE", command: tab.new-private }
+- { source: opera-12.14-win32, key: "M_OPERA_MAC_SPECIAL_CHARACTERS", command: none, why: "macOS character palette (Edit > Special Characters), supplied by the operating system" }
+- { source: opera-12.14-win32, key: "M_BROWSER_VIEW_MENU_MEDIUM_SCREEN", command: view.fit-to-width }
+- { source: opera-12.14-win32, key: "M_BROWSER_VIEW_MENU_PANELS", command: view.toggle-sidebar }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_BUTTONS_SIMPLE_PARENT", command: view.toolbar }
+- { source: opera-12.14-win32, key: "D_BOOKMARKSBAR_TOP_PARENT", command: view.toggle-bookmarks-bar }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_PAGEBAR_TOP_PARENT", command: view.tab-bar }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_STATUS_BAR_TOP_PARENT", command: view.status-bar }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_ADDRESS_BAR_TOP_PARENT", command: view.address-bar }
+- { source: opera-12.14-win32, key: "M_BROWSER_VIEW_MENU_NAVIGATION_BAR", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "MI_IDM_OpenURL", command: file.open-location }
+- { source: opera-12.14-win32, key: "M_UPGRADE_WIDGETS", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_MANAGE_WIDGETS", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_ABOUT_WIDGETS", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_EXTENSIONS_GET", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-12.14-win32, key: "M_EXTENSIONS_WHAT_ARE", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-12.14-win32, key: "DI_PREFERENCES", command: tools.manage-extensions }
+- { source: opera-12.14-win32, key: "M_EXTENSIONS_PRIVACY", command: tools.manage-extensions }
+- { source: opera-12.14-win32, key: "SI_IDSTR_HL_OPENALLURLS", command: bookmark.open }
+- { source: opera-12.14-win32, key: "M_ADD_ALL_CONTACTS_IN_FOLDER", command: module.compose-mail }
+- { source: opera-12.14-win32, key: "M_FEEDS_MENU_READ", command: module.read-feeds }
+- { source: opera-12.14-win32, key: "M_FEEDS_MENU_MANAGE", command: module.manage-feeds }
+- { source: opera-12.14-win32, key: "D_MAIL_LOW_BANDWIDTH_MODE", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_FILTERS", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_BROWSER_MAIL_MENU_NEWSGROUPS", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_BROWSER_MAIL_MENU_IMAPFOLDERS", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_CHAT_CONNECT_MENU_DISCONNECT", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_UPDATE_ALL_MAILBOXES", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_MAIL_MENU_SEND_QUEUED", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MANAGE_COOKIES", command: privacy.cookies }
+- { source: opera-12.14-win32, key: "M_MANAGE_WAND_PASSWORDS", command: tools.view-passwords }
+- { source: opera-12.14-win32, key: "D_PREFS_BLOCKED_CONTENT", command: privacy.content-blocking }
+- { source: opera-12.14-win32, key: "MI_IDM_CREATE_LINKED_WINDOW", command: none, why: "Opera MDI feature pairing two page windows so links clicked in one open in the other; no equivalent planned" }
+- { source: opera-12.14-win32, key: "MI_IDM_MDI_RESTORE_ALL", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-12.14-win32, key: "MI_IDM_MDI_MINIMIZE_ALL", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-12.14-win32, key: "MI_IDM_MDI_MAXIMIZE_ALL", command: none, why: "arranges the child page windows of Opera's MDI window; tabs here are not separate windows" }
+- { source: opera-12.14-win32, key: "M_WIDGET_ABOUT", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_OPERA_HELP", command: help.contents }
+- { source: opera-12.14-win32, key: "MI_IDM_WWW_MYOPERA", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-12.14-win32, key: "MI_IDM_WWW_SUPPORT", command: help.support }
+- { source: opera-12.14-win32, key: "MI_IDM_About", command: help.about }
+- { source: opera-12.14-win32, key: "MI_IDM_HLITEM_OPENFILE", command: tools.import-settings }
+- { source: opera-12.14-win32, key: "MI_IDM_HLITEM_SAVEFOLDERAS", command: bookmark.export }
+- { source: opera-12.14-win32, key: "M_EXPORT_SELECTED_AS_HTML", command: bookmark.export }
+- { source: opera-12.14-win32, key: "M_CONTACT_ITEM_POPUP_MENU_FILE_NEW", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "M_IMPORT_OPERA_CONTACTS", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "M_EXPORT_OPERA_CONTACTS", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "M_SAVE_SELECTED_CONTACTS_AS", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "M_IMPORTEXPORT_IMPORT_MAIL", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_IMPORT_NEWSFEED_LIST", command: module.manage-feeds }
+- { source: opera-12.14-win32, key: "M_EXPORT_NEWSFEED_LIST", command: module.manage-feeds }
+- { source: opera-12.14-win32, key: "MI_IDM_IMPORT_MAIL", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_IMPORT_OPERA_CONTACTS", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_EXPORT_OPERA_CONTACTS", command: none, why: "a command inside Opera's contacts list (address book); the address book is out of scope" }
+- { source: opera-12.14-win32, key: "MI_IDM_CONTROL_MENU_IDENTIFY_OPERA", command: tools.user-agent }
+- { source: opera-12.14-win32, key: "M_IDAS_MENU_MOZILLA", command: tools.user-agent }
+- { source: opera-12.14-win32, key: "M_IDAS_MENU_INTERNET_EXPLORER", command: tools.user-agent }
+- { source: opera-12.14-win32, key: "MI_IDM_CONTROL_MENU_ENABLE_ANIMATION", command: tools.quick-preferences }
+- { source: opera-12.14-win32, key: "MI_IDM_CONTROL_MENU_ENABLE_PLUGINS", command: tools.quick-preferences }
+- { source: opera-12.14-win32, key: "M_ENABLE_OPERA_TURBO", command: none, why: "Opera Turbo compresses pages through Opera's servers; no such proxy service exists here" }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_PERSONALBAR_LEFT", command: view.sidebar-position }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_PERSONALBAR_RIGHT", command: view.sidebar-position }
+- { source: opera-12.14-win32, key: "MI_IDM_HL_FLOATING", command: view.sidebar-position }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_PERSONALBAR_OFF", command: view.toggle-sidebar }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_PERSONALBAR_TOP", command: view.sidebar-position }
+- { source: opera-12.14-win32, key: "MI_IDM_MENU_PERSONALBAR_BOTTOM", command: view.sidebar-position }
+- { source: opera-12.14-win32, key: "MI_IDM_GET_SKINS", command: none, why: "link to a page on Opera's web site" }
+- { source: opera-12.14-win32, key: "MI_IDM_ZOOM_DEC_100", command: view.zoom-out }
+- { source: opera-12.14-win32, key: "MI_IDM_ZOOM_INC_100", command: view.zoom-in }
+- { source: opera-12.14-win32, key: "MI_IDM_ZOOM_DEC_10", command: view.zoom-out }
+- { source: opera-12.14-win32, key: "MI_IDM_ZOOM_INC_10", command: view.zoom-in }
+- { source: opera-12.14-win32, key: "M_IMAGE_MENU_SHOW", command: view.delay-images }
+- { source: opera-12.14-win32, key: "M_IMAGE_MENU_CACHED", command: view.delay-images }
+- { source: opera-12.14-win32, key: "M_IMAGE_MENU_NO", command: view.delay-images }
+- { source: opera-12.14-win32, key: "M_BROWSER_VIEW_MENU_STYLE_AUTHOR_MODE", command: view.user-style }
+- { source: opera-12.14-win32, key: "M_BROWSER_VIEW_MENU_STYLE_USER_MODE", command: view.user-style }
+- { source: opera-12.14-win32, key: "M_MANAGE_PRESENTATION_MODES", command: view.user-style }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_AUTOMATIC", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_UTF8", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_UTF16", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_1", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_15", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_CP_1252", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_USASCII", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_2", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "M_ENCODING_ISO_8859_16", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_CP_1250", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_3", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_13", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_CP_1257", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_4", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_10", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_14", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_9", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_CP_1254", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_CP_1258", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_VISCII", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_AUTODETECT_JAPANESE", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_5", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_KOI8_R", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_KOI8_U", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_CP_1251", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_IBM866", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_7", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_CP_1253", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_6", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_CP_1256", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_8", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "M_ENCODING_ISO8859_8_VISUAL", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_CP_1255", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO8859_11", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_BIG5", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "M_ENCODING_BIG5_HKSCS", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_EUC_TW", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_GB2312", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "M_ENCODING_GB18030", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_HZ_GB2312", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "M_ENCODING_ISO2022_CN", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_SHIFTJIS", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_ISO2022_JP", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_EUC_JP", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "MI_IDM_ENCODING_EUC_KR", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "M_ENCODING_ISO_2022__KR", command: view.repair-text-encoding }
+- { source: opera-12.14-win32, key: "M_RELOAD_MENU_30_MIN", command: nav.scheduled-reload }
+- { source: opera-12.14-win32, key: "M_RELOAD_MENU_1_HOUR", command: nav.scheduled-reload }
+- { source: opera-12.14-win32, key: "M_RELOAD_MENU_2_HOUR", command: nav.scheduled-reload }
+- { source: opera-12.14-win32, key: "M_RELOAD_MENU_6_HOUR", command: nav.scheduled-reload }
+- { source: opera-12.14-win32, key: "M_RELOAD_MENU_NEVER", command: nav.stop-scheduled-reload }
+- { source: opera-12.14-win32, key: "MI_IDM_AUTORELOAD_CONFIG", command: nav.scheduled-reload }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_HOME", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_INDEX", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_CONTENTS", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_SEARCH", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_GLOSSARY", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_HELP", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_FIRST", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_PREVIOUS", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_NEXT", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_LAST", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_UP", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_COPYRIGHT", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_SITE_NAVIGATION_MENU_AUTHOR", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "S_RSS_TYPE", command: nav.site-navigation }
+- { source: opera-12.14-win32, key: "M_TRANSFERS_NOTIFY_POPUP_MENU_OPEN", command: tools.download-open }
+- { source: opera-12.14-win32, key: "SI_IDM_TRANSFER_RESUME", command: tools.download-retry }
+- { source: opera-12.14-win32, key: "SI_IDM_TRANSFER_STOP", command: tools.download-dismiss }
+- { source: opera-12.14-win32, key: "M_REMOVE_ALL_FINISHED_TRANSFERS", command: tools.downloads-clear }
+- { source: opera-12.14-win32, key: "SI_IDSTR_TRANSWIN_MENU_COPYTEXTINFO", command: none, why: "copies the details of a transfer from Opera's Transfers panel; not a separate command" }
+- { source: opera-12.14-win32, key: "M_VIEW_HOTLIST_MENU_BOOKM", command: bookmark.show }
+- { source: opera-12.14-win32, key: "M_VIEW_HOTLIST_MENU_MAIL", command: module.read-mail }
+- { source: opera-12.14-win32, key: "M_VIEW_HOTLIST_MENU_HISTORY", command: history.show }
+- { source: opera-12.14-win32, key: "M_VIEW_HOTLIST_MENU_TRANSFERS", command: tools.downloads }
+- { source: opera-12.14-win32, key: "M_VIEW_HOTLIST_MENU_WINDOWS", command: tab.show-all }
+- { source: opera-12.14-win32, key: "SI_IDPREFS_SEARCH", command: view.toggle-sidebar }
+- { source: opera-12.14-win32, key: "M_VIEW_HOTLIST_MENU_INFO", command: page.info }
+- { source: opera-12.14-win32, key: "D_WIDGETS", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_BROWSER_MENU_BAR_CHAT", command: none, why: "a command of Opera's built-in IRC/chat client; chat is out of scope" }
+- { source: opera-12.14-win32, key: "S_UNITE_SERVICES", command: none, why: "Opera Unite, a web server built into Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WEB_PANEL_", command: view.web-panel }
+- { source: opera-12.14-win32, key: "M_HOTLIST_ITEM_POPUP_MENU_REMOVE_PANEL", command: view.web-panel }
+- { source: opera-12.14-win32, key: "MI_IDM_HL_EDIT_PANEL", command: view.web-panel }
+- { source: opera-12.14-win32, key: "M_PAGEBAR_DISSOLVE_TAB_GROUP", command: tab.new-group }
+- { source: opera-12.14-win32, key: "M_PAGEBAR_CLOSE_TAB_GROUP", command: tab.new-group }
+- { source: opera-12.14-win32, key: "MI_PAGEBAR_ENABLE_TAB_THUMBNAILS", command: none, why: "display option of Opera's tab bar (thumbnail previews in tabs); not a command" }
+- { source: opera-12.14-win32, key: "D_CUSTOMIZE_TOOLBAR_RESET_TO_DEFAULTS", command: view.reset-toolbars }
+- { source: opera-12.14-win32, key: "M_MAINBAR_ITEM_POPUP_MENU_REMOVE_FROM_TOOLBAR", command: view.customize-toolbar }
+- { source: opera-12.14-win32, key: "M_PAGEBAR_POPUP_MENU_CLOSE_ALL", command: tab.close-all }
+- { source: opera-12.14-win32, key: "M_SHOW_WINDOW_BORDER", command: none, why: "Unix option to draw the system window border; window-manager plumbing" }
+- { source: opera-12.14-win32, key: "SI_IDSTR_TOOLBAR_IMAGES_ONLY", command: view.customize-toolbar }
+- { source: opera-12.14-win32, key: "SI_IDSTR_TOOLBAR_TEXT_ONLY", command: view.customize-toolbar }
+- { source: opera-12.14-win32, key: "SI_IDSTR_TOOLBAR_TEXT_RIGHT", command: view.customize-toolbar }
+- { source: opera-12.14-win32, key: "SI_IDSTR_TOOLBAR_TEXT_BELOW", command: view.customize-toolbar }
+- { source: opera-12.14-win32, key: "M_CUSTOMIZE_SHOW_BOOKMARKSBAR_INLINE", command: view.toggle-bookmarks-bar }
+- { source: opera-12.14-win32, key: "M_TRANSFERVIEW_POPUP_MENU_SHOW_TRWINDOW_ON_TRANSF", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_TRANSFERS_VIEW_POPUP_MENU_SHOW", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_TRANSFERS_VIEW_POPUP_NEVER_SHOW", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "MI_IDM_TRANSFER_SHOW_DETAILS", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "MI_IDM_TRANSFER_SHOW_NEW_ON_TOP", command: none, why: "a sorting/layout option of an Opera panel's list, not a browser command" }
+- { source: opera-12.14-win32, key: "M_OPEN_OPERA", command: none, why: "tray-icon item that brings Opera's window back; OS shell item" }
+- { source: opera-12.14-win32, key: "M_HIDE_OPERA", command: app.hide }
+- { source: opera-12.14-win32, key: "M_CLOSED_MENU_EMPTY_TRASH", command: none, why: "clears the list kept by Opera's closed-pages trash button; not a separate command" }
+- { source: opera-12.14-win32, key: "M_WIDGET_NORMAL", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WIDGET_ALWAYS_ON_TOP", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WIDGET_ALWAYS_BELOW", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WIDGET_REMOTE_DEBUG", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_WIDGET_WEBSERVER_STATUS", command: none, why: "Opera Widgets, desktop mini-applications run by Opera; not part of this browser" }
+- { source: opera-12.14-win32, key: "M_SPEEDDIAL_CONFIGURE", command: bookmark.speed-dial-edit }
+- { source: opera-12.14-win32, key: "M_SPEEDDIAL_RELOAD_THUMBNAIL", command: bookmark.speed-dial-edit }
+- { source: opera-12.14-win32, key: "M_SPEEDDIAL_CLOSE", command: bookmark.speed-dial-edit }
+- { source: opera-12.14-win32, key: "S_EXTENSIONS_DISABLE", command: tools.manage-extensions }
+- { source: opera-12.14-win32, key: "S_EXTENSIONS_UNINSTALL", command: tools.manage-extensions }
+- { source: opera-12.14-win32, key: "M_HTML_MAIL_ADD_LINK", command: none, why: "formatting command of Opera's mail composer; mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_HTML_MAIL_ADD_IMAGE", command: none, why: "formatting command of Opera's mail composer; mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_HTML_MAIL_ADD_HORIZONTAL_LINE", command: none, why: "formatting command of Opera's mail composer; mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_HTML_MAIL_ADD_HTML_SOURCE", command: none, why: "formatting command of Opera's mail composer; mail is out of scope" }
+- { source: opera-12.14-win32, key: "D_HTML_MAIL_USE_PLAIN_TEXT", command: none, why: "formatting command of Opera's mail composer; mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_OPERA_TURBO_ENABLE", command: none, why: "Opera Turbo compresses pages through Opera's servers; no such proxy service exists here" }
+- { source: opera-12.14-win32, key: "M_OPERA_TURBO_CONFIGURE", command: none, why: "Opera Turbo compresses pages through Opera's servers; no such proxy service exists here" }
+- { source: opera-12.14-win32, key: "M_OPERA_TURBO_ABOUT", command: none, why: "Opera Turbo compresses pages through Opera's servers; no such proxy service exists here" }
+- { source: opera-12.14-win32, key: "M_SPEEDDIAL_GLOBAL_CONFIGURATION", command: bookmark.speed-dial-edit }
+- { source: opera-12.14-win32, key: "M_SPEEDDIAL_ADD_SPEEDDIAL", command: bookmark.speed-dial-edit }
+- { source: opera-12.14-win32, key: "M_MEDIA_PLAY", command: page.media-play-pause }
+- { source: opera-12.14-win32, key: "M_MEDIA_MUTE", command: page.media-mute }
+- { source: opera-12.14-win32, key: "M_COPY_AUDIO_ADDRESS", command: edit.copy-media-url }
+- { source: opera-12.14-win32, key: "M_SAVE_AUDIO", command: file.save-media }
+- { source: opera-12.14-win32, key: "M_MEDIA_SHOW_CONTROLS", command: page.media-controls }
+- { source: opera-12.14-win32, key: "M_COPY_VIDEO_ADDRESS", command: edit.copy-media-url }
+- { source: opera-12.14-win32, key: "M_SAVE_VIDEO", command: file.save-media }
+- { source: opera-12.14-win32, key: "M_SHOW_FULL_URL_IN_ADDRESS_FIELD", command: view.show-full-urls }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_FOLDER_IDX_IMPORTANT", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_FOLDER_IDX_TODO", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_FOLDER_IDX_MAILBACK", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_FOLDER_IDX_CALLBACK", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_FOLDER_IDX_MEETING", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_FOLDER_IDX_FUNNY", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "DI_IDSTR_M2_FOLDER_IDX_VALUABLE", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_MAIL_CUSTOM", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_HIGH_PRIORITY", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_NORMAL_PRIORITY", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "S_LOW_PRIORITY", command: none, why: "a command of Opera's built-in mail client (M2); mail is out of scope" }
+- { source: opera-12.14-win32, key: "M_BOOKMARK_MODEL_CREATE_BOOKMARK", command: bookmark.toggle }
+- { source: opera-12.14-win32, key: "M_BOOKMARK_MODEL_CREATE_FOLDER", command: bookmark.new-folder }
+- { source: opera-12.14-win32, key: "M_DELETE_MODEL_EMPTY_TRASH_BIN", command: bookmark.remove }
+- { source: opera-12.14-win32, key: "M_COLLECTION_ITEM_OPEN", command: bookmark.open }
+- { source: opera-12.14-win32, key: "M_COLLECTION_ITEM_RELOAD_THUMBNAIL", command: bookmark.speed-dial-edit }
+- { source: opera-12.14-win32, key: "M_COLLECTION_ITEM_EDIT", command: bookmark.properties }
+- { source: opera-12.14-win32, key: "M_COLLECTION_ITEM_DELETE", command: bookmark.remove }

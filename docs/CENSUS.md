@@ -7,8 +7,8 @@ The census records which commands real browsers offered, read from their own sou
 ## Summary
 
 - **53 browser versions** from **28 browsers**, **7623 items** read.
-- **3616 items (47%)** are linked to a canonical command; **1004** were read and deliberately not linked; **3003** are not yet linked (work queue: [census-unlinked.tsv](census-unlinked.tsv)).
-- **353 canonical commands**: 342 have lineage read from source, 4 have only lineage written from memory (marked *recalled*), 7 have none yet.
+- **4409 items (58%)** are linked to a canonical command; **1816** were read and deliberately not linked; **1398** are not yet linked (work queue: [census-unlinked.tsv](census-unlinked.tsv)).
+- **363 canonical commands**: 357 have lineage read from source, 2 have only lineage written from memory (marked *recalled*), 4 have none yet.
 
 ## What a census entry proves, and what it does not
 
@@ -62,12 +62,12 @@ The census records which commands real browsers offered, read from their own sou
 | `netscape-3.0-win32` | Netscape Navigator | 3.0 | 1996 | program's own menus: [archive.org/n32e30](https://archive.org/details/n32e30) | 187 | 101 (54%) | 86 | 0 |
 | `netscape-4.05-win32` | Netscape Communicator | 4.05 | 1998 | program's own menus: [archive.org/cp32e405_exe_Netscape](https://archive.org/details/cp32e405_exe_Netscape) | 297 | 116 (39%) | 181 | 0 |
 | `netscape-4.7-win32` | Netscape Communicator | 4.7 | 1999 | program's own menus: [archive.org/cp32e47](https://archive.org/details/cp32e47) | 314 | 125 (40%) | 189 | 0 |
-| `ie-4.0-win32` | Internet Explorer | 4.0 | 1997 | program's own menus: [archive.org/ie4.0](https://archive.org/details/ie4.0) | 218 | 106 (49%) | 23 | 89 |
-| `ie-5.0-win32` | Internet Explorer | 5.0 | 1999 | program's own menus: [archive.org/internet-explorer-5_202407](https://archive.org/details/internet-explorer-5_202407) | 226 | 116 (51%) | 22 | 88 |
-| `ie-7-win32` | Internet Explorer | 7 | 2006 | program's own menus: [archive.org/ie7windowsxpx86enu_201102](https://archive.org/details/ie7windowsxpx86enu_201102) | 330 | 158 (48%) | 11 | 161 |
-| `ie-8-win32` | Internet Explorer | 8 | 2009 | program's own menus: [archive.org/ie-8-windows-xp-x-86-enu_202407](https://archive.org/details/ie-8-windows-xp-x-86-enu_202407) | 335 | 140 (42%) | 5 | 190 |
-| `opera-8.01-win32` | Opera | 8.01 | 2005 | program's own menus: [archive.org/ow32enen801](https://archive.org/details/ow32enen801) | 539 | 119 (22%) | 0 | 420 |
-| `opera-12.14-win32` | Opera | 12.14 | 2013 | program's own menus: [archive.org/opera-12.14-windows-32-bit](https://archive.org/details/opera-12.14-windows-32-bit) | 586 | 128 (22%) | 0 | 458 |
+| `ie-4.0-win32` | Internet Explorer | 4.0 | 1997 | program's own menus: [archive.org/ie4.0](https://archive.org/details/ie4.0) | 218 | 126 (58%) | 92 | 0 |
+| `ie-5.0-win32` | Internet Explorer | 5.0 | 1999 | program's own menus: [archive.org/internet-explorer-5_202407](https://archive.org/details/internet-explorer-5_202407) | 226 | 140 (62%) | 86 | 0 |
+| `ie-7-win32` | Internet Explorer | 7 | 2006 | program's own menus: [archive.org/ie7windowsxpx86enu_201102](https://archive.org/details/ie7windowsxpx86enu_201102) | 330 | 221 (67%) | 109 | 0 |
+| `ie-8-win32` | Internet Explorer | 8 | 2009 | program's own menus: [archive.org/ie-8-windows-xp-x-86-enu_202407](https://archive.org/details/ie-8-windows-xp-x-86-enu_202407) | 335 | 228 (68%) | 107 | 0 |
+| `opera-8.01-win32` | Opera | 8.01 | 2005 | program's own menus: [archive.org/ow32enen801](https://archive.org/details/ow32enen801) | 539 | 367 (68%) | 172 | 0 |
+| `opera-12.14-win32` | Opera | 12.14 | 2013 | program's own menus: [archive.org/opera-12.14-windows-32-bit](https://archive.org/details/opera-12.14-windows-32-bit) | 586 | 359 (61%) | 227 | 0 |
 | `konqueror-4.0` | Konqueror | 4.0 | 2008 | [KDE/kde-baseapps@cd04c56ffd](https://github.com/KDE/kde-baseapps/tree/cd04c56ffd6ec7eec6d51e5051276507952d8c23) | 45 | 30 (67%) | 0 | 15 |
 | `konqueror-4.14` | Konqueror | 4.14 | 2014 | [KDE/kde-baseapps@dcc45ea70b](https://github.com/KDE/kde-baseapps/tree/dcc45ea70b0b408c8017c6f423b978fe6ca6163a) | 44 | 33 (75%) | 0 | 11 |
 | `konqueror-4.14-handbook` | Konqueror (handbook) | 4.14 | 2014 | [KDE/kde-baseapps@dcc45ea70b](https://github.com/KDE/kde-baseapps/tree/dcc45ea70b0b408c8017c6f423b978fe6ca6163a) | 113 | 35 (31%) | 0 | 78 |
@@ -75,7 +75,7 @@ The census records which commands real browsers offered, read from their own sou
 | `vivaldi-6.9-linux` | Vivaldi | 6.9 | 2024 | program's own menus: [archive.org/archlinux_pkg_vivaldi](https://archive.org/details/archlinux_pkg_vivaldi) | 324 | 163 (50%) | 0 | 161 |
 | `netscape-1.0n-screenshot` | Netscape Navigator | 1.0N | 1994 | screenshot: [Commons Netscape-1.0N.png](https://commons.wikimedia.org/wiki/File:Netscape-1.0N.png) | 22 | 20 (91%) | 2 | 0 |
 | `netscape-1.22-screenshot` | Netscape Navigator | 1.22 | 1995 | screenshot: [Commons Netscape_Navigator_1.22_Screenshot.png](https://commons.wikimedia.org/wiki/File:Netscape_Navigator_1.22_Screenshot.png) | 15 | 13 (87%) | 2 | 0 |
-| `ie-11-win32` | Internet Explorer | 11 | 2013 | program's own menus: [archive.org/internet-explorer-11-setup-for-windows-7](https://archive.org/details/internet-explorer-11-setup-for-windows-7) | 317 | 114 (36%) | 4 | 199 |
+| `ie-11-win32` | Internet Explorer | 11 | 2013 | program's own menus: [archive.org/internet-explorer-11-setup-for-windows-7](https://archive.org/details/internet-explorer-11-setup-for-windows-7) | 317 | 233 (74%) | 84 | 0 |
 | `safari-27.2-macos` | Safari | 27.2 | 2026 | menus read on a contributor's computer: Safari 27.2 (21625.2.8.18.4), macOS 26.7.2, GitHub Actions runner macos-26-arm64 | 202 | 162 (80%) | 7 | 33 |
 | `edge-158-macos` | Microsoft Edge | 158 | 2026 | menus read on a contributor's computer: Microsoft Edge 158.0.4370.33, macOS 26.7.2, GitHub Actions runner macos-latest | 99 | 89 (90%) | 8 | 2 |
 | `opera-140-macos` | Opera | 140 | 2026 | menus read on a contributor's computer: Opera 140.0.6074.18, macOS 26.7.2, GitHub Actions runner macos-latest | 77 | 72 (94%) | 5 | 0 |
@@ -1033,21 +1033,153 @@ These cannot be read from the build environment, so they have **no census lineag
 | `ie-4.0-win32` | `389` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-4.0-win32` | `391` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-4.0-win32` | `392` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
+| `ie-4.0-win32` | `393` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-4.0-win32` | `394` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-4.0-win32` | `395` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-4.0-win32` | `40996` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
+| `ie-4.0-win32` | `1` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-4.0-win32` | `6` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-4.0-win32` | `8` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-4.0-win32` | `3` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-4.0-win32` | `4` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-4.0-win32` | `2` | a menu of the Channel Bar on the Active Desktop, which this browser omits (see the roadmap) |
+| `ie-4.0-win32` | `5` | a menu of the Channel Bar on the Active Desktop, which this browser omits (see the roadmap) |
+| `ie-4.0-win32` | `41826` | a menu of the Active Desktop, which this browser omits (see the roadmap) |
+| `ie-4.0-win32` | `41832` | a menu of the Active Desktop, which this browser omits (see the roadmap) |
+| `ie-4.0-win32` | `41833` | a menu of the Active Desktop, which this browser omits (see the roadmap) |
+| `ie-4.0-win32` | `4294967295` | a placeholder filled at run time with a list |
+| `ie-4.0-win32` | `20` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-4.0-win32` | `21` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-4.0-win32` | `22` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-4.0-win32` | `23` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-4.0-win32` | `24` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-4.0-win32` | `25` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-4.0-win32` | `26` | sorts the Temporary Internet Files folder, a Windows shell folder view |
 | `ie-4.0-win32` | `2239` | Go To (Ctrl+G) in MSHTML's editing menus moves to a line; it does not open an address |
+| `ie-4.0-win32` | `2124` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2128` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2125` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2130` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2132` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2133` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `28` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2150` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2151` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2152` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2153` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2154` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2155` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2177` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2156` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2182` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2170` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2161` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2162` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2163` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2164` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2165` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2166` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2167` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2168` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2158` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `90` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2186` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2187` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2220` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-4.0-win32` | `2222` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-4.0-win32` | `2221` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-4.0-win32` | `2292` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2126` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2120` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2206` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2207` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2208` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2209` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2211` | MSHTML editing-host menu, not the browser |
+| `ie-4.0-win32` | `2210` | MSHTML editing-host menu, not the browser |
 | `ie-4.0-win32` | `2276` | rewinds an animated image or movie on the page, not page history |
+| `ie-4.0-win32` | `2290` | a drag-and-drop choice of MSHTML's editing host, not a browser command |
+| `ie-4.0-win32` | `2291` | a drag-and-drop choice of MSHTML's editing host, not a browser command |
+| `ie-4.0-win32` | `89` | a drag-and-drop choice of MSHTML's editing host, not a browser command |
+| `ie-4.0-win32` | `9000` | the image-map editor of MSHTML's HTML-editing host, not the browser |
+| `ie-4.0-win32` | `9001` | the image-map editor of MSHTML's HTML-editing host, not the browser |
+| `ie-4.0-win32` | `9002` | the image-map editor of MSHTML's HTML-editing host, not the browser |
+| `ie-4.0-win32` | `9005` | the image-map editor of MSHTML's HTML-editing host, not the browser |
+| `ie-4.0-win32` | `9003` | the image-map editor of MSHTML's HTML-editing host, not the browser |
+| `ie-4.0-win32` | `9006` | the image-map editor of MSHTML's HTML-editing host, not the browser |
 | `ie-5.0-win32` | `387` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-5.0-win32` | `390` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-5.0-win32` | `388` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-5.0-win32` | `389` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-5.0-win32` | `391` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-5.0-win32` | `392` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
+| `ie-5.0-win32` | `393` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-5.0-win32` | `394` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-5.0-win32` | `395` | an Outlook item type that Outlook adds to Internet Explorer's File > New menu |
 | `ie-5.0-win32` | `2239` | Go To (Ctrl+G) in MSHTML's editing menus moves to a line; it does not open an address |
+| `ie-5.0-win32` | `2124` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2128` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2125` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2130` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2132` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2133` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `28` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2150` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2151` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2152` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2153` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2154` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2155` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2177` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2156` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2182` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2170` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2161` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2162` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2163` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2164` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2165` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2166` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2167` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2168` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2158` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `25` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `90` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2186` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2187` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2220` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-5.0-win32` | `2222` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-5.0-win32` | `2221` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-5.0-win32` | `2292` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `4` | shows the Windows shell's property sheet for a history entry, not a browser command |
+| `ie-5.0-win32` | `20` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-5.0-win32` | `21` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-5.0-win32` | `22` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-5.0-win32` | `23` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-5.0-win32` | `24` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-5.0-win32` | `2126` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2120` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2206` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2207` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2208` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2209` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2211` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `2210` | MSHTML editing-host menu, not the browser |
+| `ie-5.0-win32` | `6004` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6005` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6006` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6007` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6008` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6009` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6010` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6015` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6016` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6013` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `6014` | a debug menu of internal debug builds of MSHTML |
+| `ie-5.0-win32` | `2127` | a debug menu of internal debug builds of MSHTML |
 | `ie-5.0-win32` | `2278` | put the page on the Active Desktop, which this browser omits (see the roadmap) |
+| `ie-5.0-win32` | `0` | a drag-and-drop choice of MSHTML's editing host, not a browser command |
+| `ie-5.0-win32` | `8` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
 | `ie-5.0-win32` | `40996` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
 | `ie-5.0-win32` | `41525` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
 | `ie-5.0-win32` | `41251` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
@@ -1060,6 +1192,13 @@ These cannot be read from the build environment, so they have **no census lineag
 | `ie-5.0-win32` | `41089` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
 | `ie-5.0-win32` | `41090` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
 | `ie-5.0-win32` | `41218` | a Windows or Microsoft program entry, not a browser command |
+| `ie-5.0-win32` | `4633` | a placeholder for the list of encodings, filled at run time |
+| `ie-7-win32` | `2` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-7-win32` | `1` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-7-win32` | `3` | an administrator lock set with the Internet Explorer Administration Kit, not a user command |
+| `ie-7-win32` | `4` | an administrator lock set with the Internet Explorer Administration Kit, not a user command |
+| `ie-7-win32` | `6` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-7-win32` | `8` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
 | `ie-7-win32` | `40996` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
 | `ie-7-win32` | `41342` | a placeholder shown when the list is empty |
 | `ie-7-win32` | `41089` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
@@ -1067,23 +1206,696 @@ These cannot be read from the build environment, so they have **no census lineag
 | `ie-7-win32` | `41251` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
 | `ie-7-win32` | `41220` | a Windows or Microsoft program entry, not a browser command |
 | `ie-7-win32` | `41218` | a Windows or Microsoft program entry, not a browser command |
+| `ie-7-win32` | `4633` | a placeholder for the list of encodings, filled at run time |
+| `ie-7-win32` | `41266` | runs the Windows network diagnostics, not a browser command |
+| `ie-7-win32` | `8706` | a placeholder filled at run time with a list |
+| `ie-7-win32` | `342` | a Windows or Microsoft program entry, not a browser command |
 | `ie-7-win32` | `346` | a Windows or Microsoft program entry, not a browser command |
 | `ie-7-win32` | `375` | a Windows or Microsoft program entry, not a browser command |
+| `ie-7-win32` | `7` | part of the Windows desktop shell that Internet Explorer merged into its window, not a browser command |
+| `ie-7-win32` | `2124` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2128` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2125` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2130` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2132` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2133` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `28` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2150` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2151` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2152` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2153` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2154` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2155` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2177` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2156` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2182` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2170` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2161` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2162` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2163` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2164` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2165` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2166` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2167` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2168` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2158` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `25` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `90` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2186` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2187` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2220` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-7-win32` | `2222` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-7-win32` | `2221` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-7-win32` | `2292` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `9` | collapses a folder in the Favorites tree; a tree gesture, not a command |
+| `ie-7-win32` | `20` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-7-win32` | `21` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-7-win32` | `22` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-7-win32` | `23` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-7-win32` | `24` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-7-win32` | `2126` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2120` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2206` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2207` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2208` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2209` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2211` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `2210` | MSHTML editing-host menu, not the browser |
+| `ie-7-win32` | `6004` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6005` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6006` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6007` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6008` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6009` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6010` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6015` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6016` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6017` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6013` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6014` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `6012` | a debug menu of internal debug builds of MSHTML |
+| `ie-7-win32` | `2127` | a debug menu of internal debug builds of MSHTML |
 | `ie-7-win32` | `2380` | moves to the point of the scroll bar that was clicked; a scroll bar gesture, not a command |
 | `ie-7-win32` | `2287` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
+| `ie-7-win32` | `0` | a drag-and-drop choice of MSHTML's editing host, not a browser command |
+| `ie-7-win32` | `37666` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37650` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37697` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37746` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37778` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37762` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37765` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `38037` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37986` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `38002` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37988` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `38008` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `38007` | a Windows Parental Controls (Family Safety) message, not a browser command |
+| `ie-7-win32` | `38010` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `38035` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `38005` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `38017` | dismisses an Information Bar message; not a command of its own |
+| `ie-7-win32` | `38019` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `38434` | dismisses an Information Bar message; not a command of its own |
+| `ie-7-win32` | `38451` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `38041` | dismisses an Information Bar message; not a command of its own |
+| `ie-7-win32` | `37634` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37681` | a help link on the Information Bar, not a command |
+| `ie-7-win32` | `37969` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `2` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-8-win32` | `1` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-8-win32` | `3` | an administrator lock set with the Internet Explorer Administration Kit, not a user command |
+| `ie-8-win32` | `4` | an administrator lock set with the Internet Explorer Administration Kit, not a user command |
+| `ie-8-win32` | `6` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-8-win32` | `8` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-8-win32` | `4633` | a placeholder for the list of encodings, filled at run time |
 | `ie-8-win32` | `41342` | a placeholder shown when the list is empty |
+| `ie-8-win32` | `41266` | runs the Windows network diagnostics, not a browser command |
+| `ie-8-win32` | `8706` | a placeholder filled at run time with a list |
+| `ie-8-win32` | `342` | a Windows or Microsoft program entry, not a browser command |
 | `ie-8-win32` | `346` | a Windows or Microsoft program entry, not a browser command |
 | `ie-8-win32` | `375` | a Windows or Microsoft program entry, not a browser command |
+| `ie-8-win32` | `2124` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2128` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2125` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2130` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2132` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2133` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `28` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2150` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2151` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2152` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2153` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2154` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2155` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2177` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2156` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2182` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2170` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2161` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2162` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2163` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2164` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2165` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2166` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2167` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2168` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2158` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `25` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `90` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2186` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2187` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2220` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-8-win32` | `2222` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-8-win32` | `2221` | help of MSHTML's editing host (Trident), not of the browser |
+| `ie-8-win32` | `2292` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `9` | collapses a folder in the Favorites tree; a tree gesture, not a command |
+| `ie-8-win32` | `20` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-8-win32` | `21` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-8-win32` | `22` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-8-win32` | `23` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-8-win32` | `24` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-8-win32` | `2126` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2120` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2206` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2207` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2208` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2209` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2211` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `2210` | MSHTML editing-host menu, not the browser |
+| `ie-8-win32` | `6004` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6005` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6006` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6007` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6008` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6009` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `7103` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `7104` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6010` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6019` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6015` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6016` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6017` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6013` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6014` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `6012` | a debug menu of internal debug builds of MSHTML |
+| `ie-8-win32` | `2127` | a debug menu of internal debug builds of MSHTML |
 | `ie-8-win32` | `2380` | moves to the point of the scroll bar that was clicked; a scroll bar gesture, not a command |
 | `ie-8-win32` | `2287` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
+| `ie-8-win32` | `0` | a drag-and-drop choice of MSHTML's editing host, not a browser command |
+| `ie-8-win32` | `37666` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37650` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37697` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37746` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37778` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37762` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37765` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37769` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `38047` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37986` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37990` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `38002` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `38008` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `38007` | a Windows Parental Controls (Family Safety) message, not a browser command |
+| `ie-8-win32` | `38010` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `38035` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `38005` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `38017` | dismisses an Information Bar message; not a command of its own |
+| `ie-8-win32` | `38019` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `38434` | dismisses an Information Bar message; not a command of its own |
+| `ie-8-win32` | `38451` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `38041` | dismisses an Information Bar message; not a command of its own |
+| `ie-8-win32` | `38453` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37634` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37681` | a help link on the Information Bar, not a command |
+| `ie-8-win32` | `37969` | a help link on the Information Bar, not a command |
+| `opera-8.01-win32` | `67351` | pins the Links panel to one page; a detail of Opera's panel, not a command |
+| `opera-8.01-win32` | `67352` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67353` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26527` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67362` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69650` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67363` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69651` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67411` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69652` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67412` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69381` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `54006` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `68065` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `51145` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69366` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69367` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69368` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26529` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26530` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26531` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67364` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67355` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `140080` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `44004` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67354` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `70126` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `70382` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `44005` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69640` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69641` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67359` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67360` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67366` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67367` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67368` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26522` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26523` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67369` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67376` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67371` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67372` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67373` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67374` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67375` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69644` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69645` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67085` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67086` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67087` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67088` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67089` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67090` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67635` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67636` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67637` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67638` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67639` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67640` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69646` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69647` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69648` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69649` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67641` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67642` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67643` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `69653` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67378` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67053` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67379` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26524` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67098` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26582` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67100` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67099` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26525` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `26584` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `157500` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `67644` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67645` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67646` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67380` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67381` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67382` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67383` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67384` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67385` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67386` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67387` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67388` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `26545` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `26546` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `67392` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `69338` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-8.01-win32` | `69339` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-8.01-win32` | `69340` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-8.01-win32` | `69655` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69656` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69657` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69658` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69659` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69660` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69662` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69663` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69664` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69665` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69666` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69667` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69668` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69543` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69671` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69672` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69673` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69674` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `69675` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `70044` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `70047` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `67659` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `70695` | rendering-quality setting for SVG images in Opera; not a command |
+| `opera-8.01-win32` | `60242` | opens Opera's purchase page to remove the ad banner; vendor web link |
+| `opera-8.01-win32` | `69242` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `67410` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `51139` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `70473` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `51723` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `54070` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `70475` | Opera's mail and chat account manager; mail and chat are out of scope |
+| `opera-8.01-win32` | `50835` | opens opera:cache, Opera's internal listing of cached files; no such page here |
+| `opera-8.01-win32` | `69312` | Opera's voice-control feature (Windows speech engine); not part of this browser |
+| `opera-8.01-win32` | `52035` | Opera MDI feature pairing two page windows so links clicked in one open in the other; no equivalent planned |
+| `opera-8.01-win32` | `50567` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-8.01-win32` | `50565` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-8.01-win32` | `50545` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-8.01-win32` | `67420` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `67667` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `67665` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `67666` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `70476` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `52250` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-8.01-win32` | `52252` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `52257` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-8.01-win32` | `69944` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-8.01-win32` | `65310` | link to a page on Opera's web site |
+| `opera-8.01-win32` | `10222` | placement option for Opera's page-loading progress bar; not a command |
+| `opera-8.01-win32` | `67699` | placement option for Opera's page-loading progress bar; not a command |
+| `opera-8.01-win32` | `67433` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67434` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67435` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67436` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67437` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67438` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67439` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67440` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67441` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67442` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `67443` | tints Opera's skin (interface theme) with a colour; skins are not part of this browser |
+| `opera-8.01-win32` | `56073` | link to a page on Opera's web site |
+| `opera-8.01-win32` | `60240` | link to a page on Opera's web site |
+| `opera-8.01-win32` | `60246` | link to a page on Opera's web site |
+| `opera-8.01-win32` | `51131` | link to a page on Opera's web site |
+| `opera-8.01-win32` | `69392` | link to a page on Opera's web site |
+| `opera-8.01-win32` | `69393` | link to a page on Opera's web site |
+| `opera-8.01-win32` | `69394` | link to a page on Opera's web site |
+| `opera-8.01-win32` | `22109` | copies the details of a transfer from Opera's Transfers panel; not a separate command |
+| `opera-8.01-win32` | `67488` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `70702` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `70703` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `54139` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67520` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-8.01-win32` | `67674` | Opera's voice-control feature (Windows speech engine); not part of this browser |
+| `opera-8.01-win32` | `69886` | tray-icon item that brings Opera's window back; OS shell item |
+| `opera-8.01-win32` | `70484` | clears the list kept by Opera's closed-pages trash button; not a separate command |
+| `opera-12.14-win32` | `M_PANEL_LOCK` | pins the Links panel to one page; a detail of Opera's panel, not a command |
+| `opera-12.14-win32` | `M_GETMAIL_ALL_ACCOUNTS` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_MAILTOOLBAR_GETMAIL` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INDEX_ITEM_POPUP_MENU_MARK_ALL_READ` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INDEX_ITEM_POPUP_MENU_EMPTY_SPAM` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INDEX_ITEM_POPUP_MENU_EMPTY_TRASH` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INDEX_ITEM_POPUP_MENU_NEW_FILTER` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_EXPORT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_HLITEM_PROPERTIES` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `SI_NEW_FOLDER_BUTTON_TEXT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_PREFERENCES_TOOLBARS_AND_MENUS_RENAME` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_NEW_ACCOUNT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_ALL_ACCOUNTS` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_ACCOUNTS` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_NEWS_ACCOUNTS` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MENU_BAR_FEEDS_SUBMENU` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_VIEW_ALL_HEADERS_AND_MESSAGE` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_FOLLOW_THREAD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_IGNORE_THREAD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_FOLLOW_CONTACT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_IGNORE_CONTACT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_MAILVIEWTOOLBAR_REPLY` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_MAILVIEWTOOLBAR_FORWARD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INDEX_ITEM_POPUP_MENU_REDIRECT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_ITEM_GOTO_NEXT_UNREAD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_ITEM_GOTO_PREV_UNREAD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_MAIL_FLAG_MESSAGE` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_INDEX_ITEM_POPUP_MENU_CANCEL_POST` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_Cut_PARENT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_MAIL_FETCH_COMPLETE_MESSAGE` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_MAILVIEWTOOLBAR_REPLY_TO_SENDER` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_MAILVIEWTOOLBAR_REPLY_TO_LIST` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_MAILVIEWTOOLBAR_REPLYALL` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_MarkAsRead` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_INDEX_ITEM_POPUP_MENU_NEXT_UNREAD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_INDEX_ITEM_POPUP_MENU_PREVIOUS_UNREAD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_MarkAsUnread` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_INDEX_ITEM_POPUP_MENU_MARK_AS_SPAM` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_INDEX_ITEM_POPUP_MENU_MARK_AS_NOT_SPAM` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_GO_TO_CONTACT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INDEX_ITEM_POPUP_MENU_NEW_FILTER_DIALOG` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_Open` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_COMPOSEWINDOW_M2_MENU_ADD_ATTACHMENT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_COMPOSEWINDOW_M2_MENU_REMOVE_ATTACHMENT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_SAVE_TO_DOWNLOAD_FOLDER` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_MAIL_EXPAND_MESSAGE` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_VIEW_OPTION_MENU_SHOW_READ` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_VIEW_OPTION_MENU_SHOW_TRASH` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_VIEW_OPTION_MENU_SHOW_SPAM` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_VIEW_OPTION_MENU_SHOW_MAILINGLIST` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_VIEW_OPTION_MENU_SHOW_NEWSGR` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_VIEW_OPTION_MENU_SHOW_NEWSFEEDS` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_VIEW_OPTION_MENU_SHOW_FILTERED` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_VIEW_OPTION_MENU_SHOW_SENT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_VIEW_OPTION_MENU_SHOW_DUPLICATES` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_TIME_TODAY` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_TIME_WEEK` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_TIME_MONTH` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_TIME_THREEMONTHS` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_TIME_YEAR` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_TIME_FOREVER` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_STAND_VIEW_MENU_FLAT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_STAND_VIEW_MENU_THREADED` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_GROUP_BY_NONE` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_GROUP_BY_READ` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_GROUP_BY_FLAG` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_GROUP_BY_DATE` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_FORWARD_MAIL_FORWARD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_REMOVE_FROM_VIEW` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_MOVE_TO_TRASH` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_DELETE_PERMANENTLY` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_GO_TO_THREAD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INDEX_ITEM_POPUP_MENU_MARK_THREAD_READ` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_INDEX_ITEM_POPUP_MENU_MARK_THREAD_NEXT_UNREAD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_MAIL_SUPPRESS_EXTERNAL_EMBEDS_CONTACT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_MAILVIEWTOOLBAR_ADDCONTACT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INDEX_ITEM_POPUP_MENU_READ` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_FULL_VIEW` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_SPLIT_VIEW` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_SINGLE_FOLDER` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_BOOKM_PANEL_VIEW_MENU_SORT_BY_MY_ORDER` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_BOOKM_PANEL_VIEW_MENU_SORT_BY_NAME` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_BOOKM_PANEL_VIEW_MENU_SORT_BY_NICK` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_BOOKM_PANEL_VIEW_MENU_SORT_BY_ADDR` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_BOOKM_PANEL_VIEW_MENU_SORT_BY_DESCR` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_BOOKM_PANEL_VIEW_MENU_SORT_BY_CREATED` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_BOOKM_PANEL_VIEW_MENU_SORT_BY_VISITED` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_BOOKM_PANEL_VIEW_MENU_SORT_ASCENDING` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_BOOKM_PANEL_VIEW_MENU_SORT_DESCENDING` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `DI_IDSTR_M2_CONTACTSTOOLBAR_NEW` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_CONTACTSTOOLBAR_NEW_FOLDER` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `M_CONTACT_ITEM_POPUP_MENU_VISIT_HOMEPAGE` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `M_TIME_AND_SITE_VIEW_NAME` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_SITE_VIEW_NAME` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_TIME_VIEW_NAME` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_RESTORE_PAGE` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-12.14-win32` | `M_MINIMIZE_PAGE` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-12.14-win32` | `M_PAGE_MAXIMIZE` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-12.14-win32` | `M_NEW_WIDGET` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `DI_IDBTN_GET` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_SYNC_ENABLE` | Opera Link account sync; no account service exists here |
+| `opera-12.14-win32` | `S_SYNC_HELP` | Opera Link account sync; no account service exists here |
+| `opera-12.14-win32` | `M_SYNC_MY_PAGE` | Opera Link account sync; no account service exists here |
+| `opera-12.14-win32` | `M_SYNC_CONFIGURE` | Opera Link account sync; no account service exists here |
+| `opera-12.14-win32` | `M_WEBSERVER_ENABLE` | Opera Unite, a web server built into Opera; not part of this browser |
+| `opera-12.14-win32` | `S_UNITE_HELP` | Opera Unite, a web server built into Opera; not part of this browser |
+| `opera-12.14-win32` | `M_WEBSERVER_MY_PAGE` | Opera Unite, a web server built into Opera; not part of this browser |
+| `opera-12.14-win32` | `M_WEBSERVER_CONFIGURE` | Opera Unite, a web server built into Opera; not part of this browser |
+| `opera-12.14-win32` | `M_WEBSERVER_MANAGE_SERVICES` | Opera Unite, a web server built into Opera; not part of this browser |
+| `opera-12.14-win32` | `MI_IDM_MENU_GOTO_PUBLIC_SERVICE_PAGE` | Opera Unite, a web server built into Opera; not part of this browser |
+| `opera-12.14-win32` | `M_WEBSERVER_START_SERVICE` | Opera Unite, a web server built into Opera; not part of this browser |
+| `opera-12.14-win32` | `MI_IDM_Print` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ACCOUNT_STATUS_ONLINE` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ACCOUNT_STATUS_BUSY` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ACCOUNT_STATUS_BE_RIGHT_BACK` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ACCOUNT_STATUS_AWAY` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ACCOUNT_STATUS_ON_THE_PHONE` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ACCOUNT_STATUS_OUT_TO_LUNCH` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ACCOUNT_STATUS_OFFLINE` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ITEM_POPUP_MENU_LIST_ROOMS` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ITEM_POPUP_MENU_NEW_ROOM` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ITEM_POPUP_MENU_JOIN_ROOM` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_ITEM_POPUP_MENU_LEAVE_ROOM` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_USER_MENU_WHO_IS` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_USER_MENU_PRIVATE_CHAT` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `S_CHAT_SEND_FILE_TITLE` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_USER_CONTROL_MENU_GIVE_OPERATOR_STATUS` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_USER_CONTROL_MENU_REVOKE_OPERATOR_STATUS` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_USER_CONTROL_MENU_GIVE_VOICE` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_USER_CONTROL_MENU_REMOVE_VOICE` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_USER_CONTROL_MENU_KICK` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_USER_CONTROL_MENU_KICK_WITH_REASON` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_CHAT_USER_CONTROL_MENU_BAN` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_ADD_CONTACT_HERE` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `M_MENU_TURBO_RELOAD_IMAGE` | Opera Turbo compresses pages through Opera's servers; no such proxy service exists here |
+| `opera-12.14-win32` | `M_CLEAR_ALL` | clears a folder field in Opera's installer |
+| `opera-12.14-win32` | `M_TRANSFERS_NOTIFY_POPUP_MENU_OPEN_FOLDER` | opens the folder named in a file-chooser field of a dialog |
+| `opera-12.14-win32` | `D_MAIL_CLEAR_FORMATTING` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_INDENT_TEXT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_OUTDENT_TEXT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_LEFT_ALIGN_TEXT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_CENTER_ALIGN_TEXT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_RIGHT_ALIGN_TEXT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_JUSTIFY_TEXT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_ORDERED_LIST` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_UNORDERED_LIST` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_SET_SUPERSCRIPT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_SET_SUBSCRIPT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_USE_HTML` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_OPEN_FONT_DIALOG` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_COMPOSE_WINDOW_SEND_MESSAGE` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_MAIL_DISCARD_DRAFT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INTERNAL_SPELLCHECK_ADD_WORD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INTERNAL_SPELLCHECK_IGNORE_WORD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_INTERNAL_SPELLCHECK_REMOVE_WORD` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_WIDGET_SETTINGS` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_WIDGET_DOWNLOAD_MORE` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_ADD_LINK_TO_CONTACTS` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `M_TOOLS_MAIL_AND_CHAT` | Opera's mail and chat account manager; mail and chat are out of scope |
+| `opera-12.14-win32` | `MI_IDM_CacheWindow` | opens opera:cache, Opera's internal listing of cached files; no such page here |
+| `opera-12.14-win32` | `LITERAL_1242` | item of Opera's internal test menu |
+| `opera-12.14-win32` | `M_OPERA_MAC_SPECIAL_CHARACTERS` | macOS character palette (Edit > Special Characters), supplied by the operating system |
+| `opera-12.14-win32` | `M_UPGRADE_WIDGETS` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_MANAGE_WIDGETS` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_ABOUT_WIDGETS` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_EXTENSIONS_GET` | link to a page on Opera's web site |
+| `opera-12.14-win32` | `M_EXTENSIONS_WHAT_ARE` | link to a page on Opera's web site |
+| `opera-12.14-win32` | `D_MAIL_LOW_BANDWIDTH_MODE` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_FILTERS` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_BROWSER_MAIL_MENU_NEWSGROUPS` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_BROWSER_MAIL_MENU_IMAPFOLDERS` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_CHAT_CONNECT_MENU_DISCONNECT` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `MI_IDM_UPDATE_ALL_MAILBOXES` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_MAIL_MENU_SEND_QUEUED` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_CREATE_LINKED_WINDOW` | Opera MDI feature pairing two page windows so links clicked in one open in the other; no equivalent planned |
+| `opera-12.14-win32` | `MI_IDM_MDI_RESTORE_ALL` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-12.14-win32` | `MI_IDM_MDI_MINIMIZE_ALL` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-12.14-win32` | `MI_IDM_MDI_MAXIMIZE_ALL` | arranges the child page windows of Opera's MDI window; tabs here are not separate windows |
+| `opera-12.14-win32` | `M_WIDGET_ABOUT` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `MI_IDM_WWW_MYOPERA` | link to a page on Opera's web site |
+| `opera-12.14-win32` | `M_CONTACT_ITEM_POPUP_MENU_FILE_NEW` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `M_IMPORT_OPERA_CONTACTS` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `M_EXPORT_OPERA_CONTACTS` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `M_SAVE_SELECTED_CONTACTS_AS` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `M_IMPORTEXPORT_IMPORT_MAIL` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_IMPORT_MAIL` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `MI_IDM_IMPORT_OPERA_CONTACTS` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `MI_IDM_EXPORT_OPERA_CONTACTS` | a command inside Opera's contacts list (address book); the address book is out of scope |
+| `opera-12.14-win32` | `M_ENABLE_OPERA_TURBO` | Opera Turbo compresses pages through Opera's servers; no such proxy service exists here |
+| `opera-12.14-win32` | `MI_IDM_GET_SKINS` | link to a page on Opera's web site |
+| `opera-12.14-win32` | `SI_IDSTR_TRANSWIN_MENU_COPYTEXTINFO` | copies the details of a transfer from Opera's Transfers panel; not a separate command |
+| `opera-12.14-win32` | `D_WIDGETS` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_BROWSER_MENU_BAR_CHAT` | a command of Opera's built-in IRC/chat client; chat is out of scope |
+| `opera-12.14-win32` | `S_UNITE_SERVICES` | Opera Unite, a web server built into Opera; not part of this browser |
+| `opera-12.14-win32` | `MI_PAGEBAR_ENABLE_TAB_THUMBNAILS` | display option of Opera's tab bar (thumbnail previews in tabs); not a command |
+| `opera-12.14-win32` | `M_SHOW_WINDOW_BORDER` | Unix option to draw the system window border; window-manager plumbing |
+| `opera-12.14-win32` | `M_TRANSFERVIEW_POPUP_MENU_SHOW_TRWINDOW_ON_TRANSF` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_TRANSFERS_VIEW_POPUP_MENU_SHOW` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_TRANSFERS_VIEW_POPUP_NEVER_SHOW` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `MI_IDM_TRANSFER_SHOW_DETAILS` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `MI_IDM_TRANSFER_SHOW_NEW_ON_TOP` | a sorting/layout option of an Opera panel's list, not a browser command |
+| `opera-12.14-win32` | `M_OPEN_OPERA` | tray-icon item that brings Opera's window back; OS shell item |
+| `opera-12.14-win32` | `M_CLOSED_MENU_EMPTY_TRASH` | clears the list kept by Opera's closed-pages trash button; not a separate command |
+| `opera-12.14-win32` | `M_WIDGET_NORMAL` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_WIDGET_ALWAYS_ON_TOP` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_WIDGET_ALWAYS_BELOW` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_WIDGET_REMOTE_DEBUG` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_WIDGET_WEBSERVER_STATUS` | Opera Widgets, desktop mini-applications run by Opera; not part of this browser |
+| `opera-12.14-win32` | `M_HTML_MAIL_ADD_LINK` | formatting command of Opera's mail composer; mail is out of scope |
+| `opera-12.14-win32` | `M_HTML_MAIL_ADD_IMAGE` | formatting command of Opera's mail composer; mail is out of scope |
+| `opera-12.14-win32` | `M_HTML_MAIL_ADD_HORIZONTAL_LINE` | formatting command of Opera's mail composer; mail is out of scope |
+| `opera-12.14-win32` | `M_HTML_MAIL_ADD_HTML_SOURCE` | formatting command of Opera's mail composer; mail is out of scope |
+| `opera-12.14-win32` | `D_HTML_MAIL_USE_PLAIN_TEXT` | formatting command of Opera's mail composer; mail is out of scope |
+| `opera-12.14-win32` | `M_OPERA_TURBO_ENABLE` | Opera Turbo compresses pages through Opera's servers; no such proxy service exists here |
+| `opera-12.14-win32` | `M_OPERA_TURBO_CONFIGURE` | Opera Turbo compresses pages through Opera's servers; no such proxy service exists here |
+| `opera-12.14-win32` | `M_OPERA_TURBO_ABOUT` | Opera Turbo compresses pages through Opera's servers; no such proxy service exists here |
+| `opera-12.14-win32` | `DI_IDSTR_M2_FOLDER_IDX_IMPORTANT` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_FOLDER_IDX_TODO` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_FOLDER_IDX_MAILBACK` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_FOLDER_IDX_CALLBACK` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_FOLDER_IDX_MEETING` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_FOLDER_IDX_FUNNY` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `DI_IDSTR_M2_FOLDER_IDX_VALUABLE` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `M_MAIL_CUSTOM` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_HIGH_PRIORITY` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_NORMAL_PRIORITY` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `opera-12.14-win32` | `S_LOW_PRIORITY` | a command of Opera's built-in mail client (M2); mail is out of scope |
 | `netscape-1.0n-screenshot` | `Menu bar/File` | a menu title, not a command |
 | `netscape-1.0n-screenshot` | `Menu bar/Directory` | a menu title, not a command |
 | `netscape-1.22-screenshot` | `Menu bar/File` | a menu title, not a command |
 | `netscape-1.22-screenshot` | `Menu bar/Directory` | a menu title, not a command |
+| `ie-11-win32` | `2` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-11-win32` | `1` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-11-win32` | `3` | an administrator lock set with the Internet Explorer Administration Kit, not a user command |
+| `ie-11-win32` | `4` | an administrator lock set with the Internet Explorer Administration Kit, not a user command |
+| `ie-11-win32` | `6` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-11-win32` | `8` | a menu of the Windows desktop toolbars (desk bands) that Internet Explorer hosts, not a browser command |
+| `ie-11-win32` | `385` | switches between the Windows 8 full-screen Internet Explorer app and the desktop one; a Windows shell mode |
+| `ie-11-win32` | `4633` | a placeholder for the list of encodings, filled at run time |
 | `ie-11-win32` | `41342` | a placeholder shown when the list is empty |
+| `ie-11-win32` | `41266` | runs the Windows network diagnostics, not a browser command |
+| `ie-11-win32` | `41271` | manages Windows media DRM licenses, which this browser does not keep |
+| `ie-11-win32` | `8706` | a placeholder filled at run time with a list |
+| `ie-11-win32` | `342` | a Windows or Microsoft program entry, not a browser command |
 | `ie-11-win32` | `375` | a Windows or Microsoft program entry, not a browser command |
+| `ie-11-win32` | `9` | collapses a folder in the Favorites tree; a tree gesture, not a command |
+| `ie-11-win32` | `20` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-11-win32` | `21` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-11-win32` | `22` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-11-win32` | `23` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-11-win32` | `24` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-11-win32` | `25` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-11-win32` | `26` | sorts the Temporary Internet Files folder, a Windows shell folder view |
+| `ie-11-win32` | `2126` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `2124` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `2168` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `28` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `2120` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `2206` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `2207` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `2208` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `2209` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `2211` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `2210` | MSHTML editing-host menu, not the browser |
+| `ie-11-win32` | `6004` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6005` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6006` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6007` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6008` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6009` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `7103` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `7104` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6010` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6015` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6016` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6017` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6013` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6014` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `6012` | a debug menu of internal debug builds of MSHTML |
+| `ie-11-win32` | `2127` | a debug menu of internal debug builds of MSHTML |
 | `ie-11-win32` | `2380` | moves to the point of the scroll bar that was clicked; a scroll bar gesture, not a command |
 | `ie-11-win32` | `2287` | part of the Windows desktop shell that Internet Explorer 4 merged into its window, not a browser command |
+| `ie-11-win32` | `37666` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `37650` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `37746` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `37778` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `37762` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `37765` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `37769` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38047` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `37986` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `37990` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38002` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38008` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38007` | a Windows Parental Controls (Family Safety) message, not a browser command |
+| `ie-11-win32` | `38010` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38035` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38005` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38017` | dismisses an Information Bar message; not a command of its own |
+| `ie-11-win32` | `38019` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38434` | dismisses an Information Bar message; not a command of its own |
+| `ie-11-win32` | `38451` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38041` | dismisses an Information Bar message; not a command of its own |
+| `ie-11-win32` | `38453` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38023` | dismisses an Information Bar message; not a command of its own |
+| `ie-11-win32` | `38112` | dismisses an Information Bar message; not a command of its own |
+| `ie-11-win32` | `38113` | switches between the Windows 8 full-screen Internet Explorer app and the desktop one; a Windows shell mode |
+| `ie-11-win32` | `37634` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `38114` | switches between the Windows 8 full-screen Internet Explorer app and the desktop one; a Windows shell mode |
+| `ie-11-win32` | `37681` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `37969` | a help link on the Information Bar, not a command |
+| `ie-11-win32` | `53841` | an answer button of a one-time notification prompt, not a command |
+| `ie-11-win32` | `53842` | an answer button of a one-time notification prompt, not a command |
+| `ie-11-win32` | `54054` | an answer button of a one-time notification prompt, not a command |
+| `ie-11-win32` | `54055` | an answer button of a one-time notification prompt, not a command |
 | `safari-27.2-macos` | `Safari/Hide Others` | a standard macOS application-menu entry that hides other programs |
 | `safari-27.2-macos` | `Safari/Show All` | a standard macOS application-menu entry that shows hidden programs |
 | `safari-27.2-macos` | `Edit > Find/Jump to Selection` | scrolls the selected text into view; a macOS text-system command |
@@ -1107,12 +1919,12 @@ These cannot be read from the build environment, so they have **no census lineag
 
 ## Work queue
 
-3003 items are not yet linked. They fall into these groups:
+1398 items are not yet linked. They fall into these groups:
 
 | Group | Items |
 |---|---|
-| Other | 2110 |
 | Other Chromium and Brave ids | 569 |
+| Other | 505 |
 | Chromium page context menu entries | 212 |
 | Chromium developer, cast, spelling and assistant entries | 64 |
 | Chromium bookmark bar menu entries | 48 |
@@ -1121,4 +1933,4 @@ To work through it: read an item in [census-unlinked.tsv](census-unlinked.tsv), 
 
 ## Commands without census lineage
 
-`view.keymap`, `help.menu-archaeology`, `legacy.flash`, `edit.replace-misspelling`, `history.open`, `history.remove`, `tools.search-engine`
+`view.keymap`, `help.menu-archaeology`, `legacy.flash`, `edit.replace-misspelling`

@@ -1,0 +1,4 @@
+# Commands found by the census in Internet Explorer's menus (ie-4.0, ie-5.0, ie-7, ie-8, ie-11; win32)
+# that the catalog did not have. Decisions are in catalog/census/overrides/ie.yaml. Written 2026-11-28.
+- { id: app.new-session, label: New Session Window, aliases: [New Session], category: app, description: "Open a window whose sign-ins and session cookies are kept apart from the other windows.", status: implement, phase: 5, platforms: [desktop] }
+- { id: input.panning-hand, label: Panning Hand, category: input, description: "Drag the page with the mouse to scroll it, instead of selecting text.", status: implement, phase: 6, platforms: [desktop] }

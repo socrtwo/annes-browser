@@ -1,0 +1,11 @@
+# Commands found while settling the Opera 8.01 and 12.14 (Presto) menus (catalog/census/opera-8.01-win32.yaml,
+# opera-12.14-win32.yaml), 2026-11-28. Lineage is attached by the build; do not write it here.
+
+- { id: view.fit-to-width, label: Fit to Width, aliases: [Fit to Window Width], category: view, description: "Lay the page out to the width of the window so it never needs scrolling sideways.", status: implement, phase: 6, platforms: [desktop] }
+- { id: view.small-screen, label: Small Screen, aliases: [Handheld Mode], category: view, description: "Show the page as a phone would, in one narrow column using the site's handheld styles.", status: implement, phase: 6, platforms: [desktop] }
+- { id: view.user-style, label: Author Mode / User Mode, aliases: [Use My Style Sheet], category: view, description: "Switch between the page's own styles and your own style sheet, fonts and colours.", status: implement, phase: 6, platforms: [desktop] }
+- { id: view.sidebar-position, label: Sidebar Position, aliases: [Move Sidebar], category: view, description: "Put the sidebar on the left or the right of the window, or float it.", status: implement, phase: 4, platforms: [desktop] }
+- { id: view.web-panel, label: Add Web Panel, aliases: [Add Panel], category: view, description: "Keep a web page open in the sidebar beside the page, and edit or remove such panels.", status: implement, phase: 5, platforms: [desktop] }
+- { id: nav.site-navigation, label: Site Navigation, aliases: [Navigation Bar, Link Toolbar], category: nav, description: "Go to the pages a site names in its link elements: home, contents, index, first, previous, next, last, help, author.", status: implement, phase: 6, platforms: [desktop] }
+- { id: bookmark.speed-dial-edit, label: Edit Speed Dial, aliases: [Configure Speed Dial], category: bookmark, description: "Add, change, reload or remove the tiles of the Speed Dial start page, and choose its background.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: tools.validate-page, label: Validate Page, aliases: [Validate Source], category: tools, description: "Send the page or frame source to the W3C markup validator and show the report.", status: implement, phase: 6, platforms: [desktop] }
