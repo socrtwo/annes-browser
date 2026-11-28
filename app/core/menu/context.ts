@@ -13,6 +13,8 @@ export interface ContextTarget {
   x: number;
   y: number;
   linkURL: string;
+  /** The link's visible text. */
+  linkText?: string;
   srcURL: string;
   mediaType: string;
   hasImageContents: boolean;
@@ -60,12 +62,13 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       const suggestions = t.dictionarySuggestions.filter((s) => s.length > 0 && s.length <= 100).slice(0, MAX_SUGGESTIONS);
       for (const s of suggestions) items.push({ id: 'edit.replace-misspelling', args: { text: s }, label: s });
       if (suggestions.length === 0) items.push({ id: 'edit.replace-misspelling', args: { text: '' }, label: 'No suggestions', enabled: false });
-      items.push(SEP);
+      items.push({ id: 'edit.spelling-learn', args: { text: t.misspelledWord.slice(0, 100) } }, SEP);
     }
     const f = t.editFlags;
     items.push(
       { id: 'edit.undo', enabled: f.canUndo }, { id: 'edit.redo', enabled: f.canRedo }, SEP,
-      { id: 'edit.cut', enabled: f.canCut }, { id: 'edit.copy', enabled: f.canCopy }, { id: 'edit.paste', enabled: f.canPaste }, SEP,
+      { id: 'edit.cut', enabled: f.canCut }, { id: 'edit.copy', enabled: f.canCopy }, { id: 'edit.paste', enabled: f.canPaste },
+      { id: 'edit.paste-match-style', enabled: f.canPaste }, { id: 'edit.delete', enabled: f.canCut }, SEP,
       { id: 'edit.select-all', enabled: f.canSelectAll },
     );
     if (t.inBrowserUi) return trimSeparators(items);
@@ -77,8 +80,12 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
   if (t.linkURL && isOpenable(t.linkURL)) {
     items.push(
       { id: 'tab.open-link', args: { url: t.linkURL } },
+      { id: 'tab.open-link-background', args: { url: t.linkURL } },
+      { id: 'tab.open-link-in-window', args: { url: t.linkURL } },
+      { id: 'tab.open-link-private-window', args: { url: t.linkURL } }, SEP,
       { id: 'file.save-link', args: { url: t.linkURL }, enabled: /^https?:/i.test(t.linkURL) },
       { id: 'edit.copy-link', args: { url: t.linkURL } },
+      ...(t.linkText?.trim() ? [{ id: 'edit.copy-link-text', args: { text: t.linkText.trim().slice(0, MAX_SELECTION) } }] : []),
       SEP,
     );
   }
@@ -87,8 +94,20 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
     const src = t.srcURL;
     items.push(
       { id: 'tab.open-image', args: { url: src }, enabled: isOpenable(src) },
+      { id: 'tab.open-image-in-window', args: { url: src }, enabled: isOpenable(src) },
       { id: 'file.save-image', args: { url: src }, enabled: /^https?:/i.test(src) },
       { id: 'edit.copy-image', args: { x, y }, enabled: t.hasImageContents },
+      { id: 'edit.copy-image-location', args: { url: src } },
+      SEP,
+    );
+  }
+
+  if ((t.mediaType === 'video' || t.mediaType === 'audio') && t.srcURL) {
+    const src = t.srcURL;
+    items.push(
+      { id: 'tab.open-media', args: { url: src }, enabled: isOpenable(src) },
+      { id: 'file.save-media', args: { url: src }, enabled: /^https?:/i.test(src) },
+      { id: 'edit.copy-media-url', args: { url: src } },
       SEP,
     );
   }
@@ -98,9 +117,10 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
     items.push({ id: 'edit.copy' }, { id: 'page.search-selection', args: { text: selection } }, SEP);
   }
 
-  if (!t.linkURL && t.mediaType !== 'image' && !selection && !t.isEditable) {
+  if (!t.linkURL && !['image', 'video', 'audio'].includes(t.mediaType) && !selection && !t.isEditable) {
     items.push(
       { id: 'nav.back' }, { id: 'nav.forward' }, { id: 'nav.reload' }, SEP,
+      { id: 'edit.copy-page-url' },
       { id: 'bookmark.toggle' }, { id: 'file.save-page-as' }, { id: 'file.print' }, SEP,
       { id: 'view.page-source' }, { id: 'page.info' }, SEP,
     );

@@ -12,7 +12,7 @@ const ids = (t: Partial<ContextTarget>) => contextMenuItems({ ...base, ...t }).m
 describe('context menu', () => {
   it('offers page commands on an empty area', () => {
     expect(ids({})).toEqual([
-      'nav.back', 'nav.forward', 'nav.reload', '-', 'bookmark.toggle', 'file.save-page-as', 'file.print', '-',
+      'nav.back', 'nav.forward', 'nav.reload', '-', 'edit.copy-page-url', 'bookmark.toggle', 'file.save-page-as', 'file.print', '-',
       'view.page-source', 'page.info', '-', 'tools.inspect-element',
     ]);
     const inspect = contextMenuItems(base).at(-1);
@@ -20,11 +20,13 @@ describe('context menu', () => {
   });
 
   it('offers link commands, passing the link only as an argument', () => {
-    const items = contextMenuItems({ ...base, linkURL: 'https://example.com/a' });
-    expect(items.slice(0, 3)).toEqual([
-      { id: 'tab.open-link', args: { url: 'https://example.com/a' } },
-      { id: 'file.save-link', args: { url: 'https://example.com/a' }, enabled: true },
-      { id: 'edit.copy-link', args: { url: 'https://example.com/a' } },
+    const items = contextMenuItems({ ...base, linkURL: 'https://example.com/a', linkText: '  Example  ' });
+    const a = { url: 'https://example.com/a' };
+    expect(items.slice(0, 9)).toEqual([
+      { id: 'tab.open-link', args: a }, { id: 'tab.open-link-background', args: a },
+      { id: 'tab.open-link-in-window', args: a }, { id: 'tab.open-link-private-window', args: a }, { separator: true },
+      { id: 'file.save-link', args: a, enabled: true }, { id: 'edit.copy-link', args: a },
+      { id: 'edit.copy-link-text', args: { text: 'Example' } }, { separator: true },
     ]);
     expect(ids({ linkURL: 'gopher://g.example/1/' })).toContain('tab.open-link');
   });
@@ -57,7 +59,7 @@ describe('context menu', () => {
   });
 
   it('shows only editing commands inside the browser interface', () => {
-    expect(ids({ inBrowserUi: true, isEditable: true })).toEqual(['edit.undo', 'edit.redo', '-', 'edit.cut', 'edit.copy', 'edit.paste', '-', 'edit.select-all']);
+    expect(ids({ inBrowserUi: true, isEditable: true })).toEqual(['edit.undo', 'edit.redo', '-', 'edit.cut', 'edit.copy', 'edit.paste', 'edit.paste-match-style', 'edit.delete', '-', 'edit.select-all']);
     expect(ids({ inBrowserUi: true })).toEqual([]);
   });
 

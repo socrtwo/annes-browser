@@ -55,6 +55,9 @@ export interface WindowOptions {
 let nextTabId = 1;
 
 /** One browser window: the UI view on top, one view per tab below it. */
+/** The last address each tab was asked to load, for tabs whose navigation has not committed yet. */
+const requested = new WeakMap<WebContents, string>();
+
 export class BrowserWindow {
   readonly win: BaseWindow;
   readonly ui: WebContentsView;
@@ -326,7 +329,7 @@ export class BrowserWindow {
 
   // ---- tabs ----
 
-  newTab(url: string = this.host.settings.get().homePage, initiator: Initiator = 'internal', from?: string): void {
+  newTab(url: string = this.host.settings.get().homePage, initiator: Initiator = 'internal', from?: string, options: { background?: boolean; afterActive?: boolean } = {}): void {
     // A tab requested by page content is created only if its address is allowed; otherwise the
     // refusal (notice, external-app prompt or command) happens without leaving an empty tab behind.
     if (initiator === 'web-content') {
@@ -338,9 +341,46 @@ export class BrowserWindow {
     const wc = view.webContents;
     adopt(wc);
     this.guard(wc, tab);
-    this.tabs.push(tab);
-    this.select(tab);
+    const at = options.afterActive && this.active ? this.tabs.indexOf(this.active) + 1 : this.tabs.length;
+    this.tabs.splice(at, 0, tab);
+    // A background tab loads without taking the window from the page being read.
+    if (options.background && this.active) this.changed();
+    else this.select(tab);
     this.navigate(url, initiator, from, wc);
+  }
+
+  /** Addresses of this window's tabs, in order (blank tabs left out). */
+  tabUrls(): string[] {
+    // A tab still loading reports no address yet; fall back to the one it was asked to load.
+    return this.tabs.map((t) => t.view.webContents.getURL() || requested.get(t.view.webContents) || '').filter((u) => u && u !== HOME_URL);
+  }
+
+  /** Move the active tab `delta` places along the tab strip, wrapping at the ends. */
+  moveActive(delta: number): void {
+    if (!this.active || this.tabs.length < 2) return;
+    const from = this.tabs.indexOf(this.active);
+    const to = (from + delta + this.tabs.length) % this.tabs.length;
+    this.tabs.splice(from, 1);
+    this.tabs.splice(to, 0, this.active);
+    this.changed();
+  }
+
+  /** Close every tab but the active one. */
+  closeOthers(): void {
+    if (!this.active) return;
+    for (let i = this.tabs.length - 1; i >= 0; i--) if (this.tabs[i] !== this.active) this.closeTab(i);
+  }
+
+  /** Close the tabs after the active one. */
+  closeToEnd(): void {
+    if (!this.active) return;
+    const keep = this.tabs.indexOf(this.active);
+    for (let i = this.tabs.length - 1; i > keep; i--) this.closeTab(i);
+  }
+
+  /** Close every tab and the window with them. */
+  closeAll(): void {
+    for (let i = this.tabs.length - 1; i >= 0; i--) this.closeTab(i);
   }
 
   private select(tab: Tab): void {
@@ -411,6 +451,7 @@ export class BrowserWindow {
     if (!target) return this.newTab(url, initiator, from);
     const decision = decideNavigation({ url, initiator, ...(from !== undefined && { from }) });
     if (decision.action === 'allow') {
+      requested.set(target, decision.url);
       target.loadURL(decision.url).catch(() => { /* failures are reported by did-fail-load */ });
       return;
     }
@@ -600,7 +641,7 @@ export class BrowserWindow {
 /** Copy the fields the context menu needs out of Electron's event parameters. */
 function toTarget(p: Electron.ContextMenuParams, inBrowserUi: boolean): ContextTarget {
   return {
-    x: p.x, y: p.y, linkURL: p.linkURL, srcURL: p.srcURL, mediaType: p.mediaType, hasImageContents: p.hasImageContents,
+    x: p.x, y: p.y, linkURL: p.linkURL, linkText: p.linkText, srcURL: p.srcURL, mediaType: p.mediaType, hasImageContents: p.hasImageContents,
     selectionText: p.selectionText, isEditable: p.isEditable, misspelledWord: p.misspelledWord,
     dictionarySuggestions: p.dictionarySuggestions, inBrowserUi,
     editFlags: {

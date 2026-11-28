@@ -1,10 +1,10 @@
 import { pathToFileURL } from 'node:url';
-import { app, clipboard, dialog, webContents } from 'electron';
+import { app, clipboard, dialog, shell, webContents } from 'electron';
 import { isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
 import { sanitizeFilename } from '../core/security/downloads.ts';
-import { displayUrl, PAGES_ORIGIN, searchUrl } from '../core/security/url-policy.ts';
+import { decideNavigation, displayUrl, PAGES_ORIGIN, searchUrl } from '../core/security/url-policy.ts';
 import type { Downloads } from './downloads.ts';
 import type { BrowserWindow } from './window.ts';
 
@@ -15,11 +15,21 @@ export interface Services {
   bookmarks: UrlStore;
   history: UrlStore;
   downloads: Downloads;
-  newWindow(options?: { isPrivate?: boolean }): void;
+  newWindow(options?: { isPrivate?: boolean; url?: string; urls?: string[] }): void;
+  /** Every open window. */
+  windows(): BrowserWindow[];
+  /** Reopen the most recently closed normal window; false if there is none. */
+  reopenWindow(): boolean;
+  restart(): void;
   layoutIds(): string[];
   keymapIds(): string[];
   clearData(w: BrowserWindow): Promise<void>;
   pageInfo(w: BrowserWindow): Promise<void>;
+}
+
+/** True if page content at `from` may open this address: exactly the policy a link click gets. */
+function decideAllowed(url: string, from: string | undefined): boolean {
+  return decideNavigation({ url, initiator: 'web-content', ...(from !== undefined && { from }) }).action === 'allow';
 }
 
 /** Downloads may only be started for web addresses: never local files or internal pages. */
@@ -205,6 +215,97 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   // ---- help ----
   on('help.menu-archaeology', (w) => w.newTab(`${PAGES_ORIGIN}/archaeology`, 'internal'));
   on('help.about', (w) => w.newTab(`${PAGES_ORIGIN}/about`, 'internal'));
+
+  // ---- windows (Phase 3) ----
+  const others = (w: BrowserWindow) => s.windows().filter((x) => x !== w);
+  on('app.close-window', (w) => w.win.close());
+  on('app.minimize-window', (w) => w.win.minimize());
+  on('app.maximize-window', (w) => (w.win.isMaximized() ? w.win.unmaximize() : w.win.maximize()));
+  on('app.hide', (w) => (process.platform === 'darwin' ? app.hide() : w.win.minimize()));
+  on('app.duplicate-window', (w) => {
+    const urls = w.tabUrls();
+    s.newWindow({ isPrivate: w.isPrivate, ...(urls.length && { urls }) });
+  });
+  on('app.close-other-windows', (w) => { for (const x of others(w)) x.win.close(); });
+  on('app.close-all-windows', () => { for (const x of s.windows()) x.win.close(); });
+  on('app.reopen-window', (w) => { if (!s.reopenWindow()) w.showNotice('No closed window to reopen.'); });
+  on('app.restart', () => s.restart());
+
+  // ---- tabs (Phase 3) ----
+  /** An address that came from the page (a link, an image, a video): opened with the page's authority. */
+  const fromPage = (w: BrowserWindow, url: unknown) => {
+    if (typeof url !== 'string' || !url) throw new Error('no address given');
+    return { url, from: w.activeContents?.getURL() };
+  };
+  on('tab.move-left', (w) => w.moveActive(-1));
+  on('tab.move-right', (w) => w.moveActive(1));
+  on('tab.select-last', (w) => w.selectIndex(w.state().tabs.length - 1));
+  on('tab.close-others', (w) => w.closeOthers());
+  on('tab.close-to-end', (w) => w.closeToEnd());
+  on('tab.close-all', (w) => w.closeAll());
+  on('tab.new-right', (w) => { w.newTab(undefined, 'internal', undefined, { afterActive: true }); w.focusAddressBar(); });
+  // A private tab needs its own session; this browser keeps private browsing to private windows.
+  on('tab.new-private', () => s.newWindow({ isPrivate: true }));
+  on('tab.clear-closed', (w) => { w.clearClosedTabs(); w.showNotice('Recently closed tabs cleared.'); });
+  on('tab.move-to-new-window', (w) => {
+    const url = w.activeContents?.getURL();
+    if (!url) return;
+    // The page is reloaded in the new window; its back/forward history stays behind.
+    s.newWindow({ isPrivate: w.isPrivate, url });
+    w.closeTab();
+  });
+  on('tab.open-link-background', (w, { url }) => { const l = fromPage(w, url); w.newTab(l.url, 'web-content', l.from, { background: true, afterActive: true }); });
+  on('tab.open-link-in-window', (w, { url }) => { const l = fromPage(w, url); if (!decideAllowed(l.url, l.from)) return w.showNotice('This address cannot be opened in a new window.'); s.newWindow({ isPrivate: w.isPrivate, url: l.url }); });
+  on('tab.open-link-private-window', (w, { url }) => { const l = fromPage(w, url); if (!decideAllowed(l.url, l.from)) return w.showNotice('This address cannot be opened in a new window.'); s.newWindow({ isPrivate: true, url: l.url }); });
+  on('tab.open-link-private-tab', (w, { url }) => { const l = fromPage(w, url); if (!decideAllowed(l.url, l.from)) return w.showNotice('This address cannot be opened in a new window.'); s.newWindow({ isPrivate: true, url: l.url }); });
+  on('tab.open-image-in-window', (w, { url }) => { const l = fromPage(w, url); if (!decideAllowed(l.url, l.from)) return w.showNotice('This address cannot be opened in a new window.'); s.newWindow({ isPrivate: w.isPrivate, url: l.url }); });
+  on('tab.open-media', (w, { url }) => { const l = fromPage(w, url); w.newTab(l.url, 'web-content', l.from); });
+
+  // ---- clipboard and editing (Phase 3) ----
+  on('edit.delete', (w) => focused(w)?.delete());
+  on('edit.unselect', (w) => focused(w)?.unselect());
+  on('edit.paste-match-style', (w) => focused(w)?.pasteAndMatchStyle());
+  on('edit.paste-and-go', async (w) => {
+    const text = (await clipboard.readText()).trim().slice(0, 8192);
+    if (!text) return w.showNotice('The clipboard holds no text.');
+    w.go(text);
+  });
+  on('edit.copy-page-url', (w) => {
+    const url = w.activeContents?.getURL();
+    if (url) clipboard.writeText(displayUrl(url));
+  });
+  on('edit.copy-image-location', (_w, { url }) => clipboard.writeText(String(url)));
+  on('edit.copy-media-url', (_w, { url }) => clipboard.writeText(String(url)));
+  on('edit.copy-link-text', (_w, { text }) => clipboard.writeText(String(text)));
+  on('edit.copy-plain-text', async (w) => {
+    const wc = focused(w);
+    if (!wc) return;
+    const text = await wc.executeJavaScript('String(getSelection())', false).catch(() => '');
+    if (typeof text === 'string' && text) clipboard.writeText(text);
+  });
+  on('edit.spell-check', (w) => {
+    const ses = w.activeContents?.session;
+    if (!ses) return;
+    ses.setSpellCheckerEnabled(!ses.isSpellCheckerEnabled());
+    w.showNotice(`Spelling is ${ses.isSpellCheckerEnabled() ? 'checked' : 'not checked'} as you type.`);
+  });
+  on('edit.spelling-learn', (w, { text }) => {
+    const word = String(text).trim();
+    if (!word || word.length > 100 || /\s/.test(word)) throw new Error('not a single word');
+    w.activeContents?.session.addWordToSpellCheckerDictionary(word);
+  });
+
+  // ---- file (Phase 3) ----
+  on('file.save-media', (w, { url }) => w.activeContents?.downloadURL(downloadable(url)));
+  on('file.print-system', (w) => w.activeContents?.print({ silent: false }));
+  on('file.page-setup', (w) => w.activeContents?.print({ silent: false }));
+  on('file.send-link', async (w) => {
+    const wc = w.activeContents;
+    const url = wc?.getURL();
+    if (!wc || !url || !/^(https?|gopher):/.test(url)) throw new Error('this page has no address to send');
+    const subject = encodeURIComponent((wc.getTitle() || url).slice(0, 200));
+    await shell.openExternal(`mailto:?subject=${subject}&body=${encodeURIComponent(displayUrl(url))}`);
+  });
 
   // ---- legacy ----
   on('legacy.flash', (w) => w.enableFlash());

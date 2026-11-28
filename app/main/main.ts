@@ -43,6 +43,8 @@ installGlobalGuards();
 
 const catalog = JSON.parse(readFileSync(join(dist, 'catalog.json'), 'utf8')) as Catalog;
 const windows = new Set<BrowserWindow>();
+/** Tab addresses of recently closed normal windows, newest last. */
+const closedWindows: string[][] = [];
 const menuCache = new WeakMap<BrowserWindow, string>();
 const pending = new Set<BrowserWindow>();
 let listVersion = 0;
@@ -190,7 +192,7 @@ function refresh(w: BrowserWindow): void {
   }, 30);
 }
 
-function newWindow(options: { url?: string; isPrivate?: boolean } = {}): BrowserWindow {
+function newWindow(options: { url?: string; urls?: string[]; isPrivate?: boolean } = {}): BrowserWindow {
   const isPrivate = options.isPrivate === true;
   const partition = isPrivate ? newPrivatePartition() : WEB_PARTITION;
   prepareWebSession(partition);
@@ -208,7 +210,13 @@ function newWindow(options: { url?: string; isPrivate?: boolean } = {}): Browser
     },
   }, { partition, isPrivate });
   windows.add(w);
-  if (options.url) w.newTab(options.url, 'user-command');
+  // Remember a normal window's tabs as it closes, for Reopen Closed Window. Private windows leave nothing behind.
+  if (!isPrivate) w.win.on('close', () => {
+    const urls = w.tabUrls();
+    if (urls.length) { closedWindows.push(urls); if (closedWindows.length > 10) closedWindows.shift(); }
+  });
+  const urls = options.urls ?? (options.url ? [options.url] : []);
+  if (urls.length) for (const u of urls) w.newTab(u, 'user-command');
   else w.newTab();
   refresh(w);
   return w;
@@ -398,6 +406,14 @@ if (!app.requestSingleInstanceLock()) {
     registerHandlers(registry, {
       settings, bookmarks, history, downloads,
       newWindow: (o) => void newWindow(o ?? {}),
+      windows: () => [...windows],
+      reopenWindow: () => {
+        const urls = closedWindows.pop();
+        if (!urls) return false;
+        newWindow({ urls });
+        return true;
+      },
+      restart: () => { app.relaunch(); app.quit(); },
       layoutIds: () => layouts.map((l) => l.id),
       keymapIds: () => catalog.keymaps.map((k) => k.id),
       clearData,

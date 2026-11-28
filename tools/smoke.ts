@@ -690,4 +690,46 @@ async function phase3Checks(): Promise<void> {
   const homeBefore = tabs().length;
   await run('tab.new');
   check('new tabs open the home page', !!(await until(() => tabs().length === homeBefore + 1 && tabs().filter((p) => p.url() === `${base}/links`).length >= 2)));
+
+  // ---- Phase 3: windows, tabs, clipboard ----
+  const order = () => ui.evaluate(() => [...document.querySelectorAll<HTMLElement>('.tab')].map((e) => e.dataset['id']));
+  const activeId = () => ui.evaluate(() => document.querySelector<HTMLElement>('.tab.active')?.dataset['id']);
+  await run('tab.new'); await go(`${base}/find`);
+  const orderBefore = await order();
+  const moved = await activeId();
+  await run('tab.move-left');
+  const orderAfter = await until(async () => { const o = await order(); return JSON.stringify(o) !== JSON.stringify(orderBefore) ? o : undefined; });
+  check('Move Tab Left moves the active tab one place', !!orderAfter && orderAfter.indexOf(moved) === orderBefore.indexOf(moved) - 1, `${orderBefore} -> ${orderAfter}`);
+  await run('tab.move-right');
+  check('Move Tab Right moves it back', !!(await until(async () => JSON.stringify(await order()) === JSON.stringify(orderBefore))));
+
+  await app.evaluate(({ clipboard }) => clipboard.writeText(''));
+  await run('edit.copy-page-url');
+  check('Copy Page Address puts the address on the clipboard', (await app.evaluate(({ clipboard }) => clipboard.readText())) === `${base}/find`);
+  await app.evaluate(({ clipboard }, u) => clipboard.writeText(u), `${base}/links`);
+  await run('edit.paste-and-go');
+  check('Paste and Go opens the copied address', !!(await until(async () => (await uiState()).address === `${base}/links`)));
+
+  const n0 = tabs().length;
+  const bg = await run('tab.open-link-background', { url: `${base}/find` });
+  check('Open Link in Background Tab adds a tab without switching to it', bg.ok && !!(await until(() => tabs().length === n0 + 1)) && (await activeId()) === moved, JSON.stringify(bg));
+  const refused = await run('tab.open-link-in-window', { url: 'file:///etc/passwd' });
+  check('a page link to a local file is not opened in a new window', refused.ok && (await windowCount()) === 1);
+
+  await run('tab.select', { index: 1 });
+  await run('tab.close-to-end');
+  check('Close Tabs to the Right leaves only the first tab', !!(await until(async () => (await uiState()).tabs === 1)));
+
+  const w0 = await windowCount();
+  const firstIds = await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows().map((x) => x.id));
+  // Close only windows this test opened; getAllWindows is not in creation order.
+  const closeNew = () => app.evaluate(({ BaseWindow }, keep) => { for (const x of BaseWindow.getAllWindows()) if (!keep.includes(x.id)) x.close(); }, firstIds);
+  await run('app.duplicate-window');
+  check('Duplicate Window opens a second window', !!(await until(async () => (await windowCount()) === w0 + 1)));
+  await closeNew();
+  await until(async () => (await windowCount()) === w0);
+  await run('app.reopen-window');
+  check('Reopen Closed Window brings it back', !!(await until(async () => (await windowCount()) === w0 + 1)));
+  await closeNew();
+  await until(async () => (await windowCount()) === w0);
 }

@@ -70,6 +70,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, te
 function renderTabs(s: WindowState): void {
   const nodes = s.tabs.map((tab, i) => {
     const node = el('div', `tab${tab.active ? ' active' : ''}${tab.loading ? ' loading' : ''}`);
+    node.dataset['id'] = String(tab.id);
     node.setAttribute('role', 'tab');
     node.setAttribute('aria-selected', String(tab.active));
     node.title = tab.title;

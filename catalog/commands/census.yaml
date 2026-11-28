@@ -334,7 +334,7 @@
 - { id: page.look-up, label: Look Up, aliases: [Look Up in Dictionary, Define], category: page, description: "Show the dictionary definition of the selected word.", status: implement, phase: 7, platforms: [desktop, android] }
 - { id: page.speak, label: Start Speaking, aliases: [Read Aloud], category: page, description: "Read the selected text, or the page, aloud.", status: implement, phase: 7, platforms: [desktop, android] }
 - { id: page.stop-speaking, label: Stop Speaking, category: page, description: "Stop reading aloud.", status: implement, phase: 7, platforms: [desktop, android] }
-- { id: edit.spelling-learn, label: Learn Spelling, aliases: [Add to Dictionary], category: edit, description: "Add the word under the cursor to the spelling dictionary.", status: implement, phase: 3, platforms: [desktop] }
+- { id: edit.spelling-learn, label: Learn Spelling, aliases: [Add to Dictionary], category: edit, description: "Add the word under the cursor to the spelling dictionary.", status: implement, phase: 3, platforms: [desktop], args: [{ name: text, type: string }] }
 - { id: edit.spelling-ignore, label: Ignore Spelling, category: edit, description: "Stop marking this word as misspelled in this document.", status: implement, phase: 3, platforms: [desktop] }
 - { id: edit.check-spelling-now, label: Check Document Now, category: edit, description: "Check the spelling of the text field being edited.", status: implement, phase: 5, platforms: [desktop] }
 - { id: edit.copy-link-to-highlight, label: Copy Link to Highlight, aliases: [Copy Link with Highlight], category: edit, description: "Copy a link that opens this page scrolled to the selected text.", status: implement, phase: 5, platforms: [desktop, android], requires: [clipboard] }
