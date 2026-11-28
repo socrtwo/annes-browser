@@ -18,13 +18,18 @@ menus:
       - app.close-window
       - file.save-page-as
       - file.print
-      - command: tab.send-to-device
-        label: Cast
+      - page.cast
       - command: tools.import-settings
         label: Import from Applications or Files
       - label: Export
         items:
           - bookmark.export
+          - command: tools.view-passwords
+            label: Export Passwords
+          - command: module.notes
+            label: Export Notes
+          - command: module.manage-feeds
+            label: Export Feeds
       - command: history.load-session
         label: Open Saved Session
       - command: history.save-session
@@ -55,12 +60,16 @@ menus:
         items:
           - command: bookmark.show
             label: Bookmarks Panel
+          - command: view.reading-list
+            label: Reading List Panel
           - command: tools.downloads
             label: Downloads Panel
           - command: history.show
             label: History Panel
           - command: module.notes
             label: Notes Panel
+          - command: tab.show-all
+            label: Windows Panel
           - command: page.translate
             label: Translate Panel
           - command: history.manage-sessions
@@ -77,6 +86,8 @@ menus:
             label: Images On
           - command: view.delay-images
             label: Load Images From Cache
+          - command: view.animate-images
+            label: Loop Animations
       - command: view.zoom-in
         label: Page Zoom In
       - command: view.zoom-out
@@ -84,6 +95,7 @@ menus:
       - command: view.zoom-reset
         label: Page Zoom Reset
       - view.customize-toolbar
+      - view.hide-ui
       - command: view.full-screen
         label: Fullscreen Mode
   - label: Bookmarks
@@ -108,10 +120,8 @@ menus:
       - command: module.read-mail
         label: Mail
       - tools.manage-extensions
-      - label: Capture
-        items:
-          - command: tools.take-screenshot
-            label: Capture Page to File
+      - command: tools.take-screenshot
+        label: Capture
       - command: privacy.clear-data
         label: Delete Browsing Data
       - tools.task-manager
@@ -120,12 +130,17 @@ menus:
     items:
       - command: view.full-screen
         label: Fullscreen Mode
+      - view.hide-ui
   - label: Help
     items:
+      - command: help.contents
+        label: Vivaldi Help
       - command: help.feedback
         label: Report a Problem
       - command: tools.keyboard-shortcuts
         label: Keyboard Cheat Sheet
+      - command: help.introduction
+        label: Vivaldi Welcome Tour
       - help.check-for-updates
       - command: help.about
         label: About
@@ -138,3 +153,5 @@ menus:
       - help.check-for-updates
       - command: app.hide
         label: Hide vivaldi
+      - command: app.quit
+        label: Quit mac maybe warn

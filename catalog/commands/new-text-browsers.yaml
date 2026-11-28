@@ -2,4 +2,4 @@
 # Lineage is attached by the build from catalog/census/names.yaml; do not write it here.
 
 - { id: tools.view-cache, label: Cache Contents, category: tools, description: "List the pages and files saved in the cache, with their size and age, and open or delete one.", status: implement, phase: 5, platforms: [desktop] }
-- { id: page.show-only-frame, label: Show Only This Frame, aliases: [Maximize Frame, Frame Maximize], category: page, description: "Show the frame the pointer is over by itself, filling the tab.", status: implement, phase: 6, platforms: [desktop] }
+- { id: page.show-only-frame, label: Show Only This Frame, aliases: [Maximize Frame, Frame Maximize, Open Frame in New Tab], category: page, description: "Show the frame the pointer is over by itself, filling the tab.", status: implement, phase: 6, platforms: [desktop] }

@@ -4,7 +4,7 @@
 
 # ---- chrome-current ----
 - { source: chrome-current, key: "IDC_MinimumLabelValue", command: none, why: "range marker for dynamically numbered ids, not a command" }
-- { source: chrome-current, key: "IDC_NEW_ISOLATED_WINDOW", command: none, why: "Chromium in-development 'isolated' window feature with no description in the header" }
+- { source: chrome-current, key: "IDC_NEW_ISOLATED_WINDOW", command: app.new-session }
 - { source: chrome-current, key: "IDC_CYCLE_TO_NEXT_TAB", command: tab.next }
 - { source: chrome-current, key: "IDC_CYCLE_TO_PREV_TAB", command: tab.previous }
 - { source: chrome-current, key: "IDC_SHOW_AS_TAB", command: none, why: "system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type" }

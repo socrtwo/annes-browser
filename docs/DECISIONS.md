@@ -77,6 +77,7 @@ D2 and D4 were adopted by building on them, following the roadmap's recommendati
 | C19 | Generic labels (Close, Open, Refresh, Properties) in dumped menus are linked per item by a rule that names the source and menu, never by a global name | The same word is a different command in different windows (IE's Refresh reloads; Netscape 0.91's redraws) | Low |
 | C20 | Era layouts are generated from census sources, never written from memory; entries without a command are dropped rather than invented | A layout claims to be how a browser looked; that claim needs the same evidence as lineage | Low |
 | C21 | Internet Explorer 7+ menu bars are assembled from the per-menu resources (#333–#338) in the order of the skeleton resource #267 | IE fills its menu bar at run time; the skeleton gives the order, the resources the contents. An inference from the program's structure, stated in each layout's description | Low |
+| C22 | Every census item gets a decision: a link, or `none` with a reason; nothing is left undecided | An undecided item is indistinguishable from an overlooked one. Commands of programs the browser does not include (mail, news, HTML-editor formatting, chat) are recorded and rejected, not dropped, so the census still shows what those suites offered | Low |
 | C11 | Unbuilt commands are marked "planned" in the palette and rank below built ones | 294 commands exist and 70 have handlers; hiding the rest would hide the project's purpose, ranking them equally would bury working commands | Low |
 
 ## Deviations from the Phase 0 documents

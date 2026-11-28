@@ -74,10 +74,8 @@ menus:
       - command: nav.reload
         label: Refresh
       - separator: true
-      - label: Text Size
-        items:
-          - command: view.text-size
-            label: Largest
+      - command: view.text-size
+        label: Text Size
       - separator: true
       - command: view.toggle-source
         label: Source

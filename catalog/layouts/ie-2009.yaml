@@ -10,6 +10,8 @@ menus:
       - tab.new
       - tab.duplicate
       - app.new-window
+      - command: app.new-session
+        label: New Session
       - command: file.open-location
         label: Open...
       - command: page.edit-source
@@ -33,6 +35,8 @@ menus:
             label: Shortcut to Desktop
       - command: tools.import-settings
         label: Import and Export...
+      - command: privacy.site-preferences
+        label: Add this site to
       - separator: true
       - command: page.info
         label: Properties
@@ -55,8 +59,12 @@ menus:
         label: Quick Tabs
       - label: Explorer Bars
         items:
+          - command: bookmark.show
+            label: Favorites
           - command: history.show
             label: History
+          - command: module.read-feeds
+            label: Feeds
       - separator: true
       - label: Go To
         items:
@@ -77,8 +85,12 @@ menus:
         label: Source
       - command: page.certificate-info
         label: Security Report
+      - command: page.info
+        label: International Website Address
       - command: legacy.ftp-open
         label: Open FTP Site in Windows Explorer
+      - command: input.panning-hand
+        label: Panning hand
       - view.full-screen
       - legacy.java-console
   - label: Favorites
@@ -109,6 +121,9 @@ menus:
       - command: tools.user-agent
         label: Compatibility View
       - separator: true
+      - command: module.manage-feeds
+        label: Subscribe to this Feed...
+      - separator: true
       - tools.dev-tools
       - separator: true
       - command: tools.preferences
@@ -118,6 +133,8 @@ menus:
       - command: help.contents
         label: Internet Explorer Help
       - separator: true
+      - command: help.whats-new
+        label: What's New in Internet Explorer 8
       - command: help.support
         label: Online Support
       - separator: true

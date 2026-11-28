@@ -13,6 +13,8 @@ menus:
         label: Duplicate tab
       - command: app.new-window
         label: New window
+      - command: app.new-session
+        label: New session
       - command: file.open-location
         label: Open...
       - command: page.edit-source
@@ -37,6 +39,8 @@ menus:
             label: Shortcut to Desktop
       - command: tools.import-settings
         label: Import and export...
+      - command: privacy.site-preferences
+        label: Add this site to
       - separator: true
       - command: page.info
         label: Properties
@@ -57,17 +61,26 @@ menus:
     items:
       - label: Explorer bars
         items:
+          - command: bookmark.show
+            label: Favorites
           - command: history.show
             label: History
+          - command: module.read-feeds
+            label: Feeds
       - separator: true
       - label: Go to
         items:
           - nav.back
           - nav.forward
+          - separator: true
+          - command: nav.home
+            label: Home Page
       - nav.stop
       - command: nav.reload
         label: Refresh
       - separator: true
+      - command: view.text-size
+        label: Text size
       - command: input.caret-mode
         label: Caret browsing
       - separator: true
@@ -75,6 +88,12 @@ menus:
         label: Source
       - command: page.certificate-info
         label: Security report
+      - command: page.info
+        label: International website address
+      - command: legacy.ftp-open
+        label: Open FTP site in File Explorer
+      - command: input.panning-hand
+        label: Panning hand
       - command: view.full-screen
         label: Full screen
       - command: legacy.java-console
@@ -94,15 +113,31 @@ menus:
         label: Delete browsing history...
       - command: app.new-private-window
         label: InPrivate Browsing
+      - command: privacy.content-blocking
+        label: Turn Off Tracking Protection
+      - command: legacy.activex
+        label: ActiveX Filtering
       - command: history.restore-session
         label: Reopen last browsing session
+      - command: tools.create-shortcut
+        label: Add site to Start menu
       - separator: true
       - privacy.popups
+      - command: tools.downloads
+        label: View downloads
       - command: tools.manage-extensions
         label: Manage add-ons
       - separator: true
       - command: tools.user-agent
         label: Compatibility View settings
+      - separator: true
+      - command: module.manage-feeds
+        label: Subscribe to this feed...
+      - separator: true
+      - command: tools.task-manager
+        label: Performance dashboard
+      - command: tools.dev-tools
+        label: F12 Developer Tools
       - separator: true
       - command: tools.preferences
         label: Internet options
@@ -111,6 +146,8 @@ menus:
       - command: help.contents
         label: Internet Explorer Help
       - separator: true
+      - command: help.whats-new
+        label: What's New in Internet Explorer 11
       - command: help.support
         label: Online support
       - separator: true

@@ -1,0 +1,37 @@
+# Commands found while settling the unlinked census items of the modern-misc group (Vivaldi, Konqueror,
+# Safari, Otter, SeaMonkey, Firefox, Falkon, Edge, Ladybird), 2026-11-28. Same format as census.yaml.
+# Lineage is attached by the build from the census overrides; do not write it here.
+
+# ---- app ----
+- { id: app.protect-window, label: Protect Window, category: app, description: "Mark this window so that links opened from other programs never load in it.", status: implement, phase: 5, platforms: [desktop] }
+- { id: app.close-all-windows, label: Close All Windows, category: app, description: "Close every browser window without quitting the browser.", status: implement, phase: 3, platforms: [desktop] }
+
+# ---- file ----
+- { id: file.print-frame, label: Print Frame, category: file, description: "Print only the frame the pointer is over.", status: implement, phase: 6, platforms: [desktop] }
+
+# ---- edit ----
+- { id: edit.copy-tab-urls, label: Copy Tab Addresses, aliases: [Copy Links, Copy All Links], category: edit, description: "Copy the addresses of the chosen tabs, or of every tab in the window, one per line.", status: implement, phase: 5, platforms: [desktop] }
+- { id: edit.copy-clean-url, label: Copy Clean Address, aliases: [Copy Filtered], category: edit, description: "Copy the page address with tracking parameters removed.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: edit.copy-frame-url, label: Copy Frame Address, category: edit, description: "Copy the address of the frame the pointer is over.", status: implement, phase: 6, platforms: [desktop] }
+- { id: edit.fill-password, label: Fill Password, category: edit, description: "Fill in the user name and password saved for this site.", status: implement, phase: 3, platforms: [desktop, android] }
+
+# ---- view ----
+- { id: view.hide-ui, label: Toggle UI, aliases: [Hide Browser Interface], category: view, description: "Hide every toolbar, panel and tab bar, leaving only the page, without going full screen.", status: implement, phase: 5, platforms: [desktop] }
+- { id: view.animate-images, label: Animated Images, aliases: [Loop Animations, Play Animations Once, No Animations, Pause All Animations], category: view, description: "Choose whether animated images play in a loop, play once or stay still.", status: implement, phase: 5, platforms: [desktop] }
+- { id: view.start-page, label: Show Start Page, aliases: [Speed Dial], category: view, description: "Show the start page of tiles for favourite sites.", status: implement, phase: 3, platforms: [desktop, android] }
+
+# ---- tab ----
+- { id: tab.stack, label: Stack Tabs, aliases: [Tab Stack, Stack Tabs by Host], category: tab, description: "Gather the chosen tabs, or every tab from one site, into a stack that takes one place on the tab bar.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.unstack, label: Unstack Tabs, aliases: [Remove from Tab Stack], category: tab, description: "Take a tab out of its stack, or break the stack up into separate tabs.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.untile, label: Untile Tabs, category: tab, description: "Return tiled tabs to ordinary tabs, ending the split view without closing any of them.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.open-link-in-group, label: Open Link in Tab Group, aliases: [Open in Workspace], category: tab, description: "Open a link in a new tab of another tab group or workspace.", status: implement, phase: 5, platforms: [desktop], args: [{ name: url, type: url }] }
+- { id: tab.sort, label: Arrange Tabs By, aliases: [Sort Tabs], category: tab, description: "Put the tabs of the window in order by title or by site.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.clear-closed, label: Clear Recently Closed, category: tab, description: "Forget the list of recently closed tabs and windows.", status: implement, phase: 3, platforms: [desktop] }
+- { id: tab.link-split-views, label: Link Split Views, aliases: [Link View, Lock to Current Location], category: tab, description: "Make the halves of a split view follow each other's links, or lock one half to its page.", status: implement, phase: 5, platforms: [desktop] }
+
+# ---- bookmark ----
+- { id: bookmark.add-to-speed-dial, label: Add to Speed Dial, aliases: [Use as Speed Dial, Remove from Speed Dial], category: bookmark, description: "Show a bookmark or bookmark folder as a tile on the start page, or take it off.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: bookmark.mark-read, label: Mark as Read, aliases: [Mark as Unread], category: bookmark, description: "Mark a reading-list page as read or unread.", status: implement, phase: 3, platforms: [desktop, android] }
+
+# ---- help ----
+- { id: help.introduction, label: Introduction, aliases: [Welcome Tour, Konqueror Introduction], category: help, description: "Open the browser's built-in page that introduces its main features.", status: implement, phase: 3, platforms: [desktop, android] }

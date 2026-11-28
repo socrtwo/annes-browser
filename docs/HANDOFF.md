@@ -94,11 +94,15 @@ Era layouts (Phase 4):
 
 Menus on macOS: `.github/workflows/safari-menus.yml` installs a browser with Homebrew on a GitHub macOS runner and prints its menu bar (add a matrix line: app name, cask, bundle name). Review the dump as described in docs/MENU-DUMPS.md, then `python3 tools/census/macos-rules.py` proposes overrides.
 
+Review batches: every item in the census now has a decision. New sources add new items to `docs/census-unlinked.tsv`; settle them in a new file in `catalog/census/overrides/` (read after `overrides.yaml`, in file-name order). New commands from a batch live in `catalog/commands/new-<batch>.yaml`. Before adding a command, search all of `catalog/commands/` by label and alias: six batches run in parallel invented the same commands up to three times (bookmark folder, separator, sort; show only this frame; merge windows) and were merged by hand.
+
+Known approximations, worth revisiting when the commands are built: Opera's 96 "Set encoding" items all link to Repair Text Encoding (there is no command for choosing a specific encoding); Opera's "Hotclick search" translate entries link to page translation though they translate the selection; IE 4's Manage Subscriptions links to updating offline pages.
+
 Things that need a decision, not just effort:
 
 - **Closed-source browsers.** Netscape 0.91–4.7, IE 4–11 (not 6, 9, 10), Opera 8 and 12 and Vivaldi 3.4 and 6.9 are now read from their programs. Safari's menu bar and current Opera and Edge need a machine (docs/MENU-DUMPS.md). Partly covered now: scanned Netscape manuals (archive.org), Wine's IE menu re-creation, WebKit's context-menu strings for Safari, and screenshot transcriptions (`host: local`, files in `catalog/census/transcriptions/`, one `<where> | <label>` per line, header with the Commons address and image sha256). Transcribe only what is legible; menu titles and toolbar captions go to overrides as `none`. Do not enter them from memory: that is what `recalled` is for, and it is not evidence.
 - **Release years** in `sources.yaml` are from memory. Check them against release notes.
-- **Which unlinked items matter.** About half of Chromium's ids are internal. Decide whether to link the user-facing remainder or leave the tail.
+- **Which decisions to revisit.** Items set to `none` with "no matching command yet" (Safari's Copy Search Terms, Vivaldi's Optimize fullscreen videos, Firefox's Hidden Tabs, a few more) could become commands.
 
 Gotchas:
 

@@ -1219,7 +1219,7 @@
 - { source: edge-158-macos, key: "Edge/Warn Before Quitting", command: none, why: "a setting for the quit confirmation, not a command" }
 - { source: edge-158-macos, key: "Edge/Quit Microsoft Edge", command: app.quit }
 - { source: edge-158-macos, key: "File/New InPrivate Window", command: app.new-private-window }
-- { source: edge-158-macos, key: "File/New Isolated Window", command: none, why: "opens a window kept apart from Edge's other windows; no matching command yet" }
+- { source: edge-158-macos, key: "File/New Isolated Window", command: app.new-session }
 - { source: edge-158-macos, key: "File/Close All", command: app.close-window }
 - { source: edge-158-macos, key: "File > Share/Email Link", command: file.send-link }
 - { source: edge-158-macos, key: "File/Print Using System Dialog…", command: file.print-system }
@@ -1262,7 +1262,7 @@
 - { source: edge-158-macos, key: "Tab/Close Tabs to the Right", command: tab.close-to-end }
 - { source: edge-158-macos, key: "Tab/Add Tab to New Split View", command: tab.split-vertical }
 - { source: edge-158-macos, key: "Window/Minimize", command: app.minimize-window }
-- { source: edge-158-macos, key: "Window/Name Window…", command: none, why: "gives the window a title of its own; no matching command yet" }
+- { source: edge-158-macos, key: "Window/Name Window…", command: app.name-window }
 - { source: edge-158-macos, key: "Window/Downloads", command: tools.downloads }
 - { source: edge-158-macos, key: "Help/Microsoft Edge Help", command: help.contents }
 - { source: edge-158-macos, key: "Help/Update Microsoft Edge", command: help.check-for-updates }

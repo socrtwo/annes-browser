@@ -1,0 +1,543 @@
+# Overrides for the modern-misc group: vivaldi-6.9-linux, vivaldi-3.4-linux, konqueror-4.14-handbook,
+# konqueror-4.0, konqueror-4.14, konqueror-current, safari-27.2-macos, safari-5-webkit, safari-current-webkit,
+# otter-current, otter-0.0.01, seamonkey-current, seamonkey-2.0, firefox-current, falkon-current, edge-158-macos,
+# ladybird-current. Written 2026-11-28.
+
+# ---- vivaldi-3.4-linux ----
+- { source: vivaldi-3.4-linux, key: "COMMAND_IMPORT_CALENDAR", command: none, why: "a part of Vivaldi's calendar; a calendar program is out of scope" }
+- { source: vivaldi-3.4-linux, key: "COMMAND_SHOW_WINDOW_PANEL", command: tab.show-all }
+- { source: vivaldi-3.4-linux, key: "COMMAND_SET_ANIMATIONS_LOOP", command: view.animate-images }
+- { source: vivaldi-3.4-linux, key: "COMMAND_SET_ANIMATIONS_NEVER", command: view.animate-images }
+- { source: vivaldi-3.4-linux, key: "COMMAND_SET_ANIMATIONS_ONCE", command: view.animate-images }
+- { source: vivaldi-3.4-linux, key: "COMMAND_SHOW_CALENDAR", command: none, why: "a part of Vivaldi's calendar; a calendar program is out of scope" }
+- { source: vivaldi-3.4-linux, key: "COMMAND_MAIN_TOGGLE_UI", command: view.hide-ui }
+- { source: vivaldi-3.4-linux, key: "COMMAND_SHOW_HELP", command: help.contents }
+- { source: vivaldi-3.4-linux, key: "COMMAND_SHOW_WELCOME", command: help.introduction }
+- { source: vivaldi-3.4-linux, key: "COMMAND_HIDE_OTHERS", command: none, why: "a standard macOS application-menu entry that hides other programs" }
+- { source: vivaldi-3.4-linux, key: "COMMAND_SHOW_ALL", command: none, why: "a standard macOS application-menu entry that shows hidden programs" }
+- { source: vivaldi-3.4-linux, key: "COMMAND_QUIT_MAC_MAYBE_WARN", command: app.quit, why: "quits, asking first when the warning is turned on" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_MUTE_OTHER", command: tab.mute-all }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_OPTIMIZE_FS_VIDEOS", command: none, why: "a per-tab setting for how videos fill the screen in full-screen mode; no matching command yet" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_BOOKMARK_STACK", command: bookmark.add-all-tabs, why: "bookmarks every tab of the stack in one folder" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_TABSTACK_BY_SELECTION", command: tab.stack }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_TABSTACK_BY_HOST", command: tab.stack }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_TABSTACK_RENAME", command: tab.rename-group }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_TABSTACK_REMOVE_FROM", command: tab.unstack }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_TABSTACK_UNGROUP", command: tab.unstack }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_TILE_TABSTACK", command: tab.split-vertical, why: "tiles the stack's tabs side by side, as CONTEXT_TILE_TABS does" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_UNTILE_TABSTACK", command: tab.untile }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_UNTILE_SELECTION", command: tab.untile }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_HIBERNATE_SELECTED_BACKGROUND_TABS", command: tab.suspend }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_HIBERNATE_TABSTACK", command: tab.suspend }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_HIBERNATE_BACKGROUND", command: tab.suspend }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_CLOSE_TABSTACK", command: tab.close, why: "closes every tab of the stack" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_CUSTOMIZE", command: none, why: "opens Vivaldi's editor for this menu; menus here come from the command catalog" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_NEW_BOOKMARK", command: bookmark.new-bookmark }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_NEW_FOLDER", command: bookmark.new-folder }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_NEW_SEPARATOR", command: bookmark.new-separator }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_RENAME", command: bookmark.properties, why: "renames the bookmark on the bookmarks bar" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_SEPARATE_WIDTH", command: none, why: "gives one side panel its own width; a panel layout setting" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_DESKTOP_VERSION", command: tools.user-agent, why: "makes the web panel identify as a desktop browser" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_MOBILE_VERSION", command: tools.user-agent, why: "makes the web panel identify as a mobile browser" }
+- { source: vivaldi-3.4-linux, key: "CONTEXT_REMOVE_WEB_PANEL", command: view.web-panel }
+
+# ---- vivaldi-6.9-linux ----
+- { source: vivaldi-6.9-linux, key: "COMMAND_EXPORT_READINGLIST", command: bookmark.export, why: "exports the reading list, kept with the bookmarks" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_EXPORT_PASSWORDS", command: tools.view-passwords, why: "exporting is done from the saved-passwords manager" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_EXPORT_NOTES", command: module.notes }
+- { source: vivaldi-6.9-linux, key: "COMMAND_EXPORT_FEEDS", command: module.manage-feeds }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SHOW_READING_LIST_PANEL", command: view.reading-list }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SHOW_DOWNLOADS_POPOUT", command: tools.downloads }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SHOW_WINDOW_PANEL", command: tab.show-all }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SHOW_CALENDAR_PANEL", command: none, why: "a part of Vivaldi's calendar; a calendar program is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SHOW_TASKS_PANEL", command: none, why: "a part of Vivaldi's calendar; a calendar program is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SET_ANIMATIONS_LOOP", command: view.animate-images }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SET_ANIMATIONS_NEVER", command: view.animate-images }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SET_ANIMATIONS_ONCE", command: view.animate-images }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_REPLY", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_REPLY_ALL", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_REPLY_LIST", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_FORWARD", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_SHOW_SETTINGS", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SHOW_CALENDAR", command: none, why: "a part of Vivaldi's calendar; a calendar program is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIN_TOGGLE_UI", command: view.hide-ui }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SHOW_HELP", command: help.contents }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SHOW_WELCOME", command: help.introduction }
+- { source: vivaldi-6.9-linux, key: "COMMAND_HIDE_OTHERS", command: none, why: "a standard macOS application-menu entry that hides other programs" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_SHOW_ALL", command: none, why: "a standard macOS application-menu entry that shows hidden programs" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_TOGGLE_WARN_ON_QUIT", command: none, why: "a setting for the quit confirmation, not a command" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_QUIT_MAC_MAYBE_WARN", command: app.quit, why: "quits, asking first when the warning is turned on" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_PIN_STACK", command: tab.pin }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_UNPIN_STACK", command: tab.pin }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_TABSTACK_RENAME", command: tab.rename-group }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MUTE_OTHER", command: tab.mute-all }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_OPTIMIZE_FS_VIDEOS", command: none, why: "a per-tab setting for how videos fill the screen in full-screen mode; no matching command yet" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_BOOKMARK", command: bookmark.toggle }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_BOOKMARK_STACK", command: bookmark.add-all-tabs, why: "bookmarks every tab of the stack in one folder" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_COPY_LINKS", command: edit.copy-tab-urls }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_TABSTACK_BY_SELECTION", command: tab.stack }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_TABSTACK_BY_HOST", command: tab.stack }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_TABSTACK_BY_HOSTS", command: tab.stack }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_TABSTACK_RELOAD", command: tab.reload-all, why: "reloads every tab of the stack" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MOVE_STACK_LEFT", command: tab.move-left }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MOVE_STACK_RIGHT", command: tab.move-right }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_TABSTACK_REMOVE_FROM", command: tab.unstack }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_TABSTACK_UNGROUP", command: tab.unstack }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_TILE_TABSTACK", command: tab.split-vertical, why: "tiles the stack's tabs side by side, as CONTEXT_TILE_TABS does" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_UNTILE_TABSTACK", command: tab.untile }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_UNTILE_TAB", command: tab.untile }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_UNTILE_TILE_GROUP", command: tab.untile }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_UNTILE_SELECTION", command: tab.untile }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_HIBERNATE_SELECTED_BACKGROUND_TABS", command: tab.suspend }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_HIBERNATE_TABSTACK", command: tab.suspend }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_HIBERNATE_BACKGROUND", command: tab.suspend }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_CLOSE_TABSTACK", command: tab.close, why: "closes every tab of the stack" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_CUSTOMIZE", command: none, why: "opens Vivaldi's editor for this menu; menus here come from the command catalog" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_TOGGLE_SUBSTRIP_LOCK", command: none, why: "keeps the second tab row of two-level tab stacks in place; a tab-bar layout setting" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_NEW_BOOKMARK", command: bookmark.new-bookmark }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_NEW_FOLDER", command: bookmark.new-folder }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_NEW_SEPARATOR", command: bookmark.new-separator }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_RENAME", command: bookmark.properties, why: "renames the bookmark on the bookmarks bar" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_SEPARATE_WIDTH", command: none, why: "gives one side panel its own width; a panel layout setting" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_COPY_ADDRESS", command: edit.copy-page-url, why: "copies the address of the page in the web panel" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_DESKTOP_VERSION", command: tools.user-agent, why: "makes the web panel identify as a desktop browser" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MOBILE_VERSION", command: tools.user-agent, why: "makes the web panel identify as a mobile browser" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MUTE_PANEL", command: tab.mute, why: "mutes the page in the web panel" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_OPEN_ALL", command: bookmark.open-all }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_SET_THUMBNAIL", command: none, why: "chooses the picture shown on a speed-dial tile; a detail of the tile" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_CLEAR_THUMBNAIL", command: none, why: "removes the chosen picture of a speed-dial tile; a detail of the tile" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_TOGGLE_STARTPAGE_NAVIGATION", command: none, why: "shows or hides the row of section names on Vivaldi's start page; a start-page layout setting" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_ADD_BOOKMARK_TO_SPEEDDIAL", command: bookmark.add-to-speed-dial }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_ADD_FOLDER_TO_SPEEDDIAL", command: bookmark.add-to-speed-dial }
+- { source: vivaldi-6.9-linux, key: "COMMAND_TOGGLE_PRIVACY_STATS", command: none, why: "shows or hides the tracker-blocking counts on Vivaldi's start page; a start-page layout setting" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_REMOVE", command: none, why: "removes a section from the bar of Vivaldi's start page; a start-page layout setting" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_TAB_VIEW_PAGE_SOURCE", command: view.page-source }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_SHOW_PLAINTEXT", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_SHOW_HTML", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_SHOW_QUICK_REPLY", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_ENABLE_SENDER_VIEW", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_SENDER_IS_MAILING_LIST", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_ENABLE_THREADED_VIEW", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_SEND", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_MARK_READ", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_MARK_UNREAD", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_GOTO_NEXT_UNREAD", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_GOTO_PREVIOUS_UNREAD", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_MARK_READ_AND_GOTO_NEXT_UNREAD", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_ADD_FLAG", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_REMOVE_FLAG", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_MARK_JUNK", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_MARK_NOT_JUNK", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_MOVE_TO_ARCHIVE", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_RESTORE_FROM_ARCHIVE", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_RECEIVER", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_MARK_THREAD_READ", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_MAIL_MARK_THREAD_UNREAD", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_EXPAND_ALL", command: none, why: "opens every folder of a panel's tree list (mail, bookmarks, history, notes); a list-view control" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_COLLAPSE_ALL", command: none, why: "closes every folder of a panel's tree list (mail, bookmarks, history, notes); a list-view control" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_VIEW_ALL_MESSAGES", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_CHECK_FOR_MAIL", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MARK_ALL_AS_READ", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MOVE_INTO_IMPORTANT", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MOVE_INTO_OTHER", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MOVE_ALL_TO_TRASH", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_FILTER_EDIT", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_EMPTY_TRASH", command: none, why: "empties the trash folder of a panel list (mail, bookmarks, notes, sessions); a list-view control" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_CREATE_LABEL", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_ADD_NEW_ACCOUNT", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_DELETE_ALL", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_IMPORT_MAIL_FILES", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_SUBSCRIBE", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_UNSUBSCRIBE", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_CREATE_FOLDER", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_DELETE_FOLDER", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_RERUN_FILTER", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_RERUN_THREADING", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_RESCAN_UNREAD", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_REGENERATE", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_RESYNC_FOLDER", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_RESYNC_ACCOUNT", command: none, why: "a command of Vivaldi Mail, the built-in mail program; mail is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_SET_SPEEDDIAL", command: bookmark.add-to-speed-dial }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_UNSET_SPEEDDIAL", command: bookmark.add-to-speed-dial }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_SET_BOOKMARK_BAR", command: none, why: "chooses which bookmark folder the bookmarks bar shows; a setting" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_UNSET_BOOKMARK_BAR", command: none, why: "stops a folder being the one the bookmarks bar shows; a setting" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MOVE_TO_BOOKMARK_BAR", command: bookmark.properties, why: "moves the bookmark into another folder" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_NEW_ITEM", command: bookmark.new-bookmark }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_IMPORT", command: tools.import-settings }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_OPEN_ADDRESS", command: module.notes, why: "opens the page a note was taken from" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_FILTER_BY", command: history.search }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_SAVE", command: bookmark.add-all-tabs, why: "bookmarks the chosen tabs or pages in one folder" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_COPY_PATH", command: none, why: "copies the file path of a download; no matching command yet" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_NEW_STACK", command: tab.stack }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_NEW_STACK_FOR_HOST", command: tab.stack }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_OPEN_SYNC_ITEMS", command: none, why: "opens tabs synced from another device through Vivaldi's sync account; no account service exists here" }
+- { source: vivaldi-6.9-linux, key: "COMMAND_PAGE_COPY_ALL_URLS", command: edit.copy-tab-urls }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_REGISTER_SYNC", command: none, why: "uses a browser maker's sync account; no account service exists here" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_SIGNIN_SYNC", command: none, why: "uses a browser maker's sync account; no account service exists here" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_COPY_ALL", command: none, why: "copies the original and translated text of an entry in the translate panel's history; a panel detail" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_OPEN", command: bookmark.open, why: "opens a reading-list page" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MARK_READ", command: bookmark.mark-read }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MARK_UNREAD", command: bookmark.mark-read }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_UPDATE", command: history.save-session, why: "saves the open tabs over the chosen session" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_DUPLICATE", command: history.manage-sessions }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_MOVE_TO_TOP", command: none, why: "reorders the list of saved sessions" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_RESTORE", command: history.manage-sessions, why: "brings a deleted session back from the trash" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_AUTOMATIC_BACKUP", command: history.manage-sessions, why: "lists the sessions saved automatically" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_OPEN_SESSION_IN_NEW_WINDOW", command: history.load-session }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_REMOVE_STACK", command: tab.unstack }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_NEW_WORKSPACE", command: tab.new-group, why: "a Vivaldi workspace is a named set of tabs switched to as a set" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_QUARANTINE", command: none, why: "an action on one tab of a saved session in Vivaldi's session panel; no matching command" }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_CONTAINER_OPEN_IN_WORKSPACE", command: tab.open-link-in-group }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_ADD_LINK_TO_WEBPANEL", command: view.web-panel }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_ADD_LINK_TO_READING_LIST", command: bookmark.add-to-reading-list }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_COPY_LINK_TEXT", command: edit.copy-link-text }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_ADD_TO_WEBPANEL", command: view.web-panel }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_USE_IMAGE_AS_STARTPAGE_BACKGROUND", command: none, why: "sets the picture behind Vivaldi's start page; a theme setting" }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_SUGGEST_PASSWORD", command: edit.suggest-password }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_EMOJI", command: none, why: "a system character picker added to text fields" }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_GOTO_URL", command: tab.open-selection }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_COPY_FILTERED", command: edit.copy-clean-url }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_CUSTOMIZE", command: none, why: "opens Vivaldi's editor for this menu; menus here come from the command catalog" }
+- { source: vivaldi-6.9-linux, key: "DOCUMENT_ADD_TO_CALENDAR", command: none, why: "a part of Vivaldi's calendar; a calendar program is out of scope" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_WORKSPACE_OPEN_IN_NEW_WINDOW", command: tab.next-group, why: "opens the workspace in a new window" }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_WORKSPACE_RENAME", command: tab.rename-group }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_WORKSPACE_DELETE", command: tab.close-group }
+- { source: vivaldi-6.9-linux, key: "CONTEXT_WORKSPACE_HIBERNATE", command: tab.suspend, why: "hibernates every tab of the workspace" }
+
+# ---- konqueror-current ----
+- { source: konqueror-current, key: "usehtml", command: none, why: "shows a folder's index.html instead of its file listing; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-current, key: "lock", command: tab.link-split-views, why: "Lock to Current Location keeps one view of a split window on its page" }
+- { source: konqueror-current, key: "link", command: tab.link-split-views }
+- { source: konqueror-current, key: "loadviewprofile", command: history.load-session, why: "a view profile is a saved window layout with its tabs and views" }
+- { source: konqueror-current, key: "saveviewprofile", command: history.save-session, why: "a view profile is a saved window layout with its tabs and views" }
+- { source: konqueror-current, key: "saveremoveviewprofile", command: history.manage-sessions, why: "saves, renames and removes view profiles" }
+- { source: konqueror-current, key: "options_configure_extensions", command: tools.manage-extensions }
+- { source: konqueror-current, key: "configurespellcheck", command: tools.preferences, why: "opens the spell-checking page of the settings" }
+- { source: konqueror-current, key: "options_configure_keybinding", command: tools.keyboard-shortcuts }
+- { source: konqueror-current, key: "options_configure_toolbars", command: view.customize-toolbar }
+- { source: konqueror-current, key: "protect_window", command: app.protect-window }
+- { source: konqueror-current, key: "konqintro", command: help.introduction }
+
+# ---- konqueror-4.0 ----
+- { source: konqueror-4.0, key: "new_menu", command: none, why: "Create New makes a file or folder; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.0, key: "usehtml", command: none, why: "shows a folder's index.html instead of its file listing; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.0, key: "lock", command: tab.link-split-views, why: "Lock to Current Location keeps one view of a split window on its page" }
+- { source: konqueror-4.0, key: "link", command: tab.link-split-views }
+- { source: konqueror-4.0, key: "closedtabs", command: tab.reopen-closed }
+- { source: konqueror-4.0, key: "open_terminal", command: none, why: "opens a terminal in the folder shown; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.0, key: "findfile", command: none, why: "searches the computer for files; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.0, key: "loadviewprofile", command: history.load-session, why: "a view profile is a saved window layout with its tabs and views" }
+- { source: konqueror-4.0, key: "saveviewprofile", command: history.save-session, why: "a view profile is a saved window layout with its tabs and views" }
+- { source: konqueror-4.0, key: "saveremoveviewprofile", command: history.manage-sessions, why: "saves, renames and removes view profiles" }
+- { source: konqueror-4.0, key: "options_configure_extensions", command: tools.manage-extensions }
+- { source: konqueror-4.0, key: "configurespellcheck", command: tools.preferences, why: "opens the spell-checking page of the settings" }
+- { source: konqueror-4.0, key: "options_configure_keybinding", command: tools.keyboard-shortcuts }
+- { source: konqueror-4.0, key: "options_configure_toolbars", command: view.customize-toolbar }
+- { source: konqueror-4.0, key: "konqintro", command: help.introduction }
+
+# ---- konqueror-4.14 ----
+- { source: konqueror-4.14, key: "usehtml", command: none, why: "shows a folder's index.html instead of its file listing; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14, key: "lock", command: tab.link-split-views, why: "Lock to Current Location keeps one view of a split window on its page" }
+- { source: konqueror-4.14, key: "link", command: tab.link-split-views }
+- { source: konqueror-4.14, key: "loadviewprofile", command: history.load-session, why: "a view profile is a saved window layout with its tabs and views" }
+- { source: konqueror-4.14, key: "saveviewprofile", command: history.save-session, why: "a view profile is a saved window layout with its tabs and views" }
+- { source: konqueror-4.14, key: "saveremoveviewprofile", command: history.manage-sessions, why: "saves, renames and removes view profiles" }
+- { source: konqueror-4.14, key: "options_configure_extensions", command: tools.manage-extensions }
+- { source: konqueror-4.14, key: "configurespellcheck", command: tools.preferences, why: "opens the spell-checking page of the settings" }
+- { source: konqueror-4.14, key: "options_configure_keybinding", command: tools.keyboard-shortcuts }
+- { source: konqueror-4.14, key: "options_configure_toolbars", command: view.customize-toolbar }
+- { source: konqueror-4.14, key: "konqintro", command: help.introduction }
+
+# ---- konqueror-4.14-handbook ----
+- { source: konqueror-4.14-handbook, key: "Help > What's This?", command: none, why: "KDE's help pointer that explains the part of the window clicked next; part of the desktop toolkit" }
+- { source: konqueror-4.14-handbook, key: "Settings > Configure Konqueror", command: tools.preferences }
+- { source: konqueror-4.14-handbook, key: "File Management > General", command: none, why: "a settings page of file management; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Tools > Find File", command: none, why: "searches the computer for files; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "View > Show Hidden Files", command: none, why: "shows files whose names begin with a dot; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Tools > Execute Shell Command", command: tools.run-external }
+- { source: konqueror-4.14-handbook, key: "File Management > Services", command: none, why: "a settings page of file management; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Window > Split View Left/Right", command: tab.split-horizontal }
+- { source: konqueror-4.14-handbook, key: "Window > Close Active View", command: tab.close-split }
+- { source: konqueror-4.14-handbook, key: "Edit > Selection > Select Matching Items", command: none, why: "selects files by a name pattern; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Selection > Unselect Matching Items", command: none, why: "unselects files by a name pattern; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Selection > Unselect All", command: none, why: "clears the selection of files; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Selection > Invert Selection", command: none, why: "inverts the selection of files; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Go > Applications", command: none, why: "opens the folder of installed applications; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Properties", command: none, why: "shows the properties of the selected file; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Tools > Open Terminal", command: none, why: "opens a terminal in the folder shown; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Settings > Show Terminal Emulator", command: none, why: "shows a terminal pane that follows the folder shown; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Window > Split View Top/Bottom", command: tab.split-vertical }
+- { source: konqueror-4.14-handbook, key: "Web Browsing > Browser Identification", command: tools.user-agent }
+- { source: konqueror-4.14-handbook, key: "Settings > Configure Extensions", command: tools.manage-extensions }
+- { source: konqueror-4.14-handbook, key: "File > Save Frame As", command: file.save-frame-as }
+- { source: konqueror-4.14-handbook, key: "File > Save Background Image As", command: file.save-background-image }
+- { source: konqueror-4.14-handbook, key: "Bookmarks > New Bookmark Folder", command: bookmark.new-folder }
+- { source: konqueror-4.14-handbook, key: "Bookmarks > Edit Bookmarks", command: bookmark.show }
+- { source: konqueror-4.14-handbook, key: "Folder > Insert Separator", command: bookmark.new-separator }
+- { source: konqueror-4.14-handbook, key: "Settings > Save View Profile As", command: history.save-session, why: "a view profile is a saved window layout with its tabs and views" }
+- { source: konqueror-4.14-handbook, key: "View > Adjust View Properties", command: none, why: "sets how one folder is shown; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Settings > Load View Profile > Web Browsing", command: history.load-session, why: "a view profile is a saved window layout with its tabs and views" }
+- { source: konqueror-4.14-handbook, key: "View > Stop at Area", command: none, why: "sets the smallest area drawn in the File Size View tree map of a folder; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Settings > Configure Toolbars", command: view.customize-toolbar }
+- { source: konqueror-4.14-handbook, key: "Settings > Configure Shortcuts", command: tools.keyboard-shortcuts }
+- { source: konqueror-4.14-handbook, key: "File > Send Link Address", command: file.send-link }
+- { source: konqueror-4.14-handbook, key: "File > Send File", command: file.send-link, why: "starts a mail message with the page or file attached" }
+- { source: konqueror-4.14-handbook, key: "File > Print Frame", command: file.print-frame }
+- { source: konqueror-4.14-handbook, key: "File > Open With", command: file.open-external }
+- { source: konqueror-4.14-handbook, key: "Edit > Undo: Action", command: edit.undo }
+- { source: konqueror-4.14-handbook, key: "Edit > Paste Clipboard Contents", command: edit.paste }
+- { source: konqueror-4.14-handbook, key: "Edit > Rename", command: none, why: "renames the selected file; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Move to Trash", command: none, why: "moves the selected files to the trash; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Copy Files", command: none, why: "copies the selected files to a folder; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Move Files", command: none, why: "moves the selected files to a folder; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Edit File Type", command: none, why: "changes which programs open a file type; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Selection > Select Items Matching", command: none, why: "selects files by a name pattern; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Selection > Unselect Items Matching", command: none, why: "unselects files by a name pattern; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Edit > Find Text as You Type", command: edit.find-incremental }
+- { source: konqueror-4.14-handbook, key: "Edit > Find Links as You Type", command: edit.find-incremental, why: "searches only link text while typing" }
+- { source: konqueror-4.14-handbook, key: "Edit > Go to Line", command: none, why: "a command of the embedded text-editor part, not of the browser" }
+- { source: konqueror-4.14-handbook, key: "View > Use index.html", command: none, why: "shows a folder's index.html instead of its file listing; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "View > Lock to Current Location", command: tab.link-split-views, why: "keeps one view of a split window on its page" }
+- { source: konqueror-4.14-handbook, key: "View > Unlock all views", command: tab.link-split-views, why: "releases every locked view of a split window" }
+- { source: konqueror-4.14-handbook, key: "View > Link View", command: tab.link-split-views }
+- { source: konqueror-4.14-handbook, key: "View > Enlarge Font", command: view.zoom-in }
+- { source: konqueror-4.14-handbook, key: "View > Shrink Font", command: view.zoom-out }
+- { source: konqueror-4.14-handbook, key: "View > Icon Size", command: none, why: "sets the size of file icons; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "View > Case Insensitive Sort", command: none, why: "sorts file names without regard to case; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "View > View Document Source", command: view.page-source }
+- { source: konqueror-4.14-handbook, key: "View > View Document Information", command: page.info }
+- { source: konqueror-4.14-handbook, key: "View > Security", command: page.certificate-info }
+- { source: konqueror-4.14-handbook, key: "View > Set Encoding", command: view.repair-text-encoding }
+- { source: konqueror-4.14-handbook, key: "View > Use Stylesheet", command: view.page-style-basic, why: "chooses among the page's own style sheets" }
+- { source: konqueror-4.14-handbook, key: "View > Preview", command: none, why: "shows previews of file contents in the listing; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "View > Show in Groups", command: none, why: "groups the files in the listing; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Go > Home Page", command: nav.home }
+- { source: konqueror-4.14-handbook, key: "Go > Home Folder", command: none, why: "opens the user's home folder; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Go > Network Folder", command: none, why: "opens the network folders view; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Go > Settings", command: none, why: "opens the KDE settings folder; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Go > Trash", command: none, why: "opens the desktop trash; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Go > Autostart", command: none, why: "opens the folder of programs started at login; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Bookmarks > Bookmark Tabs as Folder", command: bookmark.add-all-tabs }
+- { source: konqueror-4.14-handbook, key: "Settings > Full Screen Mode", command: view.full-screen }
+- { source: konqueror-4.14-handbook, key: "Settings > View Properties Saved in Folder", command: none, why: "stores a folder's view settings in that folder; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Settings > Remove Folder Properties", command: none, why: "forgets a folder's own view settings; a command of the file-manager mode of Konqueror" }
+- { source: konqueror-4.14-handbook, key: "Settings > Configure View Profiles", command: history.manage-sessions, why: "renames and removes view profiles" }
+- { source: konqueror-4.14-handbook, key: "Settings > Configure Spell Checking", command: tools.preferences, why: "opens the spell-checking page of the settings" }
+- { source: konqueror-4.14-handbook, key: "Settings > Configure konqueror", command: tools.preferences }
+- { source: konqueror-4.14-handbook, key: "Window > Detach Current Tab", command: tab.move-to-new-window }
+- { source: konqueror-4.14-handbook, key: "Web Browsing > Cache", command: tools.preferences, why: "the cache page of the settings" }
+- { source: konqueror-4.14-handbook, key: "Network Settings > Connection Preferences", command: tools.preferences, why: "the network timeouts page of the settings" }
+
+# ---- safari-5-webkit ----
+- { source: safari-5-webkit, key: "contextMenuItemTagOpenFrameInNewWindow", command: page.show-only-frame }
+- { source: safari-5-webkit, key: "contextMenuItemTagNoGuessesFound", command: none, why: "a placeholder shown when the spelling checker has no suggestion" }
+- { source: safari-5-webkit, key: "contextMenuItemTagSearchInSpotlight", command: none, why: "searches the Mac with Spotlight, part of macOS" }
+- { source: safari-5-webkit, key: "contextMenuItemTagIgnoreGrammar", command: edit.spelling-ignore, why: "ignores a grammar mark, as Ignore Spelling ignores a spelling mark" }
+- { source: safari-5-webkit, key: "contextMenuItemTagSpellingMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagCheckGrammarWithSpelling", command: edit.spell-check }
+- { source: safari-5-webkit, key: "contextMenuItemTagFontMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagShowFonts", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-5-webkit, key: "contextMenuItemTagBold", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-5-webkit, key: "contextMenuItemTagItalic", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-5-webkit, key: "contextMenuItemTagUnderline", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-5-webkit, key: "contextMenuItemTagOutline", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-5-webkit, key: "contextMenuItemTagStyles", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-5-webkit, key: "contextMenuItemTagShowColors", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-5-webkit, key: "contextMenuItemTagSpeechMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagWritingDirectionMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagTextDirectionMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagCorrectSpellingAutomatically", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagSubstitutionsMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagSmartCopyPaste", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagSmartQuotes", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagSmartDashes", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagSmartLinks", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagTextReplacement", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagTransformationsMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-5-webkit, key: "contextMenuItemTagMakeUpperCase", command: edit.transform-case }
+- { source: safari-5-webkit, key: "contextMenuItemTagMakeLowerCase", command: edit.transform-case }
+- { source: safari-5-webkit, key: "contextMenuItemTagCapitalize", command: edit.transform-case }
+
+# ---- safari-current-webkit ----
+- { source: safari-current-webkit, key: "contextMenuItemTagOpenFrameInNewWindow", command: page.show-only-frame }
+- { source: safari-current-webkit, key: "contextMenuItemTagNoGuessesFound", command: none, why: "a placeholder shown when the spelling checker has no suggestion" }
+- { source: safari-current-webkit, key: "contextMenuItemTagIgnoreGrammar", command: edit.spelling-ignore, why: "ignores a grammar mark, as Ignore Spelling ignores a spelling mark" }
+- { source: safari-current-webkit, key: "contextMenuItemTagSpellingMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-current-webkit, key: "contextMenuItemTagShowSpellingPanel", command: edit.spell-check }
+- { source: safari-current-webkit, key: "contextMenuItemTagCheckGrammarWithSpelling", command: edit.spell-check }
+- { source: safari-current-webkit, key: "contextMenuItemTagFontMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-current-webkit, key: "contextMenuItemTagBold", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-current-webkit, key: "contextMenuItemTagItalic", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-current-webkit, key: "contextMenuItemTagUnderline", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-current-webkit, key: "contextMenuItemTagOutline", command: none, why: "rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope" }
+- { source: safari-current-webkit, key: "contextMenuItemTagWritingDirectionMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-current-webkit, key: "contextMenuItemTagTextDirectionMenu", command: none, why: "a menu title, not a command" }
+- { source: safari-current-webkit, key: "contextMenuItemTagOpenVideoInNewWindow", command: tab.open-media }
+- { source: safari-current-webkit, key: "contextMenuItemTagOpenAudioInNewWindow", command: tab.open-media }
+- { source: safari-current-webkit, key: "contextMenuItemTagPlayAllAnimations", command: view.animate-images }
+- { source: safari-current-webkit, key: "contextMenuItemTagPauseAllAnimations", command: view.animate-images }
+- { source: safari-current-webkit, key: "contextMenuItemTagPlayAnimation", command: view.animate-images, why: "plays one animated image" }
+- { source: safari-current-webkit, key: "contextMenuItemTagPauseAnimation", command: view.animate-images, why: "stops one animated image" }
+- { source: safari-current-webkit, key: "contextMenuItemTagWritingTools", command: none, why: "macOS writing tools that rewrite text with a language model; part of the operating system" }
+- { source: safari-current-webkit, key: "contextMenuItemTagProofread", command: none, why: "macOS writing tools that rewrite text with a language model; part of the operating system" }
+- { source: safari-current-webkit, key: "contextMenuItemTagRewrite", command: none, why: "macOS writing tools that rewrite text with a language model; part of the operating system" }
+- { source: safari-current-webkit, key: "contextMenuItemTagSummarize", command: none, why: "macOS writing tools that rewrite text with a language model; part of the operating system" }
+- { source: safari-current-webkit, key: "contextMenuItemTagShowMediaStats", command: none, why: "a developer overlay of video playback statistics" }
+
+# ---- safari-27.2-macos ----
+- { source: safari-27.2-macos, key: "File/Close All Windows", command: app.close-all-windows }
+- { source: safari-27.2-macos, key: "File/Delete Tab Group", command: tab.close-group }
+- { source: safari-27.2-macos, key: "File/Export Browsing Data to File…", command: bookmark.export, why: "exports bookmarks with history and other browsing data" }
+- { source: safari-27.2-macos, key: "Edit/Copy Search Terms", command: none, why: "copies the words searched for on a search-results page; no matching command yet" }
+- { source: safari-27.2-macos, key: "Edit > Distraction Control/Report Issues...", command: help.feedback }
+- { source: safari-27.2-macos, key: "Edit > Spelling and Grammar/Correct Spelling Automatically", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-27.2-macos, key: "Edit > Substitutions/Show Substitutions", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-27.2-macos, key: "Edit > Substitutions/Smart Quotes", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-27.2-macos, key: "Edit > Substitutions/Smart Dashes", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-27.2-macos, key: "Edit > Substitutions/Smart Links", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-27.2-macos, key: "Edit > Substitutions/Text Replacement", command: none, why: "a macOS text-substitution setting for form fields, not a browser command" }
+- { source: safari-27.2-macos, key: "View/Show Shared with You", command: none, why: "shows links sent in Apple's Messages app; part of macOS" }
+- { source: safari-27.2-macos, key: "View > Translation/Report Translation Issue", command: help.feedback }
+- { source: safari-27.2-macos, key: "History/Return to Search Results", command: none, why: "goes back to the search-results page this page was opened from; no matching command yet" }
+- { source: safari-27.2-macos, key: "Bookmarks/Show Start Page", command: view.start-page }
+- { source: safari-27.2-macos, key: "Bookmarks/Add Bookmark Folder", command: bookmark.new-folder }
+- { source: safari-27.2-macos, key: "Bookmarks/Select Previous Item in Reading List", command: none, why: "moves the selection in the reading-list sidebar; a list control" }
+- { source: safari-27.2-macos, key: "Bookmarks/Select Next Item in Reading List", command: none, why: "moves the selection in the reading-list sidebar; a list control" }
+- { source: safari-27.2-macos, key: "Bookmarks > Favorites/Replace Tabs", command: bookmark.open-all, why: "opens all favorites in place of the open tabs" }
+- { source: safari-27.2-macos, key: "Window/Minimize All", command: app.minimize-window }
+- { source: safari-27.2-macos, key: "Window/Zoom All", command: app.maximize-window }
+- { source: safari-27.2-macos, key: "Window/Fill", command: app.tile-windows, why: "a macOS window-tiling entry, as Move & Resize" }
+- { source: safari-27.2-macos, key: "Window/Center", command: app.tile-windows, why: "a macOS window-tiling entry, as Move & Resize" }
+- { source: safari-27.2-macos, key: "Window/Remove Window from Set", command: none, why: "takes the window out of a macOS Stage Manager set; part of macOS" }
+- { source: safari-27.2-macos, key: "Window > Arrange Tabs By/Title", command: tab.sort }
+- { source: safari-27.2-macos, key: "Window > Arrange Tabs By/Website", command: tab.sort }
+- { source: safari-27.2-macos, key: "Window/Go To Previous Tab Group", command: tab.next-group }
+- { source: safari-27.2-macos, key: "Window/Go To Next Tab Group", command: tab.next-group }
+- { source: safari-27.2-macos, key: "Window/Merge All Windows", command: app.merge-windows }
+- { source: safari-27.2-macos, key: "Window/Mute Other Tabs", command: tab.mute-all }
+- { source: safari-27.2-macos, key: "Window/Bring All to Front", command: none, why: "a standard macOS Window-menu entry" }
+- { source: safari-27.2-macos, key: "Window/Arrange in Front", command: none, why: "a standard macOS Window-menu entry" }
+- { source: safari-27.2-macos, key: "Help/Acknowledgments", command: none, why: "the licences of software Safari includes; a legal notice" }
+
+# ---- seamonkey-2.0 ----
+- { source: seamonkey-2.0, key: "menu_newEditor", command: module.new-page }
+- { source: seamonkey-2.0, key: "saveframe", command: file.save-frame-as }
+- { source: seamonkey-2.0, key: "Browser:UploadFile", command: legacy.ftp-upload }
+- { source: seamonkey-2.0, key: "menu_findTypeLinks", command: edit.find-incremental, why: "searches only link text while typing" }
+- { source: seamonkey-2.0, key: "menu_findTypeText", command: edit.find-incremental }
+- { source: seamonkey-2.0, key: "navbarCmd.label", command: view.toolbar }
+- { source: seamonkey-2.0, key: "personalbarCmd.label", command: view.toggle-bookmarks-bar }
+- { source: seamonkey-2.0, key: "componentbarCmd.label", command: none, why: "Communicator's component bar switched between its own programs (mail, news, editor)" }
+- { source: seamonkey-2.0, key: "useStyleSheetNone.label", command: view.page-style-none }
+- { source: seamonkey-2.0, key: "useStyleSheetPersistentOnly.label", command: view.page-style-basic }
+- { source: seamonkey-2.0, key: "getNewThemesCmd.label", command: none, why: "opens the add-ons web site; a vendor web link" }
+- { source: seamonkey-2.0, key: "rdf:http://www.mozilla.org/2004/em-rdf#name", command: none, why: "a template row filled at run time with the names of installed themes" }
+- { source: seamonkey-2.0, key: "Browser:Up", command: nav.up }
+- { source: seamonkey-2.0, key: "Browser:AddBookmarkAs", command: bookmark.toggle, why: "adds a bookmark, asking for its folder" }
+- { source: seamonkey-2.0, key: "Browser:AddGroupmarkAs", command: bookmark.add-all-tabs }
+
+# ---- seamonkey-current ----
+- { source: seamonkey-current, key: "menu_newEditor", command: module.new-page }
+- { source: seamonkey-current, key: "saveframe", command: file.save-frame-as }
+- { source: seamonkey-current, key: "Browser:UploadFile", command: legacy.ftp-upload }
+- { source: seamonkey-current, key: "menu_findTypeLinks", command: edit.find-incremental, why: "searches only link text while typing" }
+- { source: seamonkey-current, key: "menu_findTypeText", command: edit.find-incremental }
+- { source: seamonkey-current, key: "menuitem_componentbarCmd", command: none, why: "Communicator's component bar switched between its own programs (mail, news, editor)" }
+- { source: seamonkey-current, key: "sync-tabs-menuitem", command: none, why: "commented out in the source (\"Dead for now\")" }
+- { source: seamonkey-current, key: "cookie_deny", command: privacy.site-preferences, why: "blocks cookies from the current site" }
+- { source: seamonkey-current, key: "cookie_default", command: privacy.site-preferences, why: "returns the current site to the default cookie rule" }
+- { source: seamonkey-current, key: "cookie_session", command: privacy.site-preferences, why: "allows the current site's cookies for this session only" }
+- { source: seamonkey-current, key: "cookie_allow", command: privacy.site-preferences, why: "allows cookies from the current site" }
+- { source: seamonkey-current, key: "image_deny", command: privacy.site-preferences, why: "blocks images from the current site" }
+- { source: seamonkey-current, key: "image_default", command: privacy.site-preferences, why: "returns the current site to the default image rule" }
+- { source: seamonkey-current, key: "image_allow", command: privacy.site-preferences, why: "allows images from the current site" }
+- { source: seamonkey-current, key: "menuitem_imageDisplay", command: privacy.site-preferences, why: "opens the image permissions of the Data Manager" }
+- { source: seamonkey-current, key: "popup_deny", command: privacy.popups, why: "blocks pop-ups from the current site" }
+- { source: seamonkey-current, key: "popup_default", command: privacy.popups, why: "returns the current site to the default pop-up rule" }
+- { source: seamonkey-current, key: "popup_allow", command: privacy.popups, why: "allows pop-ups from the current site" }
+- { source: seamonkey-current, key: "menuitem_PopupsManage", command: privacy.popups, why: "opens the pop-up permissions of the Data Manager" }
+
+# ---- firefox-current ----
+- { source: firefox-current, key: "sync-tabs-menuitem", command: none, why: "uses a browser maker's sync account; no account service exists here" }
+- { source: firefox-current, key: "hiddenTabsMenu", command: none, why: "lists tabs that extensions have hidden; no matching command" }
+- { source: firefox-current, key: "hiddenUndoCloseWindow", command: app.reopen-window, why: "a hidden item that carries the shortcut for reopening a closed window" }
+- { source: firefox-current, key: "sync-setup", command: none, why: "uses a browser maker's sync account; no account service exists here" }
+- { source: firefox-current, key: "sync-enable", command: none, why: "uses a browser maker's sync account; no account service exists here" }
+- { source: firefox-current, key: "sync-unverifieditem", command: none, why: "uses a browser maker's sync account; no account service exists here" }
+- { source: firefox-current, key: "sync-syncnowitem", command: none, why: "uses a browser maker's sync account; no account service exists here" }
+- { source: firefox-current, key: "sync-reauthitem", command: none, why: "uses a browser maker's sync account; no account service exists here" }
+- { source: firefox-current, key: "menu_openFirefoxView", command: tab.show-all, why: "Firefox View lists open and recently closed tabs" }
+- { source: firefox-current, key: "menu_layout_debugger", command: none, why: "a debugging tool of Gecko's layout engine" }
+- { source: firefox-current, key: "menu_mac_services", command: none, why: "a standard macOS application-menu entry (the Services submenu)" }
+- { source: firefox-current, key: "menu_mac_hide_others", command: none, why: "a standard macOS application-menu entry that hides other programs" }
+- { source: firefox-current, key: "menu_mac_show_all", command: none, why: "a standard macOS application-menu entry that shows hidden programs" }
+- { source: firefox-current, key: "menu_mac_touch_bar", command: none, why: "customizes the MacBook Touch Bar; part of macOS" }
+- { source: firefox-current, key: "menu-window-bring-all-to-front", command: none, why: "a standard macOS Window-menu entry, commented out in the source" }
+- { source: firefox-current, key: "menu_HelpPopup_reportPhishingErrortoolmenu", command: privacy.report-deceptive-site, why: "the same report, telling the maker a site was flagged by mistake" }
+- { source: firefox-current, key: "helpSwitchDevice", command: none, why: "a link to a Mozilla support article; a vendor web link" }
+- { source: firefox-current, key: "helpPolicySupport", command: help.support, why: "the support page named by an enterprise policy" }
+
+# ---- falkon-current ----
+- { source: falkon-current, key: "Help/AboutQt", command: none, why: "the about box of the Qt toolkit, not of the browser" }
+- { source: falkon-current, key: "Help/ConfigInfo", command: help.troubleshooting-info }
+
+# ---- edge-158-macos ----
+- { source: edge-158-macos, key: "View/Show Search Shortcuts", command: tools.search-engines, why: "the address-bar search shortcuts are kept with the search engines" }
+- { source: edge-158-macos, key: "View > Developer/Open Inspect Page", command: tools.dev-tools, why: "opens the page for inspecting other pages, workers and devices" }
+
+# ---- ladybird-current ----
+- { source: ladybird-current, key: "View:move_focus", command: input.focus-next-pane, why: "Move Focus Between Toolbar and Page (F6)" }
+
+# ---- otter-0.0.01 ----
+- { source: otter-0.0.01, key: "actionOpen", command: file.open-file }
+- { source: otter-0.0.01, key: "actionAboutQt", command: none, why: "the about box of the Qt toolkit, not of the browser" }
+- { source: otter-0.0.01, key: "actionClearClosedWindows", command: tab.clear-closed }
+
+# ---- otter-current ----
+- { source: otter-current, key: "SetOptionAction", command: none, why: "an internal action that toolbar buttons and shortcuts use to change one setting" }
+- { source: otter-current, key: "OpenAction", command: file.open-file }
+- { source: otter-current, key: "PinTabAction", command: tab.pin }
+- { source: otter-current, key: "DetachTabAction", command: tab.move-to-new-window }
+- { source: otter-current, key: "MaximizeTabAction", command: app.maximize-window, why: "Otter can show tabs as windows inside its main window" }
+- { source: otter-current, key: "MinimizeTabAction", command: app.minimize-window, why: "Otter can show tabs as windows inside its main window" }
+- { source: otter-current, key: "PurgeTabHistoryAction", command: tab.clear-history }
+- { source: otter-current, key: "MaximizeAllAction", command: app.maximize-window, why: "for all of Otter's tab windows" }
+- { source: otter-current, key: "MinimizeAllAction", command: app.minimize-window, why: "for all of Otter's tab windows" }
+- { source: otter-current, key: "RestoreAllAction", command: none, why: "returns Otter's tab windows to their normal size; no matching command yet" }
+- { source: otter-current, key: "OpenLinkInCurrentTabAction", command: input.follow-link }
+- { source: otter-current, key: "OpenLinkInNewWindowBackgroundAction", command: tab.open-link-in-window }
+- { source: otter-current, key: "OpenLinkInNewPrivateTabBackgroundAction", command: tab.open-link-private-tab }
+- { source: otter-current, key: "OpenLinkInNewPrivateWindowBackgroundAction", command: tab.open-link-private-window }
+- { source: otter-current, key: "SaveLinkToDownloadsAction", command: file.save-link }
+- { source: otter-current, key: "OpenFrameAction", command: page.show-only-frame }
+- { source: otter-current, key: "OpenFrameInCurrentTabAction", command: page.show-only-frame }
+- { source: otter-current, key: "OpenFrameInNewTabAction", command: page.show-only-frame }
+- { source: otter-current, key: "OpenFrameInNewTabBackgroundAction", command: page.show-only-frame }
+- { source: otter-current, key: "CopyFrameLinkToClipboardAction", command: edit.copy-frame-url }
+- { source: otter-current, key: "OpenImageInNewTabBackgroundAction", command: tab.open-image }
+- { source: otter-current, key: "FillPasswordAction", command: edit.fill-password }
+- { source: otter-current, key: "GoToHistoryIndexAction", command: nav.back, why: "goes to one entry of the tab's back or forward list" }
+- { source: otter-current, key: "GoToPageAction", command: file.open-location }
+- { source: otter-current, key: "RemoveHistoryIndexAction", command: history.remove, why: "removes one entry of the tab's history" }
+- { source: otter-current, key: "StopAllAction", command: nav.stop, why: "stops loading in every tab" }
+- { source: otter-current, key: "ReloadOrStopAction", command: nav.reload, why: "the combined Reload/Stop button" }
+- { source: otter-current, key: "ContextMenuAction", command: none, why: "opens the context menu from the keyboard; no command of its own" }
+- { source: otter-current, key: "CopyToNoteAction", command: module.notes }
+- { source: otter-current, key: "ClearAllAction", command: none, why: "empties the text field being edited; no matching command" }
+- { source: otter-current, key: "ScrollPageLeftAction", command: view.scroll-left }
+- { source: otter-current, key: "ScrollPageRightAction", command: view.scroll-right }
+- { source: otter-current, key: "StartDragScrollAction", command: none, why: "starts scrolling by dragging the page; a mouse-gesture state, not a command" }
+- { source: otter-current, key: "StartMoveScrollAction", command: none, why: "starts scrolling by moving the mouse; a mouse-gesture state, not a command" }
+- { source: otter-current, key: "EndScrollAction", command: none, why: "ends mouse-driven scrolling; a mouse-gesture state, not a command" }
+- { source: otter-current, key: "ActivateLeastRecentlyUsedTabAction", command: tab.visit-previous, why: "cycles through tabs in order of last use" }
+- { source: otter-current, key: "ActivateWindowAction", command: none, why: "the action behind each entry of the list of open windows" }
+- { source: otter-current, key: "OpenBookmarkAction", command: bookmark.open }
+- { source: otter-current, key: "QuickBookmarkAccessAction", command: bookmark.quick-open }
+- { source: otter-current, key: "OpenFeedAction", command: module.read-feeds }
+- { source: otter-current, key: "LoadPluginsAction", command: legacy.flash, why: "starts the plug-ins held back on the page, which were mostly Flash" }
+- { source: otter-current, key: "ShowTabSwitcherAction", command: tab.show-all }
+- { source: otter-current, key: "ShowPanelAction", command: view.toggle-sidebar }
+- { source: otter-current, key: "OpenPanelAction", command: view.toggle-sidebar }
+- { source: otter-current, key: "ResetQuickPreferencesAction", command: tools.quick-preferences }
+- { source: otter-current, key: "AboutQtAction", command: none, why: "the about box of the Qt toolkit, not of the browser" }
+- { source: otter-current, key: "OtherAction", command: none, why: "a placeholder for actions that have no identifier" }

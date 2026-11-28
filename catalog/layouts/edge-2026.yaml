@@ -29,6 +29,8 @@ menus:
       - command: app.new-private-window
         label: New InPrivate Window
       - tab.new
+      - command: app.new-session
+        label: New Isolated Window
       - tab.reopen-closed
       - command: file.open-file
         label: Open File…
@@ -88,6 +90,8 @@ menus:
         label: Show Favorites Bar
       - command: view.show-full-urls
         label: Always Show Full URLs
+      - command: tools.search-engines
+        label: Show Search Shortcuts
       - nav.stop
       - command: nav.reload
         label: Refresh This Page
@@ -96,7 +100,7 @@ menus:
       - view.zoom-reset
       - view.zoom-in
       - view.zoom-out
-      - command: tab.send-to-device
+      - command: page.cast
         label: Cast Media to Device…
       - label: Developer
         items:
@@ -152,6 +156,8 @@ menus:
         label: Minimize
       - command: app.maximize-window
         label: Zoom
+      - command: app.name-window
+        label: Name Window…
       - tools.downloads
       - tools.task-manager
   - label: Help

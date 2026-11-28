@@ -22,9 +22,9 @@
 - { id: tab.rename-group, label: Name Tab Group, category: tab, description: "Name a tab group.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tab.collapse-group, label: Collapse Tab Group, aliases: [Expand Tab Group], category: tab, description: "Fold a tab group into its label in the tab strip, or unfold it.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tab.ungroup, label: Ungroup Tabs, aliases: [Remove from Group, Ungroup All Tabs], category: tab, description: "Take this tab, or every tab of a group, out of its tab group.", status: implement, phase: 5, platforms: [desktop] }
-- { id: tab.close-group, label: Close Tab Group, category: tab, description: "Close every tab of a tab group.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.close-group, label: Close Tab Group, aliases: [Delete Workspace], category: tab, description: "Close every tab of a tab group.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tab.move-group-to-new-window, label: Move Group to New Window, category: tab, description: "Move a whole tab group into a window of its own.", status: implement, phase: 5, platforms: [desktop] }
-- { id: tab.next-group, label: Next Tab Group, aliases: [Previous Tab Group], category: tab, description: "Move to the next or previous tab group in the tab strip.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.next-group, label: Next Tab Group, aliases: [Previous Tab Group, Switch Workspace], category: tab, description: "Move to the next or previous tab group in the tab strip.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tab.close-duplicates, label: Close Duplicate Tabs, category: tab, description: "Close tabs that show the same address as another open tab.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tab.close-unpinned, label: Close Unpinned Tabs, category: tab, description: "Close every tab that is not pinned.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tab.close-outside-group, label: Close Tabs Outside Group, aliases: [Close Ungrouped Tabs], category: tab, description: "Close every tab that is not in this tab's group, or every tab that is in no group.", status: implement, phase: 5, platforms: [desktop] }

@@ -39,8 +39,11 @@ menus:
       - command: file.open-location
         label: Open Location…
       - app.close-window
+      - app.close-all-windows
       - tab.close
       - tab.close-others
+      - command: tab.close-group
+        label: Delete Tab Group
       - command: file.save-page-as
         label: Save As…
       - command: file.share
@@ -51,6 +54,8 @@ menus:
         label: Add to Dock…
       - command: tools.import-settings
         label: Import Browsing Data from File or Folder…
+      - command: bookmark.export
+        label: Export Browsing Data to File…
       - command: file.print
         label: Print…
   - label: Edit
@@ -64,8 +69,12 @@ menus:
       - edit.delete
       - edit.select-all
       - edit.autofill
-      - command: page.hide-distracting-items
-        label: Distraction Control
+      - label: Distraction Control
+        items:
+          - command: page.hide-distracting-items
+            label: Hide Distracting Items...
+          - command: help.feedback
+            label: Report Issues...
       - label: Find
         items:
           - command: input.focus-search
@@ -122,8 +131,12 @@ menus:
         label: Reload Page
       - command: nav.reload-hard
         label: Reload Page From Origin
-      - command: page.translate
-        label: Translation
+      - label: Translation
+        items:
+          - command: page.translate
+            label: Translate to English
+          - command: help.feedback
+            label: Report Translation Issue
       - view.zoom-reset
       - view.zoom-in
       - command: view.zoom-text-only
@@ -148,13 +161,20 @@ menus:
         label: Clear History…
   - label: Bookmarks
     items:
+      - view.start-page
       - command: bookmark.show
         label: Show Bookmarks
       - command: bookmark.toggle
         label: Add Bookmark…
       - command: bookmark.add-all-tabs
         label: Add Bookmarks for Open Tabs…
+      - command: bookmark.new-folder
+        label: Add Bookmark Folder
       - bookmark.add-to-reading-list
+      - label: Favorites
+        items:
+          - command: bookmark.open-all
+            label: Replace Tabs
   - label: Window
     items:
       - command: app.minimize-window
@@ -162,18 +182,27 @@ menus:
       - command: app.maximize-window
         label: Zoom
       - command: app.tile-windows
+        label: Fill
+      - command: app.tile-windows
         label: Move & Resize
       - command: app.tile-windows
         label: Full Screen Tile
+      - command: tab.sort
+        label: Arrange Tabs By
       - command: tab.previous
         label: Show Previous Tab
       - command: tab.next
         label: Show Next Tab
+      - command: tab.next-group
+        label: Go To Previous Tab Group
       - tab.pin
       - tab.duplicate
       - tab.move-to-new-window
+      - app.merge-windows
       - command: tab.mute
         label: Mute This Tab
+      - command: tab.mute-all
+        label: Mute Other Tabs
   - label: Help
     items:
       - command: help.contents

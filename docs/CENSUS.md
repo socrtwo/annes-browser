@@ -7,13 +7,13 @@ The census records which commands real browsers offered, read from their own sou
 ## Summary
 
 - **53 browser versions** from **28 browsers**, **7623 items** read.
-- **4911 items (64%)** are linked to a canonical command; **2207** were read and deliberately not linked; **505** are not yet linked (work queue: [census-unlinked.tsv](census-unlinked.tsv)).
-- **396 canonical commands**: 391 have lineage read from source, 2 have only lineage written from memory (marked *recalled*), 3 have none yet.
+- **5211 items (68%)** are linked to a canonical command; **2412** were read and deliberately not linked; **0** are not yet linked (work queue: [census-unlinked.tsv](census-unlinked.tsv)).
+- **416 canonical commands**: 412 have lineage read from source, 2 have only lineage written from memory (marked *recalled*), 2 have none yet.
 
 ## What a census entry proves, and what it does not
 
 - **Proves:** a command with that identifier (and, where the source has one, that label or description) existed in that file at that commit. `npm run census:verify` re-fetches every file and checks its hash and that each cited line still contains the recorded text.
-- **Does not prove:** that two items in different browsers behave the same. That is a judgement made when linking, recorded in `catalog/census/names/` and `catalog/census/overrides.yaml`, and checked against each source's own description where it has one (Lynx, w3m, ELinks, Vimium, qutebrowser). Wrong links were caught that way (for example the w3m command `UNDO`, which undoes a cursor movement); see the `why` fields in the overrides file.
+- **Does not prove:** that two items in different browsers behave the same. That is a judgement made when linking, recorded in `catalog/census/names/`, `catalog/census/overrides.yaml` and `catalog/census/overrides/`, and checked against each source's own description where it has one (Lynx, w3m, ELinks, Vimium, qutebrowser). Wrong links were caught that way (for example the w3m command `UNDO`, which undoes a cursor movement); see the `why` fields in the overrides file.
 - **Manuals** (sources marked "manual (OCR)") are scanned books about a browser, held by the Internet Archive. Only fixed phrasings such as "From the File menu, choose Open Location" are read, so they give a sample of the menus, not a full listing; OCR can misspell; and a book may describe other programs too. Every manual item was read in context before linking, and look-alikes are listed below with the reason. They are shown in the app as "manual", distinct from source code.
 - **Menus read from programs** (where column "program's own menus"): installers downloaded from the Internet Archive were unpacked (InstallShield 3 archives by `tools/census/is3.ts`, cabinets by `cabextract`, Inno Setup by `innoextract`) and the Windows menu resources read by `tools/pe-dump.ts`; nothing was run. Opera 8 and 12 keep their menus in a text file, read by `tools/opera-dump.ts`. Each dump in `catalog/census/transcriptions/` records the download, how it was unpacked and the SHA-256 of every file read. Netscape's comments carry its own status-bar text; Internet Explorer does not keep that text by command id, so its dumps carry only shortcuts. Mail, news, Composer, address book and script-debugger menus were dumped too, but most of their items are left unlinked: they belong to programs this browser does not include.
 - **Screenshots** (sources marked "screenshot") are transcriptions of images on Wikimedia Commons, read by a model and kept in `catalog/census/transcriptions/` with the image address and hash. They show only what was visible: menu titles and toolbar buttons, not the contents of closed menus. Menu titles are recorded but never linked as commands.
@@ -37,24 +37,24 @@ The census records which commands real browsers offered, read from their own sou
 | `chrome-3` | Google Chrome | 3.0.195.25 | 2009 | [chromium/chromium@05197078e4](https://github.com/chromium/chromium/tree/05197078e4761dde56f8dc8884050bf862344425) | 148 | 117 (79%) | 31 | 0 |
 | `chrome-10` | Google Chrome | 10.0.648.204 | 2011 | [chromium/chromium@3dd8afedfe](https://github.com/chromium/chromium/tree/3dd8afedfe2bce2c470f863243713fcf599c9a0f) | 210 | 174 (83%) | 36 | 0 |
 | `chrome-50` | Google Chrome | 50.0.2661.102 | 2016 | [chromium/chromium@496034c629](https://github.com/chromium/chromium/tree/496034c629901db4564ba5613e2d736635eeb082) | 287 | 201 (70%) | 86 | 0 |
-| `chrome-current` | Chromium | development snapshot | 2026 | [chromium/chromium@0e39800c5b](https://github.com/chromium/chromium/tree/0e39800c5bb162ad810ac450980e2689188a8251) | 444 | 262 (59%) | 182 | 0 |
+| `chrome-current` | Chromium | development snapshot | 2026 | [chromium/chromium@0e39800c5b](https://github.com/chromium/chromium/tree/0e39800c5bb162ad810ac450980e2689188a8251) | 444 | 263 (59%) | 181 | 0 |
 | `brave-current` | Brave | development snapshot | 2026 | [brave/brave-core@f3f1af0ba3](https://github.com/brave/brave-core/tree/f3f1af0ba31f3a0dc35490cc1eed8c64e5db61f1) | 120 | 64 (53%) | 56 | 0 |
-| `seamonkey-2.0` | SeaMonkey | 2.0rc2 | 2009 | [mozilla/releases-comm-central@dfb257cf8b](https://github.com/mozilla/releases-comm-central/tree/dfb257cf8b7ff3c0cbd00c7b0b9faf79f65381ba) | 57 | 42 (74%) | 0 | 15 |
-| `seamonkey-current` | SeaMonkey | development snapshot | 2026 | [mozilla/releases-comm-central@f1b9c81071](https://github.com/mozilla/releases-comm-central/tree/f1b9c81071c6c47b65a88be42748d291bcb7abaa) | 70 | 51 (73%) | 0 | 19 |
-| `firefox-current` | Firefox | development snapshot | 2026 | [mozilla/gecko-dev@5836a06272](https://github.com/mozilla/gecko-dev/tree/5836a062726f715fda621338a17b51aff30d0a8c) | 79 | 61 (77%) | 0 | 18 |
-| `falkon-current` | Falkon | development snapshot | 2026 | [KDE/falkon@822ede6721](https://github.com/KDE/falkon/tree/822ede6721b016ae0a799e9f9e4c5e135ae1c222) | 34 | 32 (94%) | 0 | 2 |
-| `ladybird-current` | Ladybird | development snapshot | 2026 | [LadybirdBrowser/ladybird@2a8cf49a15](https://github.com/LadybirdBrowser/ladybird/tree/2a8cf49a15247e87b28ca7b1455350513549aad3) | 33 | 32 (97%) | 0 | 1 |
-| `konqueror-current` | Konqueror | development snapshot | 2026 | [KDE/konqueror@ad22111de0](https://github.com/KDE/konqueror/tree/ad22111de095543d68b14083a99cf60c7d610f4c) | 49 | 37 (76%) | 0 | 12 |
-| `otter-0.0.01` | Otter Browser | 0.0.01 | 2013 | [OtterBrowser/otter-browser@dcce6d6fbb](https://github.com/OtterBrowser/otter-browser/tree/dcce6d6fbbf3e47f49b4a44fb4de02e3f25d1290) | 47 | 44 (94%) | 0 | 3 |
-| `otter-current` | Otter Browser | development snapshot | 2026 | [OtterBrowser/otter-browser@0d71a94773](https://github.com/OtterBrowser/otter-browser/tree/0d71a94773cb071b3c203ff40043e1d93efddc1b) | 185 | 138 (75%) | 0 | 47 |
+| `seamonkey-2.0` | SeaMonkey | 2.0rc2 | 2009 | [mozilla/releases-comm-central@dfb257cf8b](https://github.com/mozilla/releases-comm-central/tree/dfb257cf8b7ff3c0cbd00c7b0b9faf79f65381ba) | 57 | 54 (95%) | 3 | 0 |
+| `seamonkey-current` | SeaMonkey | development snapshot | 2026 | [mozilla/releases-comm-central@f1b9c81071](https://github.com/mozilla/releases-comm-central/tree/f1b9c81071c6c47b65a88be42748d291bcb7abaa) | 70 | 68 (97%) | 2 | 0 |
+| `firefox-current` | Firefox | development snapshot | 2026 | [mozilla/gecko-dev@5836a06272](https://github.com/mozilla/gecko-dev/tree/5836a062726f715fda621338a17b51aff30d0a8c) | 79 | 65 (82%) | 14 | 0 |
+| `falkon-current` | Falkon | development snapshot | 2026 | [KDE/falkon@822ede6721](https://github.com/KDE/falkon/tree/822ede6721b016ae0a799e9f9e4c5e135ae1c222) | 34 | 33 (97%) | 1 | 0 |
+| `ladybird-current` | Ladybird | development snapshot | 2026 | [LadybirdBrowser/ladybird@2a8cf49a15](https://github.com/LadybirdBrowser/ladybird/tree/2a8cf49a15247e87b28ca7b1455350513549aad3) | 33 | 33 (100%) | 0 | 0 |
+| `konqueror-current` | Konqueror | development snapshot | 2026 | [KDE/konqueror@ad22111de0](https://github.com/KDE/konqueror/tree/ad22111de095543d68b14083a99cf60c7d610f4c) | 49 | 48 (98%) | 1 | 0 |
+| `otter-0.0.01` | Otter Browser | 0.0.01 | 2013 | [OtterBrowser/otter-browser@dcce6d6fbb](https://github.com/OtterBrowser/otter-browser/tree/dcce6d6fbbf3e47f49b4a44fb4de02e3f25d1290) | 47 | 46 (98%) | 1 | 0 |
+| `otter-current` | Otter Browser | development snapshot | 2026 | [OtterBrowser/otter-browser@0d71a94773](https://github.com/OtterBrowser/otter-browser/tree/0d71a94773cb071b3c203ff40043e1d93efddc1b) | 185 | 175 (95%) | 10 | 0 |
 | `vimium-current` | Vimium | development snapshot | 2026 | [philc/vimium@4046615ae4](https://github.com/philc/vimium/tree/4046615ae4128d485fce3335fc1032e6f87c630a) | 74 | 74 (100%) | 0 | 0 |
 | `qutebrowser-current` | qutebrowser | development snapshot | 2026 | [qutebrowser/qutebrowser@a2a9c9dd88](https://github.com/qutebrowser/qutebrowser/tree/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c) | 172 | 78 (45%) | 94 | 0 |
 | `netscape-1.1-manual` | Netscape Navigator | 1.1 | 1995 | manual (OCR): [archive.org/mac_Netscape_gator_v_1.1_1995](https://archive.org/details/mac_Netscape_gator_v_1.1_1995) | 30 | 21 (70%) | 9 | 0 |
 | `netscape-3.0-manual` | Netscape Navigator | 3.0 | 1996 | manual (OCR): [archive.org/mac_Netscape_gator_3.0_Book_Macintosh_Edition_1996](https://archive.org/details/mac_Netscape_gator_3.0_Book_Macintosh_Edition_1996) | 21 | 11 (52%) | 10 | 0 |
 | `netscape-4.5-manual` | Netscape Communicator | 4.5 | 1998 | manual (OCR): [archive.org/micro_IA41153318_0020](https://archive.org/details/micro_IA41153318_0020) | 7 | 2 (29%) | 5 | 0 |
 | `wine-ie-recreation` | Wine re-creation of Internet Explorer | development snapshot | 2026 | [wine-mirror/wine@274fcfa969](https://github.com/wine-mirror/wine/tree/274fcfa9691bf3b7f24c0833ad33e9d57c3df65f) | 13 | 13 (100%) | 0 | 0 |
-| `safari-5-webkit` | Safari (WebKit context menu) | 5.0 (WebKit 533.16) | 2010 | [apple-oss-distributions/WebKit@0c0e67aa15](https://github.com/apple-oss-distributions/WebKit/tree/0c0e67aa1536fa31e575605d4da1309f50d765ad) | 54 | 26 (48%) | 0 | 28 |
-| `safari-current-webkit` | Safari (WebKit context menu) | development snapshot | 2026 | [apple-oss-distributions/WebKit@2331c43da3](https://github.com/apple-oss-distributions/WebKit/tree/2331c43da3e7123e51ba8682d7ec023b8591460e) | 61 | 37 (61%) | 0 | 24 |
+| `safari-5-webkit` | Safari (WebKit context menu) | 5.0 (WebKit 533.16) | 2010 | [apple-oss-distributions/WebKit@0c0e67aa15](https://github.com/apple-oss-distributions/WebKit/tree/0c0e67aa1536fa31e575605d4da1309f50d765ad) | 54 | 32 (59%) | 22 | 0 |
+| `safari-current-webkit` | Safari (WebKit context menu) | development snapshot | 2026 | [apple-oss-distributions/WebKit@2331c43da3](https://github.com/apple-oss-distributions/WebKit/tree/2331c43da3e7123e51ba8682d7ec023b8591460e) | 61 | 47 (77%) | 14 | 0 |
 | `netscape-0.92-screenshot` | Netscape | 0.92 Beta | 1994 | screenshot: [Commons Netscape_0.92_Screenshot.png](https://commons.wikimedia.org/wiki/File:Netscape_0.92_Screenshot.png) | 22 | 14 (64%) | 8 | 0 |
 | `netscape-4.8-screenshot` | Netscape Communicator | 4.8 | 2002 | screenshot: [Commons Netscape_Communicator_4.8_Screenshot.png](https://commons.wikimedia.org/wiki/File:Netscape_Communicator_4.8_Screenshot.png) | 26 | 10 (38%) | 16 | 0 |
 | `netscape-0.91-win32` | Mosaic Netscape | 0.91 beta | 1994 | program's own menus: [archive.org/n32e091](https://archive.org/details/n32e091) | 51 | 49 (96%) | 2 | 0 |
@@ -68,16 +68,16 @@ The census records which commands real browsers offered, read from their own sou
 | `ie-8-win32` | Internet Explorer | 8 | 2009 | program's own menus: [archive.org/ie-8-windows-xp-x-86-enu_202407](https://archive.org/details/ie-8-windows-xp-x-86-enu_202407) | 335 | 228 (68%) | 107 | 0 |
 | `opera-8.01-win32` | Opera | 8.01 | 2005 | program's own menus: [archive.org/ow32enen801](https://archive.org/details/ow32enen801) | 539 | 367 (68%) | 172 | 0 |
 | `opera-12.14-win32` | Opera | 12.14 | 2013 | program's own menus: [archive.org/opera-12.14-windows-32-bit](https://archive.org/details/opera-12.14-windows-32-bit) | 586 | 359 (61%) | 227 | 0 |
-| `konqueror-4.0` | Konqueror | 4.0 | 2008 | [KDE/kde-baseapps@cd04c56ffd](https://github.com/KDE/kde-baseapps/tree/cd04c56ffd6ec7eec6d51e5051276507952d8c23) | 45 | 30 (67%) | 0 | 15 |
-| `konqueror-4.14` | Konqueror | 4.14 | 2014 | [KDE/kde-baseapps@dcc45ea70b](https://github.com/KDE/kde-baseapps/tree/dcc45ea70b0b408c8017c6f423b978fe6ca6163a) | 44 | 33 (75%) | 0 | 11 |
-| `konqueror-4.14-handbook` | Konqueror (handbook) | 4.14 | 2014 | [KDE/kde-baseapps@dcc45ea70b](https://github.com/KDE/kde-baseapps/tree/dcc45ea70b0b408c8017c6f423b978fe6ca6163a) | 113 | 35 (31%) | 0 | 78 |
-| `vivaldi-3.4-linux` | Vivaldi | 3.4 | 2020 | program's own menus: [archive.org/archlinux_pkg_vivaldi](https://archive.org/details/archlinux_pkg_vivaldi) | 126 | 90 (71%) | 0 | 36 |
-| `vivaldi-6.9-linux` | Vivaldi | 6.9 | 2024 | program's own menus: [archive.org/archlinux_pkg_vivaldi](https://archive.org/details/archlinux_pkg_vivaldi) | 324 | 163 (50%) | 0 | 161 |
+| `konqueror-4.0` | Konqueror | 4.0 | 2008 | [KDE/kde-baseapps@cd04c56ffd](https://github.com/KDE/kde-baseapps/tree/cd04c56ffd6ec7eec6d51e5051276507952d8c23) | 45 | 41 (91%) | 4 | 0 |
+| `konqueror-4.14` | Konqueror | 4.14 | 2014 | [KDE/kde-baseapps@dcc45ea70b](https://github.com/KDE/kde-baseapps/tree/dcc45ea70b0b408c8017c6f423b978fe6ca6163a) | 44 | 43 (98%) | 1 | 0 |
+| `konqueror-4.14-handbook` | Konqueror (handbook) | 4.14 | 2014 | [KDE/kde-baseapps@dcc45ea70b](https://github.com/KDE/kde-baseapps/tree/dcc45ea70b0b408c8017c6f423b978fe6ca6163a) | 113 | 78 (69%) | 35 | 0 |
+| `vivaldi-3.4-linux` | Vivaldi | 3.4 | 2020 | program's own menus: [archive.org/archlinux_pkg_vivaldi](https://archive.org/details/archlinux_pkg_vivaldi) | 126 | 119 (94%) | 7 | 0 |
+| `vivaldi-6.9-linux` | Vivaldi | 6.9 | 2024 | program's own menus: [archive.org/archlinux_pkg_vivaldi](https://archive.org/details/archlinux_pkg_vivaldi) | 324 | 246 (76%) | 78 | 0 |
 | `netscape-1.0n-screenshot` | Netscape Navigator | 1.0N | 1994 | screenshot: [Commons Netscape-1.0N.png](https://commons.wikimedia.org/wiki/File:Netscape-1.0N.png) | 22 | 20 (91%) | 2 | 0 |
 | `netscape-1.22-screenshot` | Netscape Navigator | 1.22 | 1995 | screenshot: [Commons Netscape_Navigator_1.22_Screenshot.png](https://commons.wikimedia.org/wiki/File:Netscape_Navigator_1.22_Screenshot.png) | 15 | 13 (87%) | 2 | 0 |
 | `ie-11-win32` | Internet Explorer | 11 | 2013 | program's own menus: [archive.org/internet-explorer-11-setup-for-windows-7](https://archive.org/details/internet-explorer-11-setup-for-windows-7) | 317 | 233 (74%) | 84 | 0 |
-| `safari-27.2-macos` | Safari | 27.2 | 2026 | menus read on a contributor's computer: Safari 27.2 (21625.2.8.18.4), macOS 26.7.2, GitHub Actions runner macos-26-arm64 | 202 | 162 (80%) | 7 | 33 |
-| `edge-158-macos` | Microsoft Edge | 158 | 2026 | menus read on a contributor's computer: Microsoft Edge 158.0.4370.33, macOS 26.7.2, GitHub Actions runner macos-latest | 99 | 89 (90%) | 8 | 2 |
+| `safari-27.2-macos` | Safari | 27.2 | 2026 | menus read on a contributor's computer: Safari 27.2 (21625.2.8.18.4), macOS 26.7.2, GitHub Actions runner macos-26-arm64 | 202 | 180 (89%) | 22 | 0 |
+| `edge-158-macos` | Microsoft Edge | 158 | 2026 | menus read on a contributor's computer: Microsoft Edge 158.0.4370.33, macOS 26.7.2, GitHub Actions runner macos-latest | 99 | 93 (94%) | 6 | 0 |
 | `opera-140-macos` | Opera | 140 | 2026 | menus read on a contributor's computer: Opera 140.0.6074.18, macOS 26.7.2, GitHub Actions runner macos-latest | 77 | 72 (94%) | 5 | 0 |
 
 ## Not covered
@@ -485,7 +485,6 @@ These cannot be read from the build environment, so they have **no census lineag
 | `chrome-50` | `IDC_OPEN_LINK_IN_PROFILE_LAST` | range marker for dynamically numbered ids, not a command |
 | `chrome-50` | `IDC_FIRST_BOOKMARK_MENU` | range marker for dynamically numbered ids, not a command |
 | `chrome-current` | `IDC_MinimumLabelValue` | range marker for dynamically numbered ids, not a command |
-| `chrome-current` | `IDC_NEW_ISOLATED_WINDOW` | Chromium in-development 'isolated' window feature with no description in the header |
 | `chrome-current` | `IDC_SHOW_AS_TAB` | system-menu item of Chromium popup and app windows that turns the window into a tab; this browser has no separate popup window type |
 | `chrome-current` | `IDC_TOGGLE_MULTITASK_MENU` | ChromeOS-only system integration (window multitask menu) |
 | `chrome-current` | `IDC_USE_SYSTEM_TITLE_BAR` | Linux preference to use the window manager's title bar; display preference |
@@ -722,6 +721,38 @@ These cannot be read from the build environment, so they have **no census lineag
 | `brave-current` | `IDC_TOGGLE_PLAYLIST_SIDE_PANEL` | Brave Playlist, Brave's own media-saving feature |
 | `brave-current` | `IDC_TOGGLE_BRAVE_NEWS_SIDE_PANEL` | Brave News, Brave's curated news-feed service; vendor service |
 | `brave-current` | `IDC_BRAVE_COMMANDS_LAST` | range marker for dynamically numbered ids, not a command |
+| `seamonkey-2.0` | `componentbarCmd.label` | Communicator's component bar switched between its own programs (mail, news, editor) |
+| `seamonkey-2.0` | `getNewThemesCmd.label` | opens the add-ons web site; a vendor web link |
+| `seamonkey-2.0` | `rdf:http://www.mozilla.org/2004/em-rdf#name` | a template row filled at run time with the names of installed themes |
+| `seamonkey-current` | `menuitem_componentbarCmd` | Communicator's component bar switched between its own programs (mail, news, editor) |
+| `seamonkey-current` | `sync-tabs-menuitem` | commented out in the source ("Dead for now") |
+| `firefox-current` | `sync-tabs-menuitem` | uses a browser maker's sync account; no account service exists here |
+| `firefox-current` | `hiddenTabsMenu` | lists tabs that extensions have hidden; no matching command |
+| `firefox-current` | `sync-setup` | uses a browser maker's sync account; no account service exists here |
+| `firefox-current` | `sync-enable` | uses a browser maker's sync account; no account service exists here |
+| `firefox-current` | `sync-unverifieditem` | uses a browser maker's sync account; no account service exists here |
+| `firefox-current` | `sync-syncnowitem` | uses a browser maker's sync account; no account service exists here |
+| `firefox-current` | `sync-reauthitem` | uses a browser maker's sync account; no account service exists here |
+| `firefox-current` | `menu_layout_debugger` | a debugging tool of Gecko's layout engine |
+| `firefox-current` | `menu_mac_services` | a standard macOS application-menu entry (the Services submenu) |
+| `firefox-current` | `menu_mac_hide_others` | a standard macOS application-menu entry that hides other programs |
+| `firefox-current` | `menu_mac_show_all` | a standard macOS application-menu entry that shows hidden programs |
+| `firefox-current` | `menu_mac_touch_bar` | customizes the MacBook Touch Bar; part of macOS |
+| `firefox-current` | `menu-window-bring-all-to-front` | a standard macOS Window-menu entry, commented out in the source |
+| `firefox-current` | `helpSwitchDevice` | a link to a Mozilla support article; a vendor web link |
+| `falkon-current` | `Help/AboutQt` | the about box of the Qt toolkit, not of the browser |
+| `konqueror-current` | `usehtml` | shows a folder's index.html instead of its file listing; a command of the file-manager mode of Konqueror |
+| `otter-0.0.01` | `actionAboutQt` | the about box of the Qt toolkit, not of the browser |
+| `otter-current` | `SetOptionAction` | an internal action that toolbar buttons and shortcuts use to change one setting |
+| `otter-current` | `RestoreAllAction` | returns Otter's tab windows to their normal size; no matching command yet |
+| `otter-current` | `ContextMenuAction` | opens the context menu from the keyboard; no command of its own |
+| `otter-current` | `ClearAllAction` | empties the text field being edited; no matching command |
+| `otter-current` | `StartDragScrollAction` | starts scrolling by dragging the page; a mouse-gesture state, not a command |
+| `otter-current` | `StartMoveScrollAction` | starts scrolling by moving the mouse; a mouse-gesture state, not a command |
+| `otter-current` | `EndScrollAction` | ends mouse-driven scrolling; a mouse-gesture state, not a command |
+| `otter-current` | `ActivateWindowAction` | the action behind each entry of the list of open windows |
+| `otter-current` | `AboutQtAction` | the about box of the Qt toolkit, not of the browser |
+| `otter-current` | `OtherAction` | a placeholder for actions that have no identifier |
 | `qutebrowser-current` | `adblock-update` | downloads fresh block lists; maintenance of privacy.content-blocking, not a command of its own |
 | `qutebrowser-current` | `bookmarks-reload` | rereads the bookmarks file from disk |
 | `qutebrowser-current` | `clear-keychain` | clears the partly typed key sequence |
@@ -840,6 +871,42 @@ These cannot be read from the build environment, so they have **no census lineag
 | `netscape-4.5-manual` | `File/New Creates` | OCR merged two table columns; not a command name |
 | `netscape-4.5-manual` | `File/Save As` | context is the Bookmarks window, saving the bookmark file |
 | `netscape-4.5-manual` | `File/Import` | context is the Bookmarks window, importing a bookmark file |
+| `safari-5-webkit` | `contextMenuItemTagNoGuessesFound` | a placeholder shown when the spelling checker has no suggestion |
+| `safari-5-webkit` | `contextMenuItemTagSearchInSpotlight` | searches the Mac with Spotlight, part of macOS |
+| `safari-5-webkit` | `contextMenuItemTagSpellingMenu` | a menu title, not a command |
+| `safari-5-webkit` | `contextMenuItemTagFontMenu` | a menu title, not a command |
+| `safari-5-webkit` | `contextMenuItemTagShowFonts` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-5-webkit` | `contextMenuItemTagBold` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-5-webkit` | `contextMenuItemTagItalic` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-5-webkit` | `contextMenuItemTagUnderline` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-5-webkit` | `contextMenuItemTagOutline` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-5-webkit` | `contextMenuItemTagStyles` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-5-webkit` | `contextMenuItemTagShowColors` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-5-webkit` | `contextMenuItemTagSpeechMenu` | a menu title, not a command |
+| `safari-5-webkit` | `contextMenuItemTagWritingDirectionMenu` | a menu title, not a command |
+| `safari-5-webkit` | `contextMenuItemTagTextDirectionMenu` | a menu title, not a command |
+| `safari-5-webkit` | `contextMenuItemTagCorrectSpellingAutomatically` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-5-webkit` | `contextMenuItemTagSubstitutionsMenu` | a menu title, not a command |
+| `safari-5-webkit` | `contextMenuItemTagSmartCopyPaste` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-5-webkit` | `contextMenuItemTagSmartQuotes` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-5-webkit` | `contextMenuItemTagSmartDashes` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-5-webkit` | `contextMenuItemTagSmartLinks` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-5-webkit` | `contextMenuItemTagTextReplacement` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-5-webkit` | `contextMenuItemTagTransformationsMenu` | a menu title, not a command |
+| `safari-current-webkit` | `contextMenuItemTagNoGuessesFound` | a placeholder shown when the spelling checker has no suggestion |
+| `safari-current-webkit` | `contextMenuItemTagSpellingMenu` | a menu title, not a command |
+| `safari-current-webkit` | `contextMenuItemTagFontMenu` | a menu title, not a command |
+| `safari-current-webkit` | `contextMenuItemTagBold` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-current-webkit` | `contextMenuItemTagItalic` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-current-webkit` | `contextMenuItemTagUnderline` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-current-webkit` | `contextMenuItemTagOutline` | rich-text formatting of the macOS text system for editable areas; HTML-editor formatting is out of scope |
+| `safari-current-webkit` | `contextMenuItemTagWritingDirectionMenu` | a menu title, not a command |
+| `safari-current-webkit` | `contextMenuItemTagTextDirectionMenu` | a menu title, not a command |
+| `safari-current-webkit` | `contextMenuItemTagWritingTools` | macOS writing tools that rewrite text with a language model; part of the operating system |
+| `safari-current-webkit` | `contextMenuItemTagProofread` | macOS writing tools that rewrite text with a language model; part of the operating system |
+| `safari-current-webkit` | `contextMenuItemTagRewrite` | macOS writing tools that rewrite text with a language model; part of the operating system |
+| `safari-current-webkit` | `contextMenuItemTagSummarize` | macOS writing tools that rewrite text with a language model; part of the operating system |
+| `safari-current-webkit` | `contextMenuItemTagShowMediaStats` | a developer overlay of video playback statistics |
 | `netscape-0.92-screenshot` | `Menu bar/File` | a menu title, not a command |
 | `netscape-0.92-screenshot` | `Menu bar/Edit` | a menu title, not a command |
 | `netscape-0.92-screenshot` | `Menu bar/View` | a menu title, not a command |
@@ -2199,6 +2266,131 @@ These cannot be read from the build environment, so they have **no census lineag
 | `opera-12.14-win32` | `S_HIGH_PRIORITY` | a command of Opera's built-in mail client (M2); mail is out of scope |
 | `opera-12.14-win32` | `S_NORMAL_PRIORITY` | a command of Opera's built-in mail client (M2); mail is out of scope |
 | `opera-12.14-win32` | `S_LOW_PRIORITY` | a command of Opera's built-in mail client (M2); mail is out of scope |
+| `konqueror-4.0` | `new_menu` | Create New makes a file or folder; a command of the file-manager mode of Konqueror |
+| `konqueror-4.0` | `usehtml` | shows a folder's index.html instead of its file listing; a command of the file-manager mode of Konqueror |
+| `konqueror-4.0` | `open_terminal` | opens a terminal in the folder shown; a command of the file-manager mode of Konqueror |
+| `konqueror-4.0` | `findfile` | searches the computer for files; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14` | `usehtml` | shows a folder's index.html instead of its file listing; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Help > What's This?` | KDE's help pointer that explains the part of the window clicked next; part of the desktop toolkit |
+| `konqueror-4.14-handbook` | `File Management > General` | a settings page of file management; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Tools > Find File` | searches the computer for files; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `View > Show Hidden Files` | shows files whose names begin with a dot; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `File Management > Services` | a settings page of file management; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Selection > Select Matching Items` | selects files by a name pattern; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Selection > Unselect Matching Items` | unselects files by a name pattern; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Selection > Unselect All` | clears the selection of files; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Selection > Invert Selection` | inverts the selection of files; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Go > Applications` | opens the folder of installed applications; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Properties` | shows the properties of the selected file; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Tools > Open Terminal` | opens a terminal in the folder shown; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Settings > Show Terminal Emulator` | shows a terminal pane that follows the folder shown; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `View > Adjust View Properties` | sets how one folder is shown; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `View > Stop at Area` | sets the smallest area drawn in the File Size View tree map of a folder; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Rename` | renames the selected file; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Move to Trash` | moves the selected files to the trash; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Copy Files` | copies the selected files to a folder; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Move Files` | moves the selected files to a folder; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Edit File Type` | changes which programs open a file type; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Selection > Select Items Matching` | selects files by a name pattern; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Selection > Unselect Items Matching` | unselects files by a name pattern; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Edit > Go to Line` | a command of the embedded text-editor part, not of the browser |
+| `konqueror-4.14-handbook` | `View > Use index.html` | shows a folder's index.html instead of its file listing; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `View > Icon Size` | sets the size of file icons; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `View > Case Insensitive Sort` | sorts file names without regard to case; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `View > Preview` | shows previews of file contents in the listing; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `View > Show in Groups` | groups the files in the listing; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Go > Home Folder` | opens the user's home folder; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Go > Network Folder` | opens the network folders view; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Go > Settings` | opens the KDE settings folder; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Go > Trash` | opens the desktop trash; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Go > Autostart` | opens the folder of programs started at login; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Settings > View Properties Saved in Folder` | stores a folder's view settings in that folder; a command of the file-manager mode of Konqueror |
+| `konqueror-4.14-handbook` | `Settings > Remove Folder Properties` | forgets a folder's own view settings; a command of the file-manager mode of Konqueror |
+| `vivaldi-3.4-linux` | `COMMAND_IMPORT_CALENDAR` | a part of Vivaldi's calendar; a calendar program is out of scope |
+| `vivaldi-3.4-linux` | `COMMAND_SHOW_CALENDAR` | a part of Vivaldi's calendar; a calendar program is out of scope |
+| `vivaldi-3.4-linux` | `COMMAND_HIDE_OTHERS` | a standard macOS application-menu entry that hides other programs |
+| `vivaldi-3.4-linux` | `COMMAND_SHOW_ALL` | a standard macOS application-menu entry that shows hidden programs |
+| `vivaldi-3.4-linux` | `CONTEXT_OPTIMIZE_FS_VIDEOS` | a per-tab setting for how videos fill the screen in full-screen mode; no matching command yet |
+| `vivaldi-3.4-linux` | `CONTEXT_CUSTOMIZE` | opens Vivaldi's editor for this menu; menus here come from the command catalog |
+| `vivaldi-3.4-linux` | `CONTEXT_SEPARATE_WIDTH` | gives one side panel its own width; a panel layout setting |
+| `vivaldi-6.9-linux` | `COMMAND_SHOW_CALENDAR_PANEL` | a part of Vivaldi's calendar; a calendar program is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_SHOW_TASKS_PANEL` | a part of Vivaldi's calendar; a calendar program is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_REPLY` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_REPLY_ALL` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_REPLY_LIST` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_FORWARD` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_SHOW_SETTINGS` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_SHOW_CALENDAR` | a part of Vivaldi's calendar; a calendar program is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_HIDE_OTHERS` | a standard macOS application-menu entry that hides other programs |
+| `vivaldi-6.9-linux` | `COMMAND_SHOW_ALL` | a standard macOS application-menu entry that shows hidden programs |
+| `vivaldi-6.9-linux` | `COMMAND_TOGGLE_WARN_ON_QUIT` | a setting for the quit confirmation, not a command |
+| `vivaldi-6.9-linux` | `CONTEXT_OPTIMIZE_FS_VIDEOS` | a per-tab setting for how videos fill the screen in full-screen mode; no matching command yet |
+| `vivaldi-6.9-linux` | `CONTEXT_CUSTOMIZE` | opens Vivaldi's editor for this menu; menus here come from the command catalog |
+| `vivaldi-6.9-linux` | `CONTEXT_TOGGLE_SUBSTRIP_LOCK` | keeps the second tab row of two-level tab stacks in place; a tab-bar layout setting |
+| `vivaldi-6.9-linux` | `CONTEXT_SEPARATE_WIDTH` | gives one side panel its own width; a panel layout setting |
+| `vivaldi-6.9-linux` | `CONTEXT_SET_THUMBNAIL` | chooses the picture shown on a speed-dial tile; a detail of the tile |
+| `vivaldi-6.9-linux` | `CONTEXT_CLEAR_THUMBNAIL` | removes the chosen picture of a speed-dial tile; a detail of the tile |
+| `vivaldi-6.9-linux` | `COMMAND_TOGGLE_STARTPAGE_NAVIGATION` | shows or hides the row of section names on Vivaldi's start page; a start-page layout setting |
+| `vivaldi-6.9-linux` | `COMMAND_TOGGLE_PRIVACY_STATS` | shows or hides the tracker-blocking counts on Vivaldi's start page; a start-page layout setting |
+| `vivaldi-6.9-linux` | `CONTEXT_REMOVE` | removes a section from the bar of Vivaldi's start page; a start-page layout setting |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_SHOW_PLAINTEXT` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_SHOW_HTML` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_SHOW_QUICK_REPLY` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_ENABLE_SENDER_VIEW` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_SENDER_IS_MAILING_LIST` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_ENABLE_THREADED_VIEW` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_SEND` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_MARK_READ` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_MARK_UNREAD` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_GOTO_NEXT_UNREAD` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_GOTO_PREVIOUS_UNREAD` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_MARK_READ_AND_GOTO_NEXT_UNREAD` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_ADD_FLAG` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_REMOVE_FLAG` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_MARK_JUNK` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_MARK_NOT_JUNK` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_MOVE_TO_ARCHIVE` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_RESTORE_FROM_ARCHIVE` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_RECEIVER` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_MARK_THREAD_READ` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `COMMAND_MAIL_MARK_THREAD_UNREAD` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_EXPAND_ALL` | opens every folder of a panel's tree list (mail, bookmarks, history, notes); a list-view control |
+| `vivaldi-6.9-linux` | `CONTEXT_COLLAPSE_ALL` | closes every folder of a panel's tree list (mail, bookmarks, history, notes); a list-view control |
+| `vivaldi-6.9-linux` | `CONTEXT_VIEW_ALL_MESSAGES` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_CHECK_FOR_MAIL` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_MARK_ALL_AS_READ` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_MOVE_INTO_IMPORTANT` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_MOVE_INTO_OTHER` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_MOVE_ALL_TO_TRASH` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_FILTER_EDIT` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_EMPTY_TRASH` | empties the trash folder of a panel list (mail, bookmarks, notes, sessions); a list-view control |
+| `vivaldi-6.9-linux` | `CONTEXT_CREATE_LABEL` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_ADD_NEW_ACCOUNT` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_DELETE_ALL` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_IMPORT_MAIL_FILES` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_SUBSCRIBE` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_UNSUBSCRIBE` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_CREATE_FOLDER` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_DELETE_FOLDER` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_RERUN_FILTER` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_RERUN_THREADING` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_RESCAN_UNREAD` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_REGENERATE` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_RESYNC_FOLDER` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_RESYNC_ACCOUNT` | a command of Vivaldi Mail, the built-in mail program; mail is out of scope |
+| `vivaldi-6.9-linux` | `CONTEXT_SET_BOOKMARK_BAR` | chooses which bookmark folder the bookmarks bar shows; a setting |
+| `vivaldi-6.9-linux` | `CONTEXT_UNSET_BOOKMARK_BAR` | stops a folder being the one the bookmarks bar shows; a setting |
+| `vivaldi-6.9-linux` | `CONTEXT_COPY_PATH` | copies the file path of a download; no matching command yet |
+| `vivaldi-6.9-linux` | `CONTEXT_OPEN_SYNC_ITEMS` | opens tabs synced from another device through Vivaldi's sync account; no account service exists here |
+| `vivaldi-6.9-linux` | `CONTEXT_REGISTER_SYNC` | uses a browser maker's sync account; no account service exists here |
+| `vivaldi-6.9-linux` | `CONTEXT_SIGNIN_SYNC` | uses a browser maker's sync account; no account service exists here |
+| `vivaldi-6.9-linux` | `CONTEXT_COPY_ALL` | copies the original and translated text of an entry in the translate panel's history; a panel detail |
+| `vivaldi-6.9-linux` | `CONTEXT_MOVE_TO_TOP` | reorders the list of saved sessions |
+| `vivaldi-6.9-linux` | `CONTEXT_QUARANTINE` | an action on one tab of a saved session in Vivaldi's session panel; no matching command |
+| `vivaldi-6.9-linux` | `DOCUMENT_USE_IMAGE_AS_STARTPAGE_BACKGROUND` | sets the picture behind Vivaldi's start page; a theme setting |
+| `vivaldi-6.9-linux` | `DOCUMENT_EMOJI` | a system character picker added to text fields |
+| `vivaldi-6.9-linux` | `DOCUMENT_CUSTOMIZE` | opens Vivaldi's editor for this menu; menus here come from the command catalog |
+| `vivaldi-6.9-linux` | `DOCUMENT_ADD_TO_CALENDAR` | a part of Vivaldi's calendar; a calendar program is out of scope |
 | `netscape-1.0n-screenshot` | `Menu bar/File` | a menu title, not a command |
 | `netscape-1.0n-screenshot` | `Menu bar/Directory` | a menu title, not a command |
 | `netscape-1.22-screenshot` | `Menu bar/File` | a menu title, not a command |
@@ -2289,19 +2481,32 @@ These cannot be read from the build environment, so they have **no census lineag
 | `ie-11-win32` | `54055` | an answer button of a one-time notification prompt, not a command |
 | `safari-27.2-macos` | `Safari/Hide Others` | a standard macOS application-menu entry that hides other programs |
 | `safari-27.2-macos` | `Safari/Show All` | a standard macOS application-menu entry that shows hidden programs |
+| `safari-27.2-macos` | `Edit/Copy Search Terms` | copies the words searched for on a search-results page; no matching command yet |
 | `safari-27.2-macos` | `Edit > Find/Jump to Selection` | scrolls the selected text into view; a macOS text-system command |
+| `safari-27.2-macos` | `Edit > Spelling and Grammar/Correct Spelling Automatically` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-27.2-macos` | `Edit > Substitutions/Show Substitutions` | a macOS text-substitution setting for form fields, not a browser command |
 | `safari-27.2-macos` | `Edit > Substitutions/Smart Copy/Paste` | a macOS text-substitution setting for form fields, not the Paste command |
+| `safari-27.2-macos` | `Edit > Substitutions/Smart Quotes` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-27.2-macos` | `Edit > Substitutions/Smart Dashes` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-27.2-macos` | `Edit > Substitutions/Smart Links` | a macOS text-substitution setting for form fields, not a browser command |
+| `safari-27.2-macos` | `Edit > Substitutions/Text Replacement` | a macOS text-substitution setting for form fields, not a browser command |
 | `safari-27.2-macos` | `Edit/Start Dictation…` | a macOS system entry added to every Edit menu |
 | `safari-27.2-macos` | `Edit/Emoji & Symbols` | a macOS system entry added to every Edit menu |
 | `safari-27.2-macos` | `View/Always Show Toolbar in Full Screen` | a full-screen display setting |
+| `safari-27.2-macos` | `View/Show Shared with You` | shows links sent in Apple's Messages app; part of macOS |
+| `safari-27.2-macos` | `History/Return to Search Results` | goes back to the search-results page this page was opened from; no matching command yet |
+| `safari-27.2-macos` | `Bookmarks/Select Previous Item in Reading List` | moves the selection in the reading-list sidebar; a list control |
+| `safari-27.2-macos` | `Bookmarks/Select Next Item in Reading List` | moves the selection in the reading-list sidebar; a list control |
+| `safari-27.2-macos` | `Window/Remove Window from Set` | takes the window out of a macOS Stage Manager set; part of macOS |
+| `safari-27.2-macos` | `Window/Bring All to Front` | a standard macOS Window-menu entry |
+| `safari-27.2-macos` | `Window/Arrange in Front` | a standard macOS Window-menu entry |
+| `safari-27.2-macos` | `Help/Acknowledgments` | the licences of software Safari includes; a legal notice |
 | `edge-158-macos` | `Edge/Warn Before Quitting` | a setting for the quit confirmation, not a command |
-| `edge-158-macos` | `File/New Isolated Window` | opens a window kept apart from Edge's other windows; no matching command yet |
 | `edge-158-macos` | `Edit > Find on Page/Jump to Selection` | scrolls the selected text into view; a macOS text-system command |
 | `edge-158-macos` | `View/Always Show Toolbar in Full Screen` | a full-screen display setting |
 | `edge-158-macos` | `View/Fit to Page` | Edge's PDF viewer: fits the document to the window |
 | `edge-158-macos` | `View/Rotate` | Edge's PDF viewer: rotates the document |
 | `edge-158-macos` | `View > Developer/Allow JavaScript from Apple Events` | a macOS automation permission for scripts, not a page command |
-| `edge-158-macos` | `Window/Name Window…` | gives the window a title of its own; no matching command yet |
 | `opera-140-macos` | `Opera/Log In to Opera Account…` | signs in to an Opera web account for sync; no account service exists here |
 | `opera-140-macos` | `Opera/Warn Before Quitting (Cmd+Q)` | a setting for the quit confirmation, not a command |
 | `opera-140-macos` | `View/Hide Toolbar in Full Screen Mode` | a full-screen display setting |
@@ -2310,14 +2515,13 @@ These cannot be read from the build environment, so they have **no census lineag
 
 ## Work queue
 
-505 items are not yet linked. They fall into these groups:
+0 items are not yet linked. They fall into these groups:
 
 | Group | Items |
 |---|---|
-| Other | 505 |
 
 To work through it: read an item in [census-unlinked.tsv](census-unlinked.tsv), find or create the canonical command, add its normalized name to a file in `catalog/census/names/` (or an entry in `overrides.yaml` for an ambiguous word), then run `npm run catalog`. The build fails if a name would belong to two commands.
 
 ## Commands without census lineage
 
-`view.keymap`, `help.menu-archaeology`, `legacy.flash`
+`view.keymap`, `help.menu-archaeology`
