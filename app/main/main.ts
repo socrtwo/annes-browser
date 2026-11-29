@@ -597,6 +597,20 @@ if (!app.requestSingleInstanceLock()) {
       decrypt: (data) => safeStorage.decryptString(data),
     }, join(profile, 'logins.json'));
     logins.onDidChange(dataChanged);
+    // Development only: exercise the saved-password store against this system's keychain without
+    // any window or test driver, and report through the exit code. See tools/ci/keychain-selftest.ts.
+    const selftest = dev ? process.env['ANNE_DEV_KEYCHAIN_SELFTEST'] : undefined;
+    if (selftest) {
+      const secret = 'selftest-pa55word';
+      let code = 4;
+      try {
+        if (selftest === 'save') { if (logins.available) { logins.put('https://selftest.example/', 'anne', secret); code = 0; } else code = 5; }
+        else { const c = logins.forUrl('https://selftest.example/')[0]; code = c && logins.reveal(c.id) === secret ? 0 : 6; }
+      } catch (e) { console.error(`ANNE-SELFTEST ${String(e)}`); }
+      console.error(`ANNE-SELFTEST ${selftest} exit ${code}`);
+      app.exit(code);
+      return;
+    }
     siteSettings.onDidChange(() => { for (const w of windows) refresh(w); });
     history = new UrlStore({ cap: 5_000, path: join(profile, 'history.json') });
     sessionPath = join(profile, 'session.json');
