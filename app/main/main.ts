@@ -4,6 +4,8 @@ import { app, dialog, ipcMain, Menu, session, type WebContents } from 'electron'
 import type { Catalog } from '../core/catalog/types.ts';
 import { SEARCH_ENGINES, SettingsStore } from '../core/data/settings.ts';
 import { UrlStore } from '../core/data/url-store.ts';
+import { parseSession, type SavedSession } from '../core/data/session.ts';
+import { readJson, writeJsonAtomic } from '../core/data/storage.ts';
 import { IPC, type ListItem, parseExecuteRequest, parseListRequest, parsePaletteQuery } from '../core/ipc.ts';
 import { buildMenu, everythingLayout, type MenuNode } from '../core/menu/build.ts';
 import { contextMenuItems, type ContextTarget } from '../core/menu/context.ts';
@@ -43,6 +45,18 @@ installGlobalGuards();
 
 const catalog = JSON.parse(readFileSync(join(dist, 'catalog.json'), 'utf8')) as Catalog;
 const windows = new Set<BrowserWindow>();
+/** Windows and tabs saved by the previous run, offered by Restore Previous Session. */
+let previousSession: SavedSession = { version: 1, windows: [] };
+let sessionPath = '';
+let sessionTimer: NodeJS.Timeout | undefined;
+/** Save the normal windows' tabs. Never writes an empty session: closing the last window keeps it restorable. */
+function saveSession(): void {
+  clearTimeout(sessionTimer);
+  if (!sessionPath) return;
+  const open = [...windows].filter((w) => !w.isPrivate && !w.win.isDestroyed()).map((w) => w.tabUrls()).filter((u) => u.length > 0);
+  if (open.length === 0) return;
+  try { writeJsonAtomic(sessionPath, { version: 1, windows: open }); } catch { /* the next change tries again */ }
+}
 /** Tab addresses of recently closed normal windows, newest last. */
 const closedWindows: string[][] = [];
 const menuCache = new WeakMap<BrowserWindow, string>();
@@ -190,6 +204,7 @@ function refresh(w: BrowserWindow): void {
     applyMenu(w);
     w.applyBars();
     w.sendState();
+    if (!w.isPrivate) { clearTimeout(sessionTimer); sessionTimer = setTimeout(saveSession, 1500); }
   }, 30);
 }
 
@@ -393,6 +408,10 @@ if (!app.requestSingleInstanceLock()) {
     });
     bookmarks = new UrlStore({ cap: 10_000, path: join(profile, 'bookmarks.json'), writeDelayMs: 200 });
     history = new UrlStore({ cap: 5_000, path: join(profile, 'history.json') });
+    sessionPath = join(profile, 'session.json');
+    const saved = readJson(sessionPath);
+    previousSession = parseSession(saved.kind === 'ok' ? saved.value : undefined);
+    app.on('before-quit', saveSession);
     reportLoadProblems([...settings.loadProblems, ...bookmarks.loadProblems, ...history.loadProblems]);
     bookmarks.onDidChange(dataChanged);
     history.onDidChange(dataChanged);
@@ -415,6 +434,12 @@ if (!app.requestSingleInstanceLock()) {
         return true;
       },
       restart: () => { app.relaunch(); app.quit(); },
+      restoreSession: () => {
+        const { windows: saved } = previousSession;
+        previousSession = { version: 1, windows: [] };
+        for (const urls of saved) newWindow({ urls });
+        return saved.length;
+      },
       layoutIds: () => layouts.map((l) => l.id),
       keymapIds: () => catalog.keymaps.map((k) => k.id),
       clearData,

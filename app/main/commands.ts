@@ -1,4 +1,6 @@
+import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { bookmarksToHtml } from '../core/data/bookmarks-html.ts';
 import { app, clipboard, dialog, shell, webContents } from 'electron';
 import { type BarName, isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
@@ -21,6 +23,8 @@ export interface Services {
   /** Reopen the most recently closed normal window; false if there is none. */
   reopenWindow(): boolean;
   restart(): void;
+  /** Reopen the previous run's windows; returns how many. Works once per run. */
+  restoreSession(): number;
   layoutIds(): string[];
   keymapIds(): string[];
   clearData(w: BrowserWindow): Promise<void>;
@@ -325,6 +329,32 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   on('view.show-full-urls', (w) => {
     if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
     s.settings.update({ fullUrls: !s.settings.get().fullUrls });
+  });
+
+  // ---- bookmarks and history (Phase 3) ----
+  on('history.clear', (w) => { s.history.clear(); w.showNotice('History cleared.'); });
+  on('history.search', (w) => w.setOverlay('history'));
+  on('bookmark.search', (w) => w.setOverlay('bookmarks'));
+  on('history.restore-session', (w) => {
+    const n = s.restoreSession();
+    if (n === 0) w.showNotice('There is no previous session to restore.');
+  });
+  on('bookmark.add-all-tabs', (w) => {
+    if (w.isPrivate) return w.showNotice('Bookmarks cannot be added from a private window.');
+    let added = 0;
+    for (const url of w.tabUrls()) if (!s.bookmarks.has(url) && s.bookmarks.add(url, '', Date.now())) added++;
+    w.showNotice(added ? `${added} tab${added === 1 ? '' : 's'} bookmarked.` : 'Every tab is already bookmarked.');
+  });
+  on('bookmark.link', (w, { url }) => {
+    if (w.isPrivate) return w.showNotice('Bookmarks cannot be added from a private window.');
+    if (typeof url !== 'string' || !s.bookmarks.add(url, '', Date.now())) throw new Error('this link cannot be bookmarked');
+    w.showNotice('Link bookmarked.');
+  });
+  on('bookmark.export', async (w) => {
+    const { canceled, filePath } = await dialog.showSaveDialog(w.win, { defaultPath: 'bookmarks.html', filters: [{ name: 'Bookmarks file', extensions: ['html', 'htm'] }] });
+    if (canceled || !filePath) return;
+    await writeFile(filePath, bookmarksToHtml(s.bookmarks.search('', 100_000)), 'utf8');
+    w.showNotice('Bookmarks exported.');
   });
 
   // ---- legacy ----

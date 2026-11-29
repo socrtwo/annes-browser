@@ -84,6 +84,7 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       { id: 'tab.open-link-in-window', args: { url: t.linkURL } },
       { id: 'tab.open-link-private-window', args: { url: t.linkURL } }, SEP,
       { id: 'file.save-link', args: { url: t.linkURL }, enabled: /^https?:/i.test(t.linkURL) },
+      { id: 'bookmark.link', args: { url: t.linkURL }, enabled: /^(https?|gopher):/i.test(t.linkURL) },
       { id: 'edit.copy-link', args: { url: t.linkURL } },
       ...(t.linkText?.trim() ? [{ id: 'edit.copy-link-text', args: { text: t.linkText.trim().slice(0, MAX_SELECTION) } }] : []),
       SEP,

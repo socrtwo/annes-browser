@@ -352,6 +352,10 @@ await app.close();
     return items.length > 0 && items;
   });
   check('bookmarks are still there after a restart', !!kept && kept.some((b) => b.url === `${base}/find`), JSON.stringify(kept));
+  const toolbars3 = () => app3.windows().filter((p) => isToolbarUi(p.url())).length;
+  const before3 = toolbars3();
+  await ui3!.evaluate(() => window.anne.execute({ id: 'history.restore-session', source: 'toolbar' }));
+  check('Restore Previous Session reopens the last run\'s windows', !!(await until(() => toolbars3() > before3)), `${before3} -> ${toolbars3()}`);
   await ui3!.evaluate(() => window.anne.closeOverlay());
   const started = app3.evaluate(({ webContents }, home) => new Promise<string>((resolve) => {
     const wc = webContents.getAllWebContents().find((w) => w.getURL() === home)!;
@@ -762,4 +766,29 @@ async function phase3Checks(): Promise<void> {
   check('and the full form when turned back on', !!(await until(async () => (await uiState()).address === `${base}/find`)));
   const statusBounds = await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.contentView.children.map((v) => v.getBounds().height));
   check('the status bar has its own strip at the bottom', statusBounds.includes(22), JSON.stringify(statusBounds));
+
+  // ---- Phase 3: bookmarks and history ----
+  await run('tab.new'); await go(`${base}/links?all-tabs`);
+  await until(async () => (await uiState()).address === `${base}/links?all-tabs`);
+  // Lists can only be read while their panel is open; Search Bookmarks/History open it.
+  await run('bookmark.search');
+  const marksBeforeList = await list('bookmarks');
+  const marksBefore = marksBeforeList.length;
+  const keptIds = new Set(marksBeforeList.map((b) => b.id));
+  await run('bookmark.add-all-tabs');
+  check('Bookmark All Tabs bookmarks every open tab', !!(await until(async () => (await list('bookmarks')).length > marksBefore)));
+  await app.evaluate(({ dialog }, dir) => {
+    dialog.showSaveDialog = (async () => ({ canceled: false, filePath: `${dir}/bookmarks.html` })) as never;
+  }, downloadDir);
+  await run('bookmark.export');
+  const exported = () => { try { return readFileSync(join(downloadDir, 'bookmarks.html'), 'utf8'); } catch { return ''; } };
+  check('Export Bookmarks writes a Netscape bookmark file', !!(await until(() => exported().startsWith('<!DOCTYPE NETSCAPE-Bookmark-file-1>') && exported().includes(`${base}/links?all-tabs`))));
+  // Leave bookmarks as the restart check below expects them.
+  for (const b of await list('bookmarks')) if (!keptIds.has(b.id)) await run('bookmark.remove', { id: b.id });
+  await run('history.search');
+  check('history has entries before clearing', !!(await until(async () => (await list('history')).length > 0)));
+  await run('history.clear');
+  check('Clear History empties it', !!(await until(async () => (await list('history')).length === 0)));
+  await ui.evaluate(() => window.anne.closeOverlay());
+  await run('tab.close');
 }
