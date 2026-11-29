@@ -62,7 +62,7 @@ const profile = join(userData, 'profile');
 const readProfile = (name: string) => { try { return JSON.parse(readFileSync(join(profile, name), 'utf8')); } catch { return undefined; } };
 
 async function start() {
-  const env = { ...process.env, ANNE_DEV_USER_DATA: userData } as Record<string, string>;
+  const env = { ...process.env, ANNE_DEV_USER_DATA: userData, ANNE_DEV_REPORT_ERRORS: '1', ELECTRON_ENABLE_LOGGING: '1' } as Record<string, string>;
   delete env['ANNE_DEV_WEAK_KEYCHAIN'];
   const store = process.platform === 'linux' && process.env['ANNE_PASSWORD_STORE'] ? [`--password-store=${process.env['ANNE_PASSWORD_STORE']}`] : [];
   at('launching the browser');
@@ -70,6 +70,7 @@ async function start() {
     executablePath: require('electron') as unknown as string,
     args: [...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), ...store, root],
     env,
+    timeout: 90_000,
   });
   running = app;
   at('waiting for the interface');

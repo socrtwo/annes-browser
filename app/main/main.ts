@@ -55,6 +55,18 @@ if (unsafe) {
   app.exit(2);
 }
 
+// Tests ask for startup errors on the console: on Windows an uncaught error otherwise opens a
+// message box and waits for a click that never comes.
+if (dev && process.env['ANNE_DEV_REPORT_ERRORS'] === '1') {
+  const report = (kind: string) => (error: unknown) => {
+    console.error(`ANNE-ERROR ${kind}: ${error instanceof Error ? error.stack ?? error.message : String(error)}`);
+    app.exit(3);
+  };
+  process.on('uncaughtException', report('uncaught exception'));
+  process.on('unhandledRejection', report('unhandled rejection'));
+  console.error(`ANNE-START ${process.platform} electron ${process.versions.electron}`);
+}
+
 // Development builds may keep their profile elsewhere, so tests never touch a real one.
 if (dev && process.env['ANNE_DEV_USER_DATA']) app.setPath('userData', process.env['ANNE_DEV_USER_DATA']);
 
