@@ -111,3 +111,39 @@ body.sidebar-mode #panel-input { height: 34px; font-size: 13px; }
 #prefs-body .tb-row span { flex: 1; }
 #prefs-body .tb-row button { width: 26px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); }
 #prefs-body .tb-row button:disabled { opacity: .35; }
+/* Tab groups, pinned tabs, stacks, split halves. Group names are text; colours come from a fixed list. */
+.color-blue { --g: #3b6fd8; } .color-red { --g: #c8463b; } .color-yellow { --g: #c79a12; } .color-green { --g: #2f8f4e; } .color-pink { --g: #c4508f; }
+.color-purple { --g: #7a52c7; } .color-cyan { --g: #1f8fa3; } .color-orange { --g: #d2711d; } .color-grey { --g: #7d7a70; }
+.group-label { flex: 0 0 auto; max-width: 140px; height: 22px; align-self: center; padding: 0 8px; border: 0; border-radius: 11px; background: var(--g); color: #fff; font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.group-label.collapsed { opacity: .8; }
+.tab.grouped { border-top: 3px solid var(--g); }
+.tab.folded { display: none; }
+.tab .icon { display: none; width: 18px; text-align: center; font-weight: 600; }
+.tab.pinned { flex: 0 0 44px; min-width: 44px; padding: 0 4px; justify-content: center; }
+.tab.pinned .title { display: none; }
+.tab.pinned .icon { display: inline-block; }
+.tab.stacked .count { font-size: 10px; padding: 0 5px; border-radius: 8px; background: var(--g); color: #fff; }
+.tab.suspended .title { opacity: .55; }
+.tab.split { box-shadow: inset 0 -2px 0 var(--accent); }
+.tab .sound { font-size: 12px; }
+#tabs.vertical-elsewhere { display: none !important; }
+#prompt { height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 8px; background: var(--bar); border-bottom: 1px solid var(--line); }
+#prompt[hidden] { display: none !important; }
+#prompt label { color: var(--muted); white-space: nowrap; }
+#prompt input { flex: 1; min-width: 0; height: 26px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); font: inherit; user-select: text; }
+#prompt button { height: 26px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); }
+/* The vertical tab strip: a fourth view of this page, beside the page. */
+body.vtabs-mode > *:not(#tabs) { display: none !important; }
+body.vtabs-mode { background: var(--bg); border-right: 1px solid var(--line); }
+body.vtabs-mode #tabs { height: 100%; flex-direction: column; align-items: stretch; gap: 2px; padding: 4px; overflow-x: hidden; overflow-y: auto; }
+body.vtabs-mode .tab { flex: 0 0 28px; min-width: 0; border: 1px solid var(--line); border-radius: 4px; }
+body.vtabs-mode .tab.grouped { border-top: 1px solid var(--line); border-left: 4px solid var(--g); }
+body.vtabs-mode .tab.pinned { flex: 0 0 28px; justify-content: flex-start; }
+body.vtabs-mode .group-label { align-self: stretch; max-width: none; text-align: left; flex: 0 0 22px; }
+body.vtabs-mode #newtab { align-self: flex-start; }
+.vtabs-fold { flex: 0 0 22px; border: 0; background: none; color: var(--muted); text-align: right; }
+body.vtabs-collapsed .tab { padding: 0 4px; justify-content: center; }
+body.vtabs-collapsed .tab .title, body.vtabs-collapsed .tab .close, body.vtabs-collapsed .tab .count { display: none; }
+body.vtabs-collapsed .tab .icon { display: inline-block; }
+body.vtabs-collapsed .group-label { font-size: 0; padding: 0; height: 6px; flex-basis: 6px; }
+body.vtabs-collapsed .vtabs-fold { text-align: center; }

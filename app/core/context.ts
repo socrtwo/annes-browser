@@ -46,6 +46,22 @@ export const CONTEXT_KEYS = {
   'privacy.referrer': 'boolean',
   'privacy.popupsBlocked': 'boolean',
   'privacy.httpsOnly': 'boolean',
+  /** The active tab is pinned / muted / in a tab group (a stack counts). */
+  'tab.pinned': 'boolean',
+  'tab.muted': 'boolean',
+  'tab.inGroup': 'boolean',
+  /** The window has tab groups (stacks included). */
+  'tab.groupCount': 'number',
+  /** The window shows a split view; its halves follow each other's links; the focused half is locked. */
+  'tab.split': 'boolean',
+  'tab.splitLinked': 'boolean',
+  'tab.splitLocked': 'boolean',
+  /** The tab strip runs down the side; and is narrowed to icons. */
+  'ui.verticalTabs': 'boolean',
+  'ui.verticalTabsCollapsed': 'boolean',
+  'window.alwaysOnTop': 'boolean',
+  /** Links from other programs never open in this window. */
+  'window.protected': 'boolean',
 } as const;
 
 export type ContextKey = keyof typeof CONTEXT_KEYS;

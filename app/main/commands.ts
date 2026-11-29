@@ -23,6 +23,8 @@ import { sanitizeFilename } from '../core/security/downloads.ts';
 import { decideNavigation, displayUrl, PAGES_ORIGIN, searchUrl } from '../core/security/url-policy.ts';
 import type { Downloads } from './downloads.ts';
 import { registerKeyNav } from './keynav.ts';
+import { registerTabs } from './tabs.ts';
+import type { SavedWindow } from '../core/data/session.ts';
 import type { BrowserWindow } from './window.ts';
 
 const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
@@ -47,7 +49,7 @@ export interface Services {
   downloads: Downloads;
   readingList: ReadingList;
   notes: NoteStore;
-  newWindow(options?: { isPrivate?: boolean; url?: string; urls?: string[] }): void;
+  newWindow(options?: { isPrivate?: boolean; url?: string; urls?: string[]; saved?: SavedWindow }): void;
   /** Every open window. */
   windows(): BrowserWindow[];
   /** Reopen the most recently closed normal window; false if there is none. */
@@ -97,6 +99,8 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   const on = registry.register.bind(registry);
   // Keyboard browsing: hints, link walk, marks, scrolling, page-structure navigation.
   registerKeyNav(registry);
+  // Tabs and windows: pins, groups, stacks, split view, vertical tabs, window arrangement.
+  registerTabs(registry, { settings: s.settings, windows: () => s.windows(), newWindow: (o) => s.newWindow(o), clipboardHoldsPassword });
   /** The view that has focus in this window: the UI or the active tab. */
   const focused = (w: BrowserWindow) => {
     const f = webContents.getFocusedWebContents();

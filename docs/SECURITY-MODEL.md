@@ -105,6 +105,15 @@ The page's part runs only on the user's command, in its own isolated world (1010
 
 Text Size inserts a constant user style sheet (`webContents.insertCSS`, user origin) chosen by size; nothing from a page is put into it.
 
+### Tabs, groups and windows
+
+- Group and window names are typed by the user but treated as text: `cleanName` (app/core/tabs.ts) removes control, direction-override and invisible characters and bounds the length (40 and 60 characters); the interface shows them with `textContent`, and the window title is set by the main process. The session file is re-validated on load like every other profile file.
+- The vertical tab strip is the interface page in a fourth view. It may run commands (as the toolbar can) but reads no lists and cannot search the palette or close overlays. *(smoke: "the vertical tab strip reads no lists and cannot use the palette")*
+- Split view: each half is an ordinary tab with its own guard. With the halves linked (or a half locked), a link followed in one half is opened in the other through `decideNavigation` with the page's own authority, so a link the policy refuses opens in neither. *(smoke: "in a linked split, a link to a local file opens in neither half")*
+- Open Copied Address treats the clipboard as typed text (the typed-address policy, never a copied password); Open Selection as Link treats selected text as the page's, so it opens only what a link on that page could. *(smoke: "a script address on the clipboard is not run", "selected text naming a local file is not opened from a web page")*
+- A protected window never receives links handed over by other programs (`second-instance`). *(smoke: "a link from another program does not load in a protected window")*
+- Merge All Windows never mixes sessions: private windows are neither merged nor merged into.
+
 ### A page asks for device or data permissions
 
 `app/core/security/permissions.ts` is default-deny. Fullscreen and sanitized clipboard writes are allowed. Camera, microphone, location, notifications and similar are `ask`, only for HTTPS origins (or HTTP on this machine), only for the top-level page. USB, serial, HID and MIDI system-exclusive are always denied.

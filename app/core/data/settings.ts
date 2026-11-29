@@ -34,7 +34,18 @@ export interface Settings {
   textSize: TextSize;
   /** Where the sidebar is drawn, and the page kept in its web panel ('' for none). */
   sidebar: SidebarSetting;
+  /** The tab strip down the side of the window instead of across the top, and narrowed to icons. */
+  tabStrip: TabStripSetting;
 }
+
+export interface TabStripSetting {
+  vertical: boolean;
+  collapsed: boolean;
+}
+
+const isTabStrip = (v: unknown): v is TabStripSetting =>
+  typeof v === 'object' && v !== null && !Array.isArray(v) && Object.keys(v).length === 2
+  && typeof (v as Record<string, unknown>)['vertical'] === 'boolean' && typeof (v as Record<string, unknown>)['collapsed'] === 'boolean';
 
 export interface ToolbarSetting {
   buttons: string[];
@@ -159,11 +170,12 @@ export const DEFAULT_SETTINGS: Settings = {
   toolbar: { buttons: [...DEFAULT_TOOLBAR], locked: false },
   textSize: 'medium',
   sidebar: { position: 'left', webPanel: '' },
+  tabStrip: { vertical: false, collapsed: false },
 };
 
 /** A deep copy, so a caller can never change the store's (or the defaults') nested objects. */
 function copySettings(s: Settings): Settings {
-  return { ...s, bars: { ...s.bars }, proxy: { ...s.proxy }, contact: { ...s.contact }, toolbar: { ...s.toolbar, buttons: [...s.toolbar.buttons] }, sidebar: { ...s.sidebar } };
+  return { ...s, bars: { ...s.bars }, proxy: { ...s.proxy }, contact: { ...s.contact }, toolbar: { ...s.toolbar, buttons: [...s.toolbar.buttons] }, sidebar: { ...s.sidebar }, tabStrip: { ...s.tabStrip } };
 }
 
 export interface KnownIds {
@@ -224,6 +236,7 @@ export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
   take('toolbar', isToolbar);
   take('textSize', (v) => (TEXT_SIZES as readonly unknown[]).includes(v));
   take('sidebar', isSidebar);
+  take('tabStrip', isTabStrip);
   return { settings: copySettings(out), rejected };
 }
 

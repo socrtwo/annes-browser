@@ -22,9 +22,9 @@ describe('context menu', () => {
   it('offers link commands, passing the link only as an argument', () => {
     const items = contextMenuItems({ ...base, linkURL: 'https://example.com/a', linkText: '  Example  ' });
     const a = { url: 'https://example.com/a' };
-    expect(items.slice(0, 11)).toEqual([
+    expect(items.slice(0, 12)).toEqual([
       { id: 'tab.open-link', args: a }, { id: 'tab.open-link-background', args: a },
-      { id: 'tab.open-link-in-window', args: a }, { id: 'tab.open-link-private-window', args: a }, { separator: true },
+      { id: 'tab.open-link-in-window', args: a }, { id: 'tab.open-link-private-window', args: a }, { id: 'tab.open-link-in-group', args: a }, { separator: true },
       { id: 'file.save-link', args: a, enabled: true }, { id: 'bookmark.link', args: a, enabled: true },
       { id: 'bookmark.add-to-reading-list', args: a, label: 'Add Link to Reading List', enabled: true }, { id: 'edit.copy-link', args: a },
       { id: 'edit.copy-link-text', args: { text: 'Example' } }, { separator: true },
@@ -40,6 +40,13 @@ describe('context menu', () => {
     expect(img.find((i) => 'id' in i && i.id === 'tab.open-image')).toMatchObject({ enabled: false });
     expect(img.find((i) => 'id' in i && i.id === 'file.save-image')).toMatchObject({ enabled: false });
     expect(img.find((i) => 'id' in i && i.id === 'edit.copy-image')).toMatchObject({ enabled: true, args: { x: 10, y: 21 } });
+  });
+
+  it('offers to open selected text as an address only when it reads as one', () => {
+    expect(ids({ selectionText: ' example.com/page ' })).toContain('tab.open-selection');
+    const open = contextMenuItems({ ...base, selectionText: ' example.com/page ' }).find((i) => 'id' in i && i.id === 'tab.open-selection');
+    expect(open).toEqual({ id: 'tab.open-selection', args: { text: 'example.com/page' } });
+    for (const text of ['hello', 'two words', 'javascript:alert(1)']) expect(ids({ selectionText: text }), text).not.toContain('tab.open-selection');
   });
 
   it('offers search for selected text, trimmed and bounded', () => {

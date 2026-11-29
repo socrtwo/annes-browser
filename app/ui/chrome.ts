@@ -51,6 +51,13 @@ if (statusMode) document.body.classList.add('status-mode');
 const sidebarMode = location.hash === '#sidebar';
 if (sidebarMode) document.body.classList.add('sidebar-mode');
 const sidebarHead = $('sidebar-head');
+/** This page is the window's vertical tab strip: it shows only the tabs, as a column. */
+const vtabsMode = location.hash === '#vtabs';
+if (vtabsMode) document.body.classList.add('vtabs-mode');
+const promptEl = $<HTMLFormElement>('prompt');
+const promptLabel = $('prompt-label');
+const promptInput = $<HTMLInputElement>('prompt-input');
+let shownPrompt = 0;
 const webEmpty = $('web-empty');
 const security = $('security');
 const throbber = $('throbber');
@@ -76,7 +83,7 @@ let shownListVersion = -1;
 let shownListView = '';
 let shownPanel: ListKind | undefined;
 
-const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs', cookies: 'Cookies', passwords: 'Saved passwords', reading: 'Reading list', notes: 'Notes' };
+const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs', alltabs: 'All tabs', cookies: 'Cookies', passwords: 'Saved passwords', reading: 'Reading list', notes: 'Notes' };
 const isListKind = (o: string | undefined): o is ListKind => o !== undefined && Object.hasOwn(PANEL_TITLES, o);
 
 /** The list this view shows: the overlay panel in the toolbar view, the docked panel in the sidebar view. */
@@ -96,27 +103,90 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, te
 // ---- tabs ----
 
 function renderTabs(s: WindowState): void {
-  const nodes = s.tabs.map((tab, i) => {
-    const node = el('div', `tab${tab.active ? ' active' : ''}${tab.loading ? ' loading' : ''}`);
+  const groups = new Map((s.groups ?? []).map((g) => [g.id, g]));
+  const labelled = new Set<number>();
+  const nodes: HTMLElement[] = [];
+  if (vtabsMode) {
+    const fold = el('button', 'vtabs-fold', s.verticalTabs?.collapsed ? '»' : '«');
+    fold.title = s.verticalTabs?.collapsed ? 'Widen the tab strip' : 'Narrow the tab strip to icons';
+    fold.setAttribute('aria-label', fold.title);
+    fold.addEventListener('click', () => run('tab.collapse-vertical'));
+    nodes.push(fold);
+  }
+  s.tabs.forEach((tab, i) => {
+    const g = tab.group === undefined ? undefined : groups.get(tab.group);
+    // A group's label comes before its first tab: its name as text, in the group's colour. A stack has no label.
+    if (g && !g.stack && !labelled.has(g.id)) {
+      labelled.add(g.id);
+      const label = el('button', `group-label color-${/^[a-z]{1,10}$/.test(g.color) ? g.color : 'grey'}${g.collapsed ? ' collapsed' : ''}`, g.name || ' ');
+      label.title = `${g.name || 'Unnamed group'}: click to ${g.collapsed ? 'unfold' : 'fold'}`;
+      label.setAttribute('aria-expanded', String(!g.collapsed));
+      label.addEventListener('click', () => run('tab.collapse-group', 'toolbar', { group: g.id }));
+      label.addEventListener('dblclick', () => run('tab.rename-group', 'toolbar', { group: g.id }));
+      nodes.push(label);
+    }
+    const hiddenInGroup = !!g && ((!g.stack && g.collapsed) || (g.stack && g.current !== tab.id));
+    const classes = ['tab', tab.active ? 'active' : '', tab.loading ? 'loading' : '', tab.pinned ? 'pinned' : '', tab.suspended ? 'suspended' : '',
+      g ? `grouped color-${/^[a-z]{1,10}$/.test(g.color) ? g.color : 'grey'}` : '', g?.stack ? 'stacked' : '', hiddenInGroup ? 'folded' : '', tab.split ? 'split' : ''];
+    const node = el('div', classes.filter(Boolean).join(' '));
     node.dataset['id'] = String(tab.id);
     node.setAttribute('role', 'tab');
     node.setAttribute('aria-selected', String(tab.active));
     node.title = tab.title;
+    node.append(el('span', 'icon', [...tab.title.trim()][0] ?? '·'));
     node.append(el('span', 'title', tab.title));
-    const close = el('button', 'close', '×');
-    close.setAttribute('aria-label', 'Close tab');
-    close.addEventListener('click', (e) => { e.stopPropagation(); run('tab.close', 'toolbar', { index: i + 1 }); });
-    node.append(close);
-    node.addEventListener('click', () => run('tab.select', 'toolbar', { index: i + 1 }));
+    const members = g?.stack ? s.tabs.filter((t) => t.group === g.id) : [];
+    if (g?.stack) node.append(el('span', 'count', String(members.length)));
+    if (tab.muted || tab.audible) {
+      const sound = el('button', 'sound', tab.muted ? '♪̸' : '♪');
+      sound.title = tab.muted ? 'Unmute tab' : 'Mute tab';
+      sound.setAttribute('aria-label', sound.title);
+      sound.addEventListener('click', (e) => { e.stopPropagation(); run('tab.mute', 'toolbar', { index: i + 1 }); });
+      node.append(sound);
+    }
+    if (!tab.pinned) {
+      const close = el('button', 'close', '×');
+      close.setAttribute('aria-label', 'Close tab');
+      close.addEventListener('click', (e) => { e.stopPropagation(); run('tab.close', 'toolbar', { index: i + 1 }); });
+      node.append(close);
+    }
+    node.addEventListener('click', () => {
+      // The slot of a stack that is already showing moves on to the stack's next tab.
+      if (g?.stack && tab.active && members.length > 1) {
+        const next = members[(members.findIndex((t) => t.id === tab.id) + 1) % members.length]!;
+        return run('tab.select', 'toolbar', { index: s.tabs.indexOf(next) + 1 });
+      }
+      run('tab.select', 'toolbar', { index: i + 1 });
+    });
     node.addEventListener('auxclick', (e) => { if (e.button === 1) run('tab.close', 'toolbar', { index: i + 1 }); });
-    return node;
+    nodes.push(node);
   });
   const add = el('button', '', '+');
   add.id = 'newtab';
   add.title = 'New tab';
   add.addEventListener('click', () => run('tab.new'));
   tabsEl.replaceChildren(...nodes, add);
+  document.body.classList.toggle('vtabs-collapsed', vtabsMode && !!s.verticalTabs?.collapsed);
 }
+
+/** The one-line prompt the main process asks for (naming a group or window, editing the address). */
+function renderPrompt(s: WindowState): void {
+  promptEl.hidden = !s.prompt;
+  if (!s.prompt || s.prompt.seq === shownPrompt) return;
+  shownPrompt = s.prompt.seq;
+  promptLabel.textContent = s.prompt.label;
+  promptInput.value = s.prompt.value;
+  promptInput.focus();
+  promptInput.select();
+}
+promptEl.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const p = state?.prompt;
+  if (!p) return;
+  run(p.command, 'toolbar', { ...(p.args ?? {}), [p.arg]: promptInput.value.slice(0, 8000) });
+});
+promptInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.anne.closeOverlay(); });
+$('prompt-cancel').addEventListener('click', () => window.anne.closeOverlay());
 
 // ---- palette ----
 
@@ -502,13 +572,22 @@ function apply(s: WindowState): void {
     renderPanel(s);
     return;
   }
+  if (vtabsMode) {
+    state = s;
+    document.body.classList.toggle('private', s.isPrivate);
+    renderTabs(s);
+    return;
+  }
   const previousOverlay = state?.overlay;
   state = s;
   renderBars(s);
   renderPrefs(s);
   document.body.classList.toggle('private', s.isPrivate);
   privateBadge.hidden = !s.isPrivate;
+  // With the tab strip down the side, its own view draws the tabs.
+  tabsEl.classList.toggle('vertical-elsewhere', s.verticalTabs !== undefined);
   renderTabs(s);
+  renderPrompt(s);
   back.disabled = !s.canGoBack;
   forward.disabled = !s.canGoForward;
   reload.textContent = s.loading ? '×' : '↻';

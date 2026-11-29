@@ -31,8 +31,8 @@ export interface ExecuteRequest {
 }
 
 /** Full-window overlays drawn by the UI. */
-export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'cookies' | 'passwords' | 'settings' | 'reading' | 'notes';
-export const LIST_KINDS = ['bookmarks', 'history', 'downloads', 'tabs', 'cookies', 'passwords', 'reading', 'notes'] as const;
+export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'alltabs' | 'cookies' | 'passwords' | 'settings' | 'reading' | 'notes';
+export const LIST_KINDS = ['bookmarks', 'history', 'downloads', 'tabs', 'alltabs', 'cookies', 'passwords', 'reading', 'notes'] as const;
 export type ListKind = (typeof LIST_KINDS)[number];
 
 /** What the sidebar can show: one of these lists, or the web panel. */
@@ -72,6 +72,40 @@ export interface TabState {
   title: string;
   active: boolean;
   loading: boolean;
+  pinned?: true;
+  muted?: true;
+  /** Playing sound now. */
+  audible?: true;
+  /** The id of its group (see `WindowState.groups`). */
+  group?: number;
+  /** Its page was unloaded to free memory; it loads again when chosen. */
+  suspended?: true;
+  /** One half of the window's split view: 'a' is the left or upper half. */
+  split?: 'a' | 'b';
+}
+
+/** A tab group in the tab strip. The name is the user's text, shown with `textContent` only. */
+export interface GroupState {
+  id: number;
+  name: string;
+  color: string;
+  collapsed: boolean;
+  /** Drawn as a stack: one slot in the strip. */
+  stack: boolean;
+  /** For a stack: the tab its slot shows. */
+  current?: number;
+}
+
+/** A one-line text field the main process asks the toolbar to show (naming a group, editing the address). */
+export interface PromptState {
+  /** Changes each time a new prompt is opened, so the field is filled and focused once. */
+  seq: number;
+  label: string;
+  value: string;
+  /** The command run with the text (and `args`) when the field is submitted. */
+  command: string;
+  arg: string;
+  args?: Record<string, number>;
 }
 
 export interface WindowState {
@@ -119,6 +153,14 @@ export interface WindowState {
   security?: 'https' | 'http' | 'internal' | 'file';
   /** Present while the sidebar is showing. `docked`: in its own strip beside the page; otherwise floating. */
   sidebar?: { panel: SidebarPanel; docked: boolean; position: 'left' | 'right' | 'floating'; webPanel?: string };
+  /** Tab groups and stacks of this window, in strip order. */
+  groups?: GroupState[];
+  /** Present when the tab strip runs down the side of the window (in its own view); `collapsed`: icons only. */
+  verticalTabs?: { collapsed: boolean };
+  /** Present while the prompt field is showing. */
+  prompt?: PromptState;
+  /** Split view: 'horizontal' is side by side, 'vertical' one above the other; `linked`: links open in the other half. */
+  split?: { orientation: 'horizontal' | 'vertical'; linked: boolean; locked: boolean };
 }
 
 export interface BookmarkPanel {

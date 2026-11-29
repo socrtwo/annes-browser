@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto';
 import { ReaderShelf } from '../core/reader.ts';
 import { isLanguageTag, type Locale, localizeCommands, localizeLayout, pickLocale } from '../core/locale.ts';
 import { removePrintPreviews } from './reader.ts';
-import { parseSession, type SavedSession } from '../core/data/session.ts';
+import { parseSession, type SavedSession, type SavedWindow } from '../core/data/session.ts';
 import { readJson, writeJsonAtomic } from '../core/data/storage.ts';
 import { IPC, type ListItem, parseExecuteRequest, parseListRequest, parsePaletteQuery } from '../core/ipc.ts';
 import { buildMenu, everythingLayout, type MenuNode } from '../core/menu/build.ts';
@@ -100,19 +100,19 @@ if (locale) {
 }
 const windows = new Set<BrowserWindow>();
 /** Windows and tabs saved by the previous run, offered by Restore Previous Session. */
-let previousSession: SavedSession = { version: 1, windows: [] };
+let previousSession: SavedSession = { version: 2, windows: [] };
 let sessionPath = '';
 let sessionTimer: NodeJS.Timeout | undefined;
 /** Save the normal windows' tabs. Never writes an empty session: closing the last window keeps it restorable. */
 function saveSession(): void {
   clearTimeout(sessionTimer);
   if (!sessionPath) return;
-  const open = [...windows].filter((w) => !w.isPrivate && !w.win.isDestroyed()).map((w) => w.tabUrls()).filter((u) => u.length > 0);
+  const open = [...windows].filter((w) => !w.isPrivate && !w.win.isDestroyed()).map((w) => w.exportTabs()).filter((w) => w.tabs.length > 0);
   if (open.length === 0) return;
-  try { writeJsonAtomic(sessionPath, { version: 1, windows: open }); } catch { /* the next change tries again */ }
+  try { writeJsonAtomic(sessionPath, { version: 2, windows: open } satisfies SavedSession); } catch { /* the next change tries again */ }
 }
-/** Tab addresses of recently closed normal windows, newest last. */
-const closedWindows: string[][] = [];
+/** Tabs of recently closed normal windows, newest last. */
+const closedWindows: SavedWindow[] = [];
 const menuCache = new WeakMap<BrowserWindow, string>();
 const pending = new Set<BrowserWindow>();
 let listVersion = 0;
@@ -301,7 +301,7 @@ function refresh(w: BrowserWindow): void {
   }, 30);
 }
 
-function newWindow(options: { url?: string; urls?: string[]; isPrivate?: boolean } = {}): BrowserWindow {
+function newWindow(options: { url?: string; urls?: string[]; saved?: SavedWindow; isPrivate?: boolean } = {}): BrowserWindow {
   const isPrivate = options.isPrivate === true;
   const partition = isPrivate ? newPrivatePartition() : WEB_PARTITION;
   prepareWebSession(partition);
@@ -321,11 +321,12 @@ function newWindow(options: { url?: string; urls?: string[]; isPrivate?: boolean
   windows.add(w);
   // Remember a normal window's tabs as it closes, for Reopen Closed Window. Private windows leave nothing behind.
   if (!isPrivate) w.win.on('close', () => {
-    const urls = w.tabUrls();
-    if (urls.length) { closedWindows.push(urls); if (closedWindows.length > 10) closedWindows.shift(); }
+    const saved = w.exportTabs();
+    if (saved.tabs.length) { closedWindows.push(saved); if (closedWindows.length > 10) closedWindows.shift(); }
   });
   const urls = options.urls ?? (options.url ? [options.url] : []);
-  if (urls.length) for (const u of urls) w.newTab(u, 'user-command');
+  if (options.saved?.tabs.length) w.importTabs(options.saved);
+  else if (urls.length) for (const u of urls) w.newTab(u, 'user-command');
   else w.newTab();
   refresh(w);
   return w;
@@ -446,7 +447,7 @@ async function clearData(w: BrowserWindow): Promise<void> {
 // ---- IPC from the browser UI ----
 
 /** Find the window whose UI (toolbar or sidebar view) sent an IPC message, and which view; anything else is ignored. */
-function sender(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent): { w: BrowserWindow; role: 'toolbar' | 'sidebar' } | undefined {
+function sender(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent): { w: BrowserWindow; role: 'toolbar' | 'sidebar' | 'tabs' } | undefined {
   const frame = event.senderFrame;
   if (!frame) return undefined;
   const isMain = frame === event.sender.mainFrame;
@@ -465,8 +466,13 @@ function toolbarSender(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEven
   return s?.role === 'toolbar' ? s.w : undefined;
 }
 
-function listItems(w: BrowserWindow, kind: 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'reading' | 'notes', query: string): ListItem[] {
+function listItems(w: BrowserWindow, kind: 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'alltabs' | 'reading' | 'notes', query: string): ListItem[] {
   if (kind === 'downloads') return downloads.list(query);
+  if (kind === 'alltabs') {
+    // Every window's tabs, this window first. A private window's tabs are listed only in that window.
+    const all = [w, ...[...windows].filter((x) => x !== w && !x.isPrivate && !w.isPrivate)];
+    return all.flatMap((x, i) => x.tabList(query, 'tab.show-all', `${i === 0 ? 'This window' : 'Window'}: ${x.displayName().slice(0, 60)}`)).slice(0, 1000);
+  }
   const day = (t: number) => (t ? new Date(t).toLocaleDateString() : '');
   if (kind === 'reading') {
     return readingList.search(query, 500).map((e): ListItem => ({
@@ -560,7 +566,8 @@ function installIpc(): void {
     const req = parseListRequest(raw);
     const from = sender(event);
     // A panel can only be read while it is open: the toolbar view's overlay, or the list the docked sidebar shows.
-    if (!from || !req || (from.role === 'toolbar' ? from.w.overlay : from.w.sidebarList()) !== req.kind) return [];
+    // The vertical tab strip reads no lists.
+    if (!from || !req || from.role === 'tabs' || (from.role === 'toolbar' ? from.w.overlay : from.w.sidebarList()) !== req.kind) return [];
     const w = from.w;
     if (req.kind === 'passwords') {
       // Site and user name only. A password leaves the store through Copy or Fill, each after its own check.
@@ -572,7 +579,7 @@ function installIpc(): void {
     return req.kind === 'cookies' ? cookieList(w, req.query) : listItems(w, req.kind, req.query);
   });
   ipcMain.on(IPC.ready, (event) => senderWindow(event)?.sendState());
-  ipcMain.on(IPC.closeOverlay, (event) => toolbarSender(event)?.setOverlay(undefined));
+  ipcMain.on(IPC.closeOverlay, (event) => toolbarSender(event)?.dismiss());
 }
 
 /** URLs handed over by the operating system (default-browser launches, second instances). */
@@ -588,7 +595,8 @@ if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.on('second-instance', (_e, argv) => {
-    const w = [...windows].find((x) => !x.isPrivate);
+    // Links from other programs open in a normal window that is not protected, or a new one.
+    const w = [...windows].find((x) => !x.isPrivate && !x.protected && !x.win.isDestroyed());
     const urls = urlsFromArgv(argv);
     if (!w) { newWindow(urls[0] ? { url: urls[0] } : {}); return; }
     for (const url of urls) w.newTab(url, 'user-command');
@@ -708,17 +716,17 @@ if (!app.requestSingleInstanceLock()) {
       newWindow: (o) => void newWindow(o ?? {}),
       windows: () => [...windows],
       reopenWindow: () => {
-        const urls = closedWindows.pop();
-        if (!urls) return false;
-        newWindow({ urls });
+        const saved = closedWindows.pop();
+        if (!saved) return false;
+        newWindow({ saved });
         return true;
       },
       restart: () => { app.relaunch(); app.quit(); },
       troubleshooting,
       restoreSession: () => {
         const { windows: saved } = previousSession;
-        previousSession = { version: 1, windows: [] };
-        for (const urls of saved) newWindow({ urls });
+        previousSession = { version: 2, windows: [] };
+        for (const w of saved) newWindow({ saved: w });
         return saved.length;
       },
       layoutIds: () => layouts.map((l) => l.id),

@@ -161,7 +161,7 @@ const launch = async (env: Record<string, string>) => {
 const app = await launch({ ANNE_DEV_GOPHER_PRIVATE: '1' });
 const pages = () => app.windows();
 /** The window's toolbar UI; the status bar and the sidebar are the same page with #status or #sidebar and are not it. */
-function isToolbarUi(url: string): boolean { return url.startsWith('anne://chrome/') && !url.endsWith('#status') && !url.endsWith('#sidebar'); }
+function isToolbarUi(url: string): boolean { return url.startsWith('anne://chrome/') && !url.endsWith('#status') && !url.endsWith('#sidebar') && !url.endsWith('#vtabs'); }
 const maybeUi = await until(() => pages().find((p) => isToolbarUi(p.url())));
 check('UI loads from anne://chrome', !!maybeUi);
 if (!maybeUi) { await app.close(); process.exit(1); }
@@ -741,8 +741,8 @@ async function phase3Checks(): Promise<void> {
   check('an unknown command id gives a plain not-found page', !!nf && (await nf.textContent('body'))!.includes('Not found'));
   await ui.evaluate(() => window.anne.execute({ id: 'app.command-palette', source: 'toolbar' }));
   await until(() => ui.evaluate(() => !document.getElementById('palette')!.hidden));
-  await ui.locator('#palette-input').fill('open selection as link');
-  const planned = await until(() => ui.evaluate(() => [...document.querySelectorAll('#palette-list li')].some((li) => li.querySelector('.planned') && li.textContent!.includes('Open Selection as Link'))));
+  await ui.locator('#palette-input').fill('sync');
+  const planned = await until(() => ui.evaluate(() => [...document.querySelectorAll('#palette-list li')].some((li) => li.querySelector('.planned') && li.textContent!.startsWith('Sync'))));
   check('the palette finds catalogued commands and marks the unbuilt ones as planned', !!planned);
   await ui.locator('#palette-input').fill('new tab');
   const firstHit = await until(() => ui.evaluate(() => { const li = document.querySelector('#palette-list li'); return li ? { text: li.textContent, planned: !!li.querySelector('.planned') } : undefined; }));
@@ -1197,7 +1197,246 @@ async function phase3Checks(): Promise<void> {
   await phase5Presentation({ run, list, readProfile, setAnswer, dialogs });
   // ---- Phase 5: keyboard browsing ----
   await phase5Keyboard({ run, list, readProfile });
+  // ---- Phase 5: tabs and windows ----
+  await phase5Tabs({ run, list, readProfile, setAnswer });
 }
+/** Pinned tabs, groups and stacks, split view, suspending, peeking, vertical tabs, windows and the tab copy/open helpers. */
+async function phase5Tabs(h: {
+  run: (id: string, args?: Record<string, string | number | boolean>) => Promise<{ ok: boolean; reason?: string }>;
+  list: (kind: string, query?: string) => Promise<{ id: number; title: string; url: string; detail: string }[]>;
+  readProfile: (name: string) => any;
+  setAnswer: (key: string, response: number) => Promise<void>;
+}): Promise<void> {
+  const { run, list, readProfile, setAnswer } = h;
+  const strip = () => ui.evaluate(() => [...document.querySelectorAll<HTMLElement>('#tabs .tab')].map((e) => ({
+    id: Number(e.dataset['id']), cls: e.className, title: e.querySelector('.title')?.textContent ?? '', shown: getComputedStyle(e).display !== 'none',
+  })));
+  const labels = () => ui.evaluate(() => [...document.querySelectorAll('#tabs .group-label')].map((e) => ({ text: e.textContent ?? '', elements: e.children.length })));
+  const address = async () => (await uiState()).address;
+  const notice = async () => (await uiState()).notice ?? '';
+  const contentsAt = (url: string) => app.evaluate(({ webContents }, u) => webContents.getAllWebContents().filter((w) => w.getURL() === u).length, url);
+  /** The window's attached views: address and bounds (only while a single window is open). */
+  const attached = () => app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.contentView.children.map((v) => ({ url: (v as Electron.WebContentsView).webContents.getURL(), ...v.getBounds() })));
+  const open = async (path: string) => {
+    await run('tab.new');
+    await go(`${base}${path}`);
+    return until(async () => (await address()) === `${base}${path}`);
+  };
+  const toolbars = () => app.windows().filter((p) => isToolbarUi(p.url()));
+  const w0 = toolbars().length;
+
+  // Three tabs to work with.
+  await run('tab.select', { index: 1 });
+  await run('tab.close-others');
+  await until(async () => (await uiState()).tabs === 1);
+  await go(`${base}/t1`);
+  await until(async () => (await address()) === `${base}/t1`);
+  await open('/t2');
+  await open('/t3');
+
+  // -- pinned tabs --
+  await run('tab.pin');
+  const pinned = await until(async () => { const s = await strip(); return s[0]?.cls.includes('pinned') && s[0].title === 'page /t3' && s; });
+  check('Pin Tab moves the tab to the left and draws it small, without a close button', !!pinned
+    && (await ui.evaluate(() => !document.querySelector('.tab.pinned .close') && document.querySelector<HTMLElement>('.tab.pinned')!.offsetWidth < 60)), JSON.stringify(await strip()));
+  check('a pinned tab is saved with the session', !!(await until(() => readProfile('session.json')?.windows?.[0]?.tabs?.some((t: { url: string; pinned?: boolean }) => t.url === `${base}/t3` && t.pinned), 5000)), JSON.stringify(readProfile('session.json')));
+  await run('tab.mute');
+  check('Mute Tab mutes the page and the tab shows it', (await app.evaluate(({ webContents }, u) => webContents.getAllWebContents().find((w) => w.getURL() === u)!.isAudioMuted(), `${base}/t3`))
+    && !!(await until(() => ui.evaluate(() => !!document.querySelector('.tab.active .sound')))));
+  await run('tab.mute');
+  await run('tab.select-first');
+  await run('tab.select', { index: 2 });
+  await run('tab.visit-previous');
+  check('First Tab and Last Visited Tab switch tabs', !!(await until(async () => (await address()) === `${base}/t3`)), await address());
+
+  // -- tab groups: names are bounded text --
+  await run('tab.select', { index: 2 });
+  const hostile = `<img src=x onerror="document.title='owned'">Research‮${'x'.repeat(100)}`;
+  await run('tab.new-group', { name: hostile });
+  const label = await until(async () => (await labels())[0]);
+  check('a tab group is drawn with its name as text only, bounded', !!label && label.elements === 0 && label.text.startsWith('<img src=x') && [...label.text].length <= 40 && !label.text.includes('‮')
+    && (await ui.title()) !== 'owned', JSON.stringify(label));
+  await run('tab.rename-group');
+  await until(() => ui.evaluate(() => !document.getElementById('prompt')!.hidden));
+  await ui.locator('#prompt-input').fill('Reading');
+  await ui.locator('#prompt-input').press('Enter');
+  check('Name Tab Group asks for the name in the toolbar', !!(await until(async () => (await labels())[0]?.text === 'Reading')) && (await ui.evaluate(() => document.getElementById('prompt')!.hidden)), JSON.stringify(await labels()));
+  await run('tab.group-tabs', { which: 'ungrouped' });
+  check('Group Tabs puts the ungrouped tabs into a second group', !!(await until(async () => (await labels()).length === 2)));
+  await run('tab.select', { index: 2 });
+  await run('tab.next-group');
+  check('Next Tab Group goes to the next group', !!(await until(async () => (await address()) === `${base}/t2`)), await address());
+  check('groups are saved with the session', !!(await until(() => { const w = readProfile('session.json')?.windows?.[0]; return w?.groups?.some((g: { name: string }) => g.name === 'Reading') && w.tabs.some((t: { url: string; group?: number }) => t.url === `${base}/t1` && t.group !== undefined); }, 5000)));
+  await run('tab.select', { index: 2 });
+  await run('tab.collapse-group');
+  const folded = await until(async () => { const s = await strip(); const t1 = s[1]; return t1 && !t1.shown && !t1.cls.includes('active') && s; });
+  check('Collapse Tab Group folds it into its label and moves to a tab outside it', !!folded, JSON.stringify(await strip()));
+  await run('tab.select', { index: 2 });
+  check('choosing a folded tab unfolds its group', !!(await until(async () => (await strip())[1]?.shown)));
+  await run('tab.ungroup', { all: true });
+  await run('tab.select', { index: 3 });
+  await run('tab.ungroup', { all: true });
+  check('Ungroup Tabs removes the groups', !!(await until(async () => (await labels()).length === 0)));
+  const r = await run('tab.rename-group', { group: 999999, name: 'x' });
+  check('a group that does not exist cannot be named', !r.ok);
+
+  // -- stacks: one slot in the strip --
+  await run('tab.select', { index: 2 });
+  await run('tab.stack');
+  const stacked = await until(async () => { const s = (await strip()).filter((t) => !t.cls.includes('pinned')); return s.length === 2 && s.filter((t) => t.shown).length === 1 && s; });
+  check('Stack Tabs gathers the site\'s tabs into one slot', !!stacked, JSON.stringify(await strip()));
+  const before = await address();
+  await ui.locator('.tab.stacked:not(.folded)').click();
+  check('clicking the stack goes through its tabs', !!(await until(async () => (await address()) !== before)), `${before} -> ${await address()}`);
+  await run('tab.unstack');
+  check('Unstack Tabs spreads them out again', !!(await until(async () => (await strip()).every((t) => t.shown))));
+
+  // -- split view: two guarded halves, focus follows the click --
+  await run('tab.select', { index: 2 });
+  await run('tab.split-horizontal');
+  const halves = await until(async () => {
+    const a = (await attached()).filter((v) => v.url === `${base}/t1` || v.url === `${base}/t2`);
+    return a.length === 2 && a[0]!.y === a[1]!.y && a[0]!.x !== a[1]!.x && a;
+  });
+  check('Split View shows two tabs side by side', !!halves, JSON.stringify(await attached()));
+  await app.evaluate(({ webContents }, u) => {
+    const wc = webContents.getAllWebContents().find((w) => w.getURL() === u)!;
+    wc.sendInputEvent({ type: 'mouseDown', x: 5, y: 5, button: 'left', clickCount: 1 });
+    wc.sendInputEvent({ type: 'mouseUp', x: 5, y: 5, button: 'left', clickCount: 1 });
+  }, `${base}/t2`);
+  check('clicking the other half moves focus and the address bar to it', !!(await until(async () => (await address()) === `${base}/t2`)), await address());
+  await run('tab.link-split-views');
+  const t2 = await tabWith(`${base}/t2`);
+  await t2!.evaluate(() => { location.href = 'file:///etc/passwd'; });
+  await sleep(600);
+  check('in a linked split, a link to a local file opens in neither half', (await contentsAt(`${base}/t1`)) === 1 && (await contentsAt(`${base}/t2`)) === 1 && (await contentsAt('file:///etc/passwd')) === 0);
+  await t2!.evaluate(() => document.getElementById('l')!.click());
+  check('in a linked split, a link opens in the other half', !!(await until(async () => (await contentsAt(`${base}/b`)) === 1)) && (await contentsAt(`${base}/t2`)) === 1 && (await contentsAt(`${base}/t1`)) === 0);
+  await run('tab.swap-split');
+  await run('tab.untile');
+  check('Untile Tabs ends the split and keeps both tabs', !!(await until(async () => (await attached()).filter((v) => v.url.startsWith(`${base}/`)).length === 1)) && (await uiState()).tabs === 3
+    && !!(await until(async () => (await strip()).every((t) => !t.cls.includes('split')))), JSON.stringify(await strip()));
+
+  // -- suspend: the renderer is closed, the tab stays --
+  await run('tab.select', { index: 2 });
+  await run('tab.suspend');
+  check('Suspend Tab closes the page\'s contents and keeps the tab and its title', !!(await until(async () => (await contentsAt(`${base}/b`)) === 0))
+    && !!(await until(async () => (await strip())[1]!.cls.includes('suspended'))) && (await strip())[1]!.title === 'page /b', `${JSON.stringify(await strip())} ${await notice()} ${await contentsAt(`${base}/b`)}`);
+  await run('tab.select', { index: 2 });
+  check('choosing a suspended tab loads its page again', !!(await until(async () => (await contentsAt(`${base}/b`)) === 1 && (await address()) === `${base}/b`)));
+
+  // -- peek and the all-tabs list --
+  await run('tab.select', { index: 3 });
+  await run('tab.peek');
+  const peeked = await until(async () => { const a = await attached(); return a.some((v) => v.url === `${base}/b`) && a.some((v) => v.url === `${base}/t2`) && a; });
+  check('Peek at Tab shows the last tab over the page without switching', !!peeked && (await address()) === `${base}/t2`, JSON.stringify(await attached()));
+  await run('tab.peek');
+  check('and Peek again hides it', !!(await until(async () => !(await attached()).some((v) => v.url === `${base}/b`))));
+  await run('tab.show-all');
+  const all = await until(async () => { const l = await list('alltabs'); return l.length === 3 && l; });
+  check('Show All Tabs lists every tab', !!all, JSON.stringify(await list('alltabs')));
+  const target = all?.find((t) => t.url === `${base}/t3`);
+  if (target) await run('tab.show-all', { id: target.id });
+  check('choosing one switches to it', !!(await until(async () => (await address()) === `${base}/t3`)));
+  check('the all-tabs list cannot be read once it is closed', (await list('alltabs')).length === 0);
+
+  // -- vertical tabs, beside the sidebar --
+  await run('tab.toggle-vertical');
+  const vt = await until(() => app.windows().find((p) => p.url().endsWith('#vtabs')));
+  check('Vertical Tabs draws the tab strip in its own view down the side', !!vt && !!(await until(async () => (await vt.evaluate(() => document.querySelectorAll('.tab').length)) === 3))
+    && (await ui.evaluate(() => getComputedStyle(document.getElementById('tabs')!).display === 'none')) && readProfile('settings.json')?.tabStrip?.vertical === true);
+  const vprobe = await vt!.evaluate(async () => ({
+    history: ((await window.anne.list({ kind: 'history', query: '' })) as unknown[]).length,
+    tabs: ((await window.anne.list({ kind: 'alltabs', query: '' })) as unknown[]).length,
+    palette: ((await window.anne.paletteSearch('reload')) as unknown[]).length,
+  }));
+  check('the vertical tab strip reads no lists and cannot use the palette', vprobe.history === 0 && vprobe.tabs === 0 && vprobe.palette === 0, JSON.stringify(vprobe));
+  await vt!.locator('.tab').nth(1).click();
+  check('a tab chosen in the vertical strip is shown', !!(await until(async () => (await address()) === `${base}/b`)));
+  await run('view.toggle-sidebar', { panel: 'bookmarks' });
+  const side = await until(async () => {
+    const v = (await attached());
+    const strip = await app.evaluate(({ webContents, BaseWindow }) => {
+      const find = (suffix: string) => { const wc = webContents.getAllWebContents().find((w) => w.getURL().endsWith(suffix)); return BaseWindow.getAllWindows()[0]!.contentView.children.find((c) => (c as Electron.WebContentsView).webContents === wc)?.getBounds(); };
+      return { tabs: find('#vtabs'), side: find('#sidebar') };
+    });
+    const page = v.find((x) => x.url === `${base}/b`);
+    return strip.tabs && strip.side && page && strip.tabs.x === 0 && strip.side.x >= strip.tabs.x + strip.tabs.width && page.x >= strip.side.x + strip.side.width && { ...strip, page };
+  });
+  check('the vertical tabs and a sidebar on the left are both shown, side by side', !!side, JSON.stringify(side));
+  await run('view.toggle-sidebar');
+  await run('tab.collapse-vertical');
+  check('Collapse Vertical Tabs narrows the strip', !!(await until(async () => {
+    const b = await app.evaluate(({ webContents, BaseWindow }) => { const wc = webContents.getAllWebContents().find((w) => w.getURL().endsWith('#vtabs')); return BaseWindow.getAllWindows()[0]!.contentView.children.find((c) => (c as Electron.WebContentsView).webContents === wc)?.getBounds().width; });
+    return b !== undefined && b < 60;
+  })) && readProfile('settings.json')?.tabStrip?.collapsed === true);
+  await run('tab.collapse-vertical');
+  await run('tab.toggle-vertical');
+  check('turning Vertical Tabs off brings the strip back to the top', !!(await until(() => ui.evaluate(() => getComputedStyle(document.getElementById('tabs')!).display !== 'none'))) && readProfile('settings.json')?.tabStrip?.vertical === false);
+
+  // -- windows --
+  await run('app.name-window', { name: `Work‮\n<b>${'y'.repeat(100)}` });
+  const title = await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.getTitle());
+  check('Name Window shows the cleaned, bounded name in the title', title.startsWith('Work <b>y') && !title.includes('‮') && title.length < 100, title);
+  check('the window name is saved with the session', !!(await until(() => (readProfile('session.json')?.windows?.[0]?.name ?? '').startsWith('Work <b>'), 5000)));
+  await run('app.always-on-top');
+  check('Always on Top keeps the window above others', await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.isAlwaysOnTop()));
+  await run('app.always-on-top');
+  await run('app.protect-window');
+  const tabsBefore = (await uiState()).tabs;
+  await app.evaluate(({ app: a }, u) => { a.emit('second-instance', {}, ['anne', u], '/'); }, `${base}/from-elsewhere`);
+  const other = await until(() => toolbars().find((p) => p !== ui));
+  check('a link from another program does not load in a protected window', !!other && !!(await tabWith('/from-elsewhere')) && (await uiState()).tabs === tabsBefore);
+  if (other) await other.evaluate(() => window.anne.execute({ id: 'app.close-window', source: 'toolbar' })).catch(() => {});
+  await until(() => toolbars().length === w0);
+  await run('app.protect-window');
+  await run('app.duplicate-window');
+  await until(() => toolbars().length === w0 + 1);
+  await sleep(500);
+  await setAnswer('into this one', 1);
+  await run('app.merge-windows');
+  check('Merge All Windows moves the other window\'s tabs here and closes it', !!(await until(() => toolbars().length === w0)) && !!(await until(async () => (await uiState()).tabs === tabsBefore * 2)), String((await uiState()).tabs));
+  await run('tab.close-duplicates');
+  check('Close Duplicate Tabs closes the copies', !!(await until(async () => (await uiState()).tabs === tabsBefore)), String((await uiState()).tabs));
+  check('Tile Windows runs', (await run('app.tile-windows')).ok);
+
+  // -- copying and opening addresses --
+  await app.evaluate(({ clipboard }) => clipboard.writeText(''));
+  await run('edit.copy-tab-urls');
+  const copied = (await app.evaluate(({ clipboard }) => clipboard.readText())).split('\n');
+  check('Copy Tab Addresses copies every tab\'s address, one per line', copied.length === tabsBefore && copied.includes(`${base}/t3`), JSON.stringify(copied));
+  const n = (await uiState()).tabs;
+  await app.evaluate(({ clipboard }) => clipboard.writeText('javascript:document.title="owned"'));
+  await run('tab.open-copied-url');
+  await sleep(500);
+  check('a script address on the clipboard is not run', !tabs().some((p) => p.url().startsWith('javascript:')) && !(await Promise.all(tabs().map((p) => p.title().catch(() => '')))).includes('owned'));
+  await app.evaluate(({ clipboard }, u) => clipboard.writeText(`  ${u}  `), `${base}/copied`);
+  await run('tab.open-copied-url');
+  check('Open Copied Address opens it in a new tab', !!(await until(async () => (await address()) === `${base}/copied`)));
+  const n2 = (await uiState()).tabs;
+  await run('tab.open-selection', { text: 'file:///etc/passwd' });
+  await sleep(500);
+  check('selected text naming a local file is not opened from a web page', (await uiState()).tabs === n2 && !tabs().some((p) => p.url().startsWith('file:')) && (await notice()).startsWith('Blocked'), await notice());
+  await run('tab.open-selection', { text: `${base}/selected` });
+  check('Open Selection as Link opens a web address', !!(await until(() => tabs().find((p) => p.url() === `${base}/selected`))));
+  await run('file.edit-url');
+  const prompt = await until(() => ui.evaluate(() => { const i = document.getElementById('prompt-input') as HTMLInputElement; return !document.getElementById('prompt')!.hidden && i.value; }));
+  check('Edit Address opens the prompt with the full address', prompt === `${base}/selected`, String(prompt));
+  await ui.locator('#prompt-input').fill(`${base}/edited`);
+  await ui.locator('#prompt-input').press('Enter');
+  check('and loads the edited address', !!(await until(async () => (await address()) === `${base}/edited`)));
+  await run('file.open-location-new-tab', { text: `${base}/typed` });
+  check('Open Location in New Tab opens the address in a new tab', !!(await until(async () => (await address()) === `${base}/typed`)) && (await uiState()).tabs === n2 + 2);
+  void n;
+
+  // Back to one ordinary tab.
+  await run('tab.select-first');
+  await run('tab.pin');
+  await run('tab.close-others');
+  await until(async () => (await uiState()).tabs === 1);
+  await run('app.name-window', { name: '' });
+}
+
 
 /** Link hints, numbered links, the link walk, modes, marks, scrolling, page-structure navigation, find and field edits. */
 async function phase5Keyboard(h: {

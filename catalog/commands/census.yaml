@@ -47,7 +47,7 @@
 - { id: tab.move-to-new-window, label: Move Tab to New Window, aliases: [Detach Tab], category: tab, description: "Move this tab into a window of its own.", status: implement, phase: 3, platforms: [desktop] }
 - { id: tab.select-last, label: Last Tab, aliases: [Select Last Tab], category: tab, description: "Switch to the rightmost tab.", status: implement, phase: 3, platforms: [desktop] }
 - { id: tab.open-link-in-window, label: Open Link in New Window, category: tab, description: "Open a link in a new window.", status: implement, phase: 3, platforms: [desktop], requires: [network], args: [{ name: url, type: url }] }
-- { id: tab.toggle-vertical, label: Vertical Tabs, aliases: [Tabs on the Side], category: tab, description: "Show the tab strip down the side of the window.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.toggle-vertical, label: Vertical Tabs, aliases: [Tabs on the Side], category: tab, description: "Show the tab strip down the side of the window.", status: implement, phase: 5, platforms: [desktop], checked: "ui.verticalTabs", requires: [settings] }
 
 # ---- bookmark ----
 - { id: bookmark.add-all-tabs, label: Bookmark All Tabs, aliases: [Bookmark Open Tabs], category: bookmark, description: "Bookmark every open tab in one folder.", status: implement, phase: 3, platforms: [desktop, android] }
@@ -107,12 +107,12 @@
 
 # ---- tab ----
 - { id: tab.new-private, label: New Private Tab, category: tab, description: "Open a tab that keeps no history or cookies.", status: implement, phase: 3, platforms: [desktop] }
-- { id: tab.show-all, label: Show All Tabs, aliases: [Tab Overview], category: tab, description: "Show every open tab at once.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: tab.show-all, label: Show All Tabs, aliases: [Tab Overview], category: tab, description: "List every open tab of every window, to switch to one.", status: implement, phase: 5, platforms: [desktop, android], args: [{ name: id, type: number, optional: true, description: "Switch to this tab, in whichever window it is" }] }
 - { id: tab.search, label: Search Tabs, category: tab, description: "Find an open tab by its title or address.", status: implement, phase: 3, platforms: [desktop] }
 - { id: tab.close-to-end, label: Close Tabs to the Right, aliases: [Close Tabs to the End], category: tab, description: "Close every tab to the right of this one.", status: implement, phase: 3, platforms: [desktop, android] }
-- { id: tab.split-horizontal, label: Split View Left/Right, aliases: [Split View Horizontally], category: tab, description: "Show two pages side by side in one window.", status: implement, phase: 5, platforms: [desktop] }
-- { id: tab.split-vertical, label: Split View Top/Bottom, aliases: [Split View Vertically], category: tab, description: "Show two pages one above the other in one window.", status: implement, phase: 5, platforms: [desktop] }
-- { id: tab.close-split, label: Close Split View, aliases: [Remove Active View], category: tab, description: "Close one half of a split view.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.split-horizontal, label: Split View Left/Right, aliases: [Split View Horizontally], category: tab, description: "Show this tab and the next one (or a new one) side by side in one window.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.split-vertical, label: Split View Top/Bottom, aliases: [Split View Vertically], category: tab, description: "Show this tab and the next one (or a new one) one above the other in one window.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.close-split, label: Close Split View, aliases: [Remove Active View], category: tab, description: "Close the focused half of a split view.", status: implement, phase: 5, platforms: [desktop], when: "tab.split" }
 - { id: tab.open-image-in-window, label: Open Image in New Window, category: tab, description: "Open an image by itself in a new window.", status: implement, phase: 3, platforms: [desktop], requires: [network], args: [{ name: url, type: url }] }
 
 # ---- bookmark ----
@@ -179,20 +179,20 @@
 - { id: nav.previous-page, label: Previous Page, aliases: [Follow Previous Link], category: nav, description: "Follow the link on the page labelled previous or a left arrow.", status: implement, phase: 5, platforms: [desktop], requires: [page-script] }
 
 # ---- file ----
-- { id: file.open-location-new-tab, label: Open Location in New Tab, category: file, description: "Type an address or search and open it in a new tab.", status: implement, phase: 5, platforms: [desktop] }
-- { id: file.edit-url, label: Edit Address, aliases: [Edit Current URL], category: file, description: "Edit the address of the current page and load the result.", status: implement, phase: 5, platforms: [desktop] }
+- { id: file.open-location-new-tab, label: Open Location in New Tab, category: file, description: "Type an address or search and open it in a new tab.", status: implement, phase: 5, platforms: [desktop], args: [{ name: text, type: string, optional: true, description: "Address or search; asks for it if not given" }] }
+- { id: file.edit-url, label: Edit Address, aliases: [Edit Current URL], category: file, description: "Edit the address of the current page and load the result.", status: implement, phase: 5, platforms: [desktop], args: [{ name: text, type: string, optional: true, description: "The edited address; asks for it if not given, filled with the current one" }] }
 
 # ---- edit ----
 - { id: edit.find-selection, label: Find Selected Text, category: edit, description: "Search the page for the text that is selected.", status: implement, phase: 5, platforms: [desktop], requires: [page-script] }
 - { id: edit.find-selection-back, label: Find Selected Text Backwards, category: edit, description: "Search backwards for the text that is selected.", status: implement, phase: 5, platforms: [desktop], requires: [page-script] }
 
 # ---- tab ----
-- { id: tab.open-copied-url, label: Open Copied Address in New Tab, category: tab, description: "Open the address on the clipboard in a new tab.", status: implement, phase: 5, platforms: [desktop], requires: [clipboard, network] }
+- { id: tab.open-copied-url, label: Open Copied Address in New Tab, category: tab, description: "Open the address on the clipboard in a new tab, as if it had been typed (text that is not an address is searched for).", status: implement, phase: 5, platforms: [desktop], requires: [clipboard, network] }
 - { id: tab.visit-previous, label: Last Visited Tab, aliases: [Previously Visited Tab], category: tab, description: "Switch to the tab you were last using.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tab.select-first, label: First Tab, aliases: [Select First Tab], category: tab, description: "Switch to the leftmost tab.", status: implement, phase: 5, platforms: [desktop] }
-- { id: tab.pin, label: Pin Tab, aliases: [Unpin Tab], category: tab, description: "Pin or unpin this tab. Pinned tabs are small and stay at the left.", status: implement, phase: 5, platforms: [desktop, android] }
-- { id: tab.mute, label: Mute Tab, aliases: [Unmute Tab], category: tab, description: "Mute or unmute the sound of this tab.", status: implement, phase: 5, platforms: [desktop, android] }
-- { id: tab.close-left, label: Close Tabs to the Left, category: tab, description: "Close every tab to the left of this one.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.pin, label: Pin Tab, aliases: [Unpin Tab], category: tab, description: "Pin or unpin this tab. Pinned tabs are small, stay at the left, leave their group and are restored with the session.", status: implement, phase: 5, platforms: [desktop, android], args: [{ name: index, type: number, optional: true, description: "Position of the tab in the strip, from 1; the current tab if not given" }], checked: "tab.pinned" }
+- { id: tab.mute, label: Mute Tab, aliases: [Unmute Tab], category: tab, description: "Mute or unmute the sound of this tab.", status: implement, phase: 5, platforms: [desktop, android], args: [{ name: index, type: number, optional: true, description: "Position of the tab in the strip, from 1; the current tab if not given" }], checked: "tab.muted" }
+- { id: tab.close-left, label: Close Tabs to the Left, category: tab, description: "Close every tab to the left of this one, except pinned tabs.", status: implement, phase: 5, platforms: [desktop] }
 
 # ---- bookmark ----
 - { id: bookmark.quick-add, label: Add Quickmark, aliases: [Save Quickmark], category: bookmark, description: "Give this page a short name you can type to return to it.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string, optional: true }] }
@@ -246,25 +246,25 @@
 # ======== fifth batch: Otter (Opera-style actions), ELinks managers, Chromium extras ========
 
 # ---- app ----
-- { id: app.tile-windows, label: Tile Windows, category: app, description: "Arrange all windows side by side so none overlaps another.", status: implement, phase: 5, platforms: [desktop] }
-- { id: app.cascade-windows, label: Cascade Windows, category: app, description: "Arrange all windows in an overlapping stack.", status: implement, phase: 5, platforms: [desktop] }
+- { id: app.tile-windows, label: Tile Windows, category: app, description: "Arrange all windows on this window's screen side by side so none overlaps another.", status: implement, phase: 5, platforms: [desktop] }
+- { id: app.cascade-windows, label: Cascade Windows, category: app, description: "Arrange all windows on this window's screen in an overlapping stack.", status: implement, phase: 5, platforms: [desktop] }
 - { id: app.reopen-window, label: Reopen Closed Window, category: app, description: "Bring back the window closed most recently.", status: implement, phase: 3, platforms: [desktop] }
-- { id: app.always-on-top, label: Always on Top, category: app, description: "Keep this window above all others.", status: implement, phase: 5, platforms: [desktop] }
+- { id: app.always-on-top, label: Always on Top, category: app, description: "Keep this window above all others.", status: implement, phase: 5, platforms: [desktop], checked: "window.alwaysOnTop" }
 - { id: app.switch-language, label: Switch Language, aliases: [Application Language], category: app, description: "Choose the language of the menus and the language asked of web sites. Takes effect after a restart; messages and dialogs stay in English.", status: implement, phase: 3, platforms: [desktop, android], requires: [settings], args: [{ name: language, type: string, optional: true, description: "A language tag such as es, or en" }] }
 
 # ---- tab ----
-- { id: tab.peek, label: Peek at Tab, category: tab, description: "Show a tab in a small window without switching to it.", status: implement, phase: 5, platforms: [desktop] }
-- { id: tab.suspend, label: Suspend Tab, aliases: [Hibernate Tab], category: tab, description: "Free the memory a tab uses; it reloads when you return to it.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.peek, label: Peek at Tab, category: tab, description: "Show another tab (the last one used) in a small box over the page without switching to it. Click it to switch; click the page to hide it.", status: implement, phase: 5, platforms: [desktop], args: [{ name: id, type: number, optional: true, description: "The tab to peek at" }] }
+- { id: tab.suspend, label: Suspend Tab, aliases: [Hibernate Tab], category: tab, description: "Unload a tab's page to free its memory, keeping its title and address; it loads again when you return to it. Its back and forward history is lost.", status: implement, phase: 5, platforms: [desktop], args: [{ name: index, type: number, optional: true, description: "Position of the tab in the strip, from 1; the current tab if not given" }] }
 - { id: tab.clear-history, label: Clear Tab History, category: tab, description: "Forget the back and forward history of this tab only.", status: implement, phase: 5, platforms: [desktop] }
-- { id: tab.close-private, label: Close Private Tabs, category: tab, description: "Close every private tab.", status: implement, phase: 5, platforms: [desktop] }
-- { id: tab.close-private-now, label: Close Private Tabs Now, aliases: [Panic Button], category: tab, description: "Close every private tab and window at once, without asking.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.close-private, label: Close Private Tabs, category: tab, description: "Close every private window and its tabs, after asking. (Private tabs live in private windows in this browser.)", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.close-private-now, label: Close Private Tabs Now, aliases: [Panic Button], category: tab, description: "Close every private window and its tabs at once, without asking.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tab.reload-all, label: Reload All Tabs, category: tab, description: "Reload every open tab.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tab.new-right, label: New Tab to the Right, category: tab, description: "Open a new tab next to this one instead of at the end.", status: implement, phase: 3, platforms: [desktop] }
 - { id: tab.send-to-device, label: Send Tab to Your Devices, aliases: [Send Tab to Self], category: tab, description: "Send this page to another device where you are signed in.", status: implement, phase: 7, platforms: [desktop, android], requires: [network] }
 - { id: tab.open-link-background, label: Open Link in Background Tab, category: tab, description: "Open a link in a new tab without switching to it.", status: implement, phase: 3, platforms: [desktop, android], requires: [network], args: [{ name: url, type: url }] }
 - { id: tab.open-link-private-tab, label: Open Link in Private Tab, category: tab, description: "Open a link in a new private tab.", status: implement, phase: 3, platforms: [desktop], requires: [network], args: [{ name: url, type: url }] }
 - { id: tab.open-link-private-window, label: Open Link in Private Window, category: tab, description: "Open a link in a new private window.", status: implement, phase: 3, platforms: [desktop], requires: [network], args: [{ name: url, type: url }] }
-- { id: tab.open-selection, label: Open Selection as Link, category: tab, description: "Open the selected text as an address in a new tab.", status: implement, phase: 5, platforms: [desktop], requires: [network] }
+- { id: tab.open-selection, label: Open Selection as Link, category: tab, description: "Open the selected text as an address in a new tab, as a link on the page would open; other text is searched for.", status: implement, phase: 5, platforms: [desktop], args: [{ name: text, type: string, optional: true, description: "The text; the page's selection if not given" }], requires: [network, page-script] }
 
 # ---- nav ----
 - { id: nav.scheduled-reload, label: Reload Every, aliases: [Schedule Reload, Auto Refresh], category: nav, description: "Reload this page automatically at an interval you choose.", status: implement, phase: 5, platforms: [desktop], args: [{ name: seconds, type: number }] }
@@ -371,7 +371,7 @@
 - { id: view.reading-list, label: Reading List, aliases: [Show Reading List Sidebar], category: view, description: "Show the list of pages kept to read later.", status: implement, phase: 5, platforms: [desktop, android] }
 - { id: file.share, label: Share, category: file, description: "Send this page's address through the system's sharing options.", status: implement, phase: 5, platforms: [desktop, android], requires: [external-app] }
 - { id: file.export-pdf, label: Export as PDF, category: file, description: "Save the page as a PDF file.", status: implement, phase: 5, platforms: [desktop], requires: [filesystem] }
-- { id: tab.new-group, label: New Tab Group, aliases: [New Empty Tab Group], category: tab, description: "Start a named group of tabs that can be switched to as a set.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tab.new-group, label: New Tab Group, aliases: [New Empty Tab Group], category: tab, description: "Put this tab into a new tab group, then name it.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string, optional: true, description: "Name for the group" }] }
 - { id: page.hide-distracting-items, label: Hide Distracting Items, aliases: [Distraction Control], category: page, description: "Pick parts of a page to hide, and show them again later.", status: implement, phase: 7, platforms: [desktop] }
 - { id: edit.autofill, label: AutoFill Form, aliases: [AutoFill], category: edit, description: "Fill the form with saved contact details.", status: implement, phase: 3, platforms: [desktop, android], requires: [credentials] }
 - { id: edit.transform-case, label: Change Case, aliases: [Make Upper Case, Make Lower Case, Capitalize], category: edit, description: "Change the selected text in a form field to upper case, lower case or capitalized.", status: implement, phase: 7, platforms: [desktop] }
