@@ -85,6 +85,7 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       { id: 'tab.open-link-private-window', args: { url: t.linkURL } }, SEP,
       { id: 'file.save-link', args: { url: t.linkURL }, enabled: /^https?:/i.test(t.linkURL) },
       { id: 'bookmark.link', args: { url: t.linkURL }, enabled: /^(https?|gopher):/i.test(t.linkURL) },
+      { id: 'bookmark.add-to-reading-list', args: { url: t.linkURL }, label: 'Add Link to Reading List', enabled: /^(https?|gopher):/i.test(t.linkURL) },
       { id: 'edit.copy-link', args: { url: t.linkURL } },
       ...(t.linkText?.trim() ? [{ id: 'edit.copy-link-text', args: { text: t.linkText.trim().slice(0, MAX_SELECTION) } }] : []),
       SEP,
@@ -115,7 +116,7 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
 
   const selection = t.selectionText.trim().slice(0, MAX_SELECTION);
   if (selection && !t.isEditable) {
-    items.push({ id: 'edit.copy' }, { id: 'page.search-selection', args: { text: selection } }, SEP);
+    items.push({ id: 'edit.copy' }, { id: 'page.search-selection', args: { text: selection } }, { id: 'module.notes', args: { text: selection }, label: 'Add to Notes' }, SEP);
   }
 
   if (!t.linkURL && !['image', 'video', 'audio'].includes(t.mediaType) && !selection && !t.isEditable) {

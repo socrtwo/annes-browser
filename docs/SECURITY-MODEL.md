@@ -87,13 +87,19 @@ FTP, NNTP and Finger clients must reuse `app/core/security/net-policy.ts` and me
 
 It has five functions: run a command, search the palette, read the open list panel, close the overlay, receive state. The main process:
 
-- accepts messages only from the top frame of that window's own UI view at the UI origin;
+- accepts messages only from the top frame of that window's own UI view, or its docked sidebar view (the same page, `index.html#sidebar`), at the UI origin; the status-bar view is never a sender;
 - validates the shape of every message (`app/core/ipc.ts`), rejecting unknown fields and inherited properties;
 - lets the UI claim only the sources `toolbar` or `palette`, never `internal`;
-- answers a list request only for the panel that is open in that window (bookmarks, history or downloads);
+- answers a list request only for the panel that is open in that window: the toolbar view may read the overlay panel that is open, the sidebar view only the list the docked sidebar shows (bookmarks, history, downloads, reading list or notes, never cookies or passwords); only the toolbar view may search the palette or close an overlay;
 - then runs the request through the registry like any other invocation.
 
 So the worst a compromised UI can do is what the user could do from the palette and panels. That includes reading bookmarks and history, which the user can also do; it still has no network access to send them anywhere. *(smoke: "a panel cannot be read while it is closed", "another panel cannot be read while this one is open")* *(smoke: "IPC rejects forged source, extra fields, unknown commands, bad argument types")*
+
+### The sidebar and its web panel
+
+The docked sidebar is a third view of the browser UI, with the same preload, session and content policy as the toolbar. Notes and reading-list titles are shown with `textContent` only; notes are stored as text with control and direction-override characters removed. The web panel is not part of the UI: it is an ordinary tab-like web page in the window's own web session (never `anne-ui`), with no preload, under the same navigation, redirect, pop-up and key rules as a tab, and it accepts only `http` and `https` addresses. *(smoke: "the web panel is in the web session, not the interface's, with no preload", "the web panel cannot navigate to local files, internal pages or the browser UI", "the sidebar reads only the list it shows, and cannot use the palette")*
+
+Text Size inserts a constant user style sheet (`webContents.insertCSS`, user origin) chosen by size; nothing from a page is put into it.
 
 ### A page asks for device or data permissions
 

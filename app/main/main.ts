@@ -5,6 +5,7 @@ import type { Catalog } from '../core/catalog/types.ts';
 import { proxyConfig, SEARCH_ENGINES, SettingsStore } from '../core/data/settings.ts';
 import { UrlStore } from '../core/data/url-store.ts';
 import { BookmarkStore, MENU_ROOT } from '../core/data/bookmark-store.ts';
+import { NoteStore, ReadingList } from '../core/data/sidebar-stores.ts';
 import { SiteSettings } from '../core/security/site-settings.ts';
 import { CredentialStore } from '../core/data/credential-store.ts';
 import { randomUUID } from 'node:crypto';
@@ -137,6 +138,8 @@ let logins!: CredentialStore;
 const readerShelf = new ReaderShelf(randomUUID);
 let history!: UrlStore;
 let downloads!: Downloads;
+let readingList!: ReadingList;
+let notes!: NoteStore;
 
 function windowFor(wc: WebContents): BrowserWindow | undefined {
   return [...windows].find((w) => w.owns(wc));
@@ -418,7 +421,7 @@ async function clearData(w: BrowserWindow): Promise<void> {
     detail: [
       'History Only: the list of pages you visited, and recently closed tabs.',
       'Everything: also cookies (you will be signed out of sites), cached files, site storage, site permissions and the download list.',
-      'Bookmarks, settings, saved passwords and downloaded files are kept.',
+      'Bookmarks, the reading list, notes, settings, saved passwords and downloaded files are kept.',
       w.isPrivate ? 'This clears your normal browsing data. This private window is erased when it closes.' : '',
     ].filter(Boolean).join('\n\n'),
   });
@@ -442,16 +445,43 @@ async function clearData(w: BrowserWindow): Promise<void> {
 
 // ---- IPC from the browser UI ----
 
-/** Find the window whose UI sent an IPC message; anything else is ignored. */
-function senderWindow(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent): BrowserWindow | undefined {
+/** Find the window whose UI (toolbar or sidebar view) sent an IPC message, and which view; anything else is ignored. */
+function sender(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent): { w: BrowserWindow; role: 'toolbar' | 'sidebar' } | undefined {
   const frame = event.senderFrame;
   if (!frame) return undefined;
   const isMain = frame === event.sender.mainFrame;
-  return [...windows].find((w) => w.isUiSender(event.sender, frame.url, isMain));
+  for (const w of windows) {
+    const role = w.uiRole(event.sender, frame.url, isMain);
+    if (role) return { w, role };
+  }
+  return undefined;
+}
+function senderWindow(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent): BrowserWindow | undefined {
+  return sender(event)?.w;
+}
+/** The toolbar view only: the palette and overlays belong to it. */
+function toolbarSender(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent): BrowserWindow | undefined {
+  const s = sender(event);
+  return s?.role === 'toolbar' ? s.w : undefined;
 }
 
-function listItems(w: BrowserWindow, kind: 'bookmarks' | 'history' | 'downloads' | 'tabs', query: string): ListItem[] {
+function listItems(w: BrowserWindow, kind: 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'reading' | 'notes', query: string): ListItem[] {
   if (kind === 'downloads') return downloads.list(query);
+  const day = (t: number) => (t ? new Date(t).toLocaleDateString() : '');
+  if (kind === 'reading') {
+    return readingList.search(query, 500).map((e): ListItem => ({
+      id: e.id, title: e.title, url: displayUrl(e.url).slice(0, 500), detail: `${e.read ? 'Read' : 'Unread'}${e.time ? ` · added ${day(e.time)}` : ''}`,
+      open: 'bookmark.reading-list-open', remove: 'bookmark.reading-list-remove',
+      secondary: { command: 'bookmark.reading-list-toggle-read', label: e.read ? 'Mark unread' : 'Mark read' },
+    }));
+  }
+  if (kind === 'notes') {
+    // The note's text and its page's title are shown as text only; the UI never parses them.
+    return notes.search(query, 500).map((n): ListItem => ({
+      id: n.id, title: n.text, url: n.url ? displayUrl(n.url).slice(0, 500) : '', detail: [day(n.time), n.title].filter(Boolean).join(' · ').slice(0, 300),
+      ...(n.url && { open: 'module.notes-open' }), remove: 'module.notes-remove',
+    }));
+  }
   if (kind === 'tabs') return w.tabList(query);
   if (kind === 'bookmarks') return w.bookmarkList(query);
   const when = (t: number) => new Date(t).toLocaleString();
@@ -523,14 +553,15 @@ function installIpc(): void {
   });
   ipcMain.handle(IPC.paletteSearch, (event, raw: unknown) => {
     const query = parsePaletteQuery(raw);
-    if (!senderWindow(event) || query === undefined) return [];
+    if (!toolbarSender(event) || query === undefined) return [];
     return palette.search(query, 30);
   });
   ipcMain.handle(IPC.list, (event, raw: unknown) => {
     const req = parseListRequest(raw);
-    const w = senderWindow(event);
-    // A panel can only be read while it is open.
-    if (!w || !req || w.overlay !== req.kind) return [];
+    const from = sender(event);
+    // A panel can only be read while it is open: the toolbar view's overlay, or the list the docked sidebar shows.
+    if (!from || !req || (from.role === 'toolbar' ? from.w.overlay : from.w.sidebarList()) !== req.kind) return [];
+    const w = from.w;
     if (req.kind === 'passwords') {
       // Site and user name only. A password leaves the store through Copy or Fill, each after its own check.
       return logins.list(req.query).slice(0, 500).map((c): ListItem => ({
@@ -541,7 +572,7 @@ function installIpc(): void {
     return req.kind === 'cookies' ? cookieList(w, req.query) : listItems(w, req.kind, req.query);
   });
   ipcMain.on(IPC.ready, (event) => senderWindow(event)?.sendState());
-  ipcMain.on(IPC.closeOverlay, (event) => senderWindow(event)?.setOverlay(undefined));
+  ipcMain.on(IPC.closeOverlay, (event) => toolbarSender(event)?.setOverlay(undefined));
 }
 
 /** URLs handed over by the operating system (default-browser launches, second instances). */
@@ -575,6 +606,8 @@ if (!app.requestSingleInstanceLock()) {
   app.on('before-quit', () => {
     history?.flush();
     bookmarks?.flush();
+    readingList?.flush();
+    notes?.flush();
   });
 
   void app.whenReady().then(() => {
@@ -584,6 +617,8 @@ if (!app.requestSingleInstanceLock()) {
       keymaps: catalog.keymaps.map((k) => k.id),
     });
     bookmarks = new BookmarkStore({ path: join(profile, 'bookmarks.json'), writeDelayMs: 200 });
+    readingList = new ReadingList({ path: join(profile, 'reading-list.json'), writeDelayMs: 200 });
+    notes = new NoteStore({ path: join(profile, 'notes.json'), writeDelayMs: 200 });
     siteSettings = new SiteSettings(join(profile, 'site-settings.json'));
     // Development and tests only: a machine with no keychain may use Electron's fixed-key fallback.
     const weakKeychain = dev && process.platform === 'linux' && process.env['ANNE_DEV_WEAK_KEYCHAIN'] === '1';
@@ -621,7 +656,7 @@ if (!app.requestSingleInstanceLock()) {
     const saved = readJson(sessionPath);
     previousSession = parseSession(saved.kind === 'ok' ? saved.value : undefined);
     app.on('before-quit', saveSession);
-    reportLoadProblems([...settings.loadProblems, ...bookmarks.loadProblems, ...history.loadProblems, ...siteSettings.loadProblems, ...logins.loadProblems]);
+    reportLoadProblems([...settings.loadProblems, ...bookmarks.loadProblems, ...history.loadProblems, ...readingList.loadProblems, ...notes.loadProblems, ...siteSettings.loadProblems, ...logins.loadProblems]);
     previewDir = join(app.getPath('userData'), 'print-previews');
     removePrintPreviews(previewDir);
     // Words ignored last time were to last only until the browser closed. If it did not close cleanly, take them out now.
@@ -631,6 +666,8 @@ if (!app.requestSingleInstanceLock()) {
     // Where scripts are off for every site, no service worker installed earlier may go on answering for pages.
     if (!siteSettings.defaults().javascript) void session.fromPartition(WEB_PARTITION).clearStorageData({ storages: ['serviceworkers', 'cachestorage'] });
     bookmarks.onDidChange(dataChanged);
+    readingList.onDidChange(dataChanged);
+    notes.onDidChange(dataChanged);
     history.onDidChange(dataChanged);
     settings.onDidChange(() => { for (const p of policies.keys()) applyProxy(p); for (const w of windows) refresh(w); });
     downloads = new Downloads(
@@ -641,16 +678,20 @@ if (!app.requestSingleInstanceLock()) {
     hardenUiSession(session.fromPartition(UI_PARTITION));
     serveUi(session.fromPartition(UI_PARTITION), join(dist, 'ui'));
     registerHandlers(registry, {
-      settings, bookmarks, history, downloads, site: siteSettings,
+      settings, bookmarks, history, downloads, site: siteSettings, readingList, notes,
       certificateInfo,
       removeSiteCookies,
       logins,
       readerShelf,
       previewDir: () => previewDir,
-      showMenuBar: (w) => {
+      showMenuBar: (w, at) => {
         menuCache.delete(w);
         applyMenu(w);
-        (os === 'mac' ? Menu.getApplicationMenu() : menus.get(w))?.popup({ window: w.win as Electron.BrowserWindow, x: 0, y: 0 });
+        // Kept inside the window, whatever position the interface asked for.
+        const { width, height } = w.win.getContentBounds();
+        const x = at ? Math.max(0, Math.min(Math.round(at.x), width - 1)) : 0;
+        const y = at ? Math.max(0, Math.min(Math.round(at.y), height - 1)) : 0;
+        (os === 'mac' ? Menu.getApplicationMenu() : menus.get(w))?.popup({ window: w.win as Electron.BrowserWindow, x, y });
       },
       ignoreWord: async (w, word) => {
         const ses = w.activeContents?.session;

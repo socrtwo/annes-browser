@@ -1,4 +1,5 @@
-import type { ExecuteRequest, ListItem, ListKind, WindowState } from '../core/ipc.ts';
+import type { ExecuteRequest, ListItem, ListKind, SidebarPanel, WindowState } from '../core/ipc.ts';
+import { TEXT_SIZE_LABELS, TEXT_SIZES, TOOLBAR_BUTTONS } from '../core/toolbar.ts';
 import type { PaletteHit } from '../core/palette/search.ts';
 import type { AnneApi } from '../preload/chrome.ts';
 
@@ -46,6 +47,15 @@ const statusEl = $('status');
 /** This page is the window's status bar, not its toolbar: it only shows the status line. */
 const statusMode = location.hash === '#status';
 if (statusMode) document.body.classList.add('status-mode');
+/** This page is the window's docked sidebar: it shows one list panel, or the header above the web panel. */
+const sidebarMode = location.hash === '#sidebar';
+if (sidebarMode) document.body.classList.add('sidebar-mode');
+const sidebarHead = $('sidebar-head');
+const webEmpty = $('web-empty');
+const security = $('security');
+const throbber = $('throbber');
+const noteForm = $<HTMLFormElement>('note-form');
+const noteText = $<HTMLTextAreaElement>('note-text');
 
 type Args = ExecuteRequest['args'];
 const run = (id: string, source: ExecuteRequest['source'] = 'toolbar', args?: Args) =>
@@ -66,8 +76,15 @@ let shownListVersion = -1;
 let shownListView = '';
 let shownPanel: ListKind | undefined;
 
-const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs', cookies: 'Cookies', passwords: 'Saved passwords' };
-const isListKind = (o: string | undefined): o is ListKind => o === 'bookmarks' || o === 'history' || o === 'downloads' || o === 'tabs' || o === 'cookies' || o === 'passwords';
+const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs', cookies: 'Cookies', passwords: 'Saved passwords', reading: 'Reading list', notes: 'Notes' };
+const isListKind = (o: string | undefined): o is ListKind => o !== undefined && Object.hasOwn(PANEL_TITLES, o);
+
+/** The list this view shows: the overlay panel in the toolbar view, the docked panel in the sidebar view. */
+function currentKind(s: WindowState | undefined): ListKind | undefined {
+  if (!s) return undefined;
+  if (sidebarMode) return s.sidebar?.docked && s.sidebar.panel !== 'web' ? s.sidebar.panel : undefined;
+  return isListKind(s.overlay) ? s.overlay : undefined;
+}
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -158,11 +175,11 @@ function renderList(items: ListItem[]): void {
 }
 
 async function loadList(): Promise<void> {
-  if (!isListKind(state?.overlay)) return;
-  const kind = state.overlay;
+  const kind = currentKind(state);
+  if (!kind) return;
   const seq = ++listSeq;
   const items = (await window.anne.list({ kind, query: panelInput.value.slice(0, 200) })) as ListItem[];
-  if (seq !== listSeq || state?.overlay !== kind) return;
+  if (seq !== listSeq || currentKind(state) !== kind) return;
   renderList(Array.isArray(items) ? items : []);
 }
 
@@ -179,7 +196,7 @@ const bmFolderRow = $('bm-folder-row');
 let shownForm = '';
 /** The bookmark manager's heading, buttons and inline form. Every action is an ordinary command. */
 function renderBookmarkTools(s: WindowState): void {
-  const panel = s.overlay === 'bookmarks' ? s.bookmarks : undefined;
+  const panel = currentKind(s) === 'bookmarks' ? s.bookmarks : undefined;
   bmTools.hidden = !panel;
   if (!panel) { bmForm.hidden = true; shownForm = ''; return; }
   bmPath.textContent = panel.path.join(' › ');
@@ -256,6 +273,48 @@ function renderPrefs(s: WindowState): void {
   section('Menus and keys');
   select('Menu layout', p.layout, p.layouts, (id) => run('view.menu-layout', 'toolbar', { layout: id }));
   select('Keymap', p.keymap, p.keymaps, (id) => run('view.keymap', 'toolbar', { keymap: id }));
+  section('Toolbar');
+  {
+    const order = p.toolbar.buttons;
+    const fixed = p.readOnly || p.toolbar.locked;
+    const label = (id: string) => TOOLBAR_BUTTONS.find((b) => b.id === id)?.label ?? id;
+    const arrange = (next: string[]) => run('view.customize-toolbar', 'toolbar', { buttons: next.join(',') });
+    order.forEach((id, i) => {
+      const row = el('div', 'tb-row');
+      const button = (text: string, title: string, disabled: boolean, next: () => string[]) => {
+        const b = el('button', '', text);
+        b.type = 'button';
+        b.title = title;
+        b.setAttribute('aria-label', `${title}: ${label(id)}`);
+        b.disabled = fixed || disabled;
+        b.addEventListener('click', () => arrange(next()));
+        return b;
+      };
+      const swap = (j: number) => () => { const n = [...order]; [n[i], n[j]] = [n[j]!, n[i]!]; return n; };
+      row.append(el('span', '', label(id)),
+        button('\u2191', 'Move earlier', i === 0, swap(i - 1)),
+        button('\u2193', 'Move later', i === order.length - 1, swap(i + 1)),
+        button('\u00d7', 'Remove', id === 'address', () => order.filter((x) => x !== id)));
+      nodes.push(row);
+    });
+    const missing = TOOLBAR_BUTTONS.filter((b) => !order.includes(b.id));
+    if (missing.length > 0) {
+      const row = el('label', '');
+      const box = el('select', '');
+      const first = el('option', '', 'Choose a button…');
+      first.value = '';
+      box.append(first);
+      for (const b of missing) { const o = el('option', '', b.label); o.value = b.id; box.append(o); }
+      box.disabled = fixed;
+      box.addEventListener('change', () => { if (box.value) arrange([...order, box.value]); });
+      row.append(el('span', '', 'Add a button'), box);
+      nodes.push(row);
+    }
+  }
+  toggle('Lock toolbars', p.toolbar.locked, 'view.lock-toolbars');
+  action('Reset toolbars…', 'view.reset-toolbars');
+  select('Text size', p.textSize, TEXT_SIZES.map((t) => ({ id: t, label: TEXT_SIZE_LABELS[t] })), (id) => run('view.text-size', 'toolbar', { size: id }));
+  select('Sidebar position', p.sidebarPosition, [{ id: 'left', label: 'Left' }, { id: 'right', label: 'Right' }, { id: 'floating', label: 'Floating over the page' }], (id) => run('view.sidebar-position', 'toolbar', { position: id }));
   section('Start and search');
   action('Use current page', 'nav.set-home-page', p.homePage, 'Home page');
   select('Search engine', p.engine, p.engines, (id) => run('tools.search-engine', 'toolbar', { engine: id }));
@@ -344,8 +403,80 @@ function renderPrefs(s: WindowState): void {
   prefsBody.replaceChildren(...nodes);
 }
 
+// ---- toolbar ----
+
+/** The toolbar's buttons by id: the ones written in the page, and the rest made when first shown. */
+const toolbarButtons = new Map<string, HTMLButtonElement>([['back', back], ['forward', forward], ['reload', reload], ['star', star], ['downloads', $<HTMLButtonElement>('downloads')], ['commands', $<HTMLButtonElement>('commands')]]);
+function toolbarButton(id: string): HTMLButtonElement | undefined {
+  const existing = toolbarButtons.get(id);
+  if (existing) return existing;
+  const def = TOOLBAR_BUTTONS.find((b) => b.id === id);
+  if (!def || id === 'address') return undefined;
+  const b = el('button', 'tb', def.glyph);
+  b.id = `tb-${id}`;
+  b.title = def.label;
+  b.setAttribute('aria-label', def.label);
+  // The menu button opens the menus under itself; every other button runs its command.
+  b.addEventListener('click', () => {
+    if (id !== 'menu') return run(def.command);
+    const r = b.getBoundingClientRect();
+    run('view.app-menu', 'toolbar', { x: Math.round(r.left), y: Math.round(r.bottom) });
+  });
+  toolbarButtons.set(id, b);
+  return b;
+}
+let shownToolbar = '';
+const SECURITY_TEXT = { https: 'Secure', http: 'Not secure', internal: 'Built in', file: 'File' } as const;
+function renderToolbar(s: WindowState): void {
+  const key = s.toolbar.buttons.join();
+  if (key !== shownToolbar) {
+    shownToolbar = key;
+    const nodes: HTMLElement[] = [];
+    for (const id of s.toolbar.buttons) {
+      if (id === 'address') nodes.push(privateBadge, security, address);
+      else { const b = toolbarButton(id); if (b) nodes.push(b); }
+    }
+    barEl.replaceChildren(...nodes, mode, throbber);
+  }
+  // From the page's scheme only, computed by the main process: a page cannot choose what this says.
+  security.hidden = !s.security || !s.bars.address;
+  security.className = s.security ?? '';
+  security.textContent = s.security ? SECURITY_TEXT[s.security] : '';
+  security.title = s.security === 'https' ? 'The connection to this site is encrypted (HTTPS).'
+    : s.security === 'http' ? 'The connection to this site is not encrypted. Others on the network can read or change this page.'
+      : s.security === 'internal' ? "A page built into Anne's Browser." : s.security === 'file' ? 'A file on this computer.' : '';
+  throbber.hidden = !s.loading;
+}
+
+// ---- sidebar view ----
+
+let shownSidebarPanel: SidebarPanel | undefined;
+function renderSidebar(s: WindowState): void {
+  const side = s.sidebar;
+  sidebarHead.hidden = !side?.docked;
+  for (const b of sidebarHead.querySelectorAll<HTMLButtonElement>('button[data-panel]')) b.setAttribute('aria-pressed', String(b.dataset['panel'] === side?.panel));
+  const web = side?.docked && side.panel === 'web';
+  $('sidebar-web-address').textContent = web ? side.webPanel ?? '' : '';
+  $('sidebar-web-remove').hidden = !web || !side.webPanel;
+  webEmpty.hidden = !web || !!side.webPanel;
+  if (side?.panel !== shownSidebarPanel) { shownSidebarPanel = side?.panel; panelInput.value = ''; }
+}
+for (const b of sidebarHead.querySelectorAll<HTMLButtonElement>('button[data-panel]')) {
+  b.addEventListener('click', () => run('view.toggle-sidebar', 'toolbar', { panel: b.dataset['panel']! }));
+}
+$('sidebar-close').addEventListener('click', () => run('view.toggle-sidebar'));
+$('sidebar-web-remove').addEventListener('click', () => run('view.web-panel', 'toolbar', { remove: true }));
+noteForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = noteText.value.trim().slice(0, 2000);
+  if (!text) return;
+  run('module.notes', 'toolbar', { text });
+  noteText.value = '';
+});
+
 let shownBookmarks = '';
 function renderBars(s: WindowState): void {
+  renderToolbar(s);
   tabsEl.classList.toggle('hidden-bar', !s.bars.tabs);
   barEl.classList.toggle('hidden-bar', !s.bars.toolbar && !s.bars.address);
   for (const b of barEl.querySelectorAll('button')) b.classList.toggle('hidden-bar', !s.bars.toolbar);
@@ -363,7 +494,14 @@ function renderBars(s: WindowState): void {
 }
 
 function apply(s: WindowState): void {
-  if (statusMode) { statusEl.textContent = s.status ?? ''; return; }
+  if (statusMode) { statusEl.textContent = s.status ?? (s.loading ? 'Loading…' : ''); return; }
+  if (sidebarMode) {
+    state = s;
+    document.body.classList.toggle('private', s.isPrivate);
+    renderSidebar(s);
+    renderPanel(s);
+    return;
+  }
   const previousOverlay = state?.overlay;
   state = s;
   renderBars(s);
@@ -421,17 +559,24 @@ function apply(s: WindowState): void {
     void search();
   }
 
-  // List panel.
-  panelEl.hidden = !isListKind(s.overlay);
-  if (isListKind(s.overlay)) {
-    if (shownPanel !== s.overlay) {
-      shownPanel = s.overlay;
-      panelTitle.textContent = PANEL_TITLES[s.overlay];
+  renderPanel(s);
+}
+
+/** The list panel: an overlay in the toolbar view, or the docked panel in the sidebar view. */
+function renderPanel(s: WindowState): void {
+  const kind = currentKind(s);
+  panelEl.hidden = !kind;
+  noteForm.hidden = kind !== 'notes';
+  if (kind) {
+    if (shownPanel !== kind) {
+      shownPanel = kind;
+      panelTitle.textContent = PANEL_TITLES[kind];
       panelInput.value = '';
-      panelInput.placeholder = `Search ${PANEL_TITLES[s.overlay].toLowerCase()}`;
-      panelClear.hidden = s.overlay !== 'downloads';
+      panelInput.placeholder = `Search ${PANEL_TITLES[kind].toLowerCase()}`;
+      panelClear.hidden = kind !== 'downloads';
       panelList.replaceChildren();
-      panelInput.focus();
+      panelList.classList.toggle('notes', kind === 'notes');
+      if (!sidebarMode) panelInput.focus();
       shownListVersion = -1;
     }
     if (shownListVersion !== s.listVersion || shownListView !== s.listView) {
@@ -488,9 +633,9 @@ paletteInput.addEventListener('keydown', (e) => {
 });
 
 panelInput.addEventListener('input', () => void loadList());
-panelInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.anne.closeOverlay(); });
+panelInput.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sidebarMode) window.anne.closeOverlay(); });
 panelClear.addEventListener('click', () => run('tools.downloads-clear'));
-$('panel-close').addEventListener('click', () => window.anne.closeOverlay());
+$('panel-close').addEventListener('click', () => (sidebarMode ? run('view.toggle-sidebar') : window.anne.closeOverlay()));
 $('prefs-close').addEventListener('click', () => window.anne.closeOverlay());
 prefsEl.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.anne.closeOverlay(); });
 

@@ -80,6 +80,9 @@ const http = createHttp((req, res) => {
     + '<iframe src="/login-frame"></iframe>');
   if (req.url === '/covered') return res.end('<title>covered</title><form><input name="user"><span style="position:relative;display:inline-block"><input type="password" id="pw"><span style="position:absolute;inset:0;background:#fff"></span></span></form>');
   if (req.url === '/login-frame') return res.end('<form><input name="user"><input type="password" id="fpw"></form>');
+  if (req.url === '/slow') { setTimeout(() => res.end('<title>slow page</title><p>at last</p>'), 2500); return; }
+  if (req.url === '/text-size') return res.end('<title>text size</title><style>html { font-size: 10px !important; }</style><p id="rel">relative text</p><p id="px" style="font-size: 20px">fixed text</p><img id="img" width="40" height="30" src="/pixel-text">');
+  if (req.url === '/panel-page') return res.end('<title>panel page</title><p>kept in the sidebar</p>');
   if (req.url === '/find') return res.end('<title>find page</title><p>apple banana apple cherry apple</p>');
   if (req.url === '/file.txt') { res.setHeader('Content-Type', 'text/plain'); res.setHeader('Content-Disposition', 'attachment; filename="notes.txt"'); return res.end('plain text'); }
   if (req.url === '/tool.exe') { res.setHeader('Content-Type', 'application/octet-stream'); res.setHeader('Content-Disposition', 'attachment; filename="tool.exe"'); return res.end('MZ fake'); }
@@ -136,8 +139,8 @@ const launch = (env: Record<string, string>) => _electron.launch({
 });
 const app = await launch({ ANNE_DEV_GOPHER_PRIVATE: '1' });
 const pages = () => app.windows();
-/** The window's toolbar UI; the status bar is the same page with #status and is not it. */
-function isToolbarUi(url: string): boolean { return url.startsWith('anne://chrome/') && !url.endsWith('#status'); }
+/** The window's toolbar UI; the status bar and the sidebar are the same page with #status or #sidebar and are not it. */
+function isToolbarUi(url: string): boolean { return url.startsWith('anne://chrome/') && !url.endsWith('#status') && !url.endsWith('#sidebar'); }
 const maybeUi = await until(() => pages().find((p) => isToolbarUi(p.url())));
 check('UI loads from anne://chrome', !!maybeUi);
 if (!maybeUi) { await app.close(); process.exit(1); }
@@ -262,7 +265,7 @@ const countTabs = async () => (await uiState()).tabs;
 // before-input-event, so Playwright's keyboard API cannot exercise the dispatcher.)
 const press = (urlPrefix: string, keyCode: string, modifiers: string[] = []) =>
   app.evaluate(({ webContents }, a) => {
-    const wc = webContents.getAllWebContents().find((w) => w.getURL().startsWith(a.urlPrefix) && !w.getURL().endsWith('#status'));
+    const wc = webContents.getAllWebContents().find((w) => w.getURL().startsWith(a.urlPrefix) && !w.getURL().endsWith('#status') && !w.getURL().endsWith('#sidebar'));
     if (!wc) throw new Error(`no contents at ${a.urlPrefix}`);
     wc.focus();
     wc.sendInputEvent({ type: 'keyDown', keyCode: a.keyCode, modifiers: a.modifiers as never });
@@ -1168,4 +1171,194 @@ async function phase3Checks(): Promise<void> {
   await run('tab.close');
   await ui.evaluate(() => window.anne.closeOverlay());
   await run('tab.close');
+
+  // ---- Phase 5: toolbars, presentation and the sidebar ----
+  await phase5Presentation({ run, list, readProfile, setAnswer, dialogs });
+}
+
+/** Toolbars, text size, the one-button layout, the security indicator and the sidebar. */
+async function phase5Presentation(h: {
+  run: (id: string, args?: Record<string, string | number | boolean>) => Promise<{ ok: boolean; reason?: string }>;
+  list: (kind: string, query?: string) => Promise<{ id: number; title: string; url: string; detail: string }[]>;
+  readProfile: (name: string) => any;
+  setAnswer: (key: string, response: number) => Promise<void>;
+  dialogs: () => Promise<string[]>;
+}): Promise<void> {
+  const { run, list, readProfile, setAnswer } = h;
+  const toolbar = () => ui.evaluate(() => [...document.querySelectorAll('#bar button, #bar input')].filter((e) => !e.classList.contains('hidden-bar')).map((e) => e.id));
+  const notice = async () => (await uiState()).notice ?? '';
+  const paletteIds = (q: string) => ui.evaluate((query) => window.anne.paletteSearch(query), q) as Promise<{ id: string }[]>;
+
+  // -- customizing the toolbar --
+  check('the toolbar starts as installed', JSON.stringify(await toolbar()) === JSON.stringify(['back', 'forward', 'reload', 'address', 'star', 'downloads', 'commands']), JSON.stringify(await toolbar()));
+  await run('view.customize-toolbar', { buttons: 'home,address,back,sidebar' });
+  check('Customize Toolbar saves a new arrangement', JSON.stringify(readProfile('settings.json')?.toolbar?.buttons) === JSON.stringify(['home', 'address', 'back', 'sidebar']), JSON.stringify(readProfile('settings.json')?.toolbar));
+  check('and the toolbar is drawn in that order', !!(await until(async () => JSON.stringify(await toolbar()) === JSON.stringify(['tb-home', 'address', 'back', 'tb-sidebar']))), JSON.stringify(await toolbar()));
+  const forgedOrders = await Promise.all([run('view.customize-toolbar', { buttons: 'address,evil' }), run('view.customize-toolbar', { buttons: 'back,forward' }), run('view.customize-toolbar', { buttons: 'address,address' })]);
+  check('an unknown button, a missing address field or a repeated button is refused', forgedOrders.every((r) => !r.ok) && readProfile('settings.json')?.toolbar?.buttons?.length === 4, JSON.stringify(forgedOrders));
+  const downloadsHit = (await paletteIds('downloads')).some((x) => x.id === 'tools.downloads');
+  check('a command taken off the toolbar is still in the palette', downloadsHit);
+  await run('tools.downloads');
+  check('and still runs', !!(await until(() => ui.evaluate(() => document.getElementById('panel-title')!.textContent === 'Downloads' && !document.getElementById('panel')!.hidden))));
+  await ui.evaluate(() => window.anne.closeOverlay());
+  await run('view.lock-toolbars');
+  check('Lock Toolbars is saved', readProfile('settings.json')?.toolbar?.locked === true);
+  await run('view.customize-toolbar', { buttons: 'address' });
+  check('a locked toolbar cannot be customized', readProfile('settings.json')?.toolbar?.buttons?.length === 4 && (await notice()).includes('locked'), await notice());
+  await run('view.lock-toolbars');
+  await run('tools.preferences');
+  await until(() => ui.evaluate(() => !!document.querySelector('#prefs-body button[aria-label="Remove: Home"]')));
+  await ui.evaluate(() => (document.querySelector('#prefs-body button[aria-label="Remove: Home"]') as HTMLButtonElement).click());
+  check('a button can be removed in Preferences', !!(await until(() => JSON.stringify(readProfile('settings.json')?.toolbar?.buttons) === JSON.stringify(['address', 'back', 'sidebar']))), JSON.stringify(readProfile('settings.json')?.toolbar));
+  await ui.evaluate(() => window.anne.closeOverlay());
+  await setAnswer('Put the toolbars back', 1);
+  await run('view.reset-toolbars');
+  check('Reset Toolbars puts the installed toolbar back', !!(await until(async () => JSON.stringify(await toolbar()) === JSON.stringify(['back', 'forward', 'reload', 'address', 'star', 'downloads', 'commands']))), JSON.stringify(await toolbar()));
+
+  // -- the security indicator and the throbber --
+  const indicator = () => ui.evaluate(() => { const e = document.getElementById('security')!; return e.hidden ? '' : `${e.className}:${e.textContent}`; });
+  await go(`${base}/a`);
+  check('a plain HTTP page is shown as not secure', !!(await until(async () => (await indicator()) === 'http:Not secure')), await indicator());
+  await go('anne://pages/about');
+  check('an internal page is shown as built in', !!(await until(async () => (await indicator()) === 'internal:Built in')), await indicator());
+  await go(`${base}/slow`);
+  check('a throbber turns while a page loads', !!(await until(() => ui.evaluate(() => !document.getElementById('throbber')!.hidden), 2000)));
+  check('and stops when it has loaded', !!(await until(() => ui.evaluate(() => document.getElementById('throbber')!.hidden), 8000)));
+
+  // -- text size --
+  await go(`${base}/text-size`);
+  const sizes = async () => (await tabWith('/text-size'))!.evaluate(() => ({
+    rel: getComputedStyle(document.getElementById('rel')!).fontSize, px: getComputedStyle(document.getElementById('px')!).fontSize,
+    img: (document.getElementById('img') as HTMLImageElement).width, inner: innerWidth,
+  }));
+  await until(async () => (await sizes()).rel === '10px');
+  const medium = await sizes();
+  await run('view.text-size', { size: 'largest' });
+  check('Text Size makes relative text larger, even where the page tried to fix it', !!(await until(async () => (await sizes()).rel === '24px')), JSON.stringify(await sizes()));
+  const largest = await sizes();
+  check('but not text sized in pixels, nor images, and the page is not zoomed', largest.px === '20px' && largest.img === 40 && largest.inner === medium.inner, JSON.stringify({ medium, largest }));
+  check('the text size is saved', readProfile('settings.json')?.textSize === 'largest');
+  await run('nav.reload');
+  await sleep(500);
+  check('and applies again after the page reloads', !!(await until(async () => (await sizes()).rel === '24px')), JSON.stringify(await sizes()));
+  check('an unknown text size is refused', !(await run('view.text-size', { size: 'enormous' })).ok && readProfile('settings.json')?.textSize === 'largest');
+  await run('view.text-size', { size: 'medium' });
+  check('Medium takes the style sheet out again', !!(await until(async () => (await sizes()).rel === '10px')), JSON.stringify(await sizes()));
+
+  // -- the one-button layout: presentation only, never availability --
+  const menuBarShown = () => app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.isMenuBarVisible());
+  await run('view.menu-layout', { layout: 'hamburger' });
+  check('the Hamburger layout hides the menu bar', !!(await until(async () => !(await menuBarShown()))));
+  check('and puts a menu button on the toolbar', !!(await until(async () => (await toolbar()).includes('tb-menu'))), JSON.stringify(await toolbar()));
+  await app.evaluate(() => { delete (globalThis as unknown as Record<string, unknown>)['__ctxMenu']; });
+  await ui.evaluate(() => (document.getElementById('tb-menu') as HTMLButtonElement).click());
+  const popped = await until(async () => {
+    const labels = await app.evaluate(() => (globalThis as unknown as Record<string, Electron.Menu | undefined>)['__ctxMenu']?.items.map((i) => i.label) ?? []);
+    return labels.length > 0 && labels;
+  });
+  check('the menu button opens every menu of the layout', !!popped && ['File', 'Edit', 'View', 'History', 'Bookmarks', 'Tools', 'Help', 'Layout'].every((m) => popped.includes(m)), JSON.stringify(popped));
+  check('every command is still in the palette', (await paletteIds('reopen closed tab')).some((x) => x.id === 'tab.reopen-closed') && (await paletteIds('customize toolbar')).some((x) => x.id === 'view.customize-toolbar'));
+  await run('view.menu-layout', { layout: 'modern' });
+  check('another layout brings the menu bar and toolbar back', !!(await until(async () => (await menuBarShown()) && !(await toolbar()).includes('tb-menu'))));
+
+  // -- the docked sidebar --
+  const sidebarPage = () => until(() => app.windows().find((p) => p.url().endsWith('#sidebar')));
+  // The active tab's view is the bottom one; every other view is stacked above it.
+  const pageWidth = () => app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.contentView.children[0]!.getBounds().width);
+  const fullWidth = await pageWidth();
+  await go(`${base}/find?read-later`);
+  await until(async () => (await uiState()).address === `${base}/find?read-later`);
+  await run('bookmark.add-to-reading-list');
+  check('Add to Reading List keeps the page in the profile', !!(await until(() => readProfile('reading-list.json')?.entries?.some((e: { url: string; read: boolean }) => e.url === `${base}/find?read-later` && !e.read))), JSON.stringify(readProfile('reading-list.json')));
+  const refusedLink = await run('bookmark.add-to-reading-list', { url: 'file:///etc/passwd' });
+  check('a local file link cannot be put on the reading list', !refusedLink.ok, JSON.stringify(refusedLink));
+  await run('tab.select', { index: 1 });
+  await run('view.reading-list');
+  const side = await sidebarPage();
+  check('Reading List opens the docked sidebar', !!side);
+  const readRows = await until(async () => { const r = (await side!.evaluate(() => window.anne.list({ kind: 'reading', query: '' }))) as { id: number; url: string; detail: string }[]; return r.length > 0 && r; });
+  check('the sidebar lists the reading list', !!readRows && readRows[0]!.url === `${base}/find?read-later` && readRows[0]!.detail.startsWith('Unread'), JSON.stringify(readRows));
+  check('and draws it', !!(await until(() => side!.evaluate(() => [...document.querySelectorAll('#panel-list .url')].some((e) => e.textContent!.endsWith('read-later'))))));
+  await sleep(300);
+  const narrowed = await until(async () => { const w = await pageWidth(); return w <= fullWidth - 250 && w; });
+  check('the page is narrowed to make room for it', !!narrowed, `${fullWidth} -> ${narrowed}`);
+  const sideProbe = await side!.evaluate(async () => ({
+    api: Object.keys((window as unknown as { anne: object }).anne).sort().join(),
+    history: ((await window.anne.list({ kind: 'history', query: '' })) as unknown[]).length,
+    passwords: ((await window.anne.list({ kind: 'passwords', query: '' })) as unknown[]).length,
+    palette: ((await window.anne.paletteSearch('reload')) as unknown[]).length,
+  }));
+  check('the sidebar reads only the list it shows, and cannot use the palette', sideProbe.history === 0 && sideProbe.passwords === 0 && sideProbe.palette === 0 && sideProbe.api === 'closeOverlay,execute,list,onState,paletteSearch', JSON.stringify(sideProbe));
+  check('the toolbar view cannot read the sidebar\'s list while no overlay shows it', (await list('reading')).length === 0);
+  await run('bookmark.reading-list-toggle-read', { id: readRows![0]!.id });
+  check('a reading-list page can be marked read', !!(await until(() => readProfile('reading-list.json')?.entries?.[0]?.read === true)));
+
+  // -- notes: text only --
+  const hostile = '<img src=x onerror="document.title=1">Remember this';
+  await run('tab.select', { index: 1 });
+  await go(`${base}/find?note-source`);
+  await until(async () => (await uiState()).address === `${base}/find?note-source`);
+  await run('module.notes', { text: hostile });
+  check('a note is saved with the page it came from', !!(await until(() => readProfile('notes.json')?.entries?.some((n: { text: string; url: string }) => n.text === hostile && n.url === `${base}/find?note-source`))), JSON.stringify(readProfile('notes.json')));
+  await run('module.notes');
+  const noteShown = await until(() => side!.evaluate(() => {
+    const t = [...document.querySelectorAll('#panel-list .title')].map((e) => e.textContent);
+    return !document.getElementById('note-form')!.hidden && t.length > 0 && !t[0]!.startsWith('page ') && { texts: t, images: document.querySelectorAll('#panel-list img').length, form: !document.getElementById('note-form')!.hidden };
+  }));
+  check('the notes panel shows the note as text, not markup', !!noteShown && noteShown.texts.includes(hostile) && noteShown.images === 0 && noteShown.form, JSON.stringify(noteShown));
+  await side!.evaluate(() => {
+    (document.getElementById('note-text') as HTMLTextAreaElement).value = 'typed in the sidebar';
+    (document.getElementById('note-form') as HTMLFormElement).requestSubmit();
+  });
+  check('a note can be written in the sidebar', !!(await until(() => readProfile('notes.json')?.entries?.some((n: { text: string }) => n.text === 'typed in the sidebar'))));
+  const noteRows = await side!.evaluate(() => window.anne.list({ kind: 'notes', query: 'remember' })) as { id: number }[];
+  await run('tab.select', { index: 1 });
+  if (noteRows[0]) await run('module.notes-open', { id: noteRows[0].id });
+  check('a note opens the page it came from', !!(await until(async () => (await uiState()).address === `${base}/find?note-source`)), (await uiState()).address);
+  for (const n of (await side!.evaluate(() => window.anne.list({ kind: 'notes', query: '' }))) as { id: number }[]) await run('module.notes-remove', { id: n.id });
+  check('notes can be deleted', !!(await until(() => readProfile('notes.json')?.entries?.length === 0)));
+
+  // -- position: right, floating --
+  const sidebarBounds = () => app.evaluate(({ webContents, BaseWindow }) => {
+    const wc = webContents.getAllWebContents().find((w) => w.getURL().endsWith('#sidebar'));
+    const view = BaseWindow.getAllWindows()[0]!.contentView.children.find((v) => (v as Electron.WebContentsView).webContents === wc);
+    return view ? { ...view.getBounds(), window: BaseWindow.getAllWindows()[0]!.getContentBounds().width } : undefined;
+  });
+  await run('view.sidebar-position', { position: 'right' });
+  check('the sidebar can move to the right', readProfile('settings.json')?.sidebar?.position === 'right'
+    && !!(await until(async () => { const b = await sidebarBounds(); return b && b.x === b.window - b.width; })), JSON.stringify(await sidebarBounds()));
+  await run('view.sidebar-position', { position: 'floating' });
+  check('floating, the sidebar\'s own strip is gone', !!(await until(async () => (await sidebarBounds()) === undefined)));
+  await run('view.reading-list');
+  check('and the reading list floats over the page as a panel', !!(await until(() => ui.evaluate(() => !document.getElementById('panel')!.hidden && document.getElementById('panel-title')!.textContent === 'Reading list'))));
+  check('which the toolbar view may now read', (await list('reading')).length === 1);
+  await ui.evaluate(() => window.anne.closeOverlay());
+  await run('view.sidebar-position', { position: 'left' });
+  check('an unknown position is refused', !(await run('view.sidebar-position', { position: 'top' })).ok && readProfile('settings.json')?.sidebar?.position === 'left');
+
+  // -- the web panel: an ordinary, guarded web page --
+  await run('view.web-panel', { url: `${base}/panel-page` });
+  const panel = await tabWith('/panel-page');
+  check('Add Web Panel keeps a page in the sidebar', !!panel && readProfile('settings.json')?.sidebar?.webPanel === `${base}/panel-page`);
+  const panelSession = await app.evaluate(({ session, webContents }, url) => {
+    const wc = webContents.getAllWebContents().find((w) => w.getURL() === url)!;
+    return { web: wc.session === session.fromPartition('persist:web'), ui: wc.session === session.fromPartition('anne-ui'), preload: wc.session.getPreloadScripts().length };
+  }, `${base}/panel-page`);
+  check('the web panel is in the web session, not the interface\'s, with no preload', panelSession.web && !panelSession.ui && panelSession.preload === 0, JSON.stringify(panelSession));
+  check('the web panel gets no bridge and no Node access', !!panel && (await panel.evaluate(() => typeof (window as unknown as Record<string, unknown>)['anne'] + typeof (window as unknown as Record<string, unknown>)['require'])) === 'undefinedundefined');
+  for (const target of ['file:///etc/passwd', 'anne://pages/about', 'anne://chrome/index.html']) {
+    await panel!.evaluate((t) => { location.href = t; }, target).catch(() => {});
+  }
+  await sleep(700);
+  check('the web panel cannot navigate to local files, internal pages or the browser UI', panel!.url() === `${base}/panel-page`, panel!.url());
+  await run('view.web-panel', { url: 'file:///etc/passwd' });
+  check('a local file cannot be put in a web panel', readProfile('settings.json')?.sidebar?.webPanel === `${base}/panel-page` && !tabs().some((p) => p.url().startsWith('file:')));
+  await run('view.web-panel', { remove: true });
+  check('the web panel can be removed', !!(await until(() => !tabs().some((p) => p.url().endsWith('/panel-page')))) && readProfile('settings.json')?.sidebar?.webPanel === '');
+  await run('view.reading-list');
+  await sleep(300);
+  for (const e of (await side!.evaluate(() => window.anne.list({ kind: 'reading', query: '' }))) as { id: number }[]) await run('bookmark.reading-list-remove', { id: e.id });
+  check('a reading-list page can be removed', !!(await until(() => readProfile('reading-list.json')?.entries?.length === 0)));
+  await run('view.toggle-sidebar');
+  check('Sidebar closes it again and the page gets its width back', !!(await until(async () => (await sidebarBounds()) === undefined)) && !!(await until(async () => (await pageWidth()) === fullWidth)));
 }

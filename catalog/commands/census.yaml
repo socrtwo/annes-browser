@@ -28,7 +28,7 @@
 - { id: view.page-direction, label: Switch Page Direction, category: view, description: "Switch the whole page between left-to-right and right-to-left layout.", status: implement, phase: 5, platforms: [desktop] }
 - { id: view.reader-mode, label: Reader View, aliases: [Distill Page, Reader Mode], category: view, description: "Show the main text of the page without navigation and clutter.", status: implement, phase: 3, platforms: [desktop, android], requires: [page-script] }
 - { id: view.status-bar, label: Status Bar, category: view, description: "Show or hide the status bar at the bottom of the window.", status: implement, phase: 3, platforms: [desktop], checked: "bar.status" }
-- { id: view.toggle-sidebar, label: Sidebar, category: view, description: "Show or hide the sidebar.", status: implement, phase: 5, platforms: [desktop] }
+- { id: view.toggle-sidebar, label: Sidebar, category: view, description: "Show or hide the sidebar: bookmarks, history, downloads, the reading list, notes or a web panel, beside the page or floating over it.", status: implement, phase: 5, platforms: [desktop], checked: "ui.sidebar", args: [{ name: panel, type: string, optional: true, description: "bookmarks, history, downloads, reading, notes or web; opens the sidebar on that panel" }] }
 - { id: view.toggle-bookmarks-bar, label: Bookmarks Bar, aliases: [Personal Toolbar, Show Bookmarks Bar], category: view, description: "Show or hide the row of bookmarks under the address bar.", status: implement, phase: 3, platforms: [desktop], checked: "bar.bookmarks" }
 - { id: view.scroll-up, label: Scroll Up, category: view, description: "Scroll the page up by a few lines.", status: implement, phase: 5, platforms: [desktop] }
 - { id: view.scroll-down, label: Scroll Down, category: view, description: "Scroll the page down by a few lines.", status: implement, phase: 5, platforms: [desktop] }
@@ -88,7 +88,7 @@
 
 # ---- view ----
 - { id: view.redraw, label: Redraw Page, aliases: [Refresh Current], category: view, description: "Draw the page again from the copy already loaded, without fetching it.", status: implement, phase: 5, platforms: [desktop] }
-- { id: view.customize-toolbar, label: Customize Toolbar, category: view, description: "Add, remove and rearrange toolbar buttons.", status: implement, phase: 4, platforms: [desktop] }
+- { id: view.customize-toolbar, label: Customize Toolbar, category: view, description: "Add, remove and rearrange toolbar buttons, chosen from a fixed set of browser commands, in Preferences. A removed button's command stays in the menus and the palette.", status: implement, phase: 4, platforms: [desktop], requires: [settings], args: [{ name: buttons, type: string, optional: true, description: "The new arrangement: button ids separated by commas, including address" }] }
 - { id: view.zoom-text-only, label: Zoom Text Only, category: view, description: "Make zoom change the size of text but not of images.", status: implement, phase: 5, platforms: [desktop] }
 - { id: view.repair-text-encoding, label: Repair Text Encoding, aliases: [Character Encoding], category: view, description: "Show the page again in the character encoding its text is really in, when it looks garbled. The encoding is worked out from the page; if that changes nothing, a list is offered.", status: implement, phase: 3, platforms: [desktop], requires: [network], args: [{ name: encoding, type: string, optional: true, description: "An encoding name such as shift_jis" }] }
 - { id: view.menu-bar, label: Menu Bar, aliases: [Show Menubar], category: view, description: "Show or hide the menu bar.", status: implement, phase: 3, platforms: [desktop], checked: "bar.menu" }
@@ -282,8 +282,8 @@
 
 # ---- view ----
 - { id: view.toolbar, label: Toolbar, aliases: [Show Toolbar], category: view, description: "Show or hide the toolbar.", status: implement, phase: 3, platforms: [desktop], checked: "bar.toolbar" }
-- { id: view.lock-toolbars, label: Lock Toolbars, category: view, description: "Prevent toolbar buttons from being moved by accident.", status: implement, phase: 4, platforms: [desktop] }
-- { id: view.reset-toolbars, label: Reset Toolbars, category: view, description: "Put the toolbars back as they were when the browser was installed.", status: implement, phase: 4, platforms: [desktop] }
+- { id: view.lock-toolbars, label: Lock Toolbars, category: view, description: "Prevent toolbar buttons from being moved by accident: while locked, the toolbar cannot be customized or reset.", status: implement, phase: 4, platforms: [desktop], requires: [settings], checked: "ui.toolbarLocked" }
+- { id: view.reset-toolbars, label: Reset Toolbars, category: view, description: "Put the toolbars back as they were when the browser was installed: the buttons and which bars are shown.", status: implement, phase: 4, platforms: [desktop], requires: [settings] }
 - { id: view.show-full-urls, label: Always Show Full Addresses, category: view, description: "Show the whole address in the address bar instead of only the site name.", status: implement, phase: 3, platforms: [desktop], checked: "ui.fullUrls" }
 - { id: view.live-captions, label: Live Captions, category: view, description: "Show captions for speech in audio and video.", status: implement, phase: 7, platforms: [desktop, android] }
 
@@ -321,7 +321,7 @@
 - { id: input.view-numbered-links, label: Number the Links, aliases: [Numbered Links], category: input, description: "Show a number beside every link so it can be chosen by typing.", status: implement, phase: 5, platforms: [desktop] }
 
 # ---- module ----
-- { id: module.notes, label: Notes, category: module, description: "Keep short notes, with the page they came from, in a panel beside the page.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: module.notes, label: Notes, category: module, description: "Keep short notes, with the page they came from, in a panel beside the page. Given text, adds it as a note on the current page.", status: implement, phase: 5, platforms: [desktop, android], args: [{ name: text, type: string, optional: true, description: "Text of a new note" }] }
 
 # ---- help ----
 - { id: help.check-for-updates, label: Check for Updates, category: help, description: "Find out whether a newer version is available.", status: implement, phase: 3, platforms: [desktop] }
@@ -352,7 +352,7 @@
 - { id: help.about-plugins, label: About Plug-ins, category: help, description: "List the built-in content handlers (PDF viewer, Flash emulation) and what each opens.", status: implement, phase: 6, platforms: [desktop] }
 - { id: help.support, label: Get Support, aliases: [Online Support, How to Get Support], category: help, description: "Open the project's support page.", status: implement, phase: 2, platforms: [desktop, android] }
 - { id: help.tip-of-the-day, label: Tip of the Day, category: help, description: "Show a short tip about a command, chosen at random.", status: implement, phase: 7, platforms: [desktop] }
-- { id: view.text-size, label: Text Size, aliases: [Fonts, Largest, Smallest], category: view, description: "Choose one of five text sizes, from Smallest to Largest, without zooming images.", status: implement, phase: 4, platforms: [desktop, android] }
+- { id: view.text-size, label: Text Size, aliases: [Fonts, Largest, Smallest], category: view, description: "Choose one of five text sizes, from Smallest to Largest, for every page, without zooming images. Text a page sizes in pixels keeps its size; use Zoom for those pages.", status: implement, phase: 4, platforms: [desktop, android], requires: [settings], args: [{ name: size, type: string, optional: true, description: "smallest, smaller, medium, larger or largest" }] }
 - { id: edit.copy-background-image, label: Copy Background Image, aliases: [Copy Background], category: edit, description: "Copy the page's background image to the clipboard.", status: implement, phase: 5, platforms: [desktop] }
 - { id: file.save-background-image, label: Save Background Image As, aliases: [Save Background As], category: file, description: "Save the page's background image to a file.", status: implement, phase: 5, platforms: [desktop], requires: [filesystem] }
 - { id: page.set-desktop-background, label: Set as Desktop Background, aliases: [Set as Wallpaper, Use Image as Desktop Background], category: page, description: "Use the image as the computer's desktop background.", status: implement, phase: 7, platforms: [desktop], requires: [external-app] }
@@ -367,7 +367,7 @@
 - { id: bookmark.export, label: Export Bookmarks, aliases: [Export Bookmarks to HTML], category: bookmark, description: "Save all bookmarks to an HTML file other browsers can import.", status: implement, phase: 3, platforms: [desktop], requires: [filesystem] }
 
 # ======== eighth batch: Safari 27.2's menu bar ========
-- { id: bookmark.add-to-reading-list, label: Add to Reading List, category: bookmark, description: "Keep this page in a list of pages to read later.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: bookmark.add-to-reading-list, label: Add to Reading List, category: bookmark, description: "Keep this page, or a link, in a list of pages to read later.", status: implement, phase: 5, platforms: [desktop, android], args: [{ name: url, type: url, optional: true, description: "A link to keep instead of the current page" }] }
 - { id: view.reading-list, label: Reading List, aliases: [Show Reading List Sidebar], category: view, description: "Show the list of pages kept to read later.", status: implement, phase: 5, platforms: [desktop, android] }
 - { id: file.share, label: Share, category: file, description: "Send this page's address through the system's sharing options.", status: implement, phase: 5, platforms: [desktop, android], requires: [external-app] }
 - { id: file.export-pdf, label: Export as PDF, category: file, description: "Save the page as a PDF file.", status: implement, phase: 5, platforms: [desktop], requires: [filesystem] }

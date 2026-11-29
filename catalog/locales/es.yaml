@@ -442,3 +442,9 @@ commands:
   tools.inspect-element: Inspeccionar elemento
   tools.search-engine: Buscador
   privacy.clear-data: Borrar datos de navegación
+  view.app-menu: "Abrir menú"
+  bookmark.reading-list-open: "Abrir página de la lista de lectura"
+  bookmark.reading-list-toggle-read: "Marcar página de la lista de lectura como leída o no leída"
+  bookmark.reading-list-remove: "Quitar de la lista de lectura"
+  module.notes-open: "Abrir la página de la nota"
+  module.notes-remove: "Eliminar nota"

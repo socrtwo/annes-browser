@@ -31,9 +31,14 @@ export interface ExecuteRequest {
 }
 
 /** Full-window overlays drawn by the UI. */
-export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'cookies' | 'passwords' | 'settings';
-export const LIST_KINDS = ['bookmarks', 'history', 'downloads', 'tabs', 'cookies', 'passwords'] as const;
+export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'cookies' | 'passwords' | 'settings' | 'reading' | 'notes';
+export const LIST_KINDS = ['bookmarks', 'history', 'downloads', 'tabs', 'cookies', 'passwords', 'reading', 'notes'] as const;
 export type ListKind = (typeof LIST_KINDS)[number];
+
+/** What the sidebar can show: one of these lists, or the web panel. */
+export const SIDEBAR_PANELS = ['bookmarks', 'history', 'downloads', 'reading', 'notes', 'web'] as const;
+export type SidebarPanel = (typeof SIDEBAR_PANELS)[number];
+export const isSidebarPanel = (v: unknown): v is SidebarPanel => (SIDEBAR_PANELS as readonly unknown[]).includes(v);
 
 /** One row in a list panel. Every string is display text; the UI never parses it. */
 export interface ListItem {
@@ -102,6 +107,12 @@ export interface WindowState {
   prefs?: Prefs;
   /** The bookmarks panel: which folder it shows, and the form being filled in, if any. */
   bookmarks?: BookmarkPanel;
+  /** Toolbar buttons to draw, in order ('address' is the address field), and whether they are locked. */
+  toolbar: { buttons: string[]; locked: boolean };
+  /** The page's security, from its scheme, for the indicator beside the address. */
+  security?: 'https' | 'http' | 'internal' | 'file';
+  /** Present while the sidebar is showing. `docked`: in its own strip beside the page; otherwise floating. */
+  sidebar?: { panel: SidebarPanel; docked: boolean; position: 'left' | 'right' | 'floating'; webPanel?: string };
 }
 
 export interface BookmarkPanel {
@@ -143,6 +154,10 @@ export interface Prefs {
   contactSet: Record<'name' | 'email' | 'phone' | 'address' | 'city' | 'postcode' | 'country', boolean>;
   /** Defaults of the privacy switches. */
   privacy: { javascript: boolean; popups: boolean; referrer: boolean; httpsOnly: boolean };
+  /** Toolbar arrangement and lock. */
+  toolbar: { buttons: string[]; locked: boolean };
+  textSize: string;
+  sidebarPosition: 'left' | 'right' | 'floating';
   /** The current page's site and its exceptions, when the page is a web page. */
   site?: { host: string; rules: Record<'javascript' | 'popups' | 'referrer' | 'httpsOnly', 'default' | 'allow' | 'block'> };
 }

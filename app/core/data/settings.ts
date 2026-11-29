@@ -1,4 +1,5 @@
 import { isLanguageTag } from '../locale.ts';
+import { DEFAULT_TOOLBAR, isToolbarOrder, TEXT_SIZES, type TextSize } from '../toolbar.ts';
 import { readJson, writeJsonAtomic } from './storage.ts';
 
 /**
@@ -27,7 +28,48 @@ export interface Settings {
   locale: string;
   /** Details AutoFill Form may put into a form, when asked. Empty strings mean "not given". */
   contact: ContactDetails;
+  /** The toolbar's buttons, in order, and whether they are locked against change. */
+  toolbar: ToolbarSetting;
+  /** Text size for every page (text only; images keep their size). */
+  textSize: TextSize;
+  /** Where the sidebar is drawn, and the page kept in its web panel ('' for none). */
+  sidebar: SidebarSetting;
 }
+
+export interface ToolbarSetting {
+  buttons: string[];
+  locked: boolean;
+}
+
+export const SIDEBAR_POSITIONS = ['left', 'right', 'floating'] as const;
+export type SidebarPosition = (typeof SIDEBAR_POSITIONS)[number];
+
+export interface SidebarSetting {
+  position: SidebarPosition;
+  /** An http or https address, or ''. */
+  webPanel: string;
+}
+
+const isToolbar = (v: unknown): v is ToolbarSetting =>
+  typeof v === 'object' && v !== null && !Array.isArray(v) && Object.keys(v).length === 2
+  && isToolbarOrder((v as Record<string, unknown>)['buttons']) && typeof (v as Record<string, unknown>)['locked'] === 'boolean';
+
+/** A web panel's page: an http or https address with no embedded credentials. */
+export function isValidWebPanel(url: unknown): url is string {
+  if (url === '') return true;
+  if (typeof url !== 'string' || url.length > MAX_URL) return false;
+  try {
+    const u = new URL(url);
+    return (u.protocol === 'https:' || u.protocol === 'http:') && !u.username && !u.password;
+  } catch {
+    return false;
+  }
+}
+
+const isSidebar = (v: unknown): v is SidebarSetting =>
+  typeof v === 'object' && v !== null && !Array.isArray(v) && Object.keys(v).length === 2
+  && (SIDEBAR_POSITIONS as readonly unknown[]).includes((v as Record<string, unknown>)['position'])
+  && isValidWebPanel((v as Record<string, unknown>)['webPanel']);
 
 export const CONTACT_KEYS = ['name', 'email', 'phone', 'address', 'city', 'postcode', 'country'] as const;
 export type ContactDetails = Record<(typeof CONTACT_KEYS)[number], string>;
@@ -114,7 +156,15 @@ export const DEFAULT_SETTINGS: Settings = {
   proxy: { mode: 'system', server: '' },
   contact: { ...EMPTY_CONTACT },
   locale: '',
+  toolbar: { buttons: [...DEFAULT_TOOLBAR], locked: false },
+  textSize: 'medium',
+  sidebar: { position: 'left', webPanel: '' },
 };
+
+/** A deep copy, so a caller can never change the store's (or the defaults') nested objects. */
+function copySettings(s: Settings): Settings {
+  return { ...s, bars: { ...s.bars }, proxy: { ...s.proxy }, contact: { ...s.contact }, toolbar: { ...s.toolbar, buttons: [...s.toolbar.buttons] }, sidebar: { ...s.sidebar } };
+}
 
 export interface KnownIds {
   layouts: readonly string[];
@@ -151,7 +201,7 @@ export interface ParsedSettings {
 }
 
 export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
-  const out: Settings = { ...DEFAULT_SETTINGS, bars: { ...DEFAULT_SETTINGS.bars }, proxy: { ...DEFAULT_SETTINGS.proxy }, contact: { ...DEFAULT_SETTINGS.contact } };
+  const out: Settings = copySettings(DEFAULT_SETTINGS);
   const rejected: string[] = [];
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return { settings: out, rejected: raw === undefined ? [] : ['(file)'] };
   const r = raw as Record<string, unknown>;
@@ -171,8 +221,10 @@ export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
   out.proxy = { ...out.proxy };
   take('contact', isContact);
   take('locale', (v) => v === '' || isLanguageTag(v));
-  out.contact = { ...out.contact };
-  return { settings: out, rejected };
+  take('toolbar', isToolbar);
+  take('textSize', (v) => (TEXT_SIZES as readonly unknown[]).includes(v));
+  take('sidebar', isSidebar);
+  return { settings: copySettings(out), rejected };
 }
 
 export class SettingsError extends Error {
@@ -198,7 +250,7 @@ export class SettingsStore {
   }
 
   get(): Settings {
-    return { ...this.current, bars: { ...this.current.bars }, proxy: { ...this.current.proxy }, contact: { ...this.current.contact } };
+    return copySettings(this.current);
   }
 
   /** Validate and apply a change, then write the file. Throws SettingsError and changes nothing if any field is invalid. */

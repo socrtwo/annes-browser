@@ -22,10 +22,11 @@ describe('context menu', () => {
   it('offers link commands, passing the link only as an argument', () => {
     const items = contextMenuItems({ ...base, linkURL: 'https://example.com/a', linkText: '  Example  ' });
     const a = { url: 'https://example.com/a' };
-    expect(items.slice(0, 10)).toEqual([
+    expect(items.slice(0, 11)).toEqual([
       { id: 'tab.open-link', args: a }, { id: 'tab.open-link-background', args: a },
       { id: 'tab.open-link-in-window', args: a }, { id: 'tab.open-link-private-window', args: a }, { separator: true },
-      { id: 'file.save-link', args: a, enabled: true }, { id: 'bookmark.link', args: a, enabled: true }, { id: 'edit.copy-link', args: a },
+      { id: 'file.save-link', args: a, enabled: true }, { id: 'bookmark.link', args: a, enabled: true },
+      { id: 'bookmark.add-to-reading-list', args: a, label: 'Add Link to Reading List', enabled: true }, { id: 'edit.copy-link', args: a },
       { id: 'edit.copy-link-text', args: { text: 'Example' } }, { separator: true },
     ]);
     expect(ids({ linkURL: 'gopher://g.example/1/' })).toContain('tab.open-link');
@@ -45,7 +46,9 @@ describe('context menu', () => {
     const items = contextMenuItems({ ...base, selectionText: `  ${'word '.repeat(400)}` });
     const search = items.find((i) => 'id' in i && i.id === 'page.search-selection') as unknown as { args: { text: string } };
     expect(search.args.text.length).toBe(1000);
-    expect(ids({ selectionText: 'hello' })).toEqual(['edit.copy', 'page.search-selection', '-', 'tools.inspect-element']);
+    expect(ids({ selectionText: 'hello' })).toEqual(['edit.copy', 'page.search-selection', 'module.notes', '-', 'tools.inspect-element']);
+    const note = contextMenuItems({ ...base, selectionText: '  a note  ' }).find((i) => 'id' in i && i.id === 'module.notes');
+    expect(note).toEqual({ id: 'module.notes', args: { text: 'a note' }, label: 'Add to Notes' });
   });
 
   it('offers editing commands with the field’s own enabled states, and spelling suggestions', () => {

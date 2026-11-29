@@ -3,7 +3,8 @@ import type { Catalog } from '../core/catalog/types.ts';
 import type { SettingsStore } from '../core/data/settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
 import { BAR_ROOT, type BookmarkStore, MENU_ROOT } from '../core/data/bookmark-store.ts';
-import { IPC, type FindState, type Overlay, type WindowState, type ListItem, type BookmarkForm, type BookmarkPanel } from '../core/ipc.ts';
+import { IPC, type FindState, type Overlay, type WindowState, type ListItem, type BookmarkForm, type BookmarkPanel, type ListKind, type SidebarPanel } from '../core/ipc.ts';
+import { securityOf, shownButtons, textSizeCss } from '../core/toolbar.ts';
 import { chordFromInput, isTypingChord, type OS } from '../core/keys/chord.ts';
 import { displayBinding, KeyDispatcher, type KeyResult, resolveKeymap, type ResolvedBinding } from '../core/keys/resolver.ts';
 import type { ContextTarget } from '../core/menu/context.ts';
@@ -24,6 +25,11 @@ const BOOKMARKS_HEIGHT = 28;
 const STATUS_HEIGHT = 22;
 const FIND_HEIGHT = 36;
 const NOTICE_HEIGHT = 28;
+/** The docked sidebar's width, and the height of its header row (the web panel starts below it). */
+const SIDEBAR_WIDTH = 300;
+const SIDEBAR_HEAD = 36;
+/** A floating web panel's margin from the window's edges. */
+const FLOAT_MARGIN = 12;
 const SEQUENCE_TIMEOUT_MS = 1000;
 const MAX_CLOSED = 25;
 const MAX_FIND_TEXT = 1000;
@@ -70,11 +76,25 @@ function shortUrl(full: string): string {
 /** The last address each tab was asked to load, for tabs whose navigation has not committed yet. */
 const requested = new WeakMap<WebContents, string>();
 
+/** The text-size style sheet inserted into each page, so it can be taken out again. */
+const textSheets = new WeakMap<WebContents, { css: string; key: Promise<string> }>();
+
 export class BrowserWindow {
   readonly win: BaseWindow;
   readonly ui: WebContentsView;
   /** The status bar: a second, tiny view of the browser UI at the bottom of the window. */
   private readonly statusView: WebContentsView;
+  /** The docked sidebar: a third view of the browser UI, created when first shown. */
+  private sidebarView: WebContentsView | undefined;
+  private sidebarAttached = false;
+  /** The web panel: an ordinary web page (the window's web session, no bridge) guarded like a tab. Never in `tabs`. */
+  private webPanel: Tab | undefined;
+  private webPanelAttached = false;
+  /** The sidebar is showing, and which panel it shows. */
+  sidebarOpen = false;
+  sidebarPanel: SidebarPanel = 'bookmarks';
+  /** The sidebar position this window last laid itself out for. */
+  private sidebarPositionShown: 'left' | 'right' | 'floating';
   /** Address of the link under the pointer in the active tab. */
   private hover = '';
   /** The folder the bookmarks panel shows, and its open form. */
@@ -119,6 +139,7 @@ export class BrowserWindow {
     const settings = host.settings.get();
     this.layout = settings.layout;
     this.keymap = settings.keymap;
+    this.sidebarPositionShown = settings.sidebar.position;
     this.win = new BaseWindow({
       width: 1200, height: 800, minWidth: 480, minHeight: 320, show: false,
       title: this.isPrivate ? "Anne's Browser (Private)" : "Anne's Browser",
@@ -153,14 +174,14 @@ export class BrowserWindow {
     // still attached can bring the whole process down.
     this.win.on('close', () => {
       for (const child of [...this.win.contentView.children]) this.win.contentView.removeChildView(child);
-      for (const wc of [...this.tabs.map((t) => t.view.webContents), this.ui.webContents, this.statusView.webContents]) {
+      for (const wc of this.allContents()) {
         if (!wc.isDestroyed()) wc.close();
       }
     });
     this.win.on('closed', () => {
       clearTimeout(this.sequenceTimer);
       clearTimeout(this.noticeTimer);
-      for (const wc of [...this.tabs.map((t) => t.view.webContents), this.ui.webContents, this.statusView.webContents]) {
+      for (const wc of this.allContents()) {
         if (!wc.isDestroyed()) wc.close();
       }
       host.closed(this);
@@ -179,14 +200,39 @@ export class BrowserWindow {
     return this.overlay === 'palette';
   }
 
-  /** True if `wc` is one of this window's tabs or its UI. */
-  owns(wc: WebContents): boolean {
-    return wc === this.ui.webContents || this.tabs.some((t) => t.view.webContents === wc);
+  /** Every web contents of this window: tabs, the web panel and the three views of the UI. */
+  private allContents(): WebContents[] {
+    return [...this.tabs.map((t) => t.view.webContents), ...(this.webPanel ? [this.webPanel.view.webContents] : []),
+      this.ui.webContents, this.statusView.webContents, ...(this.sidebarView ? [this.sidebarView.webContents] : [])];
   }
 
-  /** True if `wc` is this window's UI and the sender is its top frame at the UI origin. */
+  /** True if `wc` is one of this window's tabs, its web panel, its UI or its sidebar. */
+  owns(wc: WebContents): boolean {
+    return wc === this.ui.webContents || wc === this.sidebarView?.webContents || this.isWebPanel(wc) || this.tabs.some((t) => t.view.webContents === wc);
+  }
+
+  /** True if `wc` is the browser's own interface in this window (toolbar or sidebar), not a page. */
+  isUiContents(wc: WebContents | null | undefined): boolean {
+    return !!wc && (wc === this.ui.webContents || wc === this.sidebarView?.webContents);
+  }
+
+  isWebPanel(wc: WebContents | null | undefined): boolean {
+    return !!wc && wc === this.webPanel?.view.webContents;
+  }
+
+  /**
+   * Which of this window's interface views sent a message, if the sender is its top frame at the UI
+   * origin: the toolbar view or the docked sidebar. The status bar is never a sender.
+   */
+  uiRole(wc: WebContents, frameUrl: string | undefined, isMainFrame: boolean): 'toolbar' | 'sidebar' | undefined {
+    if (!isMainFrame || frameUrl === undefined || !frameUrl.startsWith(`${CHROME_ORIGIN}/`)) return undefined;
+    if (wc === this.ui.webContents) return 'toolbar';
+    if (this.sidebarView && wc === this.sidebarView.webContents) return 'sidebar';
+    return undefined;
+  }
+
   isUiSender(wc: WebContents, frameUrl: string | undefined, isMainFrame: boolean): boolean {
-    return wc === this.ui.webContents && isMainFrame && frameUrl !== undefined && frameUrl.startsWith(`${CHROME_ORIGIN}/`);
+    return this.uiRole(wc, frameUrl, isMainFrame) !== undefined;
   }
 
   private pageUrl(): string {
@@ -225,6 +271,10 @@ export class BrowserWindow {
       'bar.status': bars.status,
       'bar.menu': bars.menu,
       'ui.fullUrls': settings.fullUrls,
+      'ui.sidebar': this.sidebarOpen,
+      'ui.sidebarPosition': settings.sidebar.position,
+      'ui.toolbarLocked': settings.toolbar.locked,
+      'ui.textSize': settings.textSize,
       'privacy.javascript': site.javascript,
       'privacy.referrer': site.referrer,
       'privacy.popupsBlocked': !site.popups,
@@ -243,7 +293,13 @@ export class BrowserWindow {
       ...(!settings.fullUrls && address && { addressShort: shortUrl(address) }),
       ...(bars.bookmarks && { bookmarksBar: this.host.bookmarks.list(BAR_ROOT).filter((n) => n.kind !== 'separator').slice(0, 60)
         .map((n) => ({ id: n.id, title: (n.title || displayUrl(n.url ?? '')).slice(0, 60), ...(n.kind === 'folder' && { folder: true }) })) }),
-      ...(this.overlay === 'bookmarks' && { bookmarks: this.bookmarkPanel() }),
+      ...(this.bookmarksShown() && { bookmarks: this.bookmarkPanel() }),
+      toolbar: { buttons: shownButtons(settings.toolbar.buttons, this.hasMenuButton()), locked: settings.toolbar.locked },
+      ...(wc && securityOf(url) !== undefined && { security: securityOf(url)! }),
+      ...(this.sidebarOpen && { sidebar: {
+        panel: this.sidebarPanel, docked: settings.sidebar.position !== 'floating', position: settings.sidebar.position,
+        ...(this.webPanel && { webPanel: displayUrl(this.webPanel.view.webContents.getURL() || requested.get(this.webPanel.view.webContents) || '').slice(0, 500) }),
+      } }),
       ...(bars.status && this.hover && { status: this.hover }),
       ...(this.overlay === 'settings' && { prefs: {
         layout: this.layout,
@@ -256,6 +312,9 @@ export class BrowserWindow {
         bars: { ...bars },
         fullUrls: settings.fullUrls,
         readOnly: this.isPrivate,
+        toolbar: { buttons: [...settings.toolbar.buttons], locked: settings.toolbar.locked },
+        textSize: settings.textSize,
+        sidebarPosition: settings.sidebar.position,
         proxy: { ...settings.proxy },
         contactSet: Object.fromEntries(Object.entries(settings.contact).map(([k, v]) => [k, v !== ''])) as never,
         privacy: this.host.site.defaults(),
@@ -292,13 +351,50 @@ export class BrowserWindow {
     const s = this.state();
     if (!this.ui.webContents.isDestroyed()) this.ui.webContents.send(IPC.state, s);
     if (!this.statusView.webContents.isDestroyed()) this.statusView.webContents.send(IPC.state, s);
+    if (this.sidebarView && !this.sidebarView.webContents.isDestroyed()) this.sidebarView.webContents.send(IPC.state, s);
   }
 
-  /** Apply the profile's bar settings: menu bar visibility and the space each bar takes. */
+  /** The window's layout puts every menu behind one toolbar button, with no menu bar. */
+  hasMenuButton(): boolean {
+    return this.host.catalog.layouts.find((l) => l.id === this.layout)?.menuButton === true;
+  }
+
+  /**
+   * Apply the profile's presentation settings: menu bar visibility, the space each bar takes, the
+   * sidebar's position and the text size. Called after every change, so each step is cheap when
+   * nothing changed.
+   */
   applyBars(): void {
     if (this.win.isDestroyed()) return;
-    this.win.setMenuBarVisibility(this.host.settings.get().bars.menu);
+    const settings = this.host.settings.get();
+    this.win.setMenuBarVisibility(settings.bars.menu && !this.hasMenuButton());
+    // The position was changed from another window: this one's sidebar closes rather than jump.
+    if (settings.sidebar.position !== this.sidebarPositionShown) {
+      this.sidebarPositionShown = settings.sidebar.position;
+      if (this.sidebarOpen) { this.sidebarOpen = false; this.changed(); }
+    }
+    for (const t of [...this.tabs, ...(this.webPanel ? [this.webPanel] : [])]) this.applyTextSize(t.view.webContents, false);
     this.relayout();
+  }
+
+  /** The sidebar is about to move: lay out for the new position without treating it as a change made elsewhere. */
+  sidebarPositionChanged(position: 'left' | 'right' | 'floating'): void {
+    this.sidebarPositionShown = position;
+  }
+
+  /**
+   * Put the text-size style sheet into a page, or take it out. It is a user style sheet: it wins over
+   * the page's own rules for the root font size, and it is a constant chosen by size, never page text.
+   * A new document starts without it, so it is inserted again each time a page is ready.
+   */
+  private applyTextSize(wc: WebContents, newDocument: boolean): void {
+    if (wc.isDestroyed()) return;
+    const css = textSizeCss(this.host.settings.get().textSize);
+    const previous = textSheets.get(wc);
+    if (!newDocument && previous?.css === css) return;
+    textSheets.delete(wc);
+    if (previous && !newDocument) void previous.key.then((k) => (k && !wc.isDestroyed() ? wc.removeInsertedCSS(k) : undefined)).catch(() => {});
+    if (css) textSheets.set(wc, { css, key: wc.insertCSS(css, { cssOrigin: 'user' }).catch(() => '') });
   }
 
   private changed(): void {
@@ -347,20 +443,150 @@ export class BrowserWindow {
   private relayout(): void {
     if (this.win.isDestroyed()) return;
     const { width, height } = this.win.getContentBounds();
-    const { bars } = this.host.settings.get();
+    const { bars, sidebar } = this.host.settings.get();
     const top = (bars.tabs ? TABS_HEIGHT : 0) + (bars.toolbar || bars.address ? BAR_HEIGHT : 0) + (bars.bookmarks ? BOOKMARKS_HEIGHT : 0)
       + (this.findOpen ? FIND_HEIGHT : 0) + (this.notice ? NOTICE_HEIGHT : 0);
     const bottom = bars.status ? STATUS_HEIGHT : 0;
+    const pageHeight = Math.max(0, height - top - bottom);
+    // A docked sidebar takes a strip beside the page, which is narrowed to make room.
+    const docked = this.sidebarOpen && sidebar.position !== 'floating';
+    const sideWidth = docked ? Math.min(SIDEBAR_WIDTH, Math.max(0, width - 200)) : 0;
+    const sideX = sidebar.position === 'left' ? 0 : width - sideWidth;
     // While an overlay is open the UI covers the page; otherwise it is only the toolbar strip.
     this.ui.setBounds({ x: 0, y: 0, width, height: this.overlay ? height : top });
     this.statusView.setBounds({ x: 0, y: height - bottom, width, height: bottom });
-    this.active?.view.setBounds({ x: 0, y: top, width, height: Math.max(0, height - top - bottom) });
+    this.active?.view.setBounds({ x: docked && sidebar.position === 'left' ? sideWidth : 0, y: top, width: width - sideWidth, height: pageHeight });
+    if (docked) {
+      const view = this.ensureSidebarView();
+      this.attachBelowUi(view, this.sidebarAttached);
+      this.sidebarAttached = true;
+      view.setBounds({ x: sideX, y: top, width: sideWidth, height: pageHeight });
+    } else if (this.sidebarView && this.sidebarAttached) {
+      this.win.contentView.removeChildView(this.sidebarView);
+      this.sidebarAttached = false;
+    }
+    const web = this.sidebarOpen && this.sidebarPanel === 'web' ? this.webPanel?.view : undefined;
+    if (web) {
+      this.attachBelowUi(web, this.webPanelAttached);
+      this.webPanelAttached = true;
+      if (docked) web.setBounds({ x: sideX, y: top + SIDEBAR_HEAD, width: sideWidth, height: Math.max(0, pageHeight - SIDEBAR_HEAD) });
+      else {
+        // Floating: over the right-hand part of the page, which keeps its full size underneath.
+        const w = Math.min(SIDEBAR_WIDTH + 60, Math.round(width * 0.45));
+        web.setBounds({ x: width - w - FLOAT_MARGIN, y: top + FLOAT_MARGIN, width: w, height: Math.max(0, pageHeight - 2 * FLOAT_MARGIN) });
+      }
+    } else if (this.webPanel && this.webPanelAttached) {
+      this.win.contentView.removeChildView(this.webPanel.view);
+      this.webPanelAttached = false;
+    }
+  }
+
+  /** Attach a view above the page but below the UI view, so an open overlay still covers it. */
+  private attachBelowUi(view: WebContentsView, attached: boolean): void {
+    if (attached) return;
+    const index = this.win.contentView.children.indexOf(this.ui);
+    this.win.contentView.addChildView(view, index < 0 ? undefined : index);
+  }
+
+  private ensureSidebarView(): WebContentsView {
+    if (this.sidebarView) return this.sidebarView;
+    const view = new WebContentsView({ webPreferences: uiPreferences(this.host.preload) });
+    const wc = view.webContents;
+    adopt(wc);
+    wc.on('will-navigate', (e) => e.preventDefault());
+    wc.setWindowOpenHandler(() => ({ action: 'deny' }));
+    wc.on('before-input-event', (event, input) => this.onKey(event, input, false));
+    wc.on('context-menu', (_e, params) => this.host.contextMenu(this, toTarget(params, true)));
+    wc.on('did-finish-load', () => this.sendState());
+    void wc.loadURL(`${CHROME_ORIGIN}/index.html#sidebar`);
+    this.sidebarView = view;
+    return view;
+  }
+
+  // ---- sidebar ----
+
+  /** The list the docked sidebar shows, if any: the only list a request from the sidebar view may read. */
+  sidebarList(): ListKind | undefined {
+    return this.sidebarOpen && this.sidebarPositionShown !== 'floating' && this.sidebarPanel !== 'web' ? this.sidebarPanel : undefined;
+  }
+
+  private bookmarksShown(): boolean {
+    return this.overlay === 'bookmarks' || this.sidebarList() === 'bookmarks';
+  }
+
+  /**
+   * Show the sidebar on a panel (the last one shown if none is given). With `toggle`, a sidebar
+   * already showing that panel is hidden instead. Floating, a list is the ordinary overlay panel and
+   * the web panel floats over the right of the page.
+   */
+  showSidebar(panel?: SidebarPanel, toggle = true): void {
+    const p = panel ?? this.sidebarPanel;
+    const floating = this.host.settings.get().sidebar.position === 'floating';
+    const showing = this.sidebarOpen && this.sidebarPanel === p && (!floating || p === 'web' || this.overlay === p);
+    if (toggle && showing) return this.closeSidebar();
+    if (p === 'web' && !this.webPanel) {
+      const saved = this.host.settings.get().sidebar.webPanel;
+      if (saved) this.loadWebPanel(saved);
+      else if (floating) return this.showNotice('There is no web panel yet. Open a page, then choose Add Web Panel.');
+    }
+    this.sidebarPanel = p;
+    this.sidebarOpen = true;
+    if (floating && p !== 'web') { this.setOverlay(p); this.changed(); return; }
+    this.relayout();
+    this.changed();
+  }
+
+  closeSidebar(): void {
+    if (!this.sidebarOpen) return;
+    const floatingList = this.host.settings.get().sidebar.position === 'floating' && this.sidebarPanel !== 'web';
+    this.sidebarOpen = false;
+    if (floatingList && this.overlay === this.sidebarPanel) return this.setOverlay(undefined);
+    this.activeContents?.focus();
+    this.relayout();
+    this.changed();
+  }
+
+  /** Keep a web page in the web panel and show it. Only http and https pages, under the same policy as a typed address. */
+  openWebPanel(url: string): void {
+    this.loadWebPanel(url);
+    this.showSidebar('web', false);
+  }
+
+  private loadWebPanel(url: string): void {
+    const decision = decideNavigation({ url, initiator: 'user-command' });
+    if (decision.action !== 'allow' || !/^https?:\/\//i.test(decision.url)) throw new Error('only web pages can be kept in a web panel');
+    if (!this.webPanel) {
+      // An ordinary web page: the window's own web session, no preload, the tab rules.
+      const view = new WebContentsView({ webPreferences: webPreferences(this.partition) });
+      const panel: Tab = { id: 0, view };
+      adopt(view.webContents);
+      this.guard(view.webContents, panel);
+      this.webPanel = panel;
+    }
+    const wc = this.webPanel.view.webContents;
+    requested.set(wc, decision.url);
+    wc.loadURL(decision.url).catch(() => { /* failures are reported by did-fail-load */ });
+  }
+
+  removeWebPanel(): void {
+    const panel = this.webPanel;
+    if (panel) {
+      if (this.webPanelAttached) this.win.contentView.removeChildView(panel.view);
+      this.webPanelAttached = false;
+      this.webPanel = undefined;
+      if (!panel.view.webContents.isDestroyed()) panel.view.webContents.close();
+    }
+    if (this.sidebarOpen && this.sidebarPanel === 'web' && this.host.settings.get().sidebar.position === 'floating') this.sidebarOpen = false;
+    this.relayout();
+    this.changed();
   }
 
   /** Open an overlay (palette or a list panel), or close it with `undefined`. */
   setOverlay(overlay: Overlay | undefined): void {
     if (this.overlay === overlay) return;
     this.overlay = overlay;
+    // A floating sidebar list is that overlay: it closes with it.
+    if (this.sidebarOpen && this.sidebarPanel !== 'web' && this.sidebarPositionShown === 'floating' && overlay !== this.sidebarPanel) this.sidebarOpen = false;
     if (overlay) {
       this.win.contentView.addChildView(this.ui); // re-adding raises it above the tab
       this.ui.webContents.focus();
@@ -475,14 +701,14 @@ export class BrowserWindow {
       this.bookmarkFolder = folder;
     }
     this.bookmarkForm = undefined;
-    if (this.overlay === 'bookmarks') this.changed();
+    if (this.bookmarksShown()) this.changed();
     else this.setOverlay('bookmarks');
   }
 
   /** Open the bookmarks panel with a form to fill in. */
   openBookmarkForm(form: BookmarkForm): void {
     this.bookmarkForm = form;
-    if (this.overlay === 'bookmarks') this.changed();
+    if (this.bookmarksShown()) this.changed();
     else this.setOverlay('bookmarks');
   }
 
@@ -794,6 +1020,7 @@ export class BrowserWindow {
     // page of a site with scripts off that turns out to be under a worker has that origin's workers
     // removed and is loaded again (from the network this time). Twice at most, so it cannot loop.
     let workerPurges = 0;
+    wc.on('dom-ready', () => this.applyTextSize(wc, true));
     wc.on('dom-ready', () => {
       const url = wc.getURL();
       if (!/^https?:/i.test(url) || !this.host.site.blocksScripts(url) || workerPurges >= 2) return;

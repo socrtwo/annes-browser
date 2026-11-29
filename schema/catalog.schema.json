@@ -105,6 +105,7 @@
         "id": { "$ref": "#/definitions/id" },
         "label": { "type": "string", "minLength": 1, "maxLength": 60 },
         "description": { "type": "string", "maxLength": 300 },
+        "menuButton": { "type": "boolean" },
         "menus": {
           "type": "array",
           "minItems": 1,

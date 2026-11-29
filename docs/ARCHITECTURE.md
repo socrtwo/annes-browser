@@ -112,6 +112,7 @@ catalog/census/names/*.yaml + overrides.yaml ──match──▶ items linked t
 ```
 
 - A window is a `BaseWindow` holding one `WebContentsView` for the UI and one per tab. Only the active tab's view is attached.
+- The **docked sidebar** is a third view of the UI page (`index.html#sidebar`, like the status bar's `#status`), created when first shown; the tab view is narrowed to make room. Its **web panel** is a separate web view in the window's web session, guarded like a tab and never listed among the tabs. Floating, the sidebar's lists are the ordinary overlay panels and the web panel floats over the right of the page.
 - The UI view is the toolbar strip, plus the find bar and a notice line when they are showing. When an **overlay** opens (the command palette, or the bookmarks, history or downloads panel), the UI view grows to cover the window and is raised above the page; when it closes, it shrinks back. Panels are drawn in the UI view, not as internal pages, because they need interaction (decision A8).
 - **Private windows** each get a fresh in-memory partition. Each web session (the persistent one and every private one) is prepared once with the same hardening, protocol handlers, Ruffle server, download handling and its own permission policy. When a private window closes, its storage, cache, permission answers and download entries are erased.
 - **Keys are handled in the main process** (`before-input-event`), before the page sees them. A page cannot block or observe browser shortcuts. Menu accelerators are display-only on Windows and Linux so a key is never acted on twice.
@@ -124,6 +125,8 @@ catalog/census/names/*.yaml + overrides.yaml ──match──▶ items linked t
 | `settings.json` | Layout, keymap, home page, search template | Immediately on change |
 | `bookmarks.json` | Bookmarks (flat list, up to 10,000) | 200 ms after a change |
 | `history.json` | Visited pages (up to 5,000, oldest dropped) | 1 s after a change, and on quit |
+| `reading-list.json` | Pages kept to read later, with read/unread (up to 2,000) | 200 ms after a change |
+| `notes.json` | Notes (text only, up to 2,000 characters each, up to 1,000) and the page each came from | 200 ms after a change |
 
 All writes are atomic. On load, unknown keys are dropped, invalid values fall back to defaults, and a file that cannot be parsed is renamed to `<name>.corrupt-<time>` rather than overwritten. Problems are printed at startup.
 

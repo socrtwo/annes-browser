@@ -85,6 +85,8 @@ export interface MenuLayout {
   id: string;
   label: string;
   description?: string;
+  /** True: the menu bar is hidden and every menu is reached from one menu button on the toolbar. */
+  menuButton?: boolean;
   menus: { label: string; items: LayoutItem[] }[];
 }
 

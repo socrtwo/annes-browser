@@ -7,11 +7,11 @@ menus:
   - label: Edit
     items: [edit.undo, edit.redo, { separator: true }, edit.cut, edit.copy, edit.paste, edit.select-all, { separator: true }, edit.find, edit.find-next, edit.find-previous]
   - label: View
-    items: [nav.reload, nav.reload-hard, nav.stop, { separator: true }, view.zoom-in, view.zoom-out, view.zoom-reset, { separator: true }, view.full-screen, view.page-source, page.info]
+    items: [nav.reload, nav.reload-hard, nav.stop, { separator: true }, view.zoom-in, view.zoom-out, view.zoom-reset, { separator: true }, view.text-size, { separator: true }, view.full-screen, view.page-source, page.info, { separator: true }, view.toggle-sidebar, view.reading-list, module.notes, view.sidebar-position, { separator: true }, view.customize-toolbar, view.lock-toolbars, view.reset-toolbars]
   - label: History
     items: [nav.back, nav.forward, nav.home, { separator: true }, tab.reopen-closed, history.show, { separator: true }, privacy.clear-data]
   - label: Bookmarks
-    items: [bookmark.toggle, bookmark.show]
+    items: [bookmark.toggle, bookmark.add-to-reading-list, bookmark.show, view.web-panel]
   - label: Tools
     items:
       - tools.downloads

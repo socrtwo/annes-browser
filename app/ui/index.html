@@ -12,12 +12,26 @@
   <button id="forward" title="Forward" aria-label="Forward">&#8594;</button>
   <button id="reload" title="Reload" aria-label="Reload">&#8635;</button>
   <span id="private-badge" hidden>Private</span>
+  <span id="security" hidden></span>
   <input id="address" type="text" spellcheck="false" autocomplete="off" aria-label="Address or search" placeholder="Type an address or search">
   <button id="star" title="Bookmark this page" aria-label="Bookmark this page" aria-pressed="false">&#9734;</button>
   <span id="mode" hidden>MODAL</span>
   <button id="downloads" title="Downloads" aria-label="Downloads">&#8615;</button>
   <button id="commands" title="Command palette (F2)" aria-label="Command palette">&#8984;</button>
+  <span id="throbber" role="progressbar" aria-label="Loading" hidden></span>
 </div>
+<div id="sidebar-head" role="toolbar" aria-label="Sidebar" hidden>
+  <button data-panel="bookmarks" title="Bookmarks" aria-label="Bookmarks">&#9734;</button>
+  <button data-panel="history" title="History" aria-label="History">&#10710;</button>
+  <button data-panel="downloads" title="Downloads" aria-label="Downloads">&#8615;</button>
+  <button data-panel="reading" title="Reading list" aria-label="Reading list">&#8853;</button>
+  <button data-panel="notes" title="Notes" aria-label="Notes">&#9998;</button>
+  <button data-panel="web" title="Web panel" aria-label="Web panel">&#9707;</button>
+  <span id="sidebar-web-address"></span>
+  <button id="sidebar-web-remove" title="Remove the web panel" aria-label="Remove the web panel" hidden>&#8854;</button>
+  <button id="sidebar-close" title="Close the sidebar" aria-label="Close the sidebar">&#215;</button>
+</div>
+<p id="web-empty" hidden>No web panel yet. Open a web page, then choose Add Web Panel to keep it here.</p>
 <div id="bookmarks-bar" role="toolbar" aria-label="Bookmarks bar" hidden></div>
 <div id="status" role="status" aria-live="off"></div>
 <div id="find" role="search" hidden>
@@ -54,6 +68,10 @@
       <label id="bm-url-row">Address <input id="bm-url" type="text" spellcheck="false" autocomplete="off" maxlength="4096"></label>
       <label id="bm-folder-row">Folder <select id="bm-folder"></select></label>
       <div><button type="submit" id="bm-save">Save</button> <button type="button" id="bm-cancel">Cancel</button></div>
+    </form>
+    <form id="note-form" hidden>
+      <textarea id="note-text" rows="3" maxlength="2000" spellcheck="true" aria-label="New note" placeholder="A note about the current page"></textarea>
+      <div><button type="submit">Add note</button></div>
     </form>
     <input id="panel-input" type="text" spellcheck="false" autocomplete="off" aria-label="Search">
     <ul id="panel-list"></ul>

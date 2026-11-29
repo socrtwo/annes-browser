@@ -442,3 +442,9 @@ commands:
   tools.inspect-element: Element untersuchen
   tools.search-engine: Suchmaschine
   privacy.clear-data: Browserdaten löschen
+  view.app-menu: "Menü öffnen"
+  bookmark.reading-list-open: "Seite der Leseliste öffnen"
+  bookmark.reading-list-toggle-read: "Seite der Leseliste als gelesen oder ungelesen markieren"
+  bookmark.reading-list-remove: "Aus der Leseliste entfernen"
+  module.notes-open: "Seite der Notiz öffnen"
+  module.notes-remove: "Notiz löschen"

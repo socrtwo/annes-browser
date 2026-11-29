@@ -4,7 +4,10 @@ import { pathToFileURL } from 'node:url';
 import { bookmarksToHtml } from '../core/data/bookmarks-html.ts';
 import { MAX_IMPORT_BYTES, parseBookmarksHtml } from '../core/data/bookmarks-import.ts';
 import { app, clipboard, dialog, shell, webContents } from 'electron';
-import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, isValidProxyServer, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
+import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, isValidProxyServer, isValidWebPanel, SEARCH_ENGINES, type SettingsStore, SIDEBAR_POSITIONS, type SidebarPosition } from '../core/data/settings.ts';
+import type { NoteStore, ReadingList } from '../core/data/sidebar-stores.ts';
+import { isSidebarPanel } from '../core/ipc.ts';
+import { DEFAULT_TOOLBAR, parseToolbarOrder, TEXT_SIZE_LABELS, TEXT_SIZES, type TextSize } from '../core/toolbar.ts';
 import { troubleshootingInfo } from '../core/pages.ts';
 import { type SiteSettings, siteOf, type Switch, SWITCHES } from '../core/security/site-settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
@@ -32,8 +35,8 @@ export interface Services {
   readerShelf: ReaderShelf;
   /** Folder (inside the profile) that print previews are written to. */
   previewDir(): string;
-  /** Show the window's menus as a menu at its top-left corner. */
-  showMenuBar(w: BrowserWindow): void;
+  /** Show the window's menus as one menu, at its top-left corner or at a point in the window. */
+  showMenuBar(w: BrowserWindow, at?: { x: number; y: number }): void;
   /** Accept a word as spelled correctly until the browser closes. */
   ignoreWord(w: BrowserWindow, word: string): Promise<'ignored' | 'known' | 'unavailable'>;
   /** Interface languages there are translations for. */
@@ -41,6 +44,8 @@ export interface Services {
   bookmarks: BookmarkStore;
   history: UrlStore;
   downloads: Downloads;
+  readingList: ReadingList;
+  notes: NoteStore;
   newWindow(options?: { isPrivate?: boolean; url?: string; urls?: string[] }): void;
   /** Every open window. */
   windows(): BrowserWindow[];
@@ -92,7 +97,7 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   /** The view that has focus in this window: the UI or the active tab. */
   const focused = (w: BrowserWindow) => {
     const f = webContents.getFocusedWebContents();
-    return f === w.ui.webContents ? f : w.activeContents;
+    return f && (w.isUiContents(f) || w.isWebPanel(f)) ? f : w.activeContents;
   };
   const zoom = (w: BrowserWindow, direction: 1 | -1) => {
     const wc = w.activeContents;
@@ -183,7 +188,7 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   const pasteInto = async (w: BrowserWindow, paste: (wc: Electron.WebContents) => void) => {
     const wc = focused(w);
     if (!wc) return;
-    if (wc === w.ui.webContents && await clipboardHoldsPassword()) return w.showNotice('The clipboard holds a copied password. It can be pasted into a page, not into the address bar.');
+    if (w.isUiContents(wc) && await clipboardHoldsPassword()) return w.showNotice('The clipboard holds a copied password. It can be pasted into a page, not into the address bar.');
     paste(wc);
   };
   on('edit.paste', (w) => pasteInto(w, (wc) => wc.paste()));
@@ -868,6 +873,142 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   on('input.focus-bookmarks', (w) => w.focusBookmarks());
   on('input.focus-next-pane', (w) => (w.ui.webContents.isFocused() ? w.activeContents?.focus() : w.focusAddressBar()));
   on('input.focus-previous-pane', (w) => (w.ui.webContents.isFocused() ? w.activeContents?.focus() : w.focusAddressBar()));
+
+  // ---- toolbars and presentation (Phase 4) ----
+  // Each of these changes how the window looks, never what can be done: a button taken off the
+  // toolbar leaves its command in the menus, the palette and the keymap.
+  const PRIVATE_SETTINGS = 'Settings cannot be changed from a private window.';
+  const LOCKED = 'The toolbars are locked. Choose Lock Toolbars again to unlock them.';
+  on('view.customize-toolbar', (w, { buttons }) => {
+    if (buttons === undefined) return w.setOverlay('settings');
+    if (w.isPrivate) return w.showNotice(PRIVATE_SETTINGS);
+    if (s.settings.get().toolbar.locked) return w.showNotice(LOCKED);
+    const order = parseToolbarOrder(buttons);
+    if (!order) throw new Error('not a toolbar arrangement');
+    s.settings.update({ toolbar: { buttons: order, locked: false } });
+  });
+  on('view.lock-toolbars', (w) => {
+    if (w.isPrivate) return w.showNotice(PRIVATE_SETTINGS);
+    const { toolbar } = s.settings.get();
+    s.settings.update({ toolbar: { ...toolbar, locked: !toolbar.locked } });
+    w.showNotice(toolbar.locked ? 'The toolbars can be customized again.' : 'The toolbars are locked.');
+  });
+  on('view.reset-toolbars', async (w) => {
+    if (w.isPrivate) return w.showNotice(PRIVATE_SETTINGS);
+    if (s.settings.get().toolbar.locked) return w.showNotice(LOCKED);
+    const { response } = await dialog.showMessageBox(w.win, {
+      type: 'question', buttons: ['Cancel', 'Reset'], defaultId: 0, cancelId: 0, noLink: true,
+      message: 'Put the toolbars back as they were at first start?', detail: 'The toolbar buttons and which bars are shown go back to their defaults. Nothing else changes.',
+    });
+    if (response !== 1) return;
+    s.settings.update({ toolbar: { buttons: [...DEFAULT_TOOLBAR], locked: false }, bars: { ...DEFAULT_SETTINGS.bars } });
+    w.showNotice('Toolbars reset.');
+  });
+  on('view.app-menu', (w, { x, y }) => s.showMenuBar(w, typeof x === 'number' && typeof y === 'number' ? { x, y } : undefined));
+  on('view.text-size', async (w, { size }) => {
+    let pick: TextSize;
+    if (size === undefined) {
+      const current = s.settings.get().textSize;
+      const { response } = await dialog.showMessageBox(w.win, {
+        type: 'question', buttons: ['Cancel', ...TEXT_SIZES.map((t) => `${TEXT_SIZE_LABELS[t]}${t === current ? ' (now)' : ''}`)],
+        defaultId: TEXT_SIZES.indexOf(current) + 1, cancelId: 0, noLink: true,
+        message: 'Text size for every page',
+        detail: 'Images keep their size. Text that a page fixes in pixels keeps its size too; Zoom enlarges those pages.',
+      });
+      if (response < 1) return;
+      pick = TEXT_SIZES[response - 1]!;
+    } else {
+      if (!(TEXT_SIZES as readonly unknown[]).includes(size)) throw new Error('unknown text size');
+      pick = size as TextSize;
+    }
+    if (w.isPrivate) return w.showNotice(PRIVATE_SETTINGS);
+    s.settings.update({ textSize: pick });
+    w.showNotice(`Text size: ${TEXT_SIZE_LABELS[pick]}.`);
+  });
+
+  // ---- sidebar (Phase 5) ----
+  on('view.toggle-sidebar', (w, { panel }) => {
+    if (panel !== undefined && !isSidebarPanel(panel)) throw new Error('unknown sidebar panel');
+    w.showSidebar(panel);
+  });
+  on('view.sidebar-position', (w, { position }) => {
+    if (w.isPrivate) return w.showNotice(PRIVATE_SETTINGS);
+    const { sidebar } = s.settings.get();
+    const next = position === undefined ? SIDEBAR_POSITIONS[(SIDEBAR_POSITIONS.indexOf(sidebar.position) + 1) % SIDEBAR_POSITIONS.length]! : position;
+    if (!(SIDEBAR_POSITIONS as readonly unknown[]).includes(next)) throw new Error('unknown sidebar position');
+    const wasOpen = w.sidebarOpen;
+    w.closeSidebar();
+    s.settings.update({ sidebar: { ...sidebar, position: next as SidebarPosition } });
+    w.sidebarPositionChanged(next as SidebarPosition);
+    if (wasOpen) w.showSidebar(undefined, false);
+    w.showNotice(next === 'floating' ? 'The sidebar now floats over the page.' : `The sidebar is now on the ${String(next)}.`);
+  });
+  on('view.reading-list', (w) => w.showSidebar('reading'));
+  on('bookmark.add-to-reading-list', (w, { url }) => {
+    if (w.isPrivate) return w.showNotice('Pages are not added to the reading list from a private window.');
+    let target: string;
+    let title = '';
+    if (typeof url === 'string') {
+      // A link from the page: only web and Gopher addresses, never local files.
+      if (!/^(https?|gopher):\/\//i.test(url)) throw new Error('only web links can be kept on the reading list');
+      target = url;
+    } else {
+      const wc = w.activeContents;
+      if (!wc) return;
+      target = wc.getURL();
+      title = wc.getTitle();
+    }
+    const r = s.readingList.add(target, title, Date.now());
+    if (r === 'refused') throw new Error('this page cannot be kept on the reading list');
+    w.showNotice(r === 'added' ? 'Added to the reading list.' : 'That page is already on the reading list.');
+  });
+  on('bookmark.reading-list-open', (w, { id }) => {
+    const entry = s.readingList.get(Number(id));
+    if (!entry) throw new Error('that page is no longer on the reading list');
+    if (!w.isPrivate) s.readingList.setRead(entry.id, true);
+    w.setOverlay(undefined);
+    w.navigate(entry.url, 'user-command');
+  });
+  on('bookmark.reading-list-toggle-read', (w, { id }) => {
+    const entry = s.readingList.get(Number(id));
+    if (!entry) throw new Error('that page is no longer on the reading list');
+    if (w.isPrivate) return w.showNotice('The reading list cannot be changed from a private window.');
+    s.readingList.setRead(entry.id, !entry.read);
+  });
+  on('bookmark.reading-list-remove', (w, { id }) => {
+    if (w.isPrivate) return w.showNotice('The reading list cannot be changed from a private window.');
+    if (!s.readingList.remove(Number(id))) throw new Error('that page is no longer on the reading list');
+  });
+  on('module.notes', (w, { text }) => {
+    if (text === undefined) return w.showSidebar('notes');
+    if (w.isPrivate) return w.showNotice('Notes are not saved from a private window.');
+    const wc = w.activeContents;
+    const id = s.notes.add(String(text), wc ? { url: wc.getURL(), title: wc.getTitle() } : undefined, Date.now());
+    if (id === undefined) throw new Error('a note needs some text');
+    w.showNotice('Note added.');
+  });
+  on('module.notes-open', (w, { id }) => {
+    const note = s.notes.get(Number(id));
+    if (!note?.url) throw new Error('this note has no page');
+    w.setOverlay(undefined);
+    w.navigate(note.url, 'user-command');
+  });
+  on('module.notes-remove', (w, { id }) => {
+    if (w.isPrivate) return w.showNotice('Notes cannot be changed from a private window.');
+    if (!s.notes.remove(Number(id))) throw new Error('that note no longer exists');
+  });
+  on('view.web-panel', (w, { url, remove }) => {
+    const { sidebar } = s.settings.get();
+    if (remove === true) {
+      w.removeWebPanel();
+      if (!w.isPrivate && sidebar.webPanel) s.settings.update({ sidebar: { ...sidebar, webPanel: '' } });
+      return w.showNotice('Web panel removed.');
+    }
+    const target = typeof url === 'string' ? url.trim() : w.activeContents?.getURL() ?? '';
+    if (!/^https?:\/\//i.test(target) || !isValidWebPanel(target)) return w.showNotice('Only a web page (http or https) can be kept in a web panel.');
+    w.openWebPanel(target);
+    if (!w.isPrivate && sidebar.webPanel !== target) s.settings.update({ sidebar: { ...sidebar, webPanel: target } });
+  });
 
   // ---- legacy ----
   on('legacy.flash', (w) => w.enableFlash());

@@ -29,6 +29,14 @@ export const CONTEXT_KEYS = {
   'bar.status': 'boolean',
   'bar.menu': 'boolean',
   'ui.fullUrls': 'boolean',
+  /** The sidebar is showing (docked, or floating over the page). */
+  'ui.sidebar': 'boolean',
+  /** 'left', 'right' or 'floating'. */
+  'ui.sidebarPosition': 'string',
+  /** The toolbar's buttons are locked against change. */
+  'ui.toolbarLocked': 'boolean',
+  /** 'smallest', 'smaller', 'medium', 'larger' or 'largest'. */
+  'ui.textSize': 'string',
   /** The privacy switches' defaults (site-settings). */
   'privacy.javascript': 'boolean',
   'privacy.referrer': 'boolean',
