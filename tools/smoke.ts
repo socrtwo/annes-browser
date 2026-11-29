@@ -131,12 +131,24 @@ try {
 // A throwaway profile and download folder: the test never touches a real profile.
 const userData = mkdtempSync(join(tmpdir(), 'anne-smoke-profile-'));
 const downloadDir = mkdtempSync(join(tmpdir(), 'anne-smoke-downloads-'));
-const launch = (env: Record<string, string>) => _electron.launch({
-  executablePath: require('electron') as unknown as string,
-  // --no-sandbox only because CI containers run as root; the app itself enables the sandbox.
-  args: [...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), root],
-  env: { ...process.env, ANNE_DEV_WEAK_KEYCHAIN: '1', ANNE_DEV_USER_DATA: userData, ANNE_DEV_DOWNLOAD_DIR: downloadDir, ...env } as Record<string, string>,
-});
+// The driver's launch occasionally stalls on Windows runners (a race in the driver; the browser
+// itself starts). A short timeout and up to three attempts keep that from failing the run.
+const launch = async (env: Record<string, string>) => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await _electron.launch({
+        executablePath: require('electron') as unknown as string,
+        // --no-sandbox only because CI containers run as root; the app itself enables the sandbox.
+        args: [...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), root],
+        env: { ...process.env, ANNE_DEV_WEAK_KEYCHAIN: '1', ANNE_DEV_USER_DATA: userData, ANNE_DEV_DOWNLOAD_DIR: downloadDir, ...env } as Record<string, string>,
+        timeout: 30_000,
+      });
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      console.log(`(launch attempt ${attempt} stalled; trying again)`);
+    }
+  }
+};
 const app = await launch({ ANNE_DEV_GOPHER_PRIVATE: '1' });
 const pages = () => app.windows();
 /** The window's toolbar UI; the status bar and the sidebar are the same page with #status or #sidebar and are not it. */

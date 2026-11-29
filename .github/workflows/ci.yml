@@ -65,7 +65,6 @@ jobs:
       - if: runner.os == 'Windows'
         run: node tools/smoke-platform.ts
       - if: runner.os == 'Windows'
-        continue-on-error: true
         run: node tools/smoke.ts
   # Re-reads every census source at its pinned commit and checks each cited line. It needs the network
   # and GitHub's raw file host rate-limits, so a failure here is reported but does not block merging.
