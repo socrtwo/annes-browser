@@ -53,6 +53,7 @@ const run = (id: string, source: ExecuteRequest['source'] = 'toolbar', args?: Ar
 
 let state: WindowState | undefined;
 let lastFocus = 0;
+let lastBookmarksFocus = 0;
 let lastFindFocus = 0;
 let lastTab: number | undefined;
 /** The user has edited the address field and not yet submitted or cancelled. */
@@ -318,6 +319,10 @@ function apply(s: WindowState): void {
   const editing = document.activeElement === address && document.hasFocus();
   const shown = editing ? s.address : (s.addressShort ?? s.address);
   if (!typing && address.value !== shown) address.value = shown;
+  if (s.focusBookmarks !== lastBookmarksFocus) {
+    lastBookmarksFocus = s.focusBookmarks;
+    bookmarksBar.querySelector('button')?.focus();
+  }
   if (s.focusAddress !== lastFocus) {
     lastFocus = s.focusAddress;
     address.focus();

@@ -91,6 +91,7 @@ export class BrowserWindow {
   private noticeTimer: NodeJS.Timeout | undefined;
   private notice: string | undefined;
   private focusAddress = 0;
+  private focusBookmarksBar = 0;
   private focusFind = 0;
   private externalPromptOpen = false;
   /** Permission prompts are shown one at a time. */
@@ -266,6 +267,7 @@ export class BrowserWindow {
       isBookmarked: wc ? this.host.bookmarks.has(url) : false,
       modal: this.modal,
       focusAddress: this.focusAddress,
+      focusBookmarks: this.focusBookmarksBar,
       ...(this.notice !== undefined && { notice: this.notice }),
     };
   }
@@ -356,6 +358,14 @@ export class BrowserWindow {
   /** Open the overlay, or close it if it is already the one showing. */
   toggleOverlay(overlay: Overlay): void {
     this.setOverlay(this.overlay === overlay ? undefined : overlay);
+  }
+
+  /** Keyboard focus to the bookmarks bar, or the bookmarks panel when the bar is hidden. */
+  focusBookmarks(): void {
+    if (!this.host.settings.get().bars.bookmarks) return this.showBookmarks();
+    this.focusBookmarksBar++;
+    this.ui.webContents.focus();
+    this.changed();
   }
 
   focusAddressBar(): void {

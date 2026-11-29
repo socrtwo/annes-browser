@@ -33,6 +33,24 @@ Ground rules for that work (also in CONTRIBUTING.md):
 - Any new URL scheme, IPC channel, `executeJavaScript` call or network client is a security change: extend `tools/smoke.ts` to cover it.
 - `npm run check` and `npm run smoke` must pass before a commit.
 
+## Phase 3: what is left (handed to Fable 5.2, 2026-11-29)
+
+Every Phase 3 command that does not touch security is built. These remain, deliberately, for a model or reviewer focused on security:
+
+| Command | Why it needs care |
+|---|---|
+| `tools.view-passwords`, `privacy.clear-passwords`, `edit.fill-password` | Needs a credential store (OS keychain through Electron `safeStorage`), a reveal step that asks first, and filling only into the matching origin's password fields. |
+| `edit.autofill` (and Phase 5 `tools.autofill-data`, `edit.suggest-password`) | Saved personal data filled into pages: must never fill into hidden fields or cross-origin frames. |
+| `page.certificate-info` | Certificates are already captured (`security.ts`); the page shows them and must not let a page forge what is displayed. |
+| `privacy.cookies` | Per-site cookie list and blocking: a viewer of every site's session data. |
+| `tools.proxy-settings` | `session.setProxy` with validated input; a wrong proxy routes all traffic elsewhere. |
+| `tools.import-settings` | Parses other browsers' profile files (untrusted input: Netscape HTML, Firefox places, Chrome JSON). Never execute or trust anything inside. |
+| `privacy.javascript`, `privacy.referrer`, `privacy.popups`, `privacy.force-https` | Per-site switches that change the navigation, permission and network policies. |
+| `file.print-preview` | Electron has no print preview; the natural route (render to PDF, show it in a tab) needs the PDF viewer, which means enabling plugins for web pages. |
+| `view.reader-mode` | Turns untrusted page HTML into a reader view; the extraction must not carry script or styles across. |
+
+Not possible as things stand: `input.focus-menubar` (Electron cannot activate a window's menu), `view.repair-text-encoding` (no API to override a page's encoding), `edit.spelling-ignore` (the spell checker has no per-document ignore list), `app.switch-language` (no translations yet).
+
 ## Work to bring back to Fable 5.2 (or a human reviewer)
 
 | Item | Why |

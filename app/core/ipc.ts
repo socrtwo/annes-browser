@@ -86,6 +86,8 @@ export interface WindowState {
   modal: boolean;
   /** Incremented each time the address bar should take focus. */
   focusAddress: number;
+  /** Incremented each time the bookmarks bar should take focus. */
+  focusBookmarks: number;
   /** A one-line message for the user, if any. */
   notice?: string;
   /** Which bars to show. */

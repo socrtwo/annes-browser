@@ -504,6 +504,7 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   on('input.focus-search', (w) => w.focusAddressBar());
   on('input.focus-content', (w) => { w.setOverlay(undefined); w.activeContents?.focus(); });
   on('input.focus-toolbar', (w) => w.focusAddressBar());
+  on('input.focus-bookmarks', (w) => w.focusBookmarks());
   on('input.focus-next-pane', (w) => (w.ui.webContents.isFocused() ? w.activeContents?.focus() : w.focusAddressBar()));
   on('input.focus-previous-pane', (w) => (w.ui.webContents.isFocused() ? w.activeContents?.focus() : w.focusAddressBar()));
 
