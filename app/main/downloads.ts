@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { type DownloadItem, dialog, type Session, shell, type WebContents } from 'electron';
+import { type DownloadItem, dialog, session, type Session, shell, type WebContents } from 'electron';
 import type { ListItem } from '../core/ipc.ts';
 import { isDangerousFile, sanitizeFilename } from '../core/security/downloads.ts';
 import { displayUrl } from '../core/security/url-policy.ts';
@@ -135,6 +135,9 @@ export class Downloads {
             open: 'tools.download-open',
             secondary: { command: 'tools.download-show', label: 'Show in folder' },
           }),
+          ...((r.state === 'interrupted' || r.state === 'cancelled') && /^https?:/i.test(r.url) && {
+            secondary: { command: 'tools.download-retry', label: 'Retry' },
+          }),
         };
       });
   }
@@ -169,6 +172,24 @@ export class Downloads {
     if (!r) return;
     if (r.state === 'progressing' || r.state === 'paused') r.item.cancel();
     else this.records.delete(id);
+    this.hooks.changed();
+  }
+
+  /** Download a failed or cancelled entry again, in the same session (a private window's stays private). */
+  retry(id: number): void {
+    const r = this.records.get(id);
+    if (!r || (r.state !== 'interrupted' && r.state !== 'cancelled')) throw new Error('only a failed or cancelled download can be retried');
+    if (!/^https?:\/\//i.test(r.url)) throw new Error('only web downloads can be retried');
+    this.records.delete(id);
+    session.fromPartition(r.partition).downloadURL(r.url);
+    this.hooks.changed();
+  }
+
+  /** Move a finished download's file to the system trash (recoverable) and take it off the list. */
+  async trash(id: number): Promise<void> {
+    const r = this.completed(id);
+    await shell.trashItem(r.savePath);
+    this.records.delete(id);
     this.hooks.changed();
   }
 

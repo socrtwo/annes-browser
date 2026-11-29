@@ -2,7 +2,8 @@ import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { bookmarksToHtml } from '../core/data/bookmarks-html.ts';
 import { app, clipboard, dialog, shell, webContents } from 'electron';
-import { type BarName, isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
+import { type BarName, DEFAULT_SETTINGS, isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
+import { troubleshootingInfo } from '../core/pages.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
 import { sanitizeFilename } from '../core/security/downloads.ts';
@@ -25,6 +26,8 @@ export interface Services {
   restart(): void;
   /** Reopen the previous run's windows; returns how many. Works once per run. */
   restoreSession(): number;
+  /** Versions and platform, for bug reports. */
+  troubleshooting(): Record<string, string>;
   layoutIds(): string[];
   keymapIds(): string[];
   clearData(w: BrowserWindow): Promise<void>;
@@ -356,6 +359,66 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     await writeFile(filePath, bookmarksToHtml(s.bookmarks.search('', 100_000)), 'utf8');
     w.showNotice('Bookmarks exported.');
   });
+
+  // ---- help (Phase 3) ----
+  const page = (w: BrowserWindow, path: string) => w.newTab(`${PAGES_ORIGIN}/${path}`, 'internal');
+  on('help.contents', (w) => page(w, 'help'));
+  on('help.introduction', (w) => page(w, 'introduction'));
+  on('help.faq', (w) => page(w, 'faq'));
+  on('help.support', (w) => page(w, 'support'));
+  on('help.feedback', (w) => page(w, 'support'));
+  on('help.whats-new', (w) => page(w, 'whats-new'));
+  on('help.troubleshooting-info', (w) => page(w, 'troubleshooting'));
+  on('tools.keyboard-shortcuts', (w) => page(w, 'shortcuts'));
+  on('help.diagnostic-report', (w) => {
+    clipboard.writeText(troubleshootingInfo(s.troubleshooting()));
+    w.showNotice('Troubleshooting details copied. They contain versions only, no paths or names.');
+  });
+  on('help.check-for-updates', (w) => w.showNotice(`This is version ${app.getVersion()}. Automatic updates arrive with the first release builds; until then, updates come from the project's repository.`));
+
+  // ---- tools (Phase 3) ----
+  on('tools.dev-tools-console', (w) => {
+    const wc = w.activeContents;
+    if (!wc) return;
+    wc.openDevTools({ mode: 'detach' });
+    // Ask the tools to show their Console panel once they are ready; harmless if the call fails.
+    wc.once('devtools-opened', () => { void wc.devToolsWebContents?.executeJavaScript("globalThis.UI?.InspectorView?.instance?.()?.showPanel?.('console')").catch(() => {}); });
+  });
+  on('tools.download-retry', (_w, { id }) => s.downloads.retry(Number(id)));
+  on('tools.download-delete', async (w, { id }) => {
+    const { response } = await dialog.showMessageBox(w.win, {
+      type: 'question', buttons: ['Cancel', 'Move to Trash'], defaultId: 0, cancelId: 0, noLink: true,
+      message: 'Move the downloaded file to the trash?', detail: 'It can be restored from the trash.',
+    });
+    if (response === 1) await s.downloads.trash(Number(id));
+  });
+  on('tools.set-default-browser', (w) => {
+    const ok = ['http', 'https'].every((p) => app.setAsDefaultProtocolClient(p));
+    w.showNotice(ok ? "Anne's Browser asked the system to open web links. Your system may ask you to confirm." : 'The system did not allow it; choose the default browser in the system settings.');
+  });
+  on('tools.reset-settings', async (w) => {
+    if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
+    const { response } = await dialog.showMessageBox(w.win, {
+      type: 'question', buttons: ['Cancel', 'Reset'], defaultId: 0, cancelId: 0, noLink: true,
+      message: 'Reset all settings to their defaults?', detail: 'Layout, keymap, home page, search engine and bars go back to how they were at first start. Bookmarks and history are kept.',
+    });
+    if (response !== 1) return;
+    const { version: _v, ...defaults } = DEFAULT_SETTINGS;
+    s.settings.update({ ...defaults, bars: { ...defaults.bars } });
+    w.showNotice('Settings reset.');
+  });
+  on('privacy.clear-cache', async (w) => {
+    await w.activeContents?.session.clearCache();
+    w.showNotice('Cached pages and images cleared.');
+  });
+  on('nav.search-page', (w) => w.navigate(new URL(s.settings.get().searchTemplate.replace('%s', '')).origin, 'user-command'));
+
+  // ---- keyboard focus (Phase 3) ----
+  on('input.focus-search', (w) => w.focusAddressBar());
+  on('input.focus-content', (w) => { w.setOverlay(undefined); w.activeContents?.focus(); });
+  on('input.focus-toolbar', (w) => w.focusAddressBar());
+  on('input.focus-next-pane', (w) => (w.ui.webContents.isFocused() ? w.activeContents?.focus() : w.focusAddressBar()));
+  on('input.focus-previous-pane', (w) => (w.ui.webContents.isFocused() ? w.activeContents?.focus() : w.focusAddressBar()));
 
   // ---- legacy ----
   on('legacy.flash', (w) => w.enableFlash());

@@ -789,6 +789,22 @@ async function phase3Checks(): Promise<void> {
   check('history has entries before clearing', !!(await until(async () => (await list('history')).length > 0)));
   await run('history.clear');
   check('Clear History empties it', !!(await until(async () => (await list('history')).length === 0)));
+
+  // ---- Phase 3: help and tools ----
+  await run('help.contents');
+  const helpTab = await tabWith('anne://pages/help');
+  check('Help Contents opens a generated command reference', !!helpTab && !!(await until(async () => /commands, \d+ of them working/.test((await helpTab!.textContent('body')) ?? ''))));
+  await run('tools.keyboard-shortcuts');
+  const keysTab = await tabWith('anne://pages/shortcuts');
+  check('Keyboard Shortcuts lists the keymap', !!keysTab && !!(await until(async () => ((await keysTab!.$$('tr')).length) > 10)));
+  await run('help.whats-new');
+  const newTab = await tabWith('anne://pages/whats-new');
+  check("What's New shows the change log", !!newTab && !!(await until(async () => ((await newTab!.textContent('body')) ?? '').includes('Changelog'))));
+  await app.evaluate(({ clipboard }) => clipboard.writeText(''));
+  await run('help.diagnostic-report');
+  const report = await until(async () => { const t = await app.evaluate(({ clipboard }) => clipboard.readText()); return t || undefined; });
+  const homeDir = process.env['HOME'] ?? 'no-home';
+  check('Diagnostic Report copies versions and no file paths', !!report && report.includes('Electron:') && !report.includes(userData) && !report.includes(homeDir), report ?? '');
   await ui.evaluate(() => window.anne.closeOverlay());
   await run('tab.close');
 }

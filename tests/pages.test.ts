@@ -76,3 +76,18 @@ describe('command pages', () => {
     expect(commandPage(cmd())).toContain('No history recorded yet');
   });
 });
+
+describe('help pages', async () => {
+  const { helpPage, shortcutsPage, troubleshootingInfo, troubleshootingPage, whatsNewPage } = await import('../app/core/pages.ts');
+  const cmd = { id: 'x.evil', label: '<img src=x onerror=alert(1)>', category: 'tools', description: 'a "quoted" & <b>bold</b> one', status: 'implement', phase: 3, platforms: ['desktop'] } as never;
+  it('escape everything that comes from the catalog or a file', () => {
+    const html = helpPage([{ command: cmd, built: false, keys: 'Ctrl+<' }]) + shortcutsPage('<km>', [{ keys: '<k>', label: '<l>', id: 'a"b' }]) + whatsNewPage('1<2', '<script>x</script>');
+    expect(html).not.toMatch(/<img|<script>x|<b>bold|<k>|<l>|<km>/);
+    expect(html).toContain('&#60;img src=x onerror=alert(1)&#62;');
+    expect(html).toContain('planned');
+  });
+  it('troubleshooting text is plain lines', () => {
+    expect(troubleshootingInfo({ A: '1', B: '2' })).toBe('A: 1\nB: 2');
+    expect(troubleshootingPage({ '<x>': '<y>' })).not.toMatch(/<x>|<y>/);
+  });
+});

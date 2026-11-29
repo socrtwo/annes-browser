@@ -4,7 +4,8 @@ import { app, protocol, type Session } from 'electron';
 import type { CommandRecord } from '../core/catalog/types.ts';
 import { handleGopherUrl } from '../core/gopher/client.ts';
 import {
-  aboutPage, archaeologyPage, blockedPage, commandPage, homePage, INTERNAL_PAGE_CSP, notFoundPage, stubPage,
+  aboutPage, archaeologyPage, blockedPage, commandPage, faqPage, helpPage, homePage, INTERNAL_PAGE_CSP, introductionPage, notFoundPage,
+  shortcutsPage, stubPage, supportPage, troubleshootingPage, whatsNewPage,
 } from '../core/pages.ts';
 import { INTERNAL_SCHEME, RUFFLE_SCHEME } from '../core/security/url-policy.ts';
 
@@ -87,6 +88,13 @@ export function serveRuffle(ses: Session, ruffleDir: string): void {
 export interface PageSources {
   visibleCommands(): CommandRecord[];
   command(id: string): CommandRecord | undefined;
+  /** The command has a working handler. */
+  built(id: string): boolean;
+  /** Shortcut for a command in the current keymap, as text. */
+  keysFor(id: string): string | undefined;
+  keymapLabel(): string;
+  changelog(): string;
+  troubleshooting(): Record<string, string>;
 }
 
 /** Serve script-free internal pages (anne://pages/) and Gopher in the web session. */
@@ -104,6 +112,13 @@ export function serveWeb(ses: Session, src: PageSources): void {
       case '/archaeology': return html(archaeologyPage(src.visibleCommands()));
       case '/command': return html(commandPage(src.command(url.searchParams.get('id') ?? '')));
       case '/stub': return html(stubPage(src.command(url.searchParams.get('id') ?? '')));
+      case '/help': return html(helpPage(src.visibleCommands().map((c) => ({ command: c, built: src.built(c.id), ...(src.keysFor(c.id) && { keys: src.keysFor(c.id)! }) }))));
+      case '/shortcuts': return html(shortcutsPage(src.keymapLabel(), src.visibleCommands().flatMap((c) => { const k = src.keysFor(c.id); return k ? [{ keys: k, label: c.label, id: c.id }] : []; })));
+      case '/introduction': return html(introductionPage());
+      case '/faq': return html(faqPage());
+      case '/support': return html(supportPage());
+      case '/whats-new': return html(whatsNewPage(app.getVersion(), src.changelog()));
+      case '/troubleshooting': return html(troubleshootingPage(src.troubleshooting()));
       case '/blocked': return html(blockedPage(url.searchParams.get('url') ?? '', url.searchParams.get('reason') ?? 'This address cannot be opened.'));
       default: return html(notFoundPage(), 404);
     }

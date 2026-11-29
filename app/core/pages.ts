@@ -122,3 +122,77 @@ export function blockedPage(url: string, reason: string): string {
 export function notFoundPage(): string {
   return page('Not found', '<h1>Not found</h1><p><a href="anne://pages/home">Home</a></p>');
 }
+
+// ---------------------------------------------------------------- help pages
+
+const CATEGORY_NAMES: Record<string, string> = {
+  app: 'Application', file: 'File', edit: 'Edit', view: 'View', nav: 'Navigate', tab: 'Tabs', bookmark: 'Bookmarks',
+  history: 'History', page: 'Page', tools: 'Tools', privacy: 'Privacy', input: 'Keyboard and input', extract: 'Extract',
+  legacy: 'Legacy', module: 'Modules', help: 'Help',
+};
+
+export interface HelpCommand { command: CommandRecord; built: boolean; keys?: string }
+
+/** Help Contents: every command, grouped, with its shortcut and whether it works yet. Generated from the catalog. */
+export function helpPage(items: readonly HelpCommand[]): string {
+  const built = items.filter((i) => i.built).length;
+  const groups = new Map<string, HelpCommand[]>();
+  for (const i of items) groups.set(i.command.category, [...(groups.get(i.command.category) ?? []), i]);
+  const sections = [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([cat, list]) => {
+    const rows = [...list].sort((a, b) => a.command.label.localeCompare(b.command.label)).map((i) => {
+      const tag = i.built ? '' : ' <span class="tag">planned</span>';
+      return `<tr><td><a href="anne://pages/command?id=${encodeURIComponent(i.command.id)}">${escapeHtml(i.command.label)}</a>${tag}</td><td>${i.keys ? `<code>${escapeHtml(i.keys)}</code>` : ''}</td><td>${escapeHtml(i.command.description)}</td></tr>`;
+    }).join('');
+    return `<h2 id="${escapeHtml(cat)}">${escapeHtml(CATEGORY_NAMES[cat] ?? cat)}</h2><table>${rows}</table>`;
+  }).join('');
+  return page('Help', `<h1>Help</h1><p class="m">${items.length} commands, ${built} of them working today. Every one can be run from the command palette (<code>F2</code>); menus show them by the layout you choose.</p>
+<p><a href="anne://pages/introduction">Introduction</a> · <a href="anne://pages/shortcuts">Keyboard shortcuts</a> · <a href="anne://pages/faq">Questions</a> · <a href="anne://pages/whats-new">What's new</a> · <a href="anne://pages/support">Support</a></p>${sections}`);
+}
+
+export function shortcutsPage(keymap: string, rows: readonly { keys: string; label: string; id: string }[]): string {
+  const body = [...rows].sort((a, b) => a.label.localeCompare(b.label))
+    .map((r) => `<tr><td><code>${escapeHtml(r.keys)}</code></td><td><a href="anne://pages/command?id=${encodeURIComponent(r.id)}">${escapeHtml(r.label)}</a></td></tr>`).join('');
+  return page('Keyboard shortcuts', `<h1>Keyboard shortcuts</h1><p class="m">Keymap: ${escapeHtml(keymap)}. Choose another from the Layout menu or the palette.</p><table><tr><th>Keys</th><th>Command</th></tr>${body}</table>`);
+}
+
+export function introductionPage(): string {
+  return page('Introduction', `<h1>Welcome to Anne's Browser</h1>
+<p>Anne's Browser gathers the menu commands of browsers from 1994 to today in one place.</p>
+<h2>Three ways to reach a command</h2>
+<p><b>Menus.</b> Choose a layout from the Layout menu: a modern one, or the real menu bar of Netscape, Internet Explorer, Opera, Safari, Vivaldi or Edge, in its own order and wording.</p>
+<p><b>The command palette.</b> Press <code>F2</code> and type: a name, an old name ("Mail Document"), or a browser ("Netscape").</p>
+<p><b>Keys.</b> Shortcuts follow the keymap you choose; see <a href="anne://pages/shortcuts">Keyboard shortcuts</a>.</p>
+<h2>Where commands came from</h2><p><a href="anne://pages/archaeology">Menu archaeology</a> shows each command's history, with links to the source it was read from.</p>
+<p><a href="anne://pages/help">Help contents</a></p>`);
+}
+
+export function faqPage(): string {
+  const qa: [string, string][] = [
+    ['Why are some commands marked "planned"?', 'The catalog lists every command found in the browsers studied. Each is built in turn; planned ones explain what they will do.'],
+    ['Why are some commands marked "stub"?', 'Some features are gone for good reasons, such as Java applets and ActiveX controls, which gave web pages full access to the computer. Choosing one explains why it is unavailable.'],
+    ['Does the browser send data anywhere?', 'No. There is no telemetry. Pages you visit are fetched as in any browser; nothing about your use is reported.'],
+    ['What does a private window keep?', 'Nothing. Its cookies, cache and history are erased when it closes, and it never writes to your profile.'],
+    ['Where do the era layouts come from?', "They are generated from menus read out of the browsers' own programs and menu files, not drawn from memory. Entries with no working equivalent are left out rather than invented."],
+  ];
+  return page('Questions', `<h1>Questions</h1>${qa.map(([q, a]) => `<h2>${escapeHtml(q)}</h2><p>${escapeHtml(a)}</p>`).join('')}<p><a href="anne://pages/help">Help contents</a></p>`);
+}
+
+export function supportPage(): string {
+  return page('Support', `<h1>Support</h1><p>Report a problem or suggest a command on the project's issue tracker:</p>
+<p><a href="https://github.com/socrtwo/annes-browser/issues">github.com/socrtwo/annes-browser/issues</a></p>
+<p>Include what you did, what happened, and the details from <a href="anne://pages/troubleshooting">Troubleshooting information</a> (Help menu, or copy them with Diagnostic Report).</p>`);
+}
+
+export function whatsNewPage(version: string, changelog: string): string {
+  return page("What's new", `<h1>What's new</h1><p class="m">Version ${escapeHtml(version)}</p><pre style="white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace">${escapeHtml(changelog.slice(0, 60_000))}</pre>`);
+}
+
+/** Versions only: no file paths or account names, since this text is meant to be pasted into bug reports. */
+export function troubleshootingInfo(info: Readonly<Record<string, string>>): string {
+  return Object.entries(info).map(([k, v]) => `${k}: ${v}`).join('\n');
+}
+
+export function troubleshootingPage(info: Readonly<Record<string, string>>): string {
+  const rows = Object.entries(info).map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td><code>${escapeHtml(v)}</code></td></tr>`).join('');
+  return page('Troubleshooting information', `<h1>Troubleshooting information</h1><p class="m">Nothing here identifies you: no file paths, no account names. Diagnostic Report copies it to the clipboard.</p><table>${rows}</table>`);
+}

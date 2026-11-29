@@ -22,6 +22,21 @@ import {
   certificateFor, hardenUiSession, hardenWebSession, installGlobalGuards, newPrivatePartition, UI_PARTITION, WEB_PARTITION,
 } from './security.ts';
 import { BrowserWindow } from './window.ts';
+import { displayBinding, resolveKeymap } from '../core/keys/resolver.ts';
+
+/** Versions and platform for bug reports. No paths, no account names. */
+function troubleshooting(): Record<string, string> {
+  return {
+    "Anne's Browser": app.getVersion(),
+    Electron: process.versions.electron ?? '',
+    Chromium: process.versions.chrome ?? '',
+    'Node.js': process.versions.node,
+    Platform: `${process.platform} ${process.arch}`,
+    'OS version': process.getSystemVersion(),
+    Locale: app.getLocale(),
+    Commands: `${catalog.commands.length} in the catalog, ${catalog.commands.filter((c) => registry.hasHandler(c.id)).length} working`,
+  };
+}
 
 const dist = join(__dirname, '..');
 const os = process.platform === 'darwin' ? 'mac' : 'other';
@@ -103,7 +118,15 @@ function prepareWebSession(partition: string): void {
   });
   policies.set(partition, policy);
   hardenWebSession(ses, policy);
-  serveWeb(ses, { visibleCommands: () => registry.visible(), command: (id) => registry.get(id) });
+  serveWeb(ses, {
+    visibleCommands: () => registry.visible(),
+    command: (id) => registry.get(id),
+    built: (id) => registry.hasHandler(id),
+    keysFor: (id) => displayBinding(resolveKeymap(catalog.keymaps, settings.get().keymap, os), id)?.join(' '),
+    keymapLabel: () => catalog.keymaps.find((k) => k.id === settings.get().keymap)?.label ?? settings.get().keymap,
+    changelog: () => { try { return readFileSync(join(app.getAppPath(), 'CHANGELOG.md'), 'utf8'); } catch { return 'The change log is not included in this build.'; } },
+    troubleshooting,
+  });
   serveRuffle(ses, join(dist, 'ruffle'));
   downloads.attach(ses, partition);
 }
@@ -434,6 +457,7 @@ if (!app.requestSingleInstanceLock()) {
         return true;
       },
       restart: () => { app.relaunch(); app.quit(); },
+      troubleshooting,
       restoreSession: () => {
         const { windows: saved } = previousSession;
         previousSession = { version: 1, windows: [] };
