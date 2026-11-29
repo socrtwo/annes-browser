@@ -60,12 +60,10 @@ jobs:
       - if: runner.os == 'Windows'
         continue-on-error: true
         run: node tools/ci/launch-probe.ts
-      - if: runner.os == 'Windows'
-        continue-on-error: true
-        run: node tools/ci/launch-probe.ts
         env:
-          DEBUG: pw:protocol
-          ANNE_PROBE_ATTEMPTS: '2'
+          ANNE_PROBE_ATTEMPTS: '5'
+      - if: runner.os == 'Windows'
+        run: node tools/smoke-platform.ts
       - if: runner.os == 'Windows'
         continue-on-error: true
         run: node tools/smoke.ts

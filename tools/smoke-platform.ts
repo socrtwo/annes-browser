@@ -66,12 +66,23 @@ async function start() {
   delete env['ANNE_DEV_WEAK_KEYCHAIN'];
   const store = process.platform === 'linux' && process.env['ANNE_PASSWORD_STORE'] ? [`--password-store=${process.env['ANNE_PASSWORD_STORE']}`] : [];
   at('launching the browser');
-  const app = await _electron.launch({
-    executablePath: require('electron') as unknown as string,
-    args: [...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), ...store, root],
-    env,
-    timeout: 90_000,
-  });
+  // The driver's launch occasionally stalls on Windows runners (a race in the driver, not the app:
+  // the browser itself starts). A short timeout and a retry keep that from failing the run.
+  let app!: Awaited<ReturnType<typeof _electron.launch>>;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      app = await _electron.launch({
+        executablePath: require('electron') as unknown as string,
+        args: [...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), ...store, root],
+        env,
+        timeout: 30_000,
+      });
+      break;
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      console.log(`.. launch attempt ${attempt} stalled; trying again`);
+    }
+  }
   running = app;
   at('waiting for the interface');
   const ui = await until(() => app.windows().find((p) => p.url().startsWith('anne://chrome/') && !p.url().endsWith('#status')), 30000);
