@@ -136,6 +136,8 @@ export function registerExtras(registry: CommandRegistry<BrowserWindow>, s: Extr
     });
     wc.on('did-fail-load', (_e, code, description, _u, isMainFrame) => { if (isMainFrame && code !== -3) finish(`The linked page could not be loaded: ${description}`); });
     wc.once('did-finish-load', () => {
+      // After a failed load the engine still shows its error page and reports it loaded: print nothing then.
+      if (done) return;
       loaded = true;
       if (!/^https?:/i.test(wc.getURL())) return finish('The link did not lead to a web page, so nothing was printed.');
       wc.print({ silent: false }, (ok, reason) => finish(ok || reason === 'cancelled' ? undefined : `The linked page was not printed: ${reason}`));

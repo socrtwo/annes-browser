@@ -2312,9 +2312,11 @@ async function phase5Extras(h: {
   check('and the hidden page could not open a window or move on, and was closed', hits('/x-popped') === 0 && hits('/x-moved') === 0 && !!(await until(async () => (await contentsCount()) === countBefore)), `${hits('/x-popped')} ${hits('/x-moved')}`);
   for (const bad of ['file:///etc/passwd', 'anne://pages/about', 'javascript:alert(1)']) await run('file.print-link', { url: bad });
   await run('file.print-link', { url: `${base}/redirect-file` });
-  const redirected = await until(async () => { const n = await notice(); return (n.includes('redirected') || n.includes('could not be loaded')) && n; });
-  await sleep(300);
-  check('a local file, an internal page, a script or a redirect to a file is never printed', (await printed()).length === 1 && !!redirected && (await contentsCount()) === countBefore, `${JSON.stringify(await printed())} ${redirected}`);
+  // Print Linked Page gives up on a page after 30 seconds, so the notice can take that long (seen on Windows).
+  const redirected = await until(async () => { const n = await notice(); return (n.includes('redirected') || n.includes('could not be loaded')) && n; }, 35_000);
+  const closedAgain = await until(async () => (await contentsCount()) === countBefore, 35_000);
+  check('a local file, an internal page, a script or a redirect to a file is never printed', (await printed()).length === 1 && !!closedAgain, `${JSON.stringify(await printed())} ${await contentsCount()} vs ${countBefore}`);
+  check('the redirect to a file is reported', !!redirected, String(redirected ?? (await notice())));
 
   // -- Open in Another Program: web addresses only, after asking --
   await app.evaluate(({ shell }) => {
