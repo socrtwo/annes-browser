@@ -853,6 +853,27 @@ async function phase3Checks(): Promise<void> {
   check('Certificate Information says a plain HTTP page has no certificate', !!(await until(async () => (await dialogs()).some((d) => d.includes('not loaded over HTTPS')))), JSON.stringify(await dialogs()));
   await run('tab.close');
 
+  // ---- Phase 3: import bookmarks ----
+  const importFile = join(downloadDir, 'from-other-browser.html');
+  writeFileSync(importFile, [
+    '<!DOCTYPE NETSCAPE-Bookmark-file-1>', '<DL><p>',
+    '<DT><H3>Imported folder</H3>', '<DL><p>',
+    `<DT><A HREF="${base}/find?imported" ADD_DATE="1600000000">Imported &amp; safe</A>`,
+    '<DT><A HREF="javascript:alert(1)">bookmarklet</A>',
+    '</DL><p>', '</DL><p>',
+  ].join('\n'));
+  await app.evaluate(({ dialog }, file) => { dialog.showOpenDialog = (async () => ({ canceled: false, filePaths: [file] })) as never; }, importFile);
+  await run('tools.import-settings');
+  check('Import reports what it brought in and what it left out', !!(await until(async () => /Imported 1 bookmark in 1 folder; 1 left out/.test((await uiState()).notice ?? ''))), (await uiState()).notice ?? '');
+  const importedRoot = await until(async () => (await list('bookmarks')).find((r) => r.title === '▸ Imported folder'));
+  check('the imported folder opens in the bookmark manager', !!importedRoot);
+  const everywhere = await list('bookmarks', 'imported');
+  check('the script bookmark was not imported', everywhere.length === 1 && everywhere[0]!.title === 'Imported & safe' && !JSON.stringify(readProfile('bookmarks.json')).includes('javascript:'), JSON.stringify(everywhere.map((r) => r.title)));
+  // Remove the dated import folder again so later checks see the bookmarks they expect.
+  await run('bookmark.show', { id: 1 });
+  for (const r of await list('bookmarks')) if (r.title.startsWith('▸ Imported ')) await run('bookmark.remove', { id: r.id });
+  await ui.evaluate(() => window.anne.closeOverlay());
+
   // ---- Phase 3: cookies and proxy ----
   await run('tab.new'); await go(`${base}/cookie`);
   await until(async () => (await uiState()).address === `${base}/cookie`);

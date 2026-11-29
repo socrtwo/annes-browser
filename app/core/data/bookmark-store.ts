@@ -131,6 +131,39 @@ export class BookmarkStore {
     this.writer?.flush();
   }
 
+  /**
+   * Add a tree read from another program's file under `folder`. Every node is validated exactly as
+   * a loaded profile file is: unknown kinds, unstorable addresses (script, data, internal) and
+   * anything past the size and depth limits are dropped, and counted.
+   */
+  importInto(folder: number, items: readonly unknown[]): { bookmarks: number; folders: number; dropped: number } {
+    if (!this.isFolder(folder)) throw new Error('not a bookmark folder');
+    const out = { bookmarks: 0, folders: 0, dropped: 0 };
+    const take = (list: unknown, into: number, depth: number) => {
+      if (!Array.isArray(list)) return;
+      for (const item of list) {
+        if (typeof item !== 'object' || item === null || this.nodes.size >= MAX_NODES) { out.dropped++; continue; }
+        const s = item as Partial<Stored>;
+        const time = typeof s.time === 'number' && Number.isFinite(s.time) && s.time >= 0 ? s.time : 0;
+        if (s.kind === 'bookmark' && typeof s.url === 'string' && isStorableUrl(s.url)) {
+          this.insert({ kind: 'bookmark', title: cleanTitle(s.title, s.url), url: s.url, time }, into);
+          out.bookmarks++;
+        } else if (s.kind === 'separator') {
+          this.insert({ kind: 'separator', title: '', time }, into);
+        } else if (s.kind === 'folder' && depth < MAX_DEPTH) {
+          const id = this.insert({ kind: 'folder', title: cleanTitle(s.title, 'Folder'), time }, into);
+          out.folders++;
+          take(s.children, id, depth + 1);
+        } else {
+          out.dropped++;
+        }
+      }
+    };
+    take(items, folder, this.path(folder).length);
+    this.changed();
+    return out;
+  }
+
   // ---- the flat interface the rest of the browser uses ----
 
   private bookmarks(): BookmarkNode[] {

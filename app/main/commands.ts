@@ -1,12 +1,13 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { bookmarksToHtml } from '../core/data/bookmarks-html.ts';
+import { MAX_IMPORT_BYTES, parseBookmarksHtml } from '../core/data/bookmarks-import.ts';
 import { app, clipboard, dialog, shell, webContents } from 'electron';
 import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, isValidProxyServer, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
 import { troubleshootingInfo } from '../core/pages.ts';
 import { type SiteSettings, siteOf, type Switch, SWITCHES } from '../core/security/site-settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
-import { BAR_ROOT, type BookmarkStore, type SortKey } from '../core/data/bookmark-store.ts';
+import { BAR_ROOT, type BookmarkStore, MENU_ROOT, type SortKey } from '../core/data/bookmark-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
 import { sanitizeFilename } from '../core/security/downloads.ts';
 import { decideNavigation, displayUrl, PAGES_ORIGIN, searchUrl } from '../core/security/url-policy.ts';
@@ -449,6 +450,27 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     if (w.overlay !== 'history') w.setOverlay('history');
     else w.sendState();
     w.showNotice(`History sorted by ${w.historySort}.`);
+  });
+
+  // ---- import (Phase 3) ----
+  on('tools.import-settings', async (w) => {
+    if (w.isPrivate) return w.showNotice('Bookmarks cannot be imported from a private window.');
+    const { canceled, filePaths } = await dialog.showOpenDialog(w.win, {
+      title: 'Import Bookmarks', properties: ['openFile'],
+      filters: [{ name: 'Bookmarks file exported by a browser', extensions: ['html', 'htm'] }],
+    });
+    const file = filePaths[0];
+    if (canceled || !file) return;
+    // The file comes from another program: bounded in size, read as text, scanned for data only, never rendered.
+    if ((await stat(file)).size > MAX_IMPORT_BYTES) throw new Error('that file is too large to be a bookmarks file');
+    const { nodes, truncated } = parseBookmarksHtml(await readFile(file, 'utf8'));
+    if (nodes.length === 0) return w.showNotice('No bookmarks were found in that file. Export bookmarks from the other browser as an HTML file.');
+    const folder = s.bookmarks.newFolder(`Imported ${new Date().toISOString().slice(0, 10)}`, MENU_ROOT, Date.now());
+    const r = s.bookmarks.importInto(folder, nodes);
+    if (r.bookmarks === 0) s.bookmarks.remove(folder);
+    w.showNotice(`Imported ${r.bookmarks} bookmark${r.bookmarks === 1 ? '' : 's'} in ${r.folders} folder${r.folders === 1 ? '' : 's'}`
+      + `${r.dropped ? `; ${r.dropped} left out (scripts and addresses a bookmark cannot hold)` : ''}${truncated ? '; the file had more than could be read' : ''}.`);
+    if (r.bookmarks > 0) w.showBookmarks(folder);
   });
 
   // ---- privacy switches (Phase 3) ----
