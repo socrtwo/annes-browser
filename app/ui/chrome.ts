@@ -66,8 +66,8 @@ let shownListVersion = -1;
 let shownListView = '';
 let shownPanel: ListKind | undefined;
 
-const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs' };
-const isListKind = (o: string | undefined): o is ListKind => o === 'bookmarks' || o === 'history' || o === 'downloads' || o === 'tabs';
+const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs', cookies: 'Cookies' };
+const isListKind = (o: string | undefined): o is ListKind => o === 'bookmarks' || o === 'history' || o === 'downloads' || o === 'tabs' || o === 'cookies';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -282,7 +282,30 @@ function renderPrefs(s: WindowState): void {
     site('Referrer', 'referrer', 'Send', 'Do not send');
     site('HTTPS only', 'httpsOnly', 'Require HTTPS', 'Allow plain HTTP');
   }
+  section('Network');
+  {
+    const row = el('label', '');
+    const mode = el('select', '');
+    for (const [id, label] of [['system', 'Use the system setting'], ['direct', 'No proxy'], ['manual', 'This proxy:']] as const) { const o = el('option', '', label); o.value = id; mode.append(o); }
+    mode.value = p.proxy.mode;
+    mode.disabled = p.readOnly;
+    row.append(el('span', '', 'Proxy'), mode);
+    const row2 = el('label', '');
+    const server = el('input', 'text');
+    server.type = 'text';
+    server.spellcheck = false;
+    server.placeholder = 'socks5://127.0.0.1:9050';
+    server.value = p.proxy.server;
+    server.disabled = p.readOnly;
+    const apply = el('button', 'action', 'Apply');
+    apply.type = 'button';
+    apply.disabled = p.readOnly;
+    apply.addEventListener('click', () => run('tools.proxy-settings', 'toolbar', { mode: mode.value, server: mode.value === 'manual' ? server.value.trim() : '' }));
+    row2.append(el('span', '', ''), server, apply);
+    nodes.push(row, row2);
+  }
   section('Data and reset');
+  action('Cookies…', 'privacy.cookies');
   action('Clear browsing data…', 'privacy.clear-data');
   action('Reset all settings…', 'tools.reset-settings');
   prefsBody.replaceChildren(...nodes);

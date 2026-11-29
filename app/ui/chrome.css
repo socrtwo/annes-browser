@@ -28,6 +28,7 @@ body.status-mode > #status { display: block !important; height: 22px; line-heigh
 #prefs-body select { flex: 1; height: 26px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; font: inherit; }
 #prefs-body .value { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 #prefs-body button.action { height: 26px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); font: inherit; }
+#prefs-body input.text { flex: 1; height: 26px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); font: inherit; user-select: text; }
 #prefs-readonly { margin: 8px 14px 0; color: var(--muted); }
 #bm-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 14px; border-bottom: 1px solid var(--line); }
 #bm-path { flex: 1 1 100%; color: var(--muted); font-size: 12px; }

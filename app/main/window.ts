@@ -80,6 +80,8 @@ export class BrowserWindow {
   /** The folder the bookmarks panel shows, and its open form. */
   bookmarkFolder = MENU_ROOT;
   private bookmarkForm: BookmarkForm | undefined;
+  /** Sites shown in the cookie list, by row id (the list is rebuilt each time it is read). */
+  cookieSites: string[] = [];
   /** Order of the history list. */
   historySort: 'date' | 'title' | 'address' | 'visits' = 'date';
   readonly partition: string;
@@ -254,6 +256,7 @@ export class BrowserWindow {
         bars: { ...bars },
         fullUrls: settings.fullUrls,
         readOnly: this.isPrivate,
+        proxy: { ...settings.proxy },
         privacy: this.host.site.defaults(),
         ...(siteOf(url) !== undefined && { site: {
           host: siteOf(url)!,

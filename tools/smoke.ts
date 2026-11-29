@@ -57,6 +57,7 @@ const http = createHttp((req, res) => {
   res.setHeader('Content-Type', 'text/html');
   if (req.url === '/redirect-file') { res.statusCode = 302; res.setHeader('Location', 'file:///etc/passwd'); return res.end(); }
   if (req.url === '/redirect-internal') { res.statusCode = 302; res.setHeader('Location', 'anne://pages/about'); return res.end(); }
+  if (req.url === '/cookie') { res.setHeader('Set-Cookie', ['smoke=1; Path=/', 'smoke2=2; Path=/']); return res.end('<title>cookie page</title>'); }
   if (req.url === '/script') return res.end('<title>no script</title><script>document.title = "script ran"</script><p>scripted page</p>');
   if (req.url === '/cross') return res.end(`<title>cross</title><img src="http://localhost:${httpPort}/pixel-${Date.now()}">`);
   if (req.url === '/find') return res.end('<title>find page</title><p>apple banana apple cherry apple</p>');
@@ -850,6 +851,32 @@ async function phase3Checks(): Promise<void> {
   await clearDialogs();
   await run('page.certificate-info');
   check('Certificate Information says a plain HTTP page has no certificate', !!(await until(async () => (await dialogs()).some((d) => d.includes('not loaded over HTTPS')))), JSON.stringify(await dialogs()));
+  await run('tab.close');
+
+  // ---- Phase 3: cookies and proxy ----
+  await run('tab.new'); await go(`${base}/cookie`);
+  await until(async () => (await uiState()).address === `${base}/cookie`);
+  await run('privacy.cookies');
+  const jar = await until(async () => { const r = await list('cookies', '127.0.0.1'); return r.length ? r : undefined; });
+  check('Cookies lists the site with a count and no contents', jar?.length === 1 && jar[0]!.title === '127.0.0.1' && jar[0]!.detail === '2 cookies' && !JSON.stringify(jar).includes('smoke'), JSON.stringify(jar));
+  if (jar?.[0]) await run('privacy.cookie-remove', { id: jar[0].id });
+  check("removing the row deletes that site's cookies", !!(await until(async () => (await list('cookies', '127.0.0.1')).length === 0)));
+  await ui.evaluate(() => window.anne.closeOverlay());
+
+  const badProxy = await run('tools.proxy-settings', { mode: 'manual', server: 'http://user:pw@evil.example:8080/x' });
+  check('a proxy address with credentials or a path is refused', !badProxy.ok && readProfile('settings.json')?.proxy?.mode !== 'manual', JSON.stringify(badProxy));
+  await setAnswer('Send all browsing through', 0);
+  await run('tools.proxy-settings', { mode: 'manual', server: 'socks5://127.0.0.1:9' });
+  check('declining the confirmation leaves the proxy unchanged', readProfile('settings.json')?.proxy?.mode !== 'manual');
+  await setAnswer('Send all browsing through', 1);
+  await run('tools.proxy-settings', { mode: 'manual', server: 'socks5://127.0.0.1:9' });
+  check('confirming saves the manual proxy', !!(await until(() => readProfile('settings.json')?.proxy?.server === 'socks5://127.0.0.1:9')));
+  const hitsBefore = gopherHits.length;
+  await go(`gopher://127.0.0.1:${gopherPort}/1/proxied`);
+  const refusedGopher = await until(async () => { const t = await tabWith('gopher://'); return (await t?.textContent('body'))?.includes('manual proxy') ? true : undefined; });
+  check('Gopher is refused while a manual proxy is set, with no connection made', !!refusedGopher && gopherHits.length === hitsBefore, `${gopherHits.length - hitsBefore} connections`);
+  await run('tools.proxy-settings', { mode: 'system' });
+  check('the proxy can be set back to the system setting', !!(await until(() => readProfile('settings.json')?.proxy?.mode === 'system')));
   await run('tab.close');
 
   // ---- Phase 3: bookmark manager ----

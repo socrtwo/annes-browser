@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { bookmarksToHtml } from '../core/data/bookmarks-html.ts';
 import { app, clipboard, dialog, shell, webContents } from 'electron';
-import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
+import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, isValidProxyServer, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
 import { troubleshootingInfo } from '../core/pages.ts';
 import { type SiteSettings, siteOf, type Switch, SWITCHES } from '../core/security/site-settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
@@ -19,6 +19,7 @@ export interface Services {
   settings: SettingsStore;
   site: SiteSettings;
   certificateInfo(w: BrowserWindow): Promise<void>;
+  removeSiteCookies(w: BrowserWindow, row: number): Promise<void>;
   bookmarks: BookmarkStore;
   history: UrlStore;
   downloads: Downloads;
@@ -470,6 +471,25 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     s.site.setSite(host, setting as Switch, value === 'default' ? undefined : value === 'allow');
   });
   on('page.certificate-info', (w) => s.certificateInfo(w));
+  on('privacy.cookies', (w) => w.setOverlay('cookies'));
+  on('privacy.cookie-remove', (w, { id }) => s.removeSiteCookies(w, Number(id)));
+  on('tools.proxy-settings', async (w, { mode, server }) => {
+    if (mode === undefined) return w.setOverlay('settings');
+    if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
+    if (mode !== 'system' && mode !== 'direct' && mode !== 'manual') throw new Error('unknown proxy mode');
+    if (mode === 'manual') {
+      if (!isValidProxyServer(server)) throw new Error('a proxy is written scheme://host:port, with http, https, socks4 or socks5');
+      // Everything browsed would pass through this server: ask in a native dialog the interface cannot answer for the user.
+      const { response } = await dialog.showMessageBox(w.win, {
+        type: 'warning', buttons: ['Cancel', 'Use This Proxy'], defaultId: 0, cancelId: 0, noLink: true,
+        message: `Send all browsing through ${server}?`,
+        detail: 'The proxy can see which sites you visit, and the contents of pages that are not HTTPS. If it stops working, pages will not load. Gopher is turned off while a proxy is set.',
+      });
+      if (response !== 1) return;
+    }
+    s.settings.update({ proxy: { mode, server: mode === 'manual' ? String(server) : '' } });
+    w.showNotice(mode === 'manual' ? `Browsing now goes through ${String(server)}.` : mode === 'direct' ? 'No proxy is used.' : "The system's proxy setting is used.");
+  });
 
   // ---- help (Phase 3) ----
   const page = (w: BrowserWindow, path: string) => w.newTab(`${PAGES_ORIGIN}/${path}`, 'internal');

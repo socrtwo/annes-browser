@@ -139,13 +139,14 @@
 - { id: edit.copy-image-location, label: Copy Image Address, aliases: [Copy Image Location], category: edit, description: "Copy the address of an image.", status: implement, phase: 3, platforms: [desktop, android], requires: [clipboard], args: [{ name: url, type: url }] }
 
 # ---- tools ----
-- { id: tools.proxy-settings, label: Proxy Settings, aliases: [Proxy List, No Proxy List], category: tools, description: "Choose which sites are reached through a proxy server and which directly.", status: implement, phase: 3, platforms: [desktop] }
+- { id: tools.proxy-settings, label: Proxy Settings, aliases: [Proxy List, No Proxy List], category: tools, description: "Choose whether browsing goes through a proxy server: the system's, none, or one you name.", status: implement, phase: 3, platforms: [desktop], args: [{ name: mode, type: string, optional: true }, { name: server, type: string, optional: true }] }
 - { id: tools.safe-mode, label: Troubleshoot Mode, aliases: [Safe Mode], category: tools, description: "Restart the browser with extensions and customizations turned off.", status: implement, phase: 5, platforms: [desktop] }
 
 # ---- privacy ----
 - { id: privacy.clear-cache, label: Clear Cache, aliases: [Flush Image Cache], category: privacy, description: "Delete the saved copies of pages and images.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: privacy.clear-passwords, label: Clear Saved Logins, aliases: [Flush Password Cache], category: privacy, description: "Forget the user names and passwords given for web sites this session.", status: implement, phase: 3, platforms: [desktop, android] }
-- { id: privacy.cookies, label: Cookies, aliases: [Cookies Manager, Cookie Jar], category: privacy, description: "Show, search and delete cookies.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: privacy.cookies, label: Cookies, aliases: [Cookies Manager, Cookie Jar], category: privacy, description: "List the sites that have stored cookies, search them, and delete a site's cookies. Cookie contents are never shown.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: privacy.cookie-remove, label: Remove Site Cookies, category: privacy, description: "Delete every cookie a site has stored.", status: implement, phase: 3, platforms: [desktop, android], args: [{ name: id, type: number, description: "A row of the cookie list" }] }
 - { id: privacy.force-https, label: HTTPS-Only Mode, aliases: [Force HTTPS], category: privacy, description: "Open web pages over encrypted connections only. A site without HTTPS fails to load until you make an exception for it.", status: implement, phase: 3, platforms: [desktop, android], checked: "privacy.httpsOnly" }
 - { id: privacy.report-deceptive-site, label: Report Deceptive Site, aliases: [Report Phishing], category: privacy, description: "Tell the browser maker that this site is trying to trick people.", status: implement, phase: 5, platforms: [desktop] }
 

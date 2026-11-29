@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { app, dialog, ipcMain, Menu, session, type WebContents } from 'electron';
 import type { Catalog } from '../core/catalog/types.ts';
-import { SEARCH_ENGINES, SettingsStore } from '../core/data/settings.ts';
+import { proxyConfig, SEARCH_ENGINES, SettingsStore } from '../core/data/settings.ts';
 import { UrlStore } from '../core/data/url-store.ts';
 import { BookmarkStore, MENU_ROOT } from '../core/data/bookmark-store.ts';
 import { SiteSettings } from '../core/security/site-settings.ts';
@@ -121,12 +121,14 @@ function prepareWebSession(partition: string): void {
   });
   policies.set(partition, policy);
   hardenWebSession(ses, policy, siteSettings);
+  applyProxy(partition);
   serveWeb(ses, {
     visibleCommands: () => registry.visible(),
     command: (id) => registry.get(id),
     built: (id) => registry.hasHandler(id),
     keysFor: (id) => displayBinding(resolveKeymap(catalog.keymaps, settings.get().keymap, os), id)?.join(' '),
     keymapLabel: () => catalog.keymaps.find((k) => k.id === settings.get().keymap)?.label ?? settings.get().keymap,
+    directConnectionsAllowed: () => settings.get().proxy.mode !== 'manual',
     changelog: () => { try { return readFileSync(join(app.getAppPath(), 'CHANGELOG.md'), 'utf8'); } catch { return 'The change log is not included in this build.'; } },
     troubleshooting,
   });
@@ -408,6 +410,36 @@ function listItems(w: BrowserWindow, kind: 'bookmarks' | 'history' | 'downloads'
   }));
 }
 
+/** Sites with cookies in this window's session, most cookies first. Names and values are never sent to the UI. */
+async function cookieList(w: BrowserWindow, query: string): Promise<ListItem[]> {
+  const counts = new Map<string, number>();
+  for (const c of await session.fromPartition(w.partition).cookies.get({})) {
+    const site = (c.domain ?? '').replace(/^\./, '').toLowerCase();
+    if (site) counts.set(site, (counts.get(site) ?? 0) + 1);
+  }
+  const q = query.trim().toLowerCase();
+  const sites = [...counts.entries()].filter(([s]) => !q || s.includes(q)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 500);
+  w.cookieSites = sites.map(([s]) => s);
+  return sites.map(([site, n], i): ListItem => ({ id: i + 1, title: site, url: '', detail: `${n} cookie${n === 1 ? '' : 's'}`, remove: 'privacy.cookie-remove' }));
+}
+
+/** Delete every cookie stored for a site (the domain itself and its dotted form) in this window's session. */
+async function removeSiteCookies(w: BrowserWindow, row: number): Promise<void> {
+  const site = w.cookieSites[row - 1];
+  if (!site) throw new Error('that row is no longer in the list');
+  const jar = session.fromPartition(w.partition).cookies;
+  for (const c of await jar.get({})) {
+    if ((c.domain ?? '').replace(/^\./, '').toLowerCase() !== site) continue;
+    await jar.remove(`http${c.secure ? 's' : ''}://${site}${c.path ?? '/'}`, c.name);
+  }
+  dataChanged();
+}
+
+/** Send a session's traffic the way the proxy setting says. */
+function applyProxy(partition: string): void {
+  void session.fromPartition(partition).setProxy(proxyConfig(settings.get().proxy));
+}
+
 function installIpc(): void {
   ipcMain.handle(IPC.execute, async (event, raw: unknown) => {
     const w = senderWindow(event);
@@ -426,7 +458,7 @@ function installIpc(): void {
     const w = senderWindow(event);
     // A panel can only be read while it is open.
     if (!w || !req || w.overlay !== req.kind) return [];
-    return listItems(w, req.kind, req.query);
+    return req.kind === 'cookies' ? cookieList(w, req.query) : listItems(w, req.kind, req.query);
   });
   ipcMain.on(IPC.ready, (event) => senderWindow(event)?.sendState());
   ipcMain.on(IPC.closeOverlay, (event) => senderWindow(event)?.setOverlay(undefined));
@@ -475,7 +507,7 @@ if (!app.requestSingleInstanceLock()) {
     reportLoadProblems([...settings.loadProblems, ...bookmarks.loadProblems, ...history.loadProblems]);
     bookmarks.onDidChange(dataChanged);
     history.onDidChange(dataChanged);
-    settings.onDidChange(() => { for (const w of windows) refresh(w); });
+    settings.onDidChange(() => { for (const p of policies.keys()) applyProxy(p); for (const w of windows) refresh(w); });
     downloads = new Downloads(
       { windowFor: (wc) => windowFor(wc)?.win, changed: dataChanged },
       dev ? process.env['ANNE_DEV_DOWNLOAD_DIR'] || undefined : undefined,
@@ -486,6 +518,7 @@ if (!app.requestSingleInstanceLock()) {
     registerHandlers(registry, {
       settings, bookmarks, history, downloads, site: siteSettings,
       certificateInfo,
+      removeSiteCookies,
       newWindow: (o) => void newWindow(o ?? {}),
       windows: () => [...windows],
       reopenWindow: () => {

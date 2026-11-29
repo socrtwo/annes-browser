@@ -149,3 +149,20 @@ describe('url store', () => {
 describe('settings error type', () => {
   it('is an Error', () => expect(new SettingsError('x')).toBeInstanceOf(Error));
 });
+
+describe('proxy setting', async () => {
+  const { isValidProxyServer, parseSettings, proxyConfig } = await import('../app/core/data/settings.ts');
+  it('accepts only scheme://host:port with a known scheme', () => {
+    for (const ok of ['http://proxy.example:8080', 'socks5://127.0.0.1:9050', 'https://p.example:443', 'socks4://[::1]:1080']) expect(isValidProxyServer(ok), ok).toBe(true);
+    for (const bad of ['proxy.example:8080', 'ftp://p.example:21', 'http://user:pw@p.example:8080', 'http://p.example:8080/path', 'http://p.example', 'http://p.example:0', 'http://p.example:70000',
+      'http://a.example:80;http://b.example:80', 'http://p.example:80,direct://', 'javascript://x:1', '', 5, null]) expect(isValidProxyServer(bad), String(bad)).toBe(false);
+  });
+  it('is dropped from a settings file when malformed, and never falls back to direct in manual mode', () => {
+    const known = { layouts: ['modern'], keymaps: ['default'] };
+    expect(parseSettings({ proxy: { mode: 'manual', server: 'http://x.example:1/evil' } }, known).rejected).toContain('proxy');
+    expect(parseSettings({ proxy: { mode: 'manual', server: 'socks5://127.0.0.1:9050' } }, known).settings.proxy).toEqual({ mode: 'manual', server: 'socks5://127.0.0.1:9050' });
+    expect(parseSettings({ proxy: { mode: 'direct', server: 'http://x.example:1' } }, known).rejected).toContain('proxy');
+    expect(proxyConfig({ mode: 'manual', server: 'socks5://127.0.0.1:9050' })).toEqual({ mode: 'fixed_servers', proxyRules: 'socks5://127.0.0.1:9050', proxyBypassRules: '<local>' });
+    expect(proxyConfig({ mode: 'system', server: '' })).toEqual({ mode: 'system' });
+  });
+});

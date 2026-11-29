@@ -95,6 +95,8 @@ export interface PageSources {
   keymapLabel(): string;
   changelog(): string;
   troubleshooting(): Record<string, string>;
+  /** False while a manual proxy is set: the Gopher client connects by itself and would go around it. */
+  directConnectionsAllowed(): boolean;
 }
 
 /** Serve script-free internal pages (anne://pages/) and Gopher in the web session. */
@@ -126,6 +128,9 @@ export function serveWeb(ses: Session, src: PageSources): void {
 
   ses.protocol.handle('gopher', async (request) => {
     if (request.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: COMMON });
+    if (!src.directConnectionsAllowed()) {
+      return html(blockedPage(request.url, 'Gopher is not available while a manual proxy is set. The Gopher client connects directly, which would go around the proxy and show your address to the server.'), 403);
+    }
     const r = await handleGopherUrl(request.url, { allowPrivate: DEV_ALLOW_PRIVATE_GOPHER });
     return new Response(Buffer.from(r.body), { status: r.status, headers: r.headers });
   });

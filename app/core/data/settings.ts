@@ -20,6 +20,43 @@ export interface Settings {
   bars: Bars;
   /** Show addresses in full (scheme, `www.`, trailing slash) instead of shortened. */
   fullUrls: boolean;
+  /** How web traffic leaves the computer. */
+  proxy: ProxySetting;
+}
+
+export interface ProxySetting {
+  /** `system`: the operating system's setting. `direct`: never a proxy. `manual`: everything through `server`. */
+  mode: 'system' | 'direct' | 'manual';
+  /** `scheme://host:port` for manual mode, otherwise ''. */
+  server: string;
+}
+
+const PROXY_SCHEMES = ['http', 'https', 'socks4', 'socks5'];
+
+/**
+ * A proxy server address: a known scheme, a plain host name or IP literal and a port, and nothing
+ * else (no credentials, path or list). Everything the user browses would pass through it, so only
+ * an exact, simple form is accepted.
+ */
+export function isValidProxyServer(server: unknown): server is string {
+  if (typeof server !== 'string' || server.length > 300) return false;
+  const m = /^([a-z0-9]+):\/\/(\[[0-9a-f:.]+\]|[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?):(\d{1,5})$/i.exec(server);
+  if (!m || !PROXY_SCHEMES.includes(m[1]!.toLowerCase())) return false;
+  const port = Number(m[4]);
+  return port >= 1 && port <= 65535;
+}
+
+const isProxy = (v: unknown): v is ProxySetting => {
+  if (typeof v !== 'object' || v === null || Array.isArray(v) || Object.keys(v).length !== 2) return false;
+  const p = v as Record<string, unknown>;
+  if (p['mode'] === 'manual') return isValidProxyServer(p['server']);
+  return (p['mode'] === 'system' || p['mode'] === 'direct') && p['server'] === '';
+};
+
+/** The proxy configuration Chromium takes. Manual mode has no direct fallback: if the proxy is down, pages fail to load. */
+export function proxyConfig(p: ProxySetting): { mode: 'system' | 'direct' | 'fixed_servers'; proxyRules?: string; proxyBypassRules?: string } {
+  if (p.mode === 'manual') return { mode: 'fixed_servers', proxyRules: p.server, proxyBypassRules: '<local>' };
+  return { mode: p.mode };
 }
 
 export interface Bars {
@@ -58,6 +95,7 @@ export const DEFAULT_SETTINGS: Settings = {
   searchTemplate: SEARCH_ENGINES['duckduckgo']!.template,
   bars: { tabs: true, toolbar: true, address: true, bookmarks: false, status: true, menu: true },
   fullUrls: true,
+  proxy: { mode: 'system', server: '' },
 };
 
 export interface KnownIds {
@@ -95,7 +133,7 @@ export interface ParsedSettings {
 }
 
 export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
-  const out: Settings = { ...DEFAULT_SETTINGS, bars: { ...DEFAULT_SETTINGS.bars } };
+  const out: Settings = { ...DEFAULT_SETTINGS, bars: { ...DEFAULT_SETTINGS.bars }, proxy: { ...DEFAULT_SETTINGS.proxy } };
   const rejected: string[] = [];
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return { settings: out, rejected: raw === undefined ? [] : ['(file)'] };
   const r = raw as Record<string, unknown>;
@@ -111,6 +149,8 @@ export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
   take('bars', isBars);
   take('fullUrls', (v) => typeof v === 'boolean');
   out.bars = { ...out.bars };
+  take('proxy', isProxy);
+  out.proxy = { ...out.proxy };
   return { settings: out, rejected };
 }
 
@@ -137,7 +177,7 @@ export class SettingsStore {
   }
 
   get(): Settings {
-    return { ...this.current, bars: { ...this.current.bars } };
+    return { ...this.current, bars: { ...this.current.bars }, proxy: { ...this.current.proxy } };
   }
 
   /** Validate and apply a change, then write the file. Throws SettingsError and changes nothing if any field is invalid. */
