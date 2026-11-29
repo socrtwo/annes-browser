@@ -359,11 +359,6 @@ describe('the committed census data', () => {
       lines.set(key, new Set(f.items.map((i) => i.line)));
     }
     let checked = 0;
-    for (const c of catalog.commands) {
-      const names = loadNames()[c.id];
-      if (!names) continue;
-      void names;
-    }
     const r = matchCensus(files, loadNames(), loadOverrides(), ids);
     for (const m of r.matches.slice(0, 400)) {
       const [lin] = lineageFor(m.command, [m]);
