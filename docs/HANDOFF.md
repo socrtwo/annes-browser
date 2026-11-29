@@ -87,7 +87,21 @@ What remains true:
 - There is no master password and no prompt to save on form submission; saving is a command the user chooses. These are choices, not oversights (DECISIONS S5, S6).
 - `edit.suggest-password` (Phase 5) is not built.
 
-KEYCHAIN_RESULTS
+### Keychain test results (CI run 43, 2026-11-29)
+
+| System | Keychain | Test | Result |
+|---|---|---|---|
+| macOS (GitHub runner, arm64) | Keychain | `tools/smoke-platform.ts`: save through the interface, restart, fill | Passed |
+| Linux (Ubuntu 24.04) | libsecret through gnome-keyring | the same | Passed |
+| Windows (GitHub runner) | DPAPI | `tools/ci/keychain-selftest.ts`: the store saves in one start and recovers the password in the next | Passed |
+| Linux with no keychain | none | `tools/smoke-platform.ts`: saving is refused, nothing is written | Passed (part of `npm run smoke`) |
+
+Two things learned on Windows:
+
+- The Playwright driver's `electron.launch` does not complete on the Windows runner, although the browser starts (no startup error; the window's views are created). So the end-to-end tests (`tools/smoke.ts`, `tools/smoke-platform.ts`) have never run on Windows; only the driver-free keychain self-test has. Not diagnosed.
+- On Windows the encryption key lives in the profile's `Local State` file, which the engine writes a little after startup or on a clean exit. A process killed within about a second of the very first start loses that key. No password can have been saved by then, so nothing is lost, but a test that hard-exits will see "cannot decrypt"; the self-test quits cleanly for that reason.
+
+KDE's KWallet is untested.
 
 ## Work to bring back to Fable 5.2 (or a human reviewer)
 
