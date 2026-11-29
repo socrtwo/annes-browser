@@ -69,6 +69,9 @@ export const flashTabs = new Set<number>();
  */
 export const heldImageTabs = new Set<number>();
 
+/** Work Offline: while on, every web session has its network turned off (and Gopher is refused). For this run only. */
+export const netState = { offline: false };
+
 /** The response headers of each tab's last main document, for Show HTTP Headers. Secret values are removed as they arrive. */
 export interface DocumentHeaders { url: string; status: string; headers: [string, string][] }
 export const documentHeaders = new Map<number, DocumentHeaders>();
@@ -139,6 +142,8 @@ export function hardenWebSession(ses: Session, policy: PermissionPolicy<WebConte
   // Requests the navigation policy cannot see (subresources) get a second check here.
   ses.webRequest.onBeforeRequest(async (details, callback) => {
     const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(details.url)?.[1]?.toLowerCase();
+    // Work Offline: the engine's offline emulation is on too, but this is what makes it certain.
+    if (netState.offline && (scheme === 'http' || scheme === 'https' || scheme === 'ws' || scheme === 'wss')) return callback({ cancel: true });
     if ((scheme === 'http' || scheme === 'https' || scheme === 'ws' || scheme === 'wss') && !(await mayConnect().catch(() => false))) return callback({ cancel: true });
     const type = details.resourceType;
     if (type === 'image' && heldImageTabs.has(details.webContentsId ?? -1)) return callback({ cancel: true });

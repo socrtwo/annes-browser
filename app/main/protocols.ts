@@ -5,7 +5,7 @@ import type { CommandRecord } from '../core/catalog/types.ts';
 import { handleGopherUrl } from '../core/gopher/client.ts';
 import {
   aboutPage, archaeologyPage, blockedPage, commandPage, faqPage, helpPage, homePage, INTERNAL_PAGE_CSP, introductionPage, notFoundPage,
-  headersPage, linksPage, readerExpiredPage, readerPage, reportExpiredPage, shortcutsPage, stubPage, supportPage, troubleshootingPage, whatsNewPage,
+  headersPage, linksPage, mostVisitedPage, speedDialPage, type DialTile, readerExpiredPage, readerPage, reportExpiredPage, shortcutsPage, stubPage, supportPage, troubleshootingPage, whatsNewPage,
 } from '../core/pages.ts';
 import type { PageReport } from '../core/content.ts';
 import type { ReaderDoc } from '../core/reader.ts';
@@ -103,6 +103,12 @@ export interface PageSources {
   report(id: string | null, kind: PageReport['kind']): PageReport | undefined;
   /** False while a manual proxy is set: the Gopher client connects by itself and would go around it. */
   directConnectionsAllowed(): boolean;
+  /** Work Offline is on: the Gopher client may not connect either. */
+  offline(): boolean;
+  /** History's most visited pages, most visits first. */
+  mostVisited(): { title: string; url: string; count: number }[];
+  /** The Speed Dial's tiles (of a folder, when given), and its background colour. Undefined for a folder that is not one. */
+  speedDial(folder: number | undefined): { tiles: DialTile[]; background: string; folder?: { title: string } } | undefined;
 }
 
 /** Serve script-free internal pages (anne://pages/) and Gopher in the web session. */
@@ -130,6 +136,12 @@ export function serveWeb(ses: Session, src: PageSources): void {
       case '/reader': { const doc = src.reader(url.searchParams.get('id')); return doc ? html(readerPage(doc)) : html(readerExpiredPage(url.searchParams.get('url')), 410); }
       case '/links': { const r = src.report(url.searchParams.get('id'), 'links'); return r?.kind === 'links' ? html(linksPage(r)) : html(reportExpiredPage(), 410); }
       case '/headers': { const r = src.report(url.searchParams.get('id'), 'headers'); return r?.kind === 'headers' ? html(headersPage(r)) : html(reportExpiredPage(), 410); }
+      case '/most-visited': return html(mostVisitedPage(src.mostVisited()));
+      case '/speed-dial': {
+        const f = url.searchParams.get('folder');
+        const dial = src.speedDial(f !== null && /^\d{1,9}$/.test(f) ? Number(f) : undefined);
+        return dial ? html(speedDialPage(dial.tiles, dial.background, dial.folder)) : html(notFoundPage(), 404);
+      }
       case '/blocked': return html(blockedPage(url.searchParams.get('url') ?? '', url.searchParams.get('reason') ?? 'This address cannot be opened.'));
       default: return html(notFoundPage(), 404);
     }
@@ -140,6 +152,7 @@ export function serveWeb(ses: Session, src: PageSources): void {
     if (!src.directConnectionsAllowed()) {
       return html(blockedPage(request.url, 'Gopher is not available while a manual proxy is set. The Gopher client connects directly, which would go around the proxy and show your address to the server.'), 403);
     }
+    if (src.offline()) return html(blockedPage(request.url, 'Work Offline is on, so the Gopher client does not connect. Turn Work Offline off to open this page.'), 503);
     const r = await handleGopherUrl(request.url, { allowPrivate: DEV_ALLOW_PRIVATE_GOPHER });
     return new Response(Buffer.from(r.body), { status: r.status, headers: r.headers });
   });

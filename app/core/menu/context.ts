@@ -99,6 +99,14 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       ...(t.linkText?.trim() ? [{ id: 'edit.copy-link-text', args: { text: t.linkText.trim().slice(0, MAX_SELECTION) } }] : []),
       SEP,
     );
+    if (/^https?:/i.test(t.linkURL)) {
+      items.push(
+        { id: 'edit.copy-clean-url', args: { url: t.linkURL }, label: 'Copy Clean Link' },
+        { id: 'file.print-link', args: { url: t.linkURL } },
+        { id: 'file.open-external', args: { url: t.linkURL }, label: 'Open Link in Default Browser' },
+        SEP,
+      );
+    }
   }
 
   if (t.mediaType === 'image' && t.srcURL) {
@@ -112,6 +120,7 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       { id: 'page.reload-image', args: { url: src, x, y }, enabled: /^https?:/i.test(src) },
       { id: 'file.print-image', args: { url: src }, enabled: /^https?:/i.test(src) },
       { id: 'page.image-properties', args: { url: src, x, y } },
+      ...(/^https?:/i.test(src) ? [{ id: 'page.search-image', args: { url: src } }] : []),
       SEP,
     );
   }
@@ -140,7 +149,7 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
 
   const selection = t.selectionText.trim().slice(0, MAX_SELECTION);
   if (selection && !t.isEditable) {
-    items.push({ id: 'edit.copy' }, { id: 'page.search-selection', args: { text: selection } }, { id: 'module.notes', args: { text: selection }, label: 'Add to Notes' });
+    items.push({ id: 'edit.copy' }, { id: 'edit.copy-link-to-highlight', args: { text: t.selectionText.slice(0, 8000) } }, { id: 'page.search-selection', args: { text: selection } }, { id: 'module.notes', args: { text: selection }, label: 'Add to Notes' });
     // Selected text that reads as an address can be opened (with the page's authority, as a link would be).
     const asAddress = interpretAddressInput(selection);
     if (asAddress.kind === 'url' && isOpenable(asAddress.url)) items.push({ id: 'tab.open-selection', args: { text: selection } });

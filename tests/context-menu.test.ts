@@ -53,7 +53,7 @@ describe('context menu', () => {
     const items = contextMenuItems({ ...base, selectionText: `  ${'word '.repeat(400)}` });
     const search = items.find((i) => 'id' in i && i.id === 'page.search-selection') as unknown as { args: { text: string } };
     expect(search.args.text.length).toBe(1000);
-    expect(ids({ selectionText: 'hello' })).toEqual(['edit.copy', 'page.search-selection', 'module.notes', '-', 'tools.inspect-element']);
+    expect(ids({ selectionText: 'hello' })).toEqual(['edit.copy', 'edit.copy-link-to-highlight', 'page.search-selection', 'module.notes', '-', 'tools.inspect-element']);
     const note = contextMenuItems({ ...base, selectionText: '  a note  ' }).find((i) => 'id' in i && i.id === 'module.notes');
     expect(note).toEqual({ id: 'module.notes', args: { text: 'a note' }, label: 'Add to Notes' });
   });
@@ -108,5 +108,20 @@ describe('context menu', () => {
         for (const name of given) expect((record!.args ?? []).map((a) => a.name), `${item.id} has no ${name}`).toContain(name);
       }
     }
+  });
+});
+
+describe('context menu: Phase 5 extras', () => {
+  it('offers the link tools only for web links, and image search only for web images', () => {
+    const web = ids({ linkURL: 'https://example.com/a' });
+    for (const id of ['edit.copy-clean-url', 'file.print-link', 'file.open-external']) expect(web).toContain(id);
+    const local = ids({ linkURL: 'file:///etc/passwd' });
+    for (const id of ['edit.copy-clean-url', 'file.print-link', 'file.open-external']) expect(local).not.toContain(id);
+    expect(ids({ mediaType: 'image', srcURL: 'https://e.example/a.png' })).toContain('page.search-image');
+    expect(ids({ mediaType: 'image', srcURL: 'data:image/png;base64,AAAA' })).not.toContain('page.search-image');
+  });
+  it('passes the selection to Copy Link to Highlight as an argument only', () => {
+    const item = contextMenuItems({ ...base, selectionText: 'some words' }).find((i) => 'id' in i && i.id === 'edit.copy-link-to-highlight');
+    expect(item).toEqual({ id: 'edit.copy-link-to-highlight', args: { text: 'some words' } });
   });
 });

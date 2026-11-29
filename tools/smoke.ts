@@ -68,9 +68,12 @@ let clipWebm = Buffer.alloc(0);
 const httpHits: string[] = [];
 /** Referer header seen for each path, to test the referrer switch. */
 const referers = new Map<string, string>();
+/** User-Agent header seen for each path, to test Compatibility Mode. */
+const userAgents = new Map<string, string>();
 const http = createHttp((req, res) => {
   httpHits.push(req.url ?? '');
   referers.set(req.url ?? '', String(req.headers.referer ?? ''));
+  userAgents.set(req.url ?? '', String(req.headers['user-agent'] ?? ''));
   res.setHeader('Content-Type', 'text/html');
   if (req.url === '/redirect-file') { res.statusCode = 302; res.setHeader('Location', 'file:///etc/passwd'); return res.end(); }
   if (req.url === '/redirect-internal') { res.statusCode = 302; res.setHeader('Location', 'anne://pages/about'); return res.end(); }
@@ -135,6 +138,12 @@ const http = createHttp((req, res) => {
   if (req.url === '/styled') return res.end('<title>styled</title><style>#t { color: rgb(255, 0, 0); font-family: serif; } a { text-decoration: underline; }</style>'
     + '<p id="t">styled text</p><a id="lnk" href="/x">a link</a><div id="bg" style="background-image:url(/bg.png);width:20px;height:20px"></div><pre id="pre">a long line</pre>');
   if (req.url === '/test.swf') { res.setHeader('Content-Type', 'application/x-shockwave-flash'); return res.end(minimalSwf()); }
+  // Files, copy helpers, sessions, Speed Dial, tools (phase5Extras).
+  if (req.url === '/x-print') return res.end('<title>print links</title><a id="good" href="/x-printed">printed</a> <a href="file:///etc/passwd">local</a>');
+  if (req.url === '/x-printed') return res.end('<title>printed page</title><p>to the printer</p><script>window.open("/x-popped"); setTimeout(() => { location.href = "/x-moved"; }, 50);</script>');
+  if (req.url === '/x-text') return res.end('<title>text page</title><p id="p">Hello, brave new - world &amp; more</p>');
+  if (req.url === '/x-img') return res.end('<title>img page</title><img id="i" src="/pic.png" width="40" height="20">');
+  if (req.url === '/x-dial') return res.end('<title>Dial &lt;b&gt;tile&lt;/b&gt; &amp; "q"</title><p>dial</p>');
   if (req.url === '/flash') return res.end('<title>flash page</title><embed id="movie" src="/test.swf" type="application/x-shockwave-flash" width="100" height="100">');
   res.end(`<title>page ${req.url}</title><body>hello <a id="l" href="/b">b</a></body>`);
 });
@@ -1237,6 +1246,8 @@ async function phase3Checks(): Promise<void> {
   await phase5Tabs({ run, list, readProfile, setAnswer });
   // ---- Phase 5: page content and drawing ----
   await phase5Content({ run, readProfile, setAnswer, dialogs });
+  // ---- Phase 5: files, copy helpers, sessions, quickmarks, Speed Dial, tools and reports ----
+  await phase5Extras({ run, list, readProfile, setAnswer, dialogs });
 }
 /** Pinned tabs, groups and stacks, split view, suspending, peeking, vertical tabs, windows and the tab copy/open helpers. */
 async function phase5Tabs(h: {
@@ -2241,4 +2252,292 @@ async function phase5Content(h: {
   check('opening the palette brings it back too', !!(await until(async () => !(await ui.evaluate(() => document.getElementById('tabs')!.classList.contains('hidden-bar'))))));
   await ui.evaluate(() => window.anne.closeOverlay());
   check('display settings end as they began', JSON.stringify(display()) === JSON.stringify({ forceDark: false, pageColors: true, linkUnderline: 'normal', fontFamily: '', fontSize: 0, delayImages: false, theme: 'system' }), JSON.stringify(display()));
+}
+
+/** Files and sharing, copy helpers, saved sessions, quickmarks, Speed Dial, scheduled reload, tools and reports. */
+async function phase5Extras(h: {
+  run: (id: string, args?: Record<string, string | number | boolean>) => Promise<{ ok: boolean; reason?: string }>;
+  list: (kind: string, query?: string) => Promise<{ id: number; title: string; url: string; detail: string }[]>;
+  readProfile: (name: string) => any;
+  setAnswer: (key: string, response: number) => Promise<void>;
+  dialogs: () => Promise<string[]>;
+}): Promise<void> {
+  const { run, list, readProfile, setAnswer, dialogs } = h;
+  const notice = async () => (await uiState()).notice ?? '';
+  const address = async () => (await uiState()).address;
+  const open = async (path: string) => {
+    await run('tab.select', { index: 1 });
+    await go(`${base}${path}`);
+    await until(async () => (await address()) === `${base}${path}`);
+    return until(async () => { const t = tabs().find((p) => p.url() === `${base}${path}`); return t && (await t.title().catch(() => '')) !== '' && t; });
+  };
+  const clip = () => app.evaluate(({ clipboard }) => clipboard.readText());
+  const hits = (path: string) => httpHits.filter((u) => u === path).length;
+  const saveTo = (file: string) => app.evaluate(({ dialog }, f) => { dialog.showSaveDialog = (async () => ({ canceled: false, filePath: f })) as never; }, file);
+  const lastDialog = async () => (await dialogs()).at(-1) ?? '';
+  const contentsCount = () => app.evaluate(({ webContents }) => webContents.getAllWebContents().length);
+  const toolbars = () => app.windows().filter((p) => isToolbarUi(p.url()));
+  const outDir = mkdtempSync(join(tmpdir(), 'anne-smoke-extras-'));
+
+  // -- copy helpers --
+  await open('/x-track?utm_source=news&id=7&fbclid=abc&mc_eid=1#top');
+  await run('edit.copy-clean-url');
+  check('Copy Clean Address removes tracking parameters', !!(await until(async () => (await clip()) === `${base}/x-track?id=7#top`)), await clip());
+  await run('edit.copy-clean-url', { url: 'file:///etc/passwd?utm_source=x' });
+  check('and copies nothing for a local file', (await clip()) === `${base}/x-track?id=7#top`);
+  const text = await open('/x-text');
+  await text!.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById('p')!); getSelection()!.removeAllRanges(); getSelection()!.addRange(r); });
+  await run('edit.copy-link-to-highlight');
+  const fragment = `${base}/x-text#:~:text=Hello%2C%20brave%20new%20%2D%20world%20%26%20more`;
+  check('Copy Link to Highlight reads the selection and encodes it as a text fragment', !!(await until(async () => (await clip()) === fragment)), await clip());
+  await run('edit.copy-link-to-highlight', { text: 'from the menu' });
+  check('or takes it from the context menu', (await clip()) === `${base}/x-text#:~:text=from%20the%20menu`, await clip());
+  await run('file.share');
+  if (process.platform !== 'darwin') check('Share copies the address where the system has no share menu', (await clip()) === `${base}/x-text` && (await notice()).includes('no share menu'), await notice());
+
+  // -- Print Linked Page: a hidden, guarded view, printed and thrown away --
+  await app.evaluate(({ webContents }) => {
+    const g = globalThis as unknown as Record<string, unknown>;
+    g['__printed'] = [];
+    const proto = Object.getPrototypeOf(webContents.getAllWebContents()[0]) as { print: (o: unknown, cb?: (ok: boolean, r: string) => void) => void };
+    proto.print = function (this: Electron.WebContents, _o: unknown, cb?: (ok: boolean, r: string) => void) { (g['__printed'] as string[]).push(this.getURL()); cb?.(true, ''); };
+  });
+  const printed = () => app.evaluate(() => ((globalThis as unknown as Record<string, string[]>)['__printed'] ?? []).slice());
+  await open('/x-print');
+  const tabsBefore = (await uiState()).tabs;
+  const countBefore = await contentsCount();
+  await run('file.print-link', { url: `${base}/x-printed` });
+  check('Print Linked Page loads and prints the link without opening a tab', !!(await until(async () => (await printed()).includes(`${base}/x-printed`))) && (await uiState()).tabs === tabsBefore, JSON.stringify(await printed()));
+  await sleep(400);
+  check('and the hidden page could not open a window or move on, and was closed', hits('/x-popped') === 0 && hits('/x-moved') === 0 && !!(await until(async () => (await contentsCount()) === countBefore)), `${hits('/x-popped')} ${hits('/x-moved')}`);
+  for (const bad of ['file:///etc/passwd', 'anne://pages/about', 'javascript:alert(1)']) await run('file.print-link', { url: bad });
+  await run('file.print-link', { url: `${base}/redirect-file` });
+  const redirected = await until(async () => { const n = await notice(); return (n.includes('redirected') || n.includes('could not be loaded')) && n; });
+  await sleep(300);
+  check('a local file, an internal page, a script or a redirect to a file is never printed', (await printed()).length === 1 && !!redirected && (await contentsCount()) === countBefore, `${JSON.stringify(await printed())} ${redirected}`);
+
+  // -- Open in Another Program: web addresses only, after asking --
+  await app.evaluate(({ shell }) => {
+    const g = globalThis as unknown as Record<string, string[]>;
+    g['__external'] = [];
+    shell.openExternal = (async (u: string) => { g['__external']!.push(u); }) as never;
+  });
+  const external = () => app.evaluate(() => (globalThis as unknown as Record<string, string[]>)['__external']!.slice());
+  await run('file.open-external', { url: 'file:///etc/passwd' });
+  await setAnswer('default web browser', 0);
+  await run('file.open-external');
+  check('Open in Another Program refuses a local file and asks before opening a page', (await external()).length === 0 && (await lastDialog()).includes(`${base}/x-print`));
+  await setAnswer('default web browser', 1);
+  await run('file.open-external');
+  check('and opens it in the default browser when allowed', JSON.stringify(await external()) === JSON.stringify([`${base}/x-print`]), JSON.stringify(await external()));
+  await setAnswer('default web browser', 0);
+
+  // -- files: PDF, shortcut, screenshot --
+  const pdf = join(outDir, 'page.pdf');
+  await saveTo(pdf);
+  await run('file.export-pdf');
+  check('Export as PDF writes a PDF file', !!(await until(() => existsSync(pdf) && readFileSync(pdf).subarray(0, 5).toString() === '%PDF-')));
+  const ext = process.platform === 'win32' ? 'url' : process.platform === 'darwin' ? 'webloc' : 'desktop';
+  const shortcut = join(outDir, `link.${ext}`);
+  await saveTo(shortcut);
+  await run('tools.create-shortcut');
+  const sc = await until(() => existsSync(shortcut) && readFileSync(shortcut, 'utf8'));
+  check('Create Shortcut writes a shortcut file to the page', !!sc && sc.includes(`${base}/x-print`) && (ext !== 'desktop' || /\nType=Link\nName=print links\nURL=/.test(sc)), String(sc));
+  await saveTo(join(outDir, 'never.desktop'));
+  await go('anne://pages/about');
+  await until(async () => (await address()) === 'anne://pages/about');
+  await run('tools.create-shortcut');
+  check('but not to an internal page', !existsSync(join(outDir, 'never.desktop')));
+  await open('/x-print');
+  const png = join(outDir, 'shot.png');
+  await saveTo(png);
+  await run('tools.take-screenshot');
+  const isPng = (f: string) => existsSync(f) && readFileSync(f).subarray(1, 4).toString() === 'PNG';
+  check('Take Screenshot saves a PNG of the page', !!(await until(() => isPng(png))));
+  const fullPng = join(outDir, 'full.png');
+  await saveTo(fullPng);
+  await run('tools.take-screenshot', { full: true });
+  check('and of the whole page', !!(await until(() => isPng(fullPng))) && !(await notice()).includes('could not be captured'), await notice());
+
+  // -- saved sessions --
+  await run('history.save-session', { name: 'Smoke <b>session</b>' });
+  const savedFile = () => readProfile('saved-sessions.json');
+  check('Save Session writes the open windows under a name', !!(await until(() => savedFile()?.entries?.[0]?.name === 'Smoke <b>session</b>'))
+    && savedFile().entries[0].session.version === 2 && savedFile().entries[0].session.windows[0].tabs.some((t: { url: string }) => t.url === `${base}/x-print`), JSON.stringify(savedFile()));
+  await run('history.manage-sessions');
+  const rows = await until(async () => { const r = await list('sessions'); return r.length > 0 && r; });
+  check('Manage Sessions lists it, the name as text', rows?.[0]?.title === 'Smoke <b>session</b>' && !(await ui.evaluate(() => !!document.querySelector('#panel-list b'))), JSON.stringify(rows));
+  const before = toolbars().length;
+  await run('history.load-session', { name: 'smoke <B>SESSION</b>' });
+  check('Load Session opens it in a new window', !!(await until(() => toolbars().length === before + 1)));
+  const opened = toolbars().find((p) => p !== ui)!;
+  await opened.evaluate(() => window.anne.execute({ id: 'app.close-window', source: 'toolbar' })).catch(() => undefined);
+  await until(() => toolbars().length === before);
+  await run('app.new-private-window');
+  const pui = (await until(() => toolbars().find((p) => p !== ui)))!;
+  const inPrivate = (id: string, args?: Record<string, string | number>) => pui.evaluate((a) => window.anne.execute({ id: a.id, source: 'toolbar', ...(a.args && { args: a.args }) }), { id, args });
+  await inPrivate('history.save-session', { name: 'from private' });
+  await inPrivate('bookmark.quick-add', { name: 'private' });
+  await inPrivate('bookmark.add-to-speed-dial');
+  await inPrivate('history.delete-session', { name: 'Smoke <b>session</b>' });
+  await sleep(300);
+  check('a private window saves no session, quickmark or Speed Dial tile, and deletes no session', savedFile().entries.length === 1 && !readProfile('quickmarks.json')
+    && !JSON.stringify(readProfile('bookmarks.json')).includes('"dial"'), JSON.stringify(savedFile()));
+  await pui.evaluate(() => window.anne.execute({ id: 'app.close-window', source: 'toolbar' })).catch(() => undefined);
+  await until(() => toolbars().length === before);
+  await setAnswer('Delete the saved session', 1);
+  await run('history.delete-session', { id: rows![0]!.id });
+  check('Delete Session removes it after asking', !!(await until(() => savedFile()?.entries?.length === 0)));
+  await ui.evaluate(() => window.anne.closeOverlay());
+
+  // -- quickmarks --
+  await open('/x-text');
+  await run('bookmark.quick-add', { name: 'Smoke_Q' });
+  check('Add Quickmark keeps a short name for the page', !!(await until(() => readProfile('quickmarks.json')?.entries?.[0]?.name === 'smoke_q')));
+  await run('bookmark.quick-add', { name: 'two words' });
+  check('a quickmark name must be a short token', readProfile('quickmarks.json').entries.length === 1 && (await notice()).includes('1 to 32'), await notice());
+  await open('/x-print');
+  await run('bookmark.quick-open', { name: 'SMOKE_Q' });
+  check('Open Quickmark goes to the page by its name', !!(await until(async () => (await address()) === `${base}/x-text`)));
+  await run('bookmark.quick-delete', { name: 'smoke_q' });
+  check('Delete Quickmark removes it', !!(await until(() => readProfile('quickmarks.json')?.entries?.length === 0)));
+
+  // -- Speed Dial --
+  await open('/x-dial');
+  await run('bookmark.add-to-speed-dial');
+  const dialed = () => JSON.stringify(readProfile('bookmarks.json') ?? {}).includes('"dial":true');
+  check('Add to Speed Dial bookmarks the page and marks it as a tile', !!(await until(dialed)));
+  await run('bookmark.speed-dial-edit', { color: 'red; background-image: url(https://example.com/x.png)' });
+  await run('bookmark.speed-dial-edit', { color: '#204060' });
+  check('the background is a #rrggbb colour only', !!(await until(() => readProfile('settings.json')?.speedDialColor === '#204060')));
+  await run('tab.new');
+  await go('anne://pages/speed-dial');
+  const dial = await tabWith('anne://pages/speed-dial');
+  const dialPage = dial ? await until(() => dial.evaluate(() => ({
+    links: [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')), text: document.body.innerText, bold: document.querySelectorAll('li b b').length,
+    images: document.querySelectorAll('img').length, scripts: document.querySelectorAll('script').length, bg: getComputedStyle(document.body).backgroundColor,
+  })).catch(() => undefined)) : undefined;
+  check('the Speed Dial page shows the tile as a link, its title as text, on the chosen colour, with no images or script', !!dialPage && dialPage.links.includes(`${base}/x-dial`)
+    && dialPage.text.includes('Dial <b>tile</b> & "q"') && dialPage.bold === 0 && dialPage.images === 0 && dialPage.scripts === 0 && dialPage.bg === 'rgb(32, 64, 96)', JSON.stringify(dialPage));
+  await run('tab.close');
+  const evil = await open('/x-text');
+  await evil!.evaluate(() => { location.href = 'anne://pages/speed-dial'; });
+  await sleep(400);
+  check('a web page cannot open the Speed Dial page', (await address()) === `${base}/x-text`, await address());
+  await run('bookmark.speed-dial-edit');
+  const tiles = await until(async () => { const r = await list('speeddial'); return r.length > 1 && r; });
+  check('Edit Speed Dial lists the tiles', !!tiles && tiles.some((t) => t.url === `${base}/x-dial`), JSON.stringify(tiles));
+  await run('bookmark.add-to-speed-dial', { id: tiles!.find((t) => t.url === `${base}/x-dial`)!.id });
+  check('and a tile can be taken off', !!(await until(() => !dialed())));
+  await run('bookmark.speed-dial-edit', { color: '' });
+  await ui.evaluate(() => window.anne.closeOverlay());
+
+  // -- most visited --
+  await run('history.most-visited');
+  const top = await tabWith('anne://pages/most-visited');
+  const topText = top ? await until(async () => ((await top.textContent('body').catch(() => '')) ?? '').includes('/x-print') && (await top.textContent('body'))) : undefined;
+  check('Most Often Visited lists pages from history', !!topText, String(topText).slice(0, 200));
+  if (top) await run('tab.close');
+
+  // -- scheduled reload --
+  await open('/x-dial');
+  await run('nav.scheduled-reload', { seconds: 2 });
+  check('a reload interval under 5 seconds is refused', (await notice()).includes('5 seconds to 24 hours'), await notice());
+  const reloadsBefore = hits('/x-dial');
+  await run('nav.scheduled-reload', { text: '5s' });
+  check('Reload Every reloads the page on its schedule', !!(await until(() => hits('/x-dial') > reloadsBefore, 9000)), `${reloadsBefore} -> ${hits('/x-dial')}`);
+  await open('/x-text');
+  const afterLeaving = hits('/x-dial');
+  await sleep(6000);
+  check('and stops when the tab leaves the page', hits('/x-dial') === afterLeaving, `${afterLeaving} -> ${hits('/x-dial')}`);
+  await run('nav.stop-scheduled-reload');
+  check('Stop Scheduled Reload says there is none left', (await notice()).includes('no scheduled reload'), await notice());
+
+  // -- user agent: a fixed list --
+  await open('/x-ua');
+  await run('tools.user-agent', { agent: 'firefox-windows' });
+  check('Compatibility Mode sends another browser\'s user agent', !!(await until(() => userAgents.get('/x-ua')?.includes('Firefox/140.0'))), userAgents.get('/x-ua'));
+  await run('tools.user-agent', { agent: 'Evil\r\nX-Injected: 1' });
+  check('and nothing outside its list', (await notice()).includes('not one of the browsers'), await notice());
+  await run('tools.user-agent', { agent: 'default' });
+  check('Default puts the usual one back', !!(await until(() => { const u = userAgents.get('/x-ua') ?? ''; return u.includes('Chrome/') && !u.includes('Firefox') && !u.includes('Electron'); })), userAgents.get('/x-ua'));
+
+  // -- task manager --
+  await run('tools.task-manager');
+  const tasks = await until(async () => { const r = await list('tasks'); return r.some((t) => t.url === `${base}/x-ua`) && r; });
+  const row = tasks ? tasks.find((t) => t.url === `${base}/x-ua`) : undefined;
+  check('Task Manager lists each tab with its memory and processor use', !!row && /Memory [\d.]+ MB · CPU [\d.]+%/.test(row.detail) && tasks!.some((t) => t.title.startsWith('Browser')), JSON.stringify(row));
+  await setAnswer('End the process', 0);
+  await run('tools.task-manager', { id: row!.id });
+  const crashed = () => app.evaluate(({ webContents }, id) => webContents.fromId(id)?.isCrashed() ?? false, row!.id);
+  check('ending a process asks first', (await lastDialog()).includes('End the process of') && !(await crashed()));
+  await setAnswer('End the process', 1);
+  await run('tools.task-manager', { id: row!.id });
+  check('and ends it when allowed', !!(await until(crashed)));
+  await setAnswer('End the process', 0);
+  await ui.evaluate(() => window.anne.closeOverlay());
+  await run('nav.reload');
+  await until(async () => !(await crashed()));
+
+  // -- quick preferences: only the existing switches --
+  await open('/x-text');
+  await app.evaluate(() => { delete (globalThis as unknown as Record<string, unknown>)['__ctxMenu']; });
+  await run('tools.quick-preferences');
+  const menu = await until(async () => { const l = await app.evaluate(() => (globalThis as unknown as Record<string, Electron.Menu | undefined>)['__ctxMenu']?.items.map((i) => i.label) ?? []); return l.length > 0 && l; });
+  check('Quick Preferences offers this site\'s switches', !!menu && menu.includes('Allow scripts') && menu.includes('Allow pop-ups') && menu.includes('Delay images on every site'), JSON.stringify(menu));
+  await app.evaluate(() => { const m = (globalThis as unknown as Record<string, Electron.Menu>)['__ctxMenu']!; (m.items.find((i) => i.label === 'Allow scripts')!.click as unknown as () => void)(); });
+  check('and changes them through Site Preferences', !!(await until(() => JSON.stringify(readProfile('site-settings.json') ?? {}).includes('127.0.0.1'))), JSON.stringify(readProfile('site-settings.json')));
+  await run('privacy.site-preferences', { setting: 'javascript', value: 'default' });
+
+  // -- cache --
+  await setAnswer('The cache holds', 0);
+  await run('tools.view-cache');
+  check('Cache Contents shows the cache size and says entries cannot be listed', /The cache holds [\d.]+ (KB|MB)/.test(await lastDialog()) && (await lastDialog()).includes('does not let a browser list'));
+
+  // -- reports and search by image: confirmed, and opened offline here so the test makes no outside connection --
+  await setAnswer('Report this page as broken', 0);
+  const tabCount = (await uiState()).tabs;
+  await run('help.report-broken-site');
+  check('Report Broken Site names what goes into the form, and opens nothing on Cancel', (await lastDialog()).includes(`Broken site: 127.0.0.1\n${base}/x-text`) && (await uiState()).tabs === tabCount, await lastDialog());
+  // Every address a new tab starts to load, recorded in the main process (the tabs fail to load: the network is off).
+  await app.evaluate(({ app: electronApp }) => {
+    const g = globalThis as unknown as Record<string, string[]>;
+    g['__navs'] = [];
+    electronApp.on('web-contents-created', (_e, wc) => wc.on('did-start-navigation', (d) => { if (d.isMainFrame) g['__navs']!.push(d.url); }));
+  });
+  const navs = () => app.evaluate(() => (globalThis as unknown as Record<string, string[]>)['__navs']!.slice());
+  await run('tools.work-offline');
+  const offHits = hits('/x-offline');
+  await go(`${base}/x-offline`);
+  await sleep(800);
+  check('Work Offline keeps pages off the network', hits('/x-offline') === offHits, String(hits('/x-offline')));
+  const gopherBefore = gopherHits.length;
+  await go(`gopher://127.0.0.1:${gopherPort}/`);
+  await sleep(500);
+  check('including the Gopher client', gopherHits.length === gopherBefore);
+  await open('/x-text').catch(() => undefined);
+  await setAnswer('Report this page as broken', 1);
+  await setAnswer('Report this site as deceptive', 1);
+  await setAnswer('for this image', 1);
+  await setAnswer('cannot search by image', 2);
+  await run('tab.select', { index: 1 });
+  await run('help.report-broken-site');
+  check('and with Open Form, it opens the project\'s issue form in a tab', !!(await until(async () => (await navs()).some((u) => u.startsWith('https://github.com/socrtwo/annes-browser/issues/new?title=Broken%20site')))), JSON.stringify(await navs()));
+  await run('tab.close');
+  await run('tab.select', { index: 1 });
+  await run('privacy.report-deceptive-site');
+  check('Report Deceptive Site opens Safe Browsing\'s form with the address', !!(await until(async () => (await navs()).includes(`https://safebrowsing.google.com/safebrowsing/report_phish/?url=${encodeURIComponent(`${base}/x-text`)}`))), JSON.stringify(await navs()));
+  await run('tab.close');
+  await run('tab.select', { index: 1 });
+  const dialogsBefore = (await dialogs()).length;
+  await run('page.search-image', { url: 'data:image/png;base64,iVBORw0KGgo=' });
+  check('Search for Image refuses an image without a web address, asking nothing', (await dialogs()).length === dialogsBefore && (await notice()).includes('not uploaded'), await notice());
+  await run('page.search-image', { url: `${base}/pic.png` });
+  check('and asks before sending an image\'s address to a search engine that can take it', (await lastDialog()).includes('the image is not uploaded') && (await lastDialog()).includes(`${base}/pic.png`)
+    && !!(await until(async () => (await navs()).some((u) => /^https:\/\/(www\.bing\.com\/images\/search\?|lens\.google\.com\/uploadbyurl\?)/.test(u) && u.includes(encodeURIComponent(`${base}/pic.png`))))), await lastDialog());
+  await run('tab.close');
+  await run('tools.work-offline');
+  await go(`${base}/x-online`);
+  check('turning Work Offline off brings the network back', !!(await until(() => hits('/x-online') > 0)));
+  for (const k of ['Report this page as broken', 'Report this site as deceptive', 'for this image', 'cannot search by image']) await setAnswer(k, 0);
 }

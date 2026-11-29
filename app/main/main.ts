@@ -6,6 +6,8 @@ import { proxyConfig, SEARCH_ENGINES, SettingsStore } from '../core/data/setting
 import { UrlStore } from '../core/data/url-store.ts';
 import { BookmarkStore, MENU_ROOT } from '../core/data/bookmark-store.ts';
 import { NoteStore, ReadingList } from '../core/data/sidebar-stores.ts';
+import { Quickmarks, SavedSessions } from '../core/data/saved-sessions.ts';
+import { applyOffline, extraList, isExtraList, registerExtras, speedDialData } from './extras.ts';
 import { SiteSettings } from '../core/security/site-settings.ts';
 import { CredentialStore } from '../core/data/credential-store.ts';
 import { randomUUID } from 'node:crypto';
@@ -28,7 +30,7 @@ import { Downloads } from './downloads.ts';
 import { toElectronMenu } from './menu.ts';
 import { registerSchemes, serveRuffle, serveUi, serveWeb } from './protocols.ts';
 import {
-  certificateFor, hardenUiSession, hardenWebSession, installGlobalGuards, newPrivatePartition, UI_PARTITION, WEB_PARTITION,
+  certificateFor, hardenUiSession, hardenWebSession, installGlobalGuards, netState, newPrivatePartition, UI_PARTITION, WEB_PARTITION,
 } from './security.ts';
 import { BrowserWindow } from './window.ts';
 import { displayBinding, resolveKeymap } from '../core/keys/resolver.ts';
@@ -143,6 +145,8 @@ let history!: UrlStore;
 let downloads!: Downloads;
 let readingList!: ReadingList;
 let notes!: NoteStore;
+let savedSessions!: SavedSessions;
+let quickmarks!: Quickmarks;
 
 function windowFor(wc: WebContents): BrowserWindow | undefined {
   return [...windows].find((w) => w.owns(wc));
@@ -177,8 +181,14 @@ function prepareWebSession(partition: string): void {
     troubleshooting,
     reader: (id) => readerShelf.get(id),
     report: (id, kind) => reportShelf.get(id, kind),
+    offline: () => netState.offline,
+    mostVisited: () => history.search('', 5_000).filter((e) => e.count > 0).sort((a, b) => b.count - a.count || b.time - a.time).slice(0, 50)
+      .map((e) => ({ title: e.title, url: displayUrl(e.url), count: e.count })),
+    speedDial: (folder) => speedDialData(bookmarks, settings, folder),
   });
   serveRuffle(ses, join(dist, 'ruffle'));
+  // Work Offline applies to sessions made while it is on, too.
+  if (netState.offline) applyOffline(ses);
   downloads.attach(ses, partition);
 }
 
@@ -581,6 +591,7 @@ function installIpc(): void {
         secondary: { command: 'tools.password-copy', label: 'Copy password' }, remove: 'tools.password-remove',
       }));
     }
+    if (isExtraList(req.kind)) return extraList(req.kind, w, { sessions: savedSessions, quickmarks, bookmarks, settings, windows: () => [...windows] }, req.query);
     return req.kind === 'cookies' ? cookieList(w, req.query) : listItems(w, req.kind, req.query);
   });
   ipcMain.on(IPC.ready, (event) => senderWindow(event)?.sendState());
@@ -632,6 +643,8 @@ if (!app.requestSingleInstanceLock()) {
     bookmarks = new BookmarkStore({ path: join(profile, 'bookmarks.json'), writeDelayMs: 200 });
     readingList = new ReadingList({ path: join(profile, 'reading-list.json'), writeDelayMs: 200 });
     notes = new NoteStore({ path: join(profile, 'notes.json'), writeDelayMs: 200 });
+    savedSessions = new SavedSessions(join(profile, 'saved-sessions.json'));
+    quickmarks = new Quickmarks(join(profile, 'quickmarks.json'));
     siteSettings = new SiteSettings(join(profile, 'site-settings.json'));
     // Development and tests only: a machine with no keychain may use Electron's fixed-key fallback.
     const weakKeychain = dev && process.platform === 'linux' && process.env['ANNE_DEV_WEAK_KEYCHAIN'] === '1';
@@ -669,7 +682,7 @@ if (!app.requestSingleInstanceLock()) {
     const saved = readJson(sessionPath);
     previousSession = parseSession(saved.kind === 'ok' ? saved.value : undefined);
     app.on('before-quit', saveSession);
-    reportLoadProblems([...settings.loadProblems, ...bookmarks.loadProblems, ...history.loadProblems, ...readingList.loadProblems, ...notes.loadProblems, ...siteSettings.loadProblems, ...logins.loadProblems]);
+    reportLoadProblems([...settings.loadProblems, ...bookmarks.loadProblems, ...history.loadProblems, ...readingList.loadProblems, ...notes.loadProblems, ...savedSessions.loadProblems, ...quickmarks.loadProblems, ...siteSettings.loadProblems, ...logins.loadProblems]);
     previewDir = join(app.getPath('userData'), 'print-previews');
     removePrintPreviews(previewDir);
     // Words ignored last time were to last only until the browser closed. If it did not close cleanly, take them out now.
@@ -681,6 +694,8 @@ if (!app.requestSingleInstanceLock()) {
     bookmarks.onDidChange(dataChanged);
     readingList.onDidChange(dataChanged);
     notes.onDidChange(dataChanged);
+    savedSessions.onDidChange(dataChanged);
+    quickmarks.onDidChange(dataChanged);
     history.onDidChange(dataChanged);
     settings.onDidChange(() => { for (const p of policies.keys()) applyProxy(p); for (const w of windows) refresh(w); });
     downloads = new Downloads(
@@ -739,6 +754,13 @@ if (!app.requestSingleInstanceLock()) {
       keymapIds: () => catalog.keymaps.map((k) => k.id),
       clearData,
       pageInfo,
+    });
+    // Files, copy helpers, sessions, quickmarks, Speed Dial, reloading, tools and reports.
+    registerExtras(registry, {
+      settings, bookmarks, site: siteSettings, sessions: savedSessions, quickmarks,
+      windows: () => [...windows],
+      newWindow: (o) => void newWindow(o),
+      listsChanged: dataChanged,
     });
     palette = new PaletteIndex(
       registry.visible().filter((c) => (c.args ?? []).every((a) => a.optional)),

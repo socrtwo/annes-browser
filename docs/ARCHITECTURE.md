@@ -51,7 +51,9 @@ The rule that matters: **`app/core` never imports Electron.** That is what makes
 | `menu/context.ts` | Which commands a right-click offers, given what was clicked |
 | `content.ts` | Checks for what page scripts report (media, images, forms, links, headers), the form-sending decision, and the in-memory shelf for the links and headers pages |
 | `display.ts` | Display settings and the one user style sheet put into pages (text size, font, colours, dark mode, underlines, background images, line wrap) |
-| `pages.ts` | Script-free internal pages (home, about, stub explanations, archaeology) |
+| `pages.ts` | Script-free internal pages (home, about, stub explanations, archaeology, Speed Dial, most visited) |
+| `tools.ts` | Clean addresses, text-fragment links, shortcut files, reload intervals, the user-agent list, report and image-search addresses |
+| `data/saved-sessions.ts` | Named saved sessions and quickmarks |
 
 ## How a command runs
 
@@ -131,6 +133,8 @@ catalog/census/names/*.yaml + overrides.yaml ──match──▶ items linked t
 | `history.json` | Visited pages (up to 5,000, oldest dropped) | 1 s after a change, and on quit |
 | `reading-list.json` | Pages kept to read later, with read/unread (up to 2,000) | 200 ms after a change |
 | `notes.json` | Notes (text only, up to 2,000 characters each, up to 1,000) and the page each came from | 200 ms after a change |
+| `saved-sessions.json` | Named sessions (up to 50), each in the `session.json` version 2 form | Immediately on change |
+| `quickmarks.json` | Short names for addresses (up to 500) | Immediately on change |
 
 All writes are atomic. On load, unknown keys are dropped, invalid values fall back to defaults, and a file that cannot be parsed is renamed to `<name>.corrupt-<time>` rather than overwritten. Problems are printed at startup.
 

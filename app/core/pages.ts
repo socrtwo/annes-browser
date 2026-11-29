@@ -2,6 +2,7 @@ import type { CommandRecord, Lineage } from './catalog/types.ts';
 import { escapeHtml } from './gopher/render.ts';
 import type { HeadersReport, LinksReport } from './content.ts';
 import { type ReaderDoc, readerSourceUrl } from './reader.ts';
+import { isDialColor } from './data/settings.ts';
 
 /**
  * Internal pages served at anne://pages/. They are static HTML with no
@@ -71,6 +72,7 @@ export function homePage(): string {
 <p>Type an address or a search above. Press <code>F2</code> to search all commands.</p>
 <h2>Places to start</h2>
 <p><a href="anne://pages/archaeology">Menu archaeology</a>: every command and where it came from.<br>
+<a href="anne://pages/speed-dial">Speed Dial</a>: the bookmarks you chose as tiles.<br>
 <a href="gopher://gopher.floodgap.com/">Gopher</a>: the pre-web internet, through the built-in client.<br>
 <a href="anne://pages/about">About</a></p>`);
 }
@@ -249,4 +251,44 @@ export function troubleshootingInfo(info: Readonly<Record<string, string>>): str
 export function troubleshootingPage(info: Readonly<Record<string, string>>): string {
   const rows = Object.entries(info).map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td><code>${escapeHtml(v)}</code></td></tr>`).join('');
   return page('Troubleshooting information', `<h1>Troubleshooting information</h1><p class="m">Nothing here identifies you: no file paths, no account names. Diagnostic Report copies it to the clipboard.</p><table>${rows}</table>`);
+}
+
+// ---------------------------------------------------------------- start pages
+
+/** One Speed Dial tile: a bookmark (its address) or a folder (its id, for the folder's own page). */
+export interface DialTile { title: string; url?: string; folder?: number; count?: number }
+
+/** Addresses a start page may link to: what a link on a web page could open. Anything else is text. */
+const linkable = (url: string) => /^(https?|gopher):\/\//i.test(url) && url.length <= 4096 && URL.canParse(url);
+
+const DIAL_STYLE = '.dial{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.8rem;margin:1.5rem 0;padding:0;list-style:none}'
+  + '.dial li{border:1px solid #b9b4a4;border-radius:6px;background:#fff;min-height:5rem}.dial a,.dial span{display:block;padding:.8rem;color:inherit;text-decoration:none;overflow-wrap:anywhere}'
+  + '.dial a:hover,.dial a:focus{background:#eef3fb}.dial b{display:block;margin-bottom:.3rem}'
+  + '@media (prefers-color-scheme:dark){.dial li{background:#25241f;border-color:#57534a}.dial a:hover,.dial a:focus{background:#2e3440}}';
+
+/**
+ * The Speed Dial start page: tiles that are plain links to bookmarks, and to folders (which open a
+ * page of their own tiles). No script, no images: the page fetches nothing. The background is a
+ * `#rrggbb` colour or none; tiles are changed with commands, never from the page.
+ */
+export function speedDialPage(tiles: readonly DialTile[], background: string, folder?: { title: string }): string {
+  const bg = isDialColor(background) && background ? `<style>body{background:${background}}</style>` : '';
+  const items = tiles.map((t) => {
+    const title = `<b>${escapeHtml(t.title)}</b>`;
+    if (t.folder !== undefined) return `<li><a href="anne://pages/speed-dial?folder=${t.folder}">${title}<small>Folder · ${t.count ?? 0} item${t.count === 1 ? '' : 's'}</small></a></li>`;
+    const url = t.url ?? '';
+    const shown = `<small>${escapeHtml(url.replace(/^https?:\/\//i, '').slice(0, 80))}</small>`;
+    return linkable(url) ? `<li><a href="${escapeHtml(url)}">${title}${shown}</a></li>` : `<li><span>${title}${shown}</span></li>`;
+  });
+  const heading = folder ? `<h1>${escapeHtml(folder.title)}</h1><p class="m"><a href="anne://pages/speed-dial">Speed Dial</a></p>` : '<h1>Speed Dial</h1>';
+  const empty = '<p>There are no tiles yet. Bookmark a page and choose <b>Add to Speed Dial</b>; choose <b>Edit Speed Dial</b> to change the tiles or the background.</p>';
+  return page(folder ? `Speed Dial: ${folder.title}` : 'Speed Dial', `<style>${DIAL_STYLE}</style>${bg}${heading}${items.length ? `<ul class="dial">${items.join('')}</ul>` : empty}`);
+}
+
+/** Most Often Visited: history's pages with the most visits. Titles and addresses are escaped; only web and Gopher pages are links. */
+export function mostVisitedPage(entries: readonly { title: string; url: string; count: number }[]): string {
+  const rows = entries.map((e, i) => `<tr><td class="m">${i + 1}</td><td>${linkable(e.url) ? `<a href="${escapeHtml(e.url)}">${escapeHtml(e.title || e.url)}</a>` : escapeHtml(e.title || e.url)}`
+    + `<br><small>${escapeHtml(e.url.slice(0, 200))}</small></td><td>${e.count}</td></tr>`);
+  return page('Most often visited', `<h1>Most often visited</h1><p class="m">From your history in this profile. Private windows add nothing to it.</p>`
+    + (rows.length ? `<table><tr><th>#</th><th>Page</th><th>Visits</th></tr>${rows.join('')}</table>` : '<p>History is empty.</p>'));
 }

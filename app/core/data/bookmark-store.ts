@@ -23,6 +23,8 @@ export interface BookmarkNode {
   time: number;
   /** Has been read (reading-list style); bookmarks only. */
   read?: boolean;
+  /** Shown as a tile on the Speed Dial page; bookmarks and folders. */
+  dial?: boolean;
 }
 
 /** The two folders every profile has; they cannot be renamed, moved or removed. */
@@ -38,7 +40,7 @@ const cleanTitle = (t: unknown, fallback: string) =>
   // eslint-disable-next-line no-control-regex
   (typeof t === 'string' ? t.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, MAX_TITLE) : '') || fallback.slice(0, MAX_TITLE);
 
-interface Stored { kind: NodeKind; title?: string; url?: string; time?: number; read?: boolean; children?: Stored[] }
+interface Stored { kind: NodeKind; title?: string; url?: string; time?: number; read?: boolean; dial?: boolean; children?: Stored[] }
 
 export type SortKey = 'name' | 'address' | 'added';
 
@@ -81,11 +83,11 @@ export class BookmarkStore {
         const kind = s.kind ?? (r.version === 1 ? 'bookmark' : undefined);
         if (kind === 'bookmark') {
           if (typeof s.url !== 'string' || !isStorableUrl(s.url)) { dropped++; continue; }
-          this.insert({ kind, title: cleanTitle(s.title, s.url), url: s.url, time, ...(s.read === true && { read: true }) }, into);
+          this.insert({ kind, title: cleanTitle(s.title, s.url), url: s.url, time, ...(s.read === true && { read: true }), ...(s.dial === true && { dial: true }) }, into);
         } else if (kind === 'separator') {
           this.insert({ kind, title: '', time }, into);
         } else if (kind === 'folder' && depth < MAX_DEPTH) {
-          const id = this.insert({ kind, title: cleanTitle(s.title, 'Folder'), time }, into);
+          const id = this.insert({ kind, title: cleanTitle(s.title, 'Folder'), time, ...(s.dial === true && { dial: true }) }, into);
           take(s.children, id, depth + 1);
         } else {
           dropped++;
@@ -100,9 +102,9 @@ export class BookmarkStore {
   toJSON(): { version: 2; menu: Stored[]; bar: Stored[] } {
     const dump = (folder: number): Stored[] => (this.children.get(folder) ?? []).map((id) => {
       const n = this.nodes.get(id)!;
-      if (n.kind === 'folder') return { kind: 'folder', title: n.title, time: n.time, children: dump(id) };
+      if (n.kind === 'folder') return { kind: 'folder', title: n.title, time: n.time, ...(n.dial && { dial: true }), children: dump(id) };
       if (n.kind === 'separator') return { kind: 'separator', time: n.time };
-      return { kind: 'bookmark', title: n.title, url: n.url!, time: n.time, ...(n.read && { read: true }) };
+      return { kind: 'bookmark', title: n.title, url: n.url!, time: n.time, ...(n.read && { read: true }), ...(n.dial && { dial: true }) };
     });
     return { version: 2, menu: dump(MENU_ROOT), bar: dump(BAR_ROOT) };
   }
@@ -305,6 +307,30 @@ export class BookmarkStore {
     if (n?.kind !== 'bookmark') throw new Error('not a bookmark');
     if (read) n.read = true; else delete n.read;
     this.changed();
+  }
+
+  /** Show a bookmark or a folder (not one of the two fixed folders) as a Speed Dial tile, or take it off. */
+  setDial(id: number, on: boolean): void {
+    const n = this.nodes.get(id);
+    if (!n || n.kind === 'separator' || id === MENU_ROOT || id === BAR_ROOT) throw new Error('only a bookmark or a folder can be a Speed Dial tile');
+    if (on) n.dial = true; else delete n.dial;
+    this.changed();
+  }
+
+  /** Speed Dial tiles: every bookmark and folder marked for it, in tree order (depth first). */
+  dialNodes(limit = 100): BookmarkNode[] {
+    const out: BookmarkNode[] = [];
+    const walk = (f: number) => {
+      for (const id of this.children.get(f) ?? []) {
+        if (out.length >= limit) return;
+        const n = this.nodes.get(id)!;
+        if (n.dial) out.push({ ...n });
+        if (n.kind === 'folder') walk(id);
+      }
+    };
+    walk(BAR_ROOT);
+    walk(MENU_ROOT);
+    return out;
   }
 
   /** Move an item into a folder (at the end, or at `index`). A folder cannot go inside itself. */

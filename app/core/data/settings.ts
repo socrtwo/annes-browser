@@ -39,6 +39,13 @@ export interface Settings {
   tabStrip: TabStripSetting;
   /** How pages are drawn (font, colours, dark mode, link underlines, delayed images) and the interface's colours. */
   display: DisplaySetting;
+  /** The Speed Dial page's background: a `#rrggbb` colour, or '' for the page's own. */
+  speedDialColor: string;
+}
+
+/** A Speed Dial background: a `#rrggbb` colour, or '' for none. Never an image. */
+export function isDialColor(v: unknown): v is string {
+  return v === '' || (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v));
 }
 
 export interface TabStripSetting {
@@ -175,6 +182,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sidebar: { position: 'left', webPanel: '' },
   tabStrip: { vertical: false, collapsed: false },
   display: { ...DEFAULT_DISPLAY },
+  speedDialColor: '',
 };
 
 /** A deep copy, so a caller can never change the store's (or the defaults') nested objects. */
@@ -242,6 +250,7 @@ export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
   take('sidebar', isSidebar);
   take('tabStrip', isTabStrip);
   take('display', isDisplay);
+  take('speedDialColor', isDialColor);
   return { settings: copySettings(out), rejected };
 }
 

@@ -71,6 +71,8 @@ export const CONTEXT_KEYS = {
   /** The active tab shows background images; zoom there changes text only. */
   'view.backgroundImages': 'boolean',
   'view.zoomTextOnly': 'boolean',
+  /** Work Offline is on: pages may not use the network. */
+  'net.offline': 'boolean',
 } as const;
 
 export type ContextKey = keyof typeof CONTEXT_KEYS;

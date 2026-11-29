@@ -17,7 +17,7 @@ import {
   type NavigationDecision, PAGES_ORIGIN, RUFFLE_BASE, searchUrl,
 } from '../core/security/url-policy.ts';
 import type { Context } from '../core/when/when.ts';
-import { adopt, flashTabs, heldImageTabs, uiPreferences, webPreferences } from './security.ts';
+import { adopt, flashTabs, heldImageTabs, netState, uiPreferences, webPreferences } from './security.ts';
 import { SEARCH_ENGINES } from '../core/data/settings.ts';
 import { type SiteSettings, siteOf, SWITCHES } from '../core/security/site-settings.ts';
 
@@ -401,6 +401,7 @@ export class BrowserWindow {
       'view.delayImages': settings.display.delayImages,
       'view.backgroundImages': (wc && tabDisplays.get(wc)?.backgroundImages) !== false,
       'view.zoomTextOnly': (wc && tabDisplays.get(wc)?.zoomTextOnly) === true,
+      'net.offline': netState.offline,
     };
   }
 
@@ -1078,6 +1079,12 @@ export class BrowserWindow {
           .filter(Boolean).join(' · ');
         return { id: t.id, title: title.slice(0, 200), url: url.slice(0, 500), detail: detail.slice(0, 300), open };
       });
+  }
+
+  /** This window's tabs whose pages are loaded (not suspended ones), for the task manager. */
+  loadedTabs(): { id: number; title: string; url: string; contents: WebContents }[] {
+    return this.tabs.filter((t) => !t.suspended && !t.view.webContents.isDestroyed())
+      .map((t) => ({ id: t.id, title: this.titleOf(t) || 'New Tab', url: displayUrl(this.urlOf(t)), contents: t.view.webContents }));
   }
 
   /** The window's name for window lists: its own name, or its first tab's title. */

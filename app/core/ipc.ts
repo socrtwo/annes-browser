@@ -31,8 +31,9 @@ export interface ExecuteRequest {
 }
 
 /** Full-window overlays drawn by the UI. */
-export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'alltabs' | 'cookies' | 'passwords' | 'settings' | 'reading' | 'notes';
-export const LIST_KINDS = ['bookmarks', 'history', 'downloads', 'tabs', 'alltabs', 'cookies', 'passwords', 'reading', 'notes'] as const;
+export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'alltabs' | 'cookies' | 'passwords' | 'settings' | 'reading' | 'notes'
+  | 'sessions' | 'quickmarks' | 'speeddial' | 'tasks';
+export const LIST_KINDS = ['bookmarks', 'history', 'downloads', 'tabs', 'alltabs', 'cookies', 'passwords', 'reading', 'notes', 'sessions', 'quickmarks', 'speeddial', 'tasks'] as const;
 export type ListKind = (typeof LIST_KINDS)[number];
 
 /** What the sidebar can show: one of these lists, or the web panel. */

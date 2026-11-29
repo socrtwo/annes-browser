@@ -84,7 +84,8 @@ let shownListVersion = -1;
 let shownListView = '';
 let shownPanel: ListKind | undefined;
 
-const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs', alltabs: 'All tabs', cookies: 'Cookies', passwords: 'Saved passwords', reading: 'Reading list', notes: 'Notes' };
+const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs', alltabs: 'All tabs', cookies: 'Cookies', passwords: 'Saved passwords', reading: 'Reading list', notes: 'Notes',
+  sessions: 'Saved sessions', quickmarks: 'Quickmarks', speeddial: 'Speed Dial tiles', tasks: 'Task manager' };
 const isListKind = (o: string | undefined): o is ListKind => o !== undefined && Object.hasOwn(PANEL_TITLES, o);
 
 /** The list this view shows: the overlay panel in the toolbar view, the docked panel in the sidebar view. */

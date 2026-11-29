@@ -59,14 +59,14 @@
 - { id: page.translate, label: Translate Page, category: page, description: "Translate the page into your language.", status: implement, phase: 5, platforms: [desktop, android], requires: [network] }
 
 # ---- tools ----
-- { id: tools.task-manager, label: Task Manager, aliases: [Process Manager], category: tools, description: "Show the memory and processor use of each tab and extension.", status: implement, phase: 5, platforms: [desktop] }
-- { id: tools.take-screenshot, label: Take Screenshot, aliases: [Capture Page], category: tools, description: "Capture an image of the page or a part of it.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: tools.task-manager, label: Task Manager, aliases: [Process Manager], category: tools, description: "Show the memory and processor use of each tab's process, and end one after asking.", status: implement, phase: 5, platforms: [desktop], args: [{ name: id, type: number, optional: true }] }
+- { id: tools.take-screenshot, label: Take Screenshot, aliases: [Capture Page], category: tools, description: "Save an image of the visible page, or of the whole page.", status: implement, phase: 5, platforms: [desktop, android], requires: [filesystem], args: [{ name: full, type: boolean, optional: true, description: "The whole page, not only what is visible" }] }
 - { id: tools.manage-extensions, label: Extensions, aliases: [Add-ons, Manage Extensions], category: tools, description: "Show installed extensions and turn them on or off.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tools.preferences, label: Preferences, aliases: [Options, Settings, Internet Options], category: tools, description: "Open the browser settings.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: tools.search-engines, label: Manage Search Engines, aliases: [Edit Search Engines], category: tools, description: "Add, edit and remove the search engines the address bar can use.", status: implement, phase: 3, platforms: [desktop] }
 - { id: tools.import-settings, label: Import from Another Browser, aliases: [Import Bookmarks and Settings], category: tools, description: "Bring in bookmarks from the bookmarks file another browser exports (every browser can write one). History and passwords are not imported.", status: implement, phase: 3, platforms: [desktop], requires: [filesystem] }
 - { id: tools.view-passwords, label: Saved Passwords, aliases: [Password Manager], category: tools, description: "List saved logins by site and user name; copy or delete one. Passwords are never displayed.", status: implement, phase: 3, platforms: [desktop, android], requires: [credentials] }
-- { id: tools.work-offline, label: Work Offline, category: tools, description: "Stop using the network and show only pages already saved on this computer.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tools.work-offline, label: Work Offline, category: tools, description: "Stop pages from using the network until this is turned off or the browser closes. Internal pages and local files still open.", status: implement, phase: 5, platforms: [desktop], checked: net.offline }
 - { id: tools.dev-tools-console, label: JavaScript Console, aliases: [Error Console, Web Console], category: tools, description: "Open the developer tools at the console.", status: implement, phase: 3, platforms: [desktop] }
 
 # ---- input ----
@@ -123,8 +123,8 @@
 - { id: history.clear, label: Clear History, aliases: [Clear Global History], category: history, description: "Delete the list of pages visited.", status: implement, phase: 3, platforms: [desktop, android], requires: [history] }
 - { id: history.search, label: Search History, category: history, description: "Search the pages visited by title or address.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: history.most-visited, label: Most Often Visited, aliases: [Top Sites], category: history, description: "Show the pages visited most often.", status: implement, phase: 5, platforms: [desktop, android] }
-- { id: history.save-session, label: Save Session, aliases: [Save Current Session], category: history, description: "Save the open windows and tabs under a name.", status: implement, phase: 5, platforms: [desktop] }
-- { id: history.manage-sessions, label: Manage Sessions, aliases: [Sessions], category: history, description: "Open, rename and delete saved sessions.", status: implement, phase: 5, platforms: [desktop] }
+- { id: history.save-session, label: Save Session, aliases: [Save Current Session], category: history, description: "Save the open windows and tabs (with pins and groups) under a name.", status: implement, phase: 5, platforms: [desktop], requires: [settings], args: [{ name: name, type: string, optional: true }] }
+- { id: history.manage-sessions, label: Manage Sessions, aliases: [Sessions], category: history, description: "List saved sessions, to open or delete them.", status: implement, phase: 5, platforms: [desktop] }
 
 # ---- page ----
 - { id: page.annotate, label: Annotate, aliases: [Add Annotation], category: page, description: "Attach a note to the current page that is shown whenever you return to it.", status: implement, phase: 7, platforms: [desktop] }
@@ -148,13 +148,13 @@
 - { id: privacy.cookies, label: Cookies, aliases: [Cookies Manager, Cookie Jar], category: privacy, description: "List the sites that have stored cookies, search them, and delete a site's cookies. Cookie contents are never shown.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: privacy.cookie-remove, label: Remove Site Cookies, category: privacy, description: "Delete every cookie a site has stored.", status: implement, phase: 3, platforms: [desktop, android], requires: [settings], args: [{ name: id, type: number, description: "A row of the cookie list" }] }
 - { id: privacy.force-https, label: HTTPS-Only Mode, aliases: [Force HTTPS], category: privacy, description: "Open web pages over encrypted connections only. A site without HTTPS fails to load until you make an exception for it.", status: implement, phase: 3, platforms: [desktop, android], checked: "privacy.httpsOnly", requires: [settings] }
-- { id: privacy.report-deceptive-site, label: Report Deceptive Site, aliases: [Report Phishing], category: privacy, description: "Tell the browser maker that this site is trying to trick people.", status: implement, phase: 5, platforms: [desktop] }
+- { id: privacy.report-deceptive-site, label: Report Deceptive Site, aliases: [Report Phishing], category: privacy, description: "Open Google Safe Browsing's report form with this site's address, after asking. Nothing is sent until you submit it.", status: implement, phase: 5, platforms: [desktop] }
 
 # ---- help ----
 - { id: help.contents, label: Help Contents, aliases: [Get Help, Manual], category: help, description: "Open the user manual.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: help.whats-new, label: What's New, category: help, description: "Show what changed in this version.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: help.faq, label: Frequently Asked Questions, aliases: [FAQ], category: help, description: "Open the list of common questions and answers.", status: implement, phase: 3, platforms: [desktop, android] }
-- { id: help.report-broken-site, label: Report Broken Site, category: help, description: "Tell the project that a page does not work correctly.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: help.report-broken-site, label: Report Broken Site, category: help, description: "Open the project's issue form with this page's address filled in, after asking. Nothing is sent until you submit it.", status: implement, phase: 5, platforms: [desktop, android] }
 - { id: help.troubleshooting-info, label: Troubleshooting Information, category: help, description: "Show technical details useful when asking for help.", status: implement, phase: 3, platforms: [desktop] }
 
 # ---- module ----
@@ -195,13 +195,13 @@
 - { id: tab.close-left, label: Close Tabs to the Left, category: tab, description: "Close every tab to the left of this one, except pinned tabs.", status: implement, phase: 5, platforms: [desktop] }
 
 # ---- bookmark ----
-- { id: bookmark.quick-add, label: Add Quickmark, aliases: [Save Quickmark], category: bookmark, description: "Give this page a short name you can type to return to it.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string, optional: true }] }
-- { id: bookmark.quick-open, label: Open Quickmark, category: bookmark, description: "Open a page by its short name.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string }] }
-- { id: bookmark.quick-delete, label: Delete Quickmark, category: bookmark, description: "Remove a quickmark.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string }] }
+- { id: bookmark.quick-add, label: Add Quickmark, aliases: [Save Quickmark], category: bookmark, description: "Give this page a short name you can type to return to it.", status: implement, phase: 5, platforms: [desktop], requires: [settings], args: [{ name: name, type: string, optional: true }] }
+- { id: bookmark.quick-open, label: Open Quickmark, category: bookmark, description: "Open a page by its short name.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string, optional: true }, { name: id, type: number, optional: true }] }
+- { id: bookmark.quick-delete, label: Delete Quickmark, category: bookmark, description: "Remove a quickmark, or list them to choose one.", status: implement, phase: 5, platforms: [desktop], requires: [settings], args: [{ name: name, type: string, optional: true }, { name: id, type: number, optional: true }] }
 
 # ---- history ----
-- { id: history.load-session, label: Load Session, aliases: [Open Session], category: history, description: "Open a saved session.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string, optional: true }] }
-- { id: history.delete-session, label: Delete Session, category: history, description: "Delete a saved session.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string, optional: true }] }
+- { id: history.load-session, label: Load Session, aliases: [Open Session], category: history, description: "Open a saved session in new windows.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string, optional: true }, { name: id, type: number, optional: true }] }
+- { id: history.delete-session, label: Delete Session, category: history, description: "Delete a saved session.", status: implement, phase: 5, platforms: [desktop], requires: [settings], args: [{ name: name, type: string, optional: true }, { name: id, type: number, optional: true }] }
 
 # ---- tools ----
 - { id: tools.download-retry, label: Retry Download, category: tools, description: "Try a failed download again.", status: implement, phase: 3, platforms: [desktop], args: [{ name: id, type: number }] }
@@ -240,7 +240,7 @@
 - { id: view.line-wrap, label: Wrap Long Lines, aliases: [Line Wrap], category: view, description: "Wrap long lines of plain text and page source to the width of the window, or keep them whole, in this tab.", status: implement, phase: 5, platforms: [desktop] }
 - { id: edit.find-incremental, label: Incremental Find, aliases: [Find as You Type], category: edit, description: "Turn find-as-you-type on or off in this window. When off, the find bar searches when Enter is pressed.", status: implement, phase: 5, platforms: [desktop], checked: "ui.findIncremental" }
 - { id: edit.external-editor, label: Edit Field in External Editor, aliases: [Edit Text Area], category: edit, description: "Edit the text of a form field in a text editor of your choice.", status: implement, phase: 7, platforms: [desktop], requires: [external-app] }
-- { id: file.open-external, label: Open in Another Program, aliases: [View in External Browser], category: file, description: "Open this page or link with another program or browser.", status: implement, phase: 5, platforms: [desktop], requires: [external-app] }
+- { id: file.open-external, label: Open in Another Program, aliases: [View in External Browser], category: file, description: "Open this page or link in the system's default web browser, after asking. Web addresses only.", status: implement, phase: 5, platforms: [desktop], requires: [external-app], args: [{ name: url, type: url, optional: true, description: "A link's address; the page's own if not given" }] }
 - { id: app.suspend, label: Suspend Browser, aliases: [Send to Background], category: app, description: "Pause the browser and return to the shell it was started from.", status: omit, status_reason: "A terminal feature (the shell's job control); a graphical window is minimized instead.", phase: 6, platforms: [desktop] }
 
 # ======== fifth batch: Otter (Opera-style actions), ELinks managers, Chromium extras ========
@@ -267,7 +267,7 @@
 - { id: tab.open-selection, label: Open Selection as Link, category: tab, description: "Open the selected text as an address in a new tab, as a link on the page would open; other text is searched for.", status: implement, phase: 5, platforms: [desktop], args: [{ name: text, type: string, optional: true, description: "The text; the page's selection if not given" }], requires: [network, page-script] }
 
 # ---- nav ----
-- { id: nav.scheduled-reload, label: Reload Every, aliases: [Schedule Reload, Auto Refresh], category: nav, description: "Reload this page automatically at an interval you choose.", status: implement, phase: 5, platforms: [desktop], args: [{ name: seconds, type: number }] }
+- { id: nav.scheduled-reload, label: Reload Every, aliases: [Schedule Reload, Auto Refresh], category: nav, description: "Reload this page automatically, every 5 seconds to 24 hours, until the tab leaves it.", status: implement, phase: 5, platforms: [desktop], args: [{ name: seconds, type: number, optional: true }, { name: text, type: string, optional: true, description: "An interval such as 30s, 5m or 1h" }] }
 - { id: nav.stop-scheduled-reload, label: Stop Scheduled Reload, category: nav, description: "Stop reloading this page automatically.", status: implement, phase: 5, platforms: [desktop] }
 
 # ---- edit ----
@@ -305,8 +305,8 @@
 
 # ---- tools ----
 - { id: tools.set-default-browser, label: Make Default Browser, aliases: [Set as Default Browser], category: tools, description: "Make this browser open web links from other programs.", status: implement, phase: 3, platforms: [desktop], requires: [external-app] }
-- { id: tools.create-shortcut, label: Create Shortcut, aliases: [Add to Desktop], category: tools, description: "Put a shortcut to this page on the desktop or home screen.", status: implement, phase: 5, platforms: [desktop, android], requires: [filesystem] }
-- { id: tools.quick-preferences, label: Quick Preferences, category: tools, description: "Change the settings that affect the current site, such as images, scripts and pop-ups.", status: implement, phase: 5, platforms: [desktop] }
+- { id: tools.create-shortcut, label: Create Shortcut, aliases: [Add to Desktop], category: tools, description: "Save a shortcut file to this web page, on the desktop or where you choose.", status: implement, phase: 5, platforms: [desktop, android], requires: [filesystem] }
+- { id: tools.quick-preferences, label: Quick Preferences, category: tools, description: "A menu of the switches that affect the current site: scripts, pop-ups, referrer and images.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tools.keyboard-shortcuts, label: Keyboard Shortcuts, aliases: [Key Bindings, Keybinding Manager], category: tools, description: "View and change keyboard shortcuts.", status: implement, phase: 3, platforms: [desktop] }
 
 # ---- privacy ----
@@ -338,7 +338,7 @@
 - { id: edit.spelling-learn, label: Learn Spelling, aliases: [Add to Dictionary], category: edit, description: "Add the word under the cursor to the spelling dictionary.", status: implement, phase: 3, platforms: [desktop], args: [{ name: text, type: string }] }
 - { id: edit.spelling-ignore, label: Ignore Spelling, category: edit, description: "Stop marking this word as misspelled until the browser is closed.", status: implement, phase: 3, platforms: [desktop], args: [{ name: text, type: string }] }
 - { id: edit.check-spelling-now, label: Check Document Now, category: edit, description: "Check the spelling of the whole text field being edited again, while spell checking is on.", status: implement, phase: 5, platforms: [desktop], requires: [page-script] }
-- { id: edit.copy-link-to-highlight, label: Copy Link to Highlight, aliases: [Copy Link with Highlight], category: edit, description: "Copy a link that opens this page scrolled to the selected text.", status: implement, phase: 5, platforms: [desktop, android], requires: [clipboard] }
+- { id: edit.copy-link-to-highlight, label: Copy Link to Highlight, aliases: [Copy Link with Highlight], category: edit, description: "Copy a link that opens this page scrolled to the selected text.", status: implement, phase: 5, platforms: [desktop, android], requires: [clipboard], args: [{ name: text, type: string, optional: true, description: "The selected text; read from the page if not given" }] }
 - { id: legacy.directory-pages, label: Directory Pages, aliases: [What's New, What's Cool, Net Directory, Guided Tour, Internet Starting Points], category: legacy, description: "Buttons and menu entries that opened the browser maker's guide pages to the young web.", status: omit, status_reason: "The pages they opened no longer exist; recorded for history only.", phase: 6, platforms: [desktop] }
 
 # ======== seventh batch: menus dumped from Netscape 0.91–4.7, Internet Explorer 4–8 and Opera 8 and 12 ========
@@ -356,21 +356,21 @@
 - { id: edit.copy-background-image, label: Copy Background Image, aliases: [Copy Background], category: edit, description: "Copy the background image under the pointer (or the page's) to the clipboard. Web addresses and images embedded in the page only.", status: implement, phase: 5, platforms: [desktop], requires: [page-script, clipboard, network], args: [{ name: x, type: number, optional: true, description: "window position of the right-click (from the context menu)" }, { name: y, type: number, optional: true }] }
 - { id: file.save-background-image, label: Save Background Image As, aliases: [Save Background As], category: file, description: "Save the background image under the pointer (or the page's) to a file, like Save Image As. Web addresses and images embedded in the page only.", status: implement, phase: 5, platforms: [desktop], requires: [page-script, filesystem, network], args: [{ name: x, type: number, optional: true, description: "window position of the right-click (from the context menu)" }, { name: y, type: number, optional: true }] }
 - { id: page.set-desktop-background, label: Set as Desktop Background, aliases: [Set as Wallpaper, Use Image as Desktop Background], category: page, description: "Use the image as the computer's desktop background.", status: implement, phase: 7, platforms: [desktop], requires: [external-app] }
-- { id: file.print-link, label: Print Linked Page, aliases: [Print Target], category: file, description: "Print the page a link points to without opening it.", status: implement, phase: 5, platforms: [desktop] }
+- { id: file.print-link, label: Print Linked Page, aliases: [Print Target], category: file, description: "Print the page a link points to without opening it in a tab. Only web pages a click on the link could open.", status: implement, phase: 5, platforms: [desktop], args: [{ name: url, type: url, description: "Address of the link" }] }
 - { id: file.print-image, label: Print Image, aliases: [Print Picture], category: file, description: "Open the image on its own in a new tab and print it. Images from web addresses only.", status: implement, phase: 5, platforms: [desktop], requires: [network], args: [{ name: url, type: url }] }
 - { id: file.send-image, label: Send Image by E-mail, aliases: [E-mail Picture], category: file, description: "Attach the image to a new message in the system mail program.", status: emulate, status_reason: "Built-in mail clients are out of scope.", phase: 6, platforms: [desktop], requires: [external-app] }
 - { id: tools.reset-settings, label: Reset Settings, aliases: [Reset Web Settings], category: tools, description: "Put the home page, search engine and other settings back to their defaults.", status: implement, phase: 3, platforms: [desktop, android], requires: [settings] }
 - { id: tools.update-offline-pages, label: Synchronize Offline Pages, aliases: [Synchronize], category: tools, description: "Download the latest copies of pages kept for offline reading.", status: implement, phase: 7, platforms: [desktop] }
 - { id: privacy.popups, label: Pop-up Blocker, aliases: [Block Pop-up Windows, Enable Pop-up Windows], category: privacy, description: "Choose whether pages may open pop-up windows.", status: implement, phase: 3, platforms: [desktop, android], checked: "privacy.popupsBlocked", requires: [settings] }
-- { id: tools.user-agent, label: Compatibility Mode, aliases: [Compatibility View, Identify As], category: tools, description: "Change how the browser identifies itself to a site, for pages that refuse unfamiliar browsers.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: tools.user-agent, label: Compatibility Mode, aliases: [Compatibility View, Identify As], category: tools, description: "Make this tab identify itself as another common browser, for pages that refuse unfamiliar ones. A fixed list; until the tab closes.", status: implement, phase: 5, platforms: [desktop, android], args: [{ name: agent, type: string, optional: true }] }
 - { id: tab.close-all, label: Close All Tabs, aliases: [Close All], category: tab, description: "Close every tab in the window.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: bookmark.export, label: Export Bookmarks, aliases: [Export Bookmarks to HTML], category: bookmark, description: "Save all bookmarks to an HTML file other browsers can import.", status: implement, phase: 3, platforms: [desktop], requires: [filesystem] }
 
 # ======== eighth batch: Safari 27.2's menu bar ========
 - { id: bookmark.add-to-reading-list, label: Add to Reading List, category: bookmark, description: "Keep this page, or a link, in a list of pages to read later.", status: implement, phase: 5, platforms: [desktop, android], args: [{ name: url, type: url, optional: true, description: "A link to keep instead of the current page" }] }
 - { id: view.reading-list, label: Reading List, aliases: [Show Reading List Sidebar], category: view, description: "Show the list of pages kept to read later.", status: implement, phase: 5, platforms: [desktop, android] }
-- { id: file.share, label: Share, category: file, description: "Send this page's address through the system's sharing options.", status: implement, phase: 5, platforms: [desktop, android], requires: [external-app] }
-- { id: file.export-pdf, label: Export as PDF, category: file, description: "Save the page as a PDF file.", status: implement, phase: 5, platforms: [desktop], requires: [filesystem] }
+- { id: file.share, label: Share, category: file, description: "Send this page's address through the system's sharing menu (macOS). Elsewhere, the address is copied to the clipboard.", status: implement, phase: 5, platforms: [desktop, android], requires: [external-app, clipboard] }
+- { id: file.export-pdf, label: Export as PDF, category: file, description: "Save the page as a PDF file, in a place you choose.", status: implement, phase: 5, platforms: [desktop], requires: [filesystem] }
 - { id: tab.new-group, label: New Tab Group, aliases: [New Empty Tab Group], category: tab, description: "Put this tab into a new tab group, then name it.", status: implement, phase: 5, platforms: [desktop], args: [{ name: name, type: string, optional: true, description: "Name for the group" }] }
 - { id: page.hide-distracting-items, label: Hide Distracting Items, aliases: [Distraction Control], category: page, description: "Pick parts of a page to hide, and show them again later.", status: implement, phase: 7, platforms: [desktop] }
 - { id: edit.autofill, label: AutoFill Form, aliases: [AutoFill], category: edit, description: "Fill the form with saved contact details.", status: implement, phase: 3, platforms: [desktop, android], requires: [credentials] }
