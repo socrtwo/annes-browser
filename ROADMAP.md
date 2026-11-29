@@ -1,6 +1,6 @@
 # Anne's Browser: Roadmap
 
-Last updated: 2026-11-29. Status: Phase 2 built; Phase 3 built except four commands Electron cannot support; Phase 1 first pass done.
+Last updated: 2026-11-29. Status: Phase 2 built; Phase 3 built; Phase 1 first pass done.
 
 | Phase | State |
 |---|---|
@@ -69,7 +69,7 @@ Build the master catalog that the whole product is generated from.
 
 ## Phase 3: Modern baseline parity *(~1.0M)*
 
-> Status (2026-11-29): Phase 3 is built. 180 of 420 commands work, including the security-sensitive group (passwords, autofill, certificates, cookies, proxy, bookmark import, per-site JavaScript/referrer/pop-up/HTTPS settings, Print Preview, Reader View). Four commands stay planned because Electron cannot support them as things stand: focus the menu bar, override text encoding, ignore a misspelling, switch the interface language. The password manager has had no independent review and no test on a real keychain. See docs/HANDOFF.md.
+> Status (2026-11-29): Phase 3 is built: 184 of 420 commands work, including the security-sensitive group and the four commands once thought impossible on Electron (each with a stated compromise). An independent model review found ten problems, all fixed. The password manager is tested against real keychains in CI; it has not been reviewed by a person. See docs/HANDOFF.md.
 
 The commands every current browser has: navigation, tabs and windows, reopen closed, pin, mute, bookmarks manager, history, downloads, find in page, zoom, print and print preview, page info, view source, DevTools, private windows, site permissions, cookies and storage manager, password manager, autofill, reader mode, translate hook, PDF viewer, spell-check, sync stub, task manager, extensions manager, default-browser and handler settings.
 

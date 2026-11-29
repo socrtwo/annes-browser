@@ -29,6 +29,16 @@ function check(name: string, ok: boolean, detail = ''): void {
   if (!ok) failures++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${detail ? `  [${detail}]` : ''}`);
 }
+// A hang must end with a line saying where, not with the machine's own timeout an age later.
+let step = 'starting';
+let running: { process(): { kill(signal?: NodeJS.Signals | number): boolean } } | undefined;
+const at = (what: string) => { step = what; console.log(`.. ${what}`); };
+setTimeout(() => {
+  console.log(`FAIL timed out during: ${step}`);
+  try { running?.process().kill('SIGKILL'); } catch { /* already gone */ }
+  process.exit(1);
+}, 240_000).unref();
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 async function until<T>(fn: () => Promise<T | undefined | false> | T | undefined | false, ms = 15000): Promise<T | undefined> {
   const end = Date.now() + ms;
@@ -55,11 +65,14 @@ async function start() {
   const env = { ...process.env, ANNE_DEV_USER_DATA: userData } as Record<string, string>;
   delete env['ANNE_DEV_WEAK_KEYCHAIN'];
   const store = process.platform === 'linux' && process.env['ANNE_PASSWORD_STORE'] ? [`--password-store=${process.env['ANNE_PASSWORD_STORE']}`] : [];
+  at('launching the browser');
   const app = await _electron.launch({
     executablePath: require('electron') as unknown as string,
     args: [...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), ...store, root],
     env,
   });
+  running = app;
+  at('waiting for the interface');
   const ui = await until(() => app.windows().find((p) => p.url().startsWith('anne://chrome/') && !p.url().endsWith('#status')), 30000);
   if (!ui) { console.log('FAIL the browser interface did not load'); await app.close(); process.exit(1); }
   // Native dialogs: confirm everything except restarting.
@@ -84,6 +97,7 @@ const backend = await a.app.evaluate(({ safeStorage }) => ({
   backend: process.platform === 'linux' ? safeStorage.getSelectedStorageBackend() : process.platform,
 }));
 console.log(`keychain: ${JSON.stringify(backend)}; expected: ${expect || 'either'}`);
+at('saving a password');
 await a.go(`${base}/login`);
 const login = await a.tab('/login');
 await login?.evaluate((pw) => { (document.getElementById('user') as HTMLInputElement).value = 'anne'; (document.getElementById('pw') as HTMLInputElement).value = pw; }, PASSWORD);
@@ -110,12 +124,15 @@ if (saved) {
 }
 
 // ---- language: chosen now, in force after a restart ----
+at('choosing a language');
 await a.run('app.switch-language', { language: 'de' });
 check('the language is saved', !!(await until(() => readProfile('settings.json')?.locale === 'de')));
+at('closing the browser');
 await a.app.close();
 
 // ---- second start ----
 a = await start();
+at('reading the help page');
 await a.go('anne://pages/help');
 const help = await a.tab('anne://pages/help');
 const helpText = await until(async () => { const t = await help?.textContent('body'); return t && t.length > 500 ? t : undefined; });
@@ -126,12 +143,14 @@ if (process.platform !== 'darwin') {
   const lang = await again?.evaluate(() => navigator.language);
   check('and web sites are asked for German', !!lang && lang.startsWith('de'), String(lang));
 }
+at('filling the password');
 if (saved) {
   await until(async () => (await again?.evaluate(() => document.getElementById('pw') !== null)));
   await a.run('edit.fill-password');
   const filled = await until(async () => (await again?.evaluate(() => (document.getElementById('pw') as HTMLInputElement).value)) || undefined);
   check('after a restart the keychain gives the password back and it is filled', filled === PASSWORD, filled === PASSWORD ? '' : `got ${filled ? 'a different value' : 'nothing'}: ${await a.notice()}`);
 }
+at('closing the browser again');
 await a.app.close();
 server.close();
 

@@ -69,6 +69,12 @@ D2 and D4 were adopted by building on them, following the roadmap's recommendati
 | S10 | Reader View carries text only; no images, links or styles from the page | Each of those is a way for the page to act inside an internal page | Low: images could be added behind a policy |
 | S11 | Gopher is refused while a manual proxy is set | The Gopher client makes its own connections and would bypass the proxy, exposing the address the proxy was meant to hide | Low |
 
+| S12 | AutoFill shows, in a native dialog, each detail the page will receive before filling | A page can hide a field in ways no test detects; it cannot hide a line of the dialog | Low |
+| S13 | Saved contact details are never sent to the browser's own interface | The interface is a web page; what it does not hold it cannot leak | Low |
+| S14 | An extension source may run no command at all until a grant model exists | "No capability declared" was being read as "harmless" | Medium: extensions need the grant model first |
+| S15 | Translations cover command labels and the browser's own menu titles only; historic layouts keep their wording | A 1996 menu in translation would no longer be that menu | Low |
+| S16 | Words ignored by the spell checker are written down before they are added, and removed at quit or next start | The engine only has a permanent dictionary; this keeps "ignore" from becoming "learn" after a crash | Low |
+
 ## Decisions made in Phase 1 (command census)
 
 | # | Decision | Why | Cost to reverse |

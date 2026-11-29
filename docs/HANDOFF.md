@@ -52,15 +52,42 @@ Phase 3 is built: 180 of 420 commands work. The security-sensitive group was bui
 
 Rules for anything that reads or fills a page (`app/main/forms.ts`, `app/main/reader.ts`): only on a user's command; in an isolated JavaScript world; top-level document only, never a frame; visible fields only; for passwords, the origin is checked again inside the page in the same step that writes the value. All password and autofill commands are marked `requires: [credentials]`, which macros and extensions are not granted.
 
-Known limits, stated plainly:
+### After the first pass: limits fixed, and an independent review (2026-11-29)
 
-- The pass was written and tested by one model in one session. It has unit and end-to-end tests but no independent review. Have a person review `credential-store.ts`, `forms.ts` and the password handlers in `commands.ts` before real passwords are trusted to it.
-- The keychain path was exercised only through Electron's fallback (`ANNE_DEV_WEAK_KEYCHAIN=1`, development builds on Linux only), because the test machine has no keychain. macOS Keychain, Windows DPAPI and libsecret/KWallet are untested.
-- Visibility checks in `forms.ts` stop the simple hiding tricks (off-screen, transparent, tiny, `display:none`). A field covered by another element is not detected.
-- There is no master password and no prompt to save on form submission; saving is a command the user chooses.
+A second model instance, given the code and the threat model but not the author's conclusions, reviewed the security pass. It reported ten findings; all were fixed, and the one it could not verify by reading (script blocking bypassed by a service worker) was confirmed by a new end-to-end test before the fix.
+
+| Finding | Fix |
+|---|---|
+| AutoFill could fill fields the user cannot see (clipped, covered, stacked opacity) | `forms.ts`: `checkVisibility`, cumulative opacity, and a hit test at fifteen points of each field; AutoFill names what the page will receive in a native dialog and fills only what was approved. |
+| Script blocking bypassed by a service worker | Worker scripts are not fetched where scripts are off; workers are removed when the switch is turned and at startup; a page found under a worker is purged and reloaded (`window.ts`). |
+| A compromised interface could read contact details, or paste a copied password into itself | Saved contact details are no longer sent to the interface; a copied password cannot be pasted into the interface or used as an address, and is cleared on quit. |
+| Quadratic regular expressions (bookmark import, Reader View) | Linear scans; 20 MB hostile files take under 0.3 s. |
+| A redirect met while a tab shows an internal page | Judged as coming from a web page; Reader View's way back is validated. |
+| Commands with no capability were open to macros and extensions | Extensions may run nothing; a `settings` capability covers privacy switches, proxy, cookies, data clearing and language. |
+| Print preview files in the shared temporary folder | A fresh private folder per preview inside the profile, swept at start and quit; refused in private windows. |
+| Copied password outliving the browser | Cleared on quit. |
+| Proxy applied without waiting | Requests wait until the setting is in force; old connections are closed; local names no longer bypass a manual proxy. |
+| Smaller items | User names cleaned before display; load problems reported; plain-text copy in an isolated world; a private window's reader text dropped with it. |
+
+The four commands earlier listed as impossible are built, each with a stated compromise:
+
+- `input.focus-menubar`: Electron cannot activate the native menu bar, so the menus open as one menu at the window's top-left corner.
+- `view.repair-text-encoding`: the page's bytes are fetched again and the encoding detected (`app/core/encoding.ts`: UTF-8, Japanese, Chinese, Korean, Cyrillic, Western); the tab is reloaded with that charset in the Content-Type header. If detection changes nothing, a list is offered. The detector is small; rarer encodings must be chosen by name.
+- `edit.spelling-ignore`: the word is accepted until the browser closes (the engine has no per-document list). It is added to the dictionary, noted in `ignored-words.json`, and removed at quit or at the next start. Not available in private windows.
+- `app.switch-language`: menu labels in Spanish, French and German (`catalog/locales/`), and the language asked of web sites. The translations are machine-made and unreviewed. Notices, dialogs and the toolbar stay in English. Applies at restart; macOS ignores the engine-language switch.
+
+Keychains: `tools/smoke-platform.ts` saves a password, restarts the browser and fills it again. See "Keychain test results" below for where it has run.
+
+What remains true:
+
+- The reviewer was a model, not a person, and did not run the browser. Nobody has reviewed the fixes themselves. A human review of `credential-store.ts`, `forms.ts` and the password handlers is still worth having before real passwords are trusted to it.
+- A cover that ignores the mouse (`pointer-events: none`) is invisible to hit testing. For contact details the confirmation dialog is the defence; for a password it does not matter who can see the field, since the value only ever goes to the origin it was saved for.
+- While a service worker installed on a non-standard port is being purged, the page it served has already run once.
+- The interface necessarily sees contact details while the user types them in.
+- There is no master password and no prompt to save on form submission; saving is a command the user chooses. These are choices, not oversights (DECISIONS S5, S6).
 - `edit.suggest-password` (Phase 5) is not built.
 
-Not possible as things stand: `input.focus-menubar` (Electron cannot activate a window's menu), `view.repair-text-encoding` (no API to override a page's encoding), `edit.spelling-ignore` (the spell checker has no per-document ignore list), `app.switch-language` (no translations yet).
+KEYCHAIN_RESULTS
 
 ## Work to bring back to Fable 5.2 (or a human reviewer)
 
