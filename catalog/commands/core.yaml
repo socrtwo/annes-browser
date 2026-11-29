@@ -190,11 +190,11 @@
 - id: tab.select
   label: Switch to Tab
   category: tab
-  description: Switch to a tab by its position.
+  description: Switch to a tab by its position, or choose it from a list.
   status: implement
   phase: 2
   platforms: [desktop]
-  args: [{ name: index, type: number, description: "Position from the left, starting at 1" }]
+  args: [{ name: index, type: number, optional: true, description: "Position from the left, starting at 1" }, { name: id, type: number, optional: true, description: "A tab's id, as the tab list gives it" }]
 
 # ---- tools ----
 - { id: tools.dev-tools, label: Developer Tools, aliases: [Inspect, Web Inspector, DevTools], category: tools, description: Open developer tools for the current page., status: implement, phase: 2, platforms: [desktop] }

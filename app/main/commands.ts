@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { bookmarksToHtml } from '../core/data/bookmarks-html.ts';
 import { app, clipboard, dialog, shell, webContents } from 'electron';
-import { type BarName, DEFAULT_SETTINGS, isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
+import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
 import { troubleshootingInfo } from '../core/pages.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
@@ -154,7 +154,15 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   on('tab.close', (w, { index }) => (typeof index === 'number' ? w.closeTab(Math.trunc(index) - 1) : w.closeTab()));
   on('tab.next', (w) => w.cycle(1));
   on('tab.previous', (w) => w.cycle(-1));
-  on('tab.select', (w, { index }) => w.selectIndex(Math.trunc(Number(index)) - 1));
+  on('tab.select', (w, { index, id }) => {
+    if (typeof id === 'number') return w.selectById(id);
+    if (typeof index === 'number') return w.selectIndex(Math.trunc(index) - 1);
+    w.setOverlay('tabs');
+  });
+  on('tab.search', (w) => w.setOverlay('tabs'));
+  on('tools.preferences', (w) => w.setOverlay('settings'));
+  on('tools.search-engines', (w) => w.setOverlay('settings'));
+  on('view.start-page', (w) => w.navigate(DEFAULT_HOME_PAGE, 'internal'));
   on('tab.duplicate', (w) => {
     const url = w.activeContents?.getURL();
     if (url) w.newTab(url, 'user-command');

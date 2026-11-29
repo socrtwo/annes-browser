@@ -37,6 +37,9 @@ const panelInput = $<HTMLInputElement>('panel-input');
 const panelList = $('panel-list');
 const panelEmpty = $('panel-empty');
 const panelClear = $<HTMLButtonElement>('panel-clear');
+const prefsEl = $('prefs');
+const prefsBody = $('prefs-body');
+const prefsReadOnly = $('prefs-readonly');
 const barEl = $('bar');
 const bookmarksBar = $('bookmarks-bar');
 const statusEl = $('status');
@@ -61,8 +64,8 @@ let listSeq = 0;
 let shownListVersion = -1;
 let shownPanel: ListKind | undefined;
 
-const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads' };
-const isListKind = (o: string | undefined): o is ListKind => o === 'bookmarks' || o === 'history' || o === 'downloads';
+const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs' };
+const isListKind = (o: string | undefined): o is ListKind => o === 'bookmarks' || o === 'history' || o === 'downloads' || o === 'tabs';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -163,6 +166,67 @@ async function loadList(): Promise<void> {
 
 // ---- state ----
 
+let shownPrefs = '';
+/** Preferences: every control runs an ordinary, validated command; the panel itself changes nothing. */
+function renderPrefs(s: WindowState): void {
+  prefsEl.hidden = s.overlay !== 'settings' || !s.prefs;
+  if (!s.prefs) { shownPrefs = ''; return; }
+  const p = s.prefs;
+  const key = JSON.stringify(p);
+  if (key === shownPrefs) return;
+  shownPrefs = key;
+  prefsReadOnly.hidden = !p.readOnly;
+  const nodes: HTMLElement[] = [];
+  const section = (title: string) => nodes.push(el('h2', '', title));
+  const select = (label: string, value: string, options: { id: string; label: string }[], onPick: (id: string) => void) => {
+    const row = el('label', '');
+    const box = el('select', '');
+    for (const o of options) { const opt = el('option', '', o.label); opt.value = o.id; box.append(opt); }
+    if (!options.some((o) => o.id === value)) { const opt = el('option', '', 'Custom'); opt.value = ''; box.append(opt); }
+    box.value = value;
+    box.disabled = p.readOnly;
+    box.addEventListener('change', () => { if (box.value) onPick(box.value); });
+    row.append(el('span', '', label), box);
+    nodes.push(row);
+  };
+  const toggle = (label: string, checked: boolean, command: string) => {
+    const row = el('label', '');
+    const box = el('input', '');
+    box.type = 'checkbox';
+    box.checked = checked;
+    box.disabled = p.readOnly;
+    box.addEventListener('change', () => run(command));
+    row.append(box, el('span', '', label));
+    nodes.push(row);
+  };
+  const action = (label: string, command: string, value?: string, rowLabel = '') => {
+    const row = el('label', '');
+    const button = el('button', 'action', label);
+    button.type = 'button';
+    button.addEventListener('click', () => run(command));
+    row.append(el('span', '', rowLabel), ...(value !== undefined ? [el('span', 'value', value)] : []), button);
+    nodes.push(row);
+  };
+  section('Menus and keys');
+  select('Menu layout', p.layout, p.layouts, (id) => run('view.menu-layout', 'toolbar', { layout: id }));
+  select('Keymap', p.keymap, p.keymaps, (id) => run('view.keymap', 'toolbar', { keymap: id }));
+  section('Start and search');
+  action('Use current page', 'nav.set-home-page', p.homePage, 'Home page');
+  select('Search engine', p.engine, p.engines, (id) => run('tools.search-engine', 'toolbar', { engine: id }));
+  section('Bars');
+  toggle('Tab bar', p.bars.tabs, 'view.tab-bar');
+  toggle('Toolbar', p.bars.toolbar, 'view.toolbar');
+  toggle('Address bar', p.bars.address, 'view.address-bar');
+  toggle('Bookmarks bar', p.bars.bookmarks, 'view.toggle-bookmarks-bar');
+  toggle('Status bar', p.bars.status, 'view.status-bar');
+  toggle('Menu bar', p.bars.menu, 'view.menu-bar');
+  toggle('Show full addresses', p.fullUrls, 'view.show-full-urls');
+  section('Privacy and reset');
+  action('Clear browsing data…', 'privacy.clear-data');
+  action('Reset all settings…', 'tools.reset-settings');
+  prefsBody.replaceChildren(...nodes);
+}
+
 let shownBookmarks = '';
 function renderBars(s: WindowState): void {
   tabsEl.classList.toggle('hidden-bar', !s.bars.tabs);
@@ -186,6 +250,7 @@ function apply(s: WindowState): void {
   const previousOverlay = state?.overlay;
   state = s;
   renderBars(s);
+  renderPrefs(s);
   document.body.classList.toggle('private', s.isPrivate);
   privateBadge.hidden = !s.isPrivate;
   renderTabs(s);
@@ -303,8 +368,10 @@ panelInput.addEventListener('input', () => void loadList());
 panelInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.anne.closeOverlay(); });
 panelClear.addEventListener('click', () => run('tools.downloads-clear'));
 $('panel-close').addEventListener('click', () => window.anne.closeOverlay());
+$('prefs-close').addEventListener('click', () => window.anne.closeOverlay());
+prefsEl.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.anne.closeOverlay(); });
 
-for (const overlay of [paletteEl, panelEl]) {
+for (const overlay of [paletteEl, panelEl, prefsEl]) {
   overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) window.anne.closeOverlay(); });
 }
 

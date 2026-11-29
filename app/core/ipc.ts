@@ -31,8 +31,8 @@ export interface ExecuteRequest {
 }
 
 /** Full-window overlays drawn by the UI. */
-export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads';
-export const LIST_KINDS = ['bookmarks', 'history', 'downloads'] as const;
+export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'settings';
+export const LIST_KINDS = ['bookmarks', 'history', 'downloads', 'tabs'] as const;
 export type ListKind = (typeof LIST_KINDS)[number];
 
 /** One row in a list panel. Every string is display text; the UI never parses it. */
@@ -94,6 +94,23 @@ export interface WindowState {
   bookmarksBar?: { id: number; title: string }[];
   /** Address of the link under the pointer, for the status bar. */
   status?: string;
+  /** The Preferences panel's contents, while it is open. */
+  prefs?: Prefs;
+}
+
+export interface Prefs {
+  layout: string;
+  layouts: { id: string; label: string }[];
+  keymap: string;
+  keymaps: { id: string; label: string }[];
+  /** Id of the current search engine, or '' for a custom one. */
+  engine: string;
+  engines: { id: string; label: string }[];
+  homePage: string;
+  bars: { tabs: boolean; toolbar: boolean; address: boolean; bookmarks: boolean; status: boolean; menu: boolean };
+  fullUrls: boolean;
+  /** Settings cannot be changed from a private window. */
+  readOnly: boolean;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>

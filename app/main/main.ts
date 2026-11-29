@@ -391,7 +391,7 @@ function installIpc(): void {
     const w = senderWindow(event);
     // A panel can only be read while it is open.
     if (!w || !req || w.overlay !== req.kind) return [];
-    return listItems(req.kind, req.query);
+    return req.kind === 'tabs' ? w.tabList(req.query) : listItems(req.kind, req.query);
   });
   ipcMain.on(IPC.ready, (event) => senderWindow(event)?.sendState());
   ipcMain.on(IPC.closeOverlay, (event) => senderWindow(event)?.setOverlay(undefined));

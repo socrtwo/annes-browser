@@ -2,7 +2,7 @@ import { BaseWindow, dialog, type Input, shell, type WebContents, WebContentsVie
 import type { Catalog } from '../core/catalog/types.ts';
 import type { SettingsStore } from '../core/data/settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
-import { IPC, type FindState, type Overlay, type WindowState } from '../core/ipc.ts';
+import { IPC, type FindState, type Overlay, type WindowState, type ListItem } from '../core/ipc.ts';
 import { chordFromInput, isTypingChord, type OS } from '../core/keys/chord.ts';
 import { displayBinding, KeyDispatcher, type KeyResult, resolveKeymap, type ResolvedBinding } from '../core/keys/resolver.ts';
 import type { ContextTarget } from '../core/menu/context.ts';
@@ -13,6 +13,7 @@ import {
 } from '../core/security/url-policy.ts';
 import type { Context } from '../core/when/when.ts';
 import { adopt, flashTabs, uiPreferences, webPreferences } from './security.ts';
+import { SEARCH_ENGINES } from '../core/data/settings.ts';
 
 /** Heights in the UI view; they must match app/ui/chrome.css. */
 const TABS_HEIGHT = 34;
@@ -226,6 +227,18 @@ export class BrowserWindow {
       ...(!settings.fullUrls && address && { addressShort: shortUrl(address) }),
       ...(bars.bookmarks && { bookmarksBar: this.host.bookmarks.search('', 40).map((b) => ({ id: b.id, title: (b.title || displayUrl(b.url)).slice(0, 60) })) }),
       ...(bars.status && this.hover && { status: this.hover }),
+      ...(this.overlay === 'settings' && { prefs: {
+        layout: this.layout,
+        layouts: [...this.host.catalog.layouts.map((l) => ({ id: l.id, label: l.label })), { id: 'everything', label: 'Everything' }],
+        keymap: this.keymap,
+        keymaps: this.host.catalog.keymaps.map((k) => ({ id: k.id, label: k.label ?? k.id })),
+        engine: Object.entries(SEARCH_ENGINES).find(([, e]) => e.template === settings.searchTemplate)?.[0] ?? '',
+        engines: Object.entries(SEARCH_ENGINES).map(([id, e]) => ({ id, label: e.label })),
+        homePage: displayUrl(settings.homePage),
+        bars: { ...bars },
+        fullUrls: settings.fullUrls,
+        readOnly: this.isPrivate,
+      } }),
       tabs: this.tabs.map((t) => ({
         id: t.id,
         title: (t.view.webContents.getTitle() || 'New Tab').slice(0, 200),
@@ -405,6 +418,22 @@ export class BrowserWindow {
     if (options.background && this.active) this.changed();
     else this.select(tab);
     this.navigate(url, initiator, from, wc);
+  }
+
+  /** This window's tabs for the tab list, filtered by every word of `query`. */
+  tabList(query: string): ListItem[] {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 8);
+    return this.tabs
+      .map((t) => ({ t, title: t.view.webContents.getTitle() || 'New Tab', url: displayUrl(t.view.webContents.getURL() || requested.get(t.view.webContents) || '') }))
+      .filter(({ title, url }) => words.every((w) => `${title}\n${url}`.toLowerCase().includes(w)))
+      .map(({ t, title, url }): ListItem => ({ id: t.id, title: title.slice(0, 200), url: url.slice(0, 500), detail: t === this.active ? 'Current tab' : '', open: 'tab.select' }));
+  }
+
+  selectById(id: number): void {
+    const tab = this.tabs.find((t) => t.id === id);
+    if (!tab) throw new Error('that tab is closed');
+    this.setOverlay(undefined);
+    this.select(tab);
   }
 
   /** Addresses of this window's tabs, in order (blank tabs left out). */

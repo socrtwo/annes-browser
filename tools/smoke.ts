@@ -805,6 +805,39 @@ async function phase3Checks(): Promise<void> {
   const report = await until(async () => { const t = await app.evaluate(({ clipboard }) => clipboard.readText()); return t || undefined; });
   const homeDir = process.env['HOME'] ?? 'no-home';
   check('Diagnostic Report copies versions and no file paths', !!report && report.includes('Electron:') && !report.includes(userData) && !report.includes(homeDir), report ?? '');
+
+  // ---- Phase 3: preferences and tab search ----
+  await run('tools.preferences');
+  check('Preferences opens its panel', !!(await until(() => ui.evaluate(() => !document.getElementById('prefs')!.hidden))));
+  await ui.evaluate(() => {
+    const box = [...document.querySelectorAll<HTMLSelectElement>('#prefs-body select')].find((x) => [...x.options].some((o) => o.value === 'bing'))!;
+    box.value = 'bing';
+    box.dispatchEvent(new Event('change'));
+  });
+  check('choosing a search engine in Preferences saves it', !!(await until(() => readProfile('settings.json')?.searchTemplate?.startsWith('https://www.bing.com/'))));
+  const statusOn = readProfile('settings.json')?.bars?.status;
+  await ui.evaluate(() => {
+    const row = [...document.querySelectorAll('#prefs-body label')].find((l) => l.textContent === 'Status bar')!;
+    row.querySelector('input')!.click();
+  });
+  check('a bar checkbox in Preferences changes the setting', !!(await until(() => readProfile('settings.json')?.bars?.status === !statusOn)));
+  await ui.evaluate(() => {
+    const row = [...document.querySelectorAll('#prefs-body label')].find((l) => l.textContent === 'Status bar')!;
+    row.querySelector('input')!.click();
+  });
+  await until(() => readProfile('settings.json')?.bars?.status === statusOn);
+  await run('tools.search-engine', { engine: 'duckduckgo' });
+  await ui.evaluate(() => window.anne.closeOverlay());
+
+  await run('tab.new'); await go(`${base}/find?tab-search`);
+  await until(async () => (await uiState()).address === `${base}/find?tab-search`);
+  await run('tab.select', { index: 1 });
+  await run('tab.search');
+  const rows = await until(async () => { const r = await list('tabs', 'tab-search'); return r.length ? r : undefined; });
+  check('Search Tabs finds a tab by its address', rows?.length === 1, JSON.stringify(rows));
+  if (rows?.[0]) await run('tab.select', { id: rows[0].id });
+  check('choosing it switches to that tab', !!(await until(async () => (await uiState()).address === `${base}/find?tab-search`)));
+  await run('tab.close');
   await ui.evaluate(() => window.anne.closeOverlay());
   await run('tab.close');
 }
