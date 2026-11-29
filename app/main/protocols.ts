@@ -5,8 +5,9 @@ import type { CommandRecord } from '../core/catalog/types.ts';
 import { handleGopherUrl } from '../core/gopher/client.ts';
 import {
   aboutPage, archaeologyPage, blockedPage, commandPage, faqPage, helpPage, homePage, INTERNAL_PAGE_CSP, introductionPage, notFoundPage,
-  shortcutsPage, stubPage, supportPage, troubleshootingPage, whatsNewPage,
+  readerExpiredPage, readerPage, shortcutsPage, stubPage, supportPage, troubleshootingPage, whatsNewPage,
 } from '../core/pages.ts';
+import type { ReaderDoc } from '../core/reader.ts';
 import { INTERNAL_SCHEME, RUFFLE_SCHEME } from '../core/security/url-policy.ts';
 
 /**
@@ -95,6 +96,8 @@ export interface PageSources {
   keymapLabel(): string;
   changelog(): string;
   troubleshooting(): Record<string, string>;
+  /** A Reader View waiting to be shown, by its id. */
+  reader(id: string | null): ReaderDoc | undefined;
   /** False while a manual proxy is set: the Gopher client connects by itself and would go around it. */
   directConnectionsAllowed(): boolean;
 }
@@ -121,6 +124,7 @@ export function serveWeb(ses: Session, src: PageSources): void {
       case '/support': return html(supportPage());
       case '/whats-new': return html(whatsNewPage(app.getVersion(), src.changelog()));
       case '/troubleshooting': return html(troubleshootingPage(src.troubleshooting()));
+      case '/reader': { const doc = src.reader(url.searchParams.get('id')); return doc ? html(readerPage(doc)) : html(readerExpiredPage(url.searchParams.get('url')), 410); }
       case '/blocked': return html(blockedPage(url.searchParams.get('url') ?? '', url.searchParams.get('reason') ?? 'This address cannot be opened.'));
       default: return html(notFoundPage(), 404);
     }

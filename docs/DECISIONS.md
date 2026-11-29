@@ -53,6 +53,22 @@ D2 and D4 were adopted by building on them, following the roadmap's recommendati
 | B9 | Menu items that need arguments are generated in code, never placed in layout files (build-time rule) | A layout cannot supply arguments; the palette also hides such commands | Low |
 | B10 | Tabs that pages ask for (pop-ups, Open Link) are created only if the address is allowed | No empty tabs from refused requests; also prevented a Save Page hang | Low |
 
+## Decisions made in the Phase 3 security pass
+
+| # | Decision | Why | Cost to change later |
+|---|---|---|---|
+| S1 | Security decisions live in pure modules under `app/core` with unit tests; the main process only enforces them | The rule can be read and tested without Electron | Low |
+| S2 | Confirmations for anything that reveals, saves or deletes a secret, or reroutes traffic, are native dialogs | The browser's own interface is a web page; a native dialog cannot be answered by it or by a site | Low |
+| S3 | Passwords are saved only when the system has a real keychain; Linux's fixed-key fallback counts as none | A file "encrypted" with a published key protects nothing, and saying otherwise would be false | Low |
+| S4 | A saved login belongs to one exact origin, HTTPS only (or this computer) | Subdomain and scheme matching are how password managers leak; plain HTTP exposes the password on the way | Medium: users will ask for subdomain matching |
+| S5 | Passwords are never shown, only filled or copied (copy clears the clipboard after 30 seconds) | Removes shoulder-surfing and screenshots; fewer ways out of the store | Low |
+| S6 | Pages are read or filled only on the user's command, in an isolated world, top-level document only, visible fields only | Filling on page load is what lets a page harvest credentials unseen | Medium: autofill-on-load would need a new design |
+| S7 | AutoFill holds contact details only, never payment cards | Card storage brings obligations (and risk) this project should not take on casually | Medium |
+| S8 | Import reads only the exported bookmarks HTML file, as text | Other browsers' profile databases are large, changing, untrusted formats; their password stores should not be opened | Low |
+| S9 | Print Preview is a PDF in the system viewer, not a tab | Showing a PDF in a tab means enabling the PDF plugin for web content | Low |
+| S10 | Reader View carries text only; no images, links or styles from the page | Each of those is a way for the page to act inside an internal page | Low: images could be added behind a policy |
+| S11 | Gopher is refused while a manual proxy is set | The Gopher client makes its own connections and would bypass the proxy, exposing the address the proxy was meant to hide | Low |
+
 ## Decisions made in Phase 1 (command census)
 
 | # | Decision | Why | Cost to reverse |

@@ -60,6 +60,10 @@ const http = createHttp((req, res) => {
   if (req.url === '/cookie') { res.setHeader('Set-Cookie', ['smoke=1; Path=/', 'smoke2=2; Path=/']); return res.end('<title>cookie page</title>'); }
   if (req.url === '/script') return res.end('<title>no script</title><script>document.title = "script ran"</script><p>scripted page</p>');
   if (req.url === '/cross') return res.end(`<title>cross</title><img src="http://localhost:${httpPort}/pixel-${Date.now()}">`);
+  if (req.url === '/article') return res.end('<title>Article &lt;b&gt;title</title><nav><p>NAVIGATION LINKS that are not the article, repeated to be long. NAVIGATION LINKS that are not the article.</p></nav>'
+    + '<article><h1>Big story</h1><p>First paragraph of the story, which is long enough to count as real article text for the reader. It goes on and on for a while.</p>'
+    + '<p style="display:none">HIDDEN TEXT</p><p>Second paragraph with &lt;script&gt;alert(1)&lt;/script&gt; written as text, and <a href="javascript:alert(2)">a script link</a>, and more words to pad it out further.</p>'
+    + '<ul><li>Point one</li><li>Point two</li></ul><script>document.title = "changed by script"</script><img src="/pixel-reader"></article><footer><p>FOOTER TEXT</p></footer>');
   if (req.url === '/login') return res.end('<title>login page</title><form id="f"><input name="user" id="user"><input type="password" name="pw" id="pw">'
     + '<input type="password" id="trap" style="position:absolute;left:-5000px"><input name="email" id="hidden-email" style="opacity:0"></form>'
     + '<form id="c"><input name="fullname" id="cname"><input autocomplete="email" id="cmail"><input name="zip" id="czip"><input name="note" id="cnote"><input type="password" id="cpw"></form>'
@@ -948,6 +952,39 @@ async function phase3Checks(): Promise<void> {
     const cleared = await run('privacy.clear-passwords');
     check('Clear Saved Logins forgets session logins', cleared.ok);
   }
+  await run('tab.close');
+
+  // ---- Phase 3: reader view and print preview ----
+  await run('tab.new'); await go(`${base}/article`);
+  const articleTab = await tabWith('/article');
+  await until(async () => (await uiState()).address === `${base}/article`);
+  await run('view.reader-mode');
+  const readerTab = await tabWith('anne://pages/reader');
+  check('Reader View opens as an internal page', !!readerTab);
+  if (readerTab) {
+    const text = await until(async () => { const t = await readerTab.textContent('body'); return t?.includes('Big story') ? t : undefined; });
+    check('it shows the article text', !!text && text.includes('First paragraph') && text.includes('Point two'), text?.slice(0, 200));
+    check('and leaves out navigation, footers and hidden text', !!text && !/NAVIGATION|FOOTER|HIDDEN/.test(text));
+    const shape = await readerTab.evaluate(() => ({ scripts: document.scripts.length, images: document.images.length, links: [...document.links].map((a) => a.getAttribute('href')), lis: document.querySelectorAll('li').length }));
+    check('with no scripts or images, and only the link back to the page', shape.scripts === 0 && shape.images === 0 && shape.links.length === 1 && shape.links[0] === `${base}/article` && shape.lis === 2, JSON.stringify(shape));
+    check('markup in the article is shown as text', !!text && text.includes('<script>alert(1)</script>'));
+    await run('view.reader-mode');
+    check('choosing Reader View again goes back to the page', !!(await until(async () => (await uiState()).address === `${base}/article`)), (await uiState()).address);
+  }
+  await go(`${base}/find`);
+  await until(async () => (await uiState()).address === `${base}/find`);
+  await run('view.reader-mode');
+  check('a page with no article says so', !!(await until(async () => /no article text/.test((await uiState()).notice ?? ''))), (await uiState()).notice ?? '');
+  void articleTab;
+
+  await app.evaluate(({ shell }) => {
+    const g = globalThis as unknown as Record<string, string[]>;
+    g['__opened'] = [];
+    shell.openPath = (async (p: string) => { g['__opened']!.push(p); return ''; }) as never;
+  });
+  await run('file.print-preview');
+  const previewFile = await until(async () => (await app.evaluate(() => (globalThis as unknown as Record<string, string[]>)['__opened']![0])));
+  check('Print Preview writes a PDF and hands it to the system viewer', !!previewFile && previewFile.endsWith('.pdf') && readFileSync(previewFile).subarray(0, 5).toString() === '%PDF-', String(previewFile));
   await run('tab.close');
 
   // ---- Phase 3: cookies and proxy ----

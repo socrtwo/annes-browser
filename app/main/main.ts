@@ -7,6 +7,9 @@ import { UrlStore } from '../core/data/url-store.ts';
 import { BookmarkStore, MENU_ROOT } from '../core/data/bookmark-store.ts';
 import { SiteSettings } from '../core/security/site-settings.ts';
 import { CredentialStore } from '../core/data/credential-store.ts';
+import { randomUUID } from 'node:crypto';
+import { ReaderShelf } from '../core/reader.ts';
+import { removePrintPreviews } from './reader.ts';
 import { parseSession, type SavedSession } from '../core/data/session.ts';
 import { readJson, writeJsonAtomic } from '../core/data/storage.ts';
 import { IPC, type ListItem, parseExecuteRequest, parseListRequest, parsePaletteQuery } from '../core/ipc.ts';
@@ -99,6 +102,7 @@ let settings!: SettingsStore;
 let bookmarks!: BookmarkStore;
 let siteSettings!: SiteSettings;
 let logins!: CredentialStore;
+const readerShelf = new ReaderShelf(randomUUID);
 let history!: UrlStore;
 let downloads!: Downloads;
 
@@ -133,6 +137,7 @@ function prepareWebSession(partition: string): void {
     directConnectionsAllowed: () => settings.get().proxy.mode !== 'manual',
     changelog: () => { try { return readFileSync(join(app.getAppPath(), 'CHANGELOG.md'), 'utf8'); } catch { return 'The change log is not included in this build.'; } },
     troubleshooting,
+    reader: (id) => readerShelf.get(id),
   });
   serveRuffle(ses, join(dist, 'ruffle'));
   downloads.attach(ses, partition);
@@ -368,6 +373,7 @@ async function clearData(w: BrowserWindow): Promise<void> {
   if (response === 0) return;
   history.clear();
   history.flush();
+  readerShelf.clear();
   for (const win of windows) win.clearClosedTabs();
   if (response === 2) {
     const ses = session.fromPartition(WEB_PARTITION);
@@ -492,6 +498,7 @@ if (!app.requestSingleInstanceLock()) {
     for (const url of urls) w.newTab(url, 'user-command');
     w.win.focus();
   });
+  app.on('will-quit', removePrintPreviews);
   app.on('window-all-closed', () => { if (os !== 'mac') app.quit(); });
   app.on('activate', () => { if (windows.size === 0) newWindow(); });
   app.on('before-quit', () => {
@@ -541,6 +548,7 @@ if (!app.requestSingleInstanceLock()) {
       certificateInfo,
       removeSiteCookies,
       logins,
+      readerShelf,
       newWindow: (o) => void newWindow(o ?? {}),
       windows: () => [...windows],
       reopenWindow: () => {

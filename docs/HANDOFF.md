@@ -33,21 +33,32 @@ Ground rules for that work (also in CONTRIBUTING.md):
 - Any new URL scheme, IPC channel, `executeJavaScript` call or network client is a security change: extend `tools/smoke.ts` to cover it.
 - `npm run check` and `npm run smoke` must pass before a commit.
 
-## Phase 3: what is left (handed to Fable 5.2, 2026-11-29)
+## Phase 3: the security pass (done 2026-11-29)
 
-Every Phase 3 command that does not touch security is built. These remain, deliberately, for a model or reviewer focused on security:
+Phase 3 is built: 180 of 420 commands work. The security-sensitive group was built in a separate pass. What each one does, and the rule it keeps:
 
-| Command | Why it needs care |
+| Command | How it was built |
 |---|---|
-| `tools.view-passwords`, `privacy.clear-passwords`, `edit.fill-password` | Needs a credential store (OS keychain through Electron `safeStorage`), a reveal step that asks first, and filling only into the matching origin's password fields. |
-| `edit.autofill` (and Phase 5 `tools.autofill-data`, `edit.suggest-password`) | Saved personal data filled into pages: must never fill into hidden fields or cross-origin frames. |
-| `page.certificate-info` | Certificates are already captured (`security.ts`); the page shows them and must not let a page forge what is displayed. |
-| `privacy.cookies` | Per-site cookie list and blocking: a viewer of every site's session data. |
-| `tools.proxy-settings` | `session.setProxy` with validated input; a wrong proxy routes all traffic elsewhere. |
-| `tools.import-settings` | Parses other browsers' profile files (untrusted input: Netscape HTML, Firefox places, Chrome JSON). Never execute or trust anything inside. |
-| `privacy.javascript`, `privacy.referrer`, `privacy.popups`, `privacy.force-https` | Per-site switches that change the navigation, permission and network policies. |
-| `file.print-preview` | Electron has no print preview; the natural route (render to PDF, show it in a tab) needs the PDF viewer, which means enabling plugins for web pages. |
-| `view.reader-mode` | Turns untrusted page HTML into a reader view; the extraction must not carry script or styles across. |
+| `privacy.javascript`, `privacy.referrer`, `privacy.popups`, `privacy.force-https`, `privacy.site-preferences` | Decisions in `app/core/security/site-settings.ts` (defaults plus per-site exceptions), enforced in the web session's request hooks (`app/main/security.ts`). Scripts are blocked by an injected `script-src 'none'` policy. |
+| `page.certificate-info` | Shown in a native dialog from the certificate the main process captured; a page cannot draw or alter it. |
+| `privacy.cookies`, `privacy.cookie-remove` | Lists sites and counts only, never cookie contents; removal is per site. |
+| `tools.proxy-settings` | Input validated (`isValidProxyServer`: no credentials, no path); a manual proxy is confirmed in a native dialog; Gopher is refused while one is set, because its client connects directly. |
+| `tools.import-settings` | Reads only the bookmarks HTML file every browser can export. Scanned as text in linear time, bounded in size, never rendered; only addresses a bookmark may hold are kept. History and passwords are not imported. |
+| `tools.save-password`, `edit.fill-password`, `tools.view-passwords`, `tools.password-copy`, `tools.password-remove` | `app/core/data/credential-store.ts`: passwords encrypted by the system keychain (`safeStorage`), one exact origin per login, HTTPS only (or this computer). With no real keychain nothing is saved (Linux `basic_text` counts as none). Save, copy and remove each ask in a native dialog. Passwords are never displayed; a copy is cleared from the clipboard after 30 seconds. |
+| `privacy.clear-passwords` | Forgets the HTTP logins given this session (`clearAuthCache`), which is what the catalog entry means. Saved passwords are removed one by one in Saved Passwords. |
+| `edit.autofill`, `tools.autofill-data` | Contact details only (no payment cards), kept in settings. Filled only into the form that has focus. |
+| `file.print-preview` | `printToPDF` to a private temporary folder, opened by the system PDF viewer; plugins stay off in the browser. Files are deleted when the browser quits. |
+| `view.reader-mode` | The page's text is extracted as plain data, validated in `app/core/reader.ts`, and rendered escaped into a script-free internal page. No markup, image or address from the page is carried across. |
+
+Rules for anything that reads or fills a page (`app/main/forms.ts`, `app/main/reader.ts`): only on a user's command; in an isolated JavaScript world; top-level document only, never a frame; visible fields only; for passwords, the origin is checked again inside the page in the same step that writes the value. All password and autofill commands are marked `requires: [credentials]`, which macros and extensions are not granted.
+
+Known limits, stated plainly:
+
+- The pass was written and tested by one model in one session. It has unit and end-to-end tests but no independent review. Have a person review `credential-store.ts`, `forms.ts` and the password handlers in `commands.ts` before real passwords are trusted to it.
+- The keychain path was exercised only through Electron's fallback (`ANNE_DEV_WEAK_KEYCHAIN=1`, development builds on Linux only), because the test machine has no keychain. macOS Keychain, Windows DPAPI and libsecret/KWallet are untested.
+- Visibility checks in `forms.ts` stop the simple hiding tricks (off-screen, transparent, tiny, `display:none`). A field covered by another element is not detected.
+- There is no master password and no prompt to save on form submission; saving is a command the user chooses.
+- `edit.suggest-password` (Phase 5) is not built.
 
 Not possible as things stand: `input.focus-menubar` (Electron cannot activate a window's menu), `view.repair-text-encoding` (no API to override a page's encoding), `edit.spelling-ignore` (the spell checker has no per-document ignore list), `app.switch-language` (no translations yet).
 
@@ -55,7 +66,7 @@ Not possible as things stand: `input.focus-menubar` (Electron cannot activate a 
 
 | Item | Why |
 |---|---|
-| Password manager design and review | Credential storage and autofill origin matching; mistakes leak passwords |
+| Independent review of the password manager, and a test on a real keychain | Built and tested in one session (see above); mistakes leak passwords |
 | Extension support | New trust boundary; maps extension permissions to registry grants |
 | Macro import format | Imported files drive commands; must stay data-only |
 | Security review of each protocol client after Opus writes it | Check against the five network rules |

@@ -10,6 +10,8 @@ import { type SiteSettings, siteOf, type Switch, SWITCHES } from '../core/securi
 import type { UrlStore } from '../core/data/url-store.ts';
 import { type CredentialStore, loginOrigin } from '../core/data/credential-store.ts';
 import { CONTACT_FIELDS, fillContact, fillLogin, readLogin } from './forms.ts';
+import { type ReaderShelf, validateReaderDoc } from '../core/reader.ts';
+import { extractReaderText, writePrintPreview } from './reader.ts';
 import { BAR_ROOT, type BookmarkStore, MENU_ROOT, type SortKey } from '../core/data/bookmark-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
 import { sanitizeFilename } from '../core/security/downloads.ts';
@@ -25,6 +27,7 @@ export interface Services {
   certificateInfo(w: BrowserWindow): Promise<void>;
   removeSiteCookies(w: BrowserWindow, row: number): Promise<void>;
   logins: CredentialStore;
+  readerShelf: ReaderShelf;
   bookmarks: BookmarkStore;
   history: UrlStore;
   downloads: Downloads;
@@ -107,6 +110,31 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   on('file.save-link', (w, { url }) => w.activeContents?.downloadURL(downloadable(url)));
   on('file.save-image', (w, { url }) => w.activeContents?.downloadURL(downloadable(url)));
   on('file.print', (w) => w.activeContents?.print());
+  on('file.print-preview', async (w) => {
+    const wc = w.activeContents;
+    if (!wc) return;
+    // Rendered to a PDF and handed to the system's PDF viewer: the browser itself keeps plugins off.
+    const file = await writePrintPreview(wc, app.getPath('temp'));
+    const problem = await shell.openPath(file);
+    if (problem) return w.showNotice(`The preview was written to ${file}, but no PDF viewer opened it.`);
+    w.showNotice('The print preview opened in your PDF viewer. The preview file is deleted when the browser closes.');
+  });
+  on('view.reader-mode', async (w) => {
+    const wc = w.activeContents;
+    if (!wc) return;
+    const here = wc.getURL();
+    if (here.startsWith(`${PAGES_ORIGIN}/reader?`)) {
+      // Already in Reader View: go back to the page it was made from.
+      if (wc.navigationHistory.canGoBack()) return wc.navigationHistory.goBack();
+      const original = new URL(here).searchParams.get('url');
+      return original ? w.navigate(original, 'internal') : undefined;
+    }
+    // The page's text comes back as plain data and is checked before anything is shown.
+    const doc = validateReaderDoc(await extractReaderText(wc), here);
+    if (wc.getURL() !== here) return;
+    if (!doc) return w.showNotice('Reader View found no article text on this page.');
+    w.navigate(`${PAGES_ORIGIN}/reader?id=${s.readerShelf.add(doc)}&url=${encodeURIComponent(doc.url)}`, 'internal');
+  });
 
   // ---- edit ----
   on('edit.undo', (w) => focused(w)?.undo());

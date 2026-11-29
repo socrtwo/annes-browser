@@ -1,5 +1,6 @@
 import type { CommandRecord, Lineage } from './catalog/types.ts';
 import { escapeHtml } from './gopher/render.ts';
+import { type ReaderDoc, readerSourceUrl } from './reader.ts';
 
 /**
  * Internal pages served at anne://pages/. They are static HTML with no
@@ -117,6 +118,33 @@ export function archaeologyPage(commands: readonly CommandRecord[]): string {
 
 export function blockedPage(url: string, reason: string): string {
   return page('Page not opened', `<h1>Page not opened</h1><p>${escapeHtml(reason)}</p><p><code>${escapeHtml(url.slice(0, 500))}</code></p>`);
+}
+
+const READER_STYLE = 'body{max-width:38rem;font:19px/1.65 Georgia,"Iowan Old Style",serif}h1{font-size:1.7rem;line-height:1.25}h2,h3,h4,h5,h6{font-size:1.15rem;margin:1.8rem 0 .4rem}'
+  + 'pre{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-left:1rem;border-left:3px solid #b9b4a4}.src{font:13px system-ui,sans-serif}';
+
+/** Reader View of a page: text only, every character escaped. `doc` has been validated by `validateReaderDoc`. */
+export function readerPage(doc: ReaderDoc): string {
+  const out: string[] = [];
+  let inList = false;
+  for (const b of doc.blocks) {
+    if (inList && b.kind !== 'li') { out.push('</ul>'); inList = false; }
+    const t = escapeHtml(b.text);
+    if (b.kind === 'h') { const n = Math.min(6, Math.max(2, (b.level ?? 2) + 1)); out.push(`<h${n}>${t}</h${n}>`); }
+    else if (b.kind === 'li') { if (!inList) { out.push('<ul>'); inList = true; } out.push(`<li>${t}</li>`); }
+    else if (b.kind === 'pre') out.push(`<pre>${t}</pre>`);
+    else if (b.kind === 'quote') out.push(`<blockquote><p>${t}</p></blockquote>`);
+    else out.push(`<p>${t}</p>`);
+  }
+  if (inList) out.push('</ul>');
+  const src = escapeHtml(doc.url);
+  return page(doc.title, `<style>${READER_STYLE}</style><p class="m src">Reader View of <a href="${src}">${escapeHtml(doc.url.slice(0, 120))}</a>. Text only; choose Reader View again to go back.</p><h1>${escapeHtml(doc.title)}</h1>${out.join('')}`);
+}
+
+/** Shown when a Reader View is no longer in memory (after a restart, or when many were opened). */
+export function readerExpiredPage(original: string | null): string {
+  const url = readerSourceUrl(original);
+  return page('Reader View', `<h1>Reader View</h1><p>This reader view is no longer kept.</p>${url ? `<p><a href="${escapeHtml(url)}">Open the original page</a> and choose Reader View again.</p>` : ''}`);
 }
 
 export function notFoundPage(): string {
