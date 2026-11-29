@@ -37,6 +37,12 @@ const panelInput = $<HTMLInputElement>('panel-input');
 const panelList = $('panel-list');
 const panelEmpty = $('panel-empty');
 const panelClear = $<HTMLButtonElement>('panel-clear');
+const barEl = $('bar');
+const bookmarksBar = $('bookmarks-bar');
+const statusEl = $('status');
+/** This page is the window's status bar, not its toolbar: it only shows the status line. */
+const statusMode = location.hash === '#status';
+if (statusMode) document.body.classList.add('status-mode');
 
 type Args = ExecuteRequest['args'];
 const run = (id: string, source: ExecuteRequest['source'] = 'toolbar', args?: Args) =>
@@ -157,9 +163,29 @@ async function loadList(): Promise<void> {
 
 // ---- state ----
 
+let shownBookmarks = '';
+function renderBars(s: WindowState): void {
+  tabsEl.classList.toggle('hidden-bar', !s.bars.tabs);
+  barEl.classList.toggle('hidden-bar', !s.bars.toolbar && !s.bars.address);
+  for (const b of barEl.querySelectorAll('button')) b.classList.toggle('hidden-bar', !s.bars.toolbar);
+  address.classList.toggle('hidden-bar', !s.bars.address);
+  bookmarksBar.hidden = !s.bars.bookmarks;
+  const key = JSON.stringify(s.bookmarksBar ?? []);
+  if (key === shownBookmarks) return;
+  shownBookmarks = key;
+  bookmarksBar.replaceChildren(...(s.bookmarksBar ?? []).map((b) => {
+    const button = el('button', '', b.title);
+    button.title = b.title;
+    button.addEventListener('click', () => run('bookmark.open', 'toolbar', { id: b.id }));
+    return button;
+  }));
+}
+
 function apply(s: WindowState): void {
+  if (statusMode) { statusEl.textContent = s.status ?? ''; return; }
   const previousOverlay = state?.overlay;
   state = s;
+  renderBars(s);
   document.body.classList.toggle('private', s.isPrivate);
   privateBadge.hidden = !s.isPrivate;
   renderTabs(s);
@@ -178,7 +204,10 @@ function apply(s: WindowState): void {
   // Switching tabs discards such text.
   const activeTab = s.tabs.find((t) => t.active)?.id;
   if (activeTab !== lastTab) { lastTab = activeTab; typing = false; }
-  if (!typing && address.value !== s.address) address.value = s.address;
+  // At rest the field may show the short form; while it has focus it always holds the full address.
+  const editing = document.activeElement === address && document.hasFocus();
+  const shown = editing ? s.address : (s.addressShort ?? s.address);
+  if (!typing && address.value !== shown) address.value = shown;
   if (s.focusAddress !== lastFocus) {
     lastFocus = s.focusAddress;
     address.focus();
@@ -241,7 +270,11 @@ address.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { typing = false; run('nav.go', 'toolbar', { text: address.value.slice(0, 8000) }); address.blur(); }
   else if (e.key === 'Escape') { typing = false; address.value = state?.address ?? ''; address.select(); }
 });
-address.addEventListener('focus', () => address.select());
+address.addEventListener('focus', () => {
+  if (!typing && state && address.value !== state.address) address.value = state.address;
+  address.select();
+});
+address.addEventListener('blur', () => { if (!typing && state) address.value = state.addressShort ?? state.address; });
 address.addEventListener('input', () => { typing = true; });
 
 findInput.addEventListener('input', () => run('edit.find-next', 'toolbar', { text: findInput.value.slice(0, 1000) }));

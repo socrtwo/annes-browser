@@ -15,7 +15,10 @@ import type { Context } from '../core/when/when.ts';
 import { adopt, flashTabs, uiPreferences, webPreferences } from './security.ts';
 
 /** Heights in the UI view; they must match app/ui/chrome.css. */
-const TOOLBAR_HEIGHT = 76;
+const TABS_HEIGHT = 34;
+const BAR_HEIGHT = 42;
+const BOOKMARKS_HEIGHT = 28;
+const STATUS_HEIGHT = 22;
 const FIND_HEIGHT = 36;
 const NOTICE_HEIGHT = 28;
 const SEQUENCE_TIMEOUT_MS = 1000;
@@ -55,12 +58,21 @@ export interface WindowOptions {
 let nextTabId = 1;
 
 /** One browser window: the UI view on top, one view per tab below it. */
+/** Address as modern browsers show it at rest: no scheme for web pages, no `www.`, no lone trailing slash. */
+function shortUrl(full: string): string {
+  return full.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/^([^/?#]+)\/$/, '$1');
+}
+
 /** The last address each tab was asked to load, for tabs whose navigation has not committed yet. */
 const requested = new WeakMap<WebContents, string>();
 
 export class BrowserWindow {
   readonly win: BaseWindow;
   readonly ui: WebContentsView;
+  /** The status bar: a second, tiny view of the browser UI at the bottom of the window. */
+  private readonly statusView: WebContentsView;
+  /** Address of the link under the pointer in the active tab. */
+  private hover = '';
   readonly partition: string;
   readonly isPrivate: boolean;
   private readonly tabs: Tab[] = [];
@@ -114,14 +126,31 @@ export class BrowserWindow {
     this.ui.webContents.on('context-menu', (_e, params) => host.contextMenu(this, toTarget(params, true)));
     void this.ui.webContents.loadURL(`${CHROME_ORIGIN}/index.html`);
 
+    this.statusView = new WebContentsView({ webPreferences: uiPreferences(host.preload) });
+    adopt(this.statusView.webContents);
+    this.statusView.webContents.on('will-navigate', (e) => e.preventDefault());
+    this.statusView.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+    this.win.contentView.addChildView(this.statusView);
+    void this.statusView.webContents.loadURL(`${CHROME_ORIGIN}/index.html#status`);
+    this.statusView.webContents.on('did-finish-load', () => this.sendState());
+
     this.win.on('resize', () => this.relayout());
     this.win.on('enter-full-screen', () => this.changed());
     this.win.on('leave-full-screen', () => this.changed());
+    // Detach every view before the window is destroyed: a native window torn down with web views
+    // still attached can bring the whole process down.
+    this.win.on('close', () => {
+      for (const child of [...this.win.contentView.children]) this.win.contentView.removeChildView(child);
+      for (const wc of [...this.tabs.map((t) => t.view.webContents), this.ui.webContents, this.statusView.webContents]) {
+        if (!wc.isDestroyed()) wc.close();
+      }
+    });
     this.win.on('closed', () => {
       clearTimeout(this.sequenceTimer);
       clearTimeout(this.noticeTimer);
-      for (const t of this.tabs) t.view.webContents.close();
-      this.ui.webContents.close();
+      for (const wc of [...this.tabs.map((t) => t.view.webContents), this.ui.webContents, this.statusView.webContents]) {
+        if (!wc.isDestroyed()) wc.close();
+      }
       host.closed(this);
     });
     this.relayout();
@@ -153,6 +182,8 @@ export class BrowserWindow {
   }
 
   context(): Context {
+    const settings = this.host.settings.get();
+    const { bars } = settings;
     const wc = this.activeContents;
     let scheme = '';
     try { scheme = wc ? new URL(wc.getURL()).protocol.slice(0, -1) : ''; } catch { /* no page yet */ }
@@ -174,13 +205,27 @@ export class BrowserWindow {
       'ui.layout': this.layout,
       'ui.keymap': this.keymap,
       'downloads.count': this.host.downloadCount(),
+      'bar.tabs': bars.tabs,
+      'bar.toolbar': bars.toolbar,
+      'bar.address': bars.address,
+      'bar.bookmarks': bars.bookmarks,
+      'bar.status': bars.status,
+      'bar.menu': bars.menu,
+      'ui.fullUrls': settings.fullUrls,
     };
   }
 
   state(): WindowState {
     const wc = this.activeContents;
     const url = wc?.getURL() ?? '';
+    const settings = this.host.settings.get();
+    const { bars } = settings;
+    const address = wc && url !== HOME_URL ? displayUrl(url) : '';
     return {
+      bars: { tabs: bars.tabs, toolbar: bars.toolbar, address: bars.address, bookmarks: bars.bookmarks, status: bars.status },
+      ...(!settings.fullUrls && address && { addressShort: shortUrl(address) }),
+      ...(bars.bookmarks && { bookmarksBar: this.host.bookmarks.search('', 40).map((b) => ({ id: b.id, title: (b.title || displayUrl(b.url)).slice(0, 60) })) }),
+      ...(bars.status && this.hover && { status: this.hover }),
       tabs: this.tabs.map((t) => ({
         id: t.id,
         title: (t.view.webContents.getTitle() || 'New Tab').slice(0, 200),
@@ -204,7 +249,16 @@ export class BrowserWindow {
   }
 
   sendState(): void {
-    if (!this.ui.webContents.isDestroyed()) this.ui.webContents.send(IPC.state, this.state());
+    const s = this.state();
+    if (!this.ui.webContents.isDestroyed()) this.ui.webContents.send(IPC.state, s);
+    if (!this.statusView.webContents.isDestroyed()) this.statusView.webContents.send(IPC.state, s);
+  }
+
+  /** Apply the profile's bar settings: menu bar visibility and the space each bar takes. */
+  applyBars(): void {
+    if (this.win.isDestroyed()) return;
+    this.win.setMenuBarVisibility(this.host.settings.get().bars.menu);
+    this.relayout();
   }
 
   private changed(): void {
@@ -253,10 +307,14 @@ export class BrowserWindow {
   private relayout(): void {
     if (this.win.isDestroyed()) return;
     const { width, height } = this.win.getContentBounds();
-    const top = TOOLBAR_HEIGHT + (this.findOpen ? FIND_HEIGHT : 0) + (this.notice ? NOTICE_HEIGHT : 0);
+    const { bars } = this.host.settings.get();
+    const top = (bars.tabs ? TABS_HEIGHT : 0) + (bars.toolbar || bars.address ? BAR_HEIGHT : 0) + (bars.bookmarks ? BOOKMARKS_HEIGHT : 0)
+      + (this.findOpen ? FIND_HEIGHT : 0) + (this.notice ? NOTICE_HEIGHT : 0);
+    const bottom = bars.status ? STATUS_HEIGHT : 0;
     // While an overlay is open the UI covers the page; otherwise it is only the toolbar strip.
     this.ui.setBounds({ x: 0, y: 0, width, height: this.overlay ? height : top });
-    this.active?.view.setBounds({ x: 0, y: top, width, height: Math.max(0, height - top) });
+    this.statusView.setBounds({ x: 0, y: height - bottom, width, height: bottom });
+    this.active?.view.setBounds({ x: 0, y: top, width, height: Math.max(0, height - top - bottom) });
   }
 
   /** Open an overlay (palette or a list panel), or close it with `undefined`. */
@@ -575,6 +633,12 @@ export class BrowserWindow {
       this.navigate(url, 'web-content', wc.getURL(), wc);
     };
     wc.on('will-frame-navigate', (details) => check(details, details.url, details.isMainFrame));
+    // The status bar shows where the link under the pointer leads.
+    wc.on('update-target-url', (_e, target) => {
+      if (tab !== this.active) return;
+      this.hover = target ? displayUrl(target).slice(0, 500) : '';
+      this.changed();
+    });
     wc.on('will-redirect', (details) => check(details, details.url, details.isMainFrame));
     wc.setWindowOpenHandler(({ url }) => {
       // Pop-ups become tabs, subject to the same policy; the engine never creates a window itself.

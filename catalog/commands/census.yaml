@@ -27,9 +27,9 @@
 - { id: view.page-style-basic, label: Basic Page Style, aliases: [Persistent Style Only], category: view, description: "Use only the page's default style sheet and ignore alternates.", status: implement, phase: 5, platforms: [desktop] }
 - { id: view.page-direction, label: Switch Page Direction, category: view, description: "Switch the whole page between left-to-right and right-to-left layout.", status: implement, phase: 5, platforms: [desktop] }
 - { id: view.reader-mode, label: Reader View, aliases: [Distill Page, Reader Mode], category: view, description: "Show the main text of the page without navigation and clutter.", status: implement, phase: 3, platforms: [desktop, android] }
-- { id: view.status-bar, label: Status Bar, category: view, description: "Show or hide the status bar at the bottom of the window.", status: implement, phase: 3, platforms: [desktop] }
+- { id: view.status-bar, label: Status Bar, category: view, description: "Show or hide the status bar at the bottom of the window.", status: implement, phase: 3, platforms: [desktop], checked: "bar.status" }
 - { id: view.toggle-sidebar, label: Sidebar, category: view, description: "Show or hide the sidebar.", status: implement, phase: 5, platforms: [desktop] }
-- { id: view.toggle-bookmarks-bar, label: Bookmarks Bar, aliases: [Personal Toolbar, Show Bookmarks Bar], category: view, description: "Show or hide the row of bookmarks under the address bar.", status: implement, phase: 3, platforms: [desktop] }
+- { id: view.toggle-bookmarks-bar, label: Bookmarks Bar, aliases: [Personal Toolbar, Show Bookmarks Bar], category: view, description: "Show or hide the row of bookmarks under the address bar.", status: implement, phase: 3, platforms: [desktop], checked: "bar.bookmarks" }
 - { id: view.scroll-up, label: Scroll Up, category: view, description: "Scroll the page up by a few lines.", status: implement, phase: 5, platforms: [desktop] }
 - { id: view.scroll-down, label: Scroll Down, category: view, description: "Scroll the page down by a few lines.", status: implement, phase: 5, platforms: [desktop] }
 - { id: view.scroll-left, label: Scroll Left, category: view, description: "Scroll the page left.", status: implement, phase: 5, platforms: [desktop] }
@@ -91,8 +91,8 @@
 - { id: view.customize-toolbar, label: Customize Toolbar, category: view, description: "Add, remove and rearrange toolbar buttons.", status: implement, phase: 4, platforms: [desktop] }
 - { id: view.zoom-text-only, label: Zoom Text Only, category: view, description: "Make zoom change the size of text but not of images.", status: implement, phase: 5, platforms: [desktop] }
 - { id: view.repair-text-encoding, label: Repair Text Encoding, aliases: [Character Encoding], category: view, description: "Show the page again using a different character encoding when the text looks garbled.", status: implement, phase: 3, platforms: [desktop] }
-- { id: view.menu-bar, label: Menu Bar, aliases: [Show Menubar], category: view, description: "Show or hide the menu bar.", status: implement, phase: 3, platforms: [desktop] }
-- { id: view.tab-bar, label: Tab Bar, aliases: [Show Tab Bar], category: view, description: "Show or hide the tab strip.", status: implement, phase: 3, platforms: [desktop] }
+- { id: view.menu-bar, label: Menu Bar, aliases: [Show Menubar], category: view, description: "Show or hide the menu bar.", status: implement, phase: 3, platforms: [desktop], checked: "bar.menu" }
+- { id: view.tab-bar, label: Tab Bar, aliases: [Show Tab Bar], category: view, description: "Show or hide the tab strip.", status: implement, phase: 3, platforms: [desktop], checked: "bar.tabs" }
 - { id: view.force-dark, label: Force Dark Mode, category: view, description: "Draw pages with a dark colour scheme even if they do not offer one.", status: implement, phase: 5, platforms: [desktop, android] }
 - { id: view.text-font, label: Text Font and Size, aliases: [Fonts], category: view, description: "Choose the typeface and size used for page text.", status: implement, phase: 5, platforms: [desktop] }
 - { id: view.link-underline, label: Link Underlines, aliases: [Anchor Underlines], category: view, description: "Choose how links are underlined, from none to heavy.", status: implement, phase: 5, platforms: [desktop] }
@@ -280,10 +280,10 @@
 - { id: file.print-system, label: Print Using System Dialog, aliases: [Basic Print], category: file, description: "Print with the operating system's own print dialog.", status: implement, phase: 3, platforms: [desktop] }
 
 # ---- view ----
-- { id: view.toolbar, label: Toolbar, aliases: [Show Toolbar], category: view, description: "Show or hide the toolbar.", status: implement, phase: 3, platforms: [desktop] }
+- { id: view.toolbar, label: Toolbar, aliases: [Show Toolbar], category: view, description: "Show or hide the toolbar.", status: implement, phase: 3, platforms: [desktop], checked: "bar.toolbar" }
 - { id: view.lock-toolbars, label: Lock Toolbars, category: view, description: "Prevent toolbar buttons from being moved by accident.", status: implement, phase: 4, platforms: [desktop] }
 - { id: view.reset-toolbars, label: Reset Toolbars, category: view, description: "Put the toolbars back as they were when the browser was installed.", status: implement, phase: 4, platforms: [desktop] }
-- { id: view.show-full-urls, label: Always Show Full Addresses, category: view, description: "Show the whole address in the address bar instead of only the site name.", status: implement, phase: 3, platforms: [desktop] }
+- { id: view.show-full-urls, label: Always Show Full Addresses, category: view, description: "Show the whole address in the address bar instead of only the site name.", status: implement, phase: 3, platforms: [desktop], checked: "ui.fullUrls" }
 - { id: view.live-captions, label: Live Captions, category: view, description: "Show captions for speech in audio and video.", status: implement, phase: 7, platforms: [desktop, android] }
 
 # ---- page ----
@@ -328,7 +328,7 @@
 - { id: page.show-http-headers, label: Show HTTP Headers, aliases: [Header Info], category: page, description: "Show the protocol headers the server sent with this page.", status: implement, phase: 5, platforms: [desktop] }
 
 # ======== sixth batch: Safari (WebKit), Wine's Internet Explorer, Netscape screenshots ========
-- { id: view.address-bar, label: Address Bar, aliases: [Location Toolbar], category: view, description: "Show or hide the address bar.", status: implement, phase: 3, platforms: [desktop] }
+- { id: view.address-bar, label: Address Bar, aliases: [Location Toolbar], category: view, description: "Show or hide the address bar.", status: implement, phase: 3, platforms: [desktop], checked: "bar.address" }
 - { id: nav.search-page, label: Search Page, aliases: [Net Search], category: nav, description: "Open the search engine's own page.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: page.whats-related, label: What's Related, category: page, description: "Show sites related to the current page, from a service you choose.", status: implement, phase: 6, platforms: [desktop], requires: [network] }
 - { id: page.look-up, label: Look Up, aliases: [Look Up in Dictionary, Define], category: page, description: "Show the dictionary definition of the selected word.", status: implement, phase: 7, platforms: [desktop, android] }

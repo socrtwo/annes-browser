@@ -106,6 +106,9 @@ Things that need a decision, not just effort:
 
 Gotchas:
 
+- Smoke tests must not call `BaseWindow.getAllWindows()` (or close windows through it) while a window may be tearing down: Electron 45 can crash (SIGTRAP/SIGSEGV) under that outside polling. It was reproduced on code from before Phase 3 too, and never when windows are closed through the browser's own commands (`app.close-window`) and counted by their toolbar pages. New window tests should do the same.
+- The status bar is a second view of the browser UI (`index.html#status`). Tests that look for the UI page by URL must skip it (`isToolbarUi` in tools/smoke.ts). It cannot run commands: the main process only accepts them from the toolbar view.
+
 - Wikimedia Commons: category pages load; full-size images and the API return 429. Standard thumbnails (`upload.wikimedia.org/.../thumb/<a>/<ab>/<File>/960px-<File>`, `<a><ab>` from the MD5 of the file name) work, slowly. GUIdebook returns 429 for nearly everything. Toastytech is plain HTTP and cannot pass the proxy. The Wayback Machine resets connections.
 - WebKit tags are annotated: `git ls-remote` gives the tag object, not the commit. Use the peeled `^{}` line.
 - GitHub's raw host rate-limits (HTTP 429). The fetcher spaces requests and retries; do not run several extractions in parallel.

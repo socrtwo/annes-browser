@@ -86,6 +86,14 @@ export interface WindowState {
   focusAddress: number;
   /** A one-line message for the user, if any. */
   notice?: string;
+  /** Which bars to show. */
+  bars: { tabs: boolean; toolbar: boolean; address: boolean; bookmarks: boolean; status: boolean };
+  /** Shortened address shown while the address field is not being edited (only when full addresses are off). */
+  addressShort?: string;
+  /** Bookmarks bar entries, when it is shown. */
+  bookmarksBar?: { id: number; title: string }[];
+  /** Address of the link under the pointer, for the status bar. */
+  status?: string;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>

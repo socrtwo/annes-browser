@@ -21,6 +21,14 @@ export const CONTEXT_KEYS = {
   'page.isBookmarked': 'boolean',
   'window.isPrivate': 'boolean',
   'downloads.count': 'number',
+  /** Which bars the window shows (settings). */
+  'bar.tabs': 'boolean',
+  'bar.toolbar': 'boolean',
+  'bar.address': 'boolean',
+  'bar.bookmarks': 'boolean',
+  'bar.status': 'boolean',
+  'bar.menu': 'boolean',
+  'ui.fullUrls': 'boolean',
 } as const;
 
 export type ContextKey = keyof typeof CONTEXT_KEYS;

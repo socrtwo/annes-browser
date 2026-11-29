@@ -110,11 +110,13 @@ const launch = (env: Record<string, string>) => _electron.launch({
 });
 const app = await launch({ ANNE_DEV_GOPHER_PRIVATE: '1' });
 const pages = () => app.windows();
-const maybeUi = await until(() => pages().find((p) => p.url().startsWith('anne://chrome/')));
+/** The window's toolbar UI; the status bar is the same page with #status and is not it. */
+function isToolbarUi(url: string): boolean { return url.startsWith('anne://chrome/') && !url.endsWith('#status'); }
+const maybeUi = await until(() => pages().find((p) => isToolbarUi(p.url())));
 check('UI loads from anne://chrome', !!maybeUi);
 if (!maybeUi) { await app.close(); process.exit(1); }
 const ui = maybeUi;
-const tabs = () => pages().filter((p) => p !== ui && !p.url().startsWith('devtools:'));
+const tabs = () => pages().filter((p) => p !== ui && !p.url().startsWith('devtools:') && !p.url().startsWith('anne://chrome/'));
 const tabWith = (part: string) => until(() => tabs().find((p) => p.url().includes(part)));
 const windowCount = () => app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows().length);
 const uiState = () => ui.evaluate(() => ({
@@ -162,7 +164,7 @@ const web = await tabWith(`${base}/a`);
 check('address bar navigates the active tab', !!web);
 if (!web) { await app.close(); process.exit(1); }
 await until(async () => (await uiState()).address === `${base}/a`);
-check('address bar shows the page URL', (await uiState()).address === `${base}/a`);
+check('address bar shows the page URL', (await uiState()).address === `${base}/a`, (await uiState()).address);
 const webProbe = await web.evaluate(() => {
   const w = window as unknown as Record<string, unknown>;
   return typeof w['anne'] + typeof w['require'] + typeof w['process'];
@@ -223,7 +225,7 @@ const countTabs = async () => (await uiState()).tabs;
 // before-input-event, so Playwright's keyboard API cannot exercise the dispatcher.)
 const press = (urlPrefix: string, keyCode: string, modifiers: string[] = []) =>
   app.evaluate(({ webContents }, a) => {
-    const wc = webContents.getAllWebContents().find((w) => w.getURL().startsWith(a.urlPrefix));
+    const wc = webContents.getAllWebContents().find((w) => w.getURL().startsWith(a.urlPrefix) && !w.getURL().endsWith('#status'));
     if (!wc) throw new Error(`no contents at ${a.urlPrefix}`);
     wc.focus();
     wc.sendInputEvent({ type: 'keyDown', keyCode: a.keyCode, modifiers: a.modifiers as never });
@@ -340,7 +342,7 @@ await app.close();
   saved.searchTemplate = `https://127.0.0.1:${httpsPort || 9}/search?q=%s`;
   writeFileSync(settingsFile, JSON.stringify(saved));
   const app3 = await launch({});
-  const ui3 = await until(() => app3.windows().find((p) => p.url().startsWith('anne://chrome/')));
+  const ui3 = await until(() => app3.windows().find((p) => isToolbarUi(p.url())));
   // The home page chosen in the first run is used again.
   const home3 = await until(() => app3.windows().find((p) => p.url() === `${base}/links`));
   check('the saved home page opens at startup', !!home3);
@@ -364,7 +366,7 @@ await app.close();
 
 // ---- without the development switch, loopback gopher is refused ----
 const app2 = await launch({ ANNE_DEV_GOPHER_PRIVATE: '' });
-const ui2 = await until(() => app2.windows().find((p) => p.url().startsWith('anne://chrome/')));
+const ui2 = await until(() => app2.windows().find((p) => isToolbarUi(p.url())));
 gopherHits.length = 0;
 await until(() => app2.windows().find((p) => p.url().startsWith('anne://pages/home')));
 await ui2!.evaluate((t) => window.anne.execute({ id: 'nav.go', source: 'toolbar', args: { text: t } }), `gopher://127.0.0.1:${gopherPort}/`);
@@ -495,7 +497,7 @@ async function phase3Checks(): Promise<void> {
   await normalTab!.evaluate(() => { document.cookie = 'who=normal; path=/'; });
   await run('app.new-private-window');
   check('New Private Window opens a second window', !!(await until(async () => (await windowCount()) === 2)));
-  const pui = await until(() => app.windows().find((p) => p !== ui && p.url().startsWith('anne://chrome/')));
+  const pui = await until(() => app.windows().find((p) => p !== ui && isToolbarUi(p.url())));
   check('the private window looks different', !!pui && !!(await until(() => pui.evaluate(() => document.body.classList.contains('private') && !document.getElementById('private-badge')!.hidden))));
   await pui!.evaluate((u) => window.anne.execute({ id: 'nav.go', source: 'toolbar', args: { text: u } }), `${base}/private-visit`);
   const ptab = await tabWith('/private-visit');
@@ -513,7 +515,7 @@ async function phase3Checks(): Promise<void> {
   await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows().find((w) => w.title.includes('Private'))?.close());
   check('the private window closes', !!(await until(async () => (await windowCount()) === 1)));
   await run('app.new-private-window');
-  const pui2 = await until(() => app.windows().find((p) => p !== ui && p.url().startsWith('anne://chrome/')));
+  const pui2 = await until(() => app.windows().find((p) => p !== ui && isToolbarUi(p.url())));
   await pui2!.evaluate((u) => window.anne.execute({ id: 'nav.go', source: 'toolbar', args: { text: u } }), `${base}/private-again`);
   const ptab2 = await tabWith('/private-again');
   check('a new private window starts with no cookies', !!ptab2 && (await ptab2.evaluate(() => document.cookie)) === '');
@@ -720,16 +722,44 @@ async function phase3Checks(): Promise<void> {
   await run('tab.close-to-end');
   check('Close Tabs to the Right leaves only the first tab', !!(await until(async () => (await uiState()).tabs === 1)));
 
-  const w0 = await windowCount();
-  const firstIds = await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows().map((x) => x.id));
-  // Close only windows this test opened; getAllWindows is not in creation order.
-  const closeNew = () => app.evaluate(({ BaseWindow }, keep) => { for (const x of BaseWindow.getAllWindows()) if (!keep.includes(x.id)) x.close(); }, firstIds);
+  // Windows are counted by their toolbars and closed with the browser's own command. Reaching into
+  // Electron's window list from the test while a window is being torn down can crash Electron itself.
+  const toolbars = () => app.windows().filter((p) => isToolbarUi(p.url()));
+  const w0 = toolbars().length;
+  const closeNew = async () => {
+    for (const p of toolbars().filter((x) => x !== ui)) {
+      await p.evaluate(() => window.anne.execute({ id: 'app.close-window', source: 'toolbar' })).catch(() => { /* closing */ });
+    }
+    await until(() => toolbars().length === w0);
+  };
   await run('app.duplicate-window');
-  check('Duplicate Window opens a second window', !!(await until(async () => (await windowCount()) === w0 + 1)));
+  check('Duplicate Window opens a second window', !!(await until(() => toolbars().length === w0 + 1)));
   await closeNew();
-  await until(async () => (await windowCount()) === w0);
   await run('app.reopen-window');
-  check('Reopen Closed Window brings it back', !!(await until(async () => (await windowCount()) === w0 + 1)));
+  check('Reopen Closed Window brings it back', !!(await until(() => toolbars().length === w0 + 1)));
   await closeNew();
-  await until(async () => (await windowCount()) === w0);
+
+  // ---- Phase 3: bars ----
+  const visible = (id: string) => ui.evaluate((i) => { const e = document.getElementById(i)!; return !e.hidden && getComputedStyle(e).display !== 'none'; }, id);
+  await run('bookmark.toggle');
+  await run('view.toggle-bookmarks-bar');
+  check('the bookmarks bar shows bookmarks as buttons', !!(await until(async () => (await visible('bookmarks-bar')) && (await ui.evaluate(() => document.querySelectorAll('#bookmarks-bar button').length)) > 0)));
+  check('and the choice is saved', readProfile('settings.json')?.bars?.bookmarks === true);
+  await run('view.toggle-bookmarks-bar');
+  await run('bookmark.toggle');
+  await run('view.tab-bar');
+  check('the tab bar can be hidden', !!(await until(async () => !(await visible('tabs')))));
+  await run('view.tab-bar');
+  check('and shown again', !!(await until(() => visible('tabs'))));
+  await go(`${base}/find`);
+  await until(async () => (await uiState()).address === `${base}/find`);
+  // As if the user clicked into the page: the address field is no longer being edited.
+  await ui.evaluate(() => (document.getElementById('address') as HTMLInputElement).blur());
+  await run('view.show-full-urls');
+  const short = `${base}/find`.replace(/^https?:\/\//, '');
+  check('with full addresses off the address bar shows the short form', !!(await until(async () => (await uiState()).address === short)), (await uiState()).address);
+  await run('view.show-full-urls');
+  check('and the full form when turned back on', !!(await until(async () => (await uiState()).address === `${base}/find`)));
+  const statusBounds = await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.contentView.children.map((v) => v.getBounds().height));
+  check('the status bar has its own strip at the bottom', statusBounds.includes(22), JSON.stringify(statusBounds));
 }

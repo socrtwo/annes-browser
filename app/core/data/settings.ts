@@ -16,7 +16,28 @@ export interface Settings {
   homePage: string;
   /** Search URL with exactly one `%s`. */
   searchTemplate: string;
+  /** Which bars the window shows. */
+  bars: Bars;
+  /** Show addresses in full (scheme, `www.`, trailing slash) instead of shortened. */
+  fullUrls: boolean;
 }
+
+export interface Bars {
+  tabs: boolean;
+  toolbar: boolean;
+  address: boolean;
+  bookmarks: boolean;
+  status: boolean;
+  menu: boolean;
+}
+
+export const BAR_NAMES = ['tabs', 'toolbar', 'address', 'bookmarks', 'status', 'menu'] as const;
+export type BarName = (typeof BAR_NAMES)[number];
+
+const isBars = (v: unknown): v is Bars =>
+  typeof v === 'object' && v !== null && !Array.isArray(v)
+  && Object.keys(v).length === BAR_NAMES.length
+  && BAR_NAMES.every((k) => typeof (v as Record<string, unknown>)[k] === 'boolean');
 
 export const SEARCH_ENGINES: Readonly<Record<string, { label: string; template: string }>> = {
   duckduckgo: { label: 'DuckDuckGo', template: 'https://duckduckgo.com/?q=%s' },
@@ -35,6 +56,8 @@ export const DEFAULT_SETTINGS: Settings = {
   keymap: 'default',
   homePage: DEFAULT_HOME_PAGE,
   searchTemplate: SEARCH_ENGINES['duckduckgo']!.template,
+  bars: { tabs: true, toolbar: true, address: true, bookmarks: false, status: true, menu: true },
+  fullUrls: true,
 };
 
 export interface KnownIds {
@@ -72,7 +95,7 @@ export interface ParsedSettings {
 }
 
 export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
-  const out: Settings = { ...DEFAULT_SETTINGS };
+  const out: Settings = { ...DEFAULT_SETTINGS, bars: { ...DEFAULT_SETTINGS.bars } };
   const rejected: string[] = [];
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return { settings: out, rejected: raw === undefined ? [] : ['(file)'] };
   const r = raw as Record<string, unknown>;
@@ -85,6 +108,9 @@ export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
   take('keymap', (v) => typeof v === 'string' && known.keymaps.includes(v));
   take('homePage', isValidHomePage);
   take('searchTemplate', isValidSearchTemplate);
+  take('bars', isBars);
+  take('fullUrls', (v) => typeof v === 'boolean');
+  out.bars = { ...out.bars };
   return { settings: out, rejected };
 }
 
@@ -111,7 +137,7 @@ export class SettingsStore {
   }
 
   get(): Settings {
-    return { ...this.current };
+    return { ...this.current, bars: { ...this.current.bars } };
   }
 
   /** Validate and apply a change, then write the file. Throws SettingsError and changes nothing if any field is invalid. */

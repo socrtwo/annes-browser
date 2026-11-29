@@ -188,6 +188,7 @@ function refresh(w: BrowserWindow): void {
     pending.delete(w);
     if (!windows.has(w) || w.win.isDestroyed()) return;
     applyMenu(w);
+    w.applyBars();
     w.sendState();
   }, 30);
 }

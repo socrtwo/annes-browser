@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { app, clipboard, dialog, shell, webContents } from 'electron';
-import { isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
+import { type BarName, isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
 import { sanitizeFilename } from '../core/security/downloads.ts';
@@ -305,6 +305,26 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     if (!wc || !url || !/^(https?|gopher):/.test(url)) throw new Error('this page has no address to send');
     const subject = encodeURIComponent((wc.getTitle() || url).slice(0, 200));
     await shell.openExternal(`mailto:?subject=${subject}&body=${encodeURIComponent(displayUrl(url))}`);
+  });
+
+  // ---- bars (Phase 3) ----
+  const toggleBar = (w: BrowserWindow, bar: BarName) => {
+    if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
+    const { bars } = s.settings.get();
+    s.settings.update({ bars: { ...bars, [bar]: !bars[bar] } });
+  };
+  on('view.tab-bar', (w) => toggleBar(w, 'tabs'));
+  on('view.toolbar', (w) => toggleBar(w, 'toolbar'));
+  on('view.address-bar', (w) => toggleBar(w, 'address'));
+  on('view.toggle-bookmarks-bar', (w) => toggleBar(w, 'bookmarks'));
+  on('view.status-bar', (w) => toggleBar(w, 'status'));
+  on('view.menu-bar', (w) => {
+    if (process.platform === 'darwin') return w.showNotice('On macOS the menu bar is part of the system and is always shown.');
+    toggleBar(w, 'menu');
+  });
+  on('view.show-full-urls', (w) => {
+    if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
+    s.settings.update({ fullUrls: !s.settings.get().fullUrls });
   });
 
   // ---- legacy ----
