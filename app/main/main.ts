@@ -17,6 +17,7 @@ import { readJson, writeJsonAtomic } from '../core/data/storage.ts';
 import { IPC, type ListItem, parseExecuteRequest, parseListRequest, parsePaletteQuery } from '../core/ipc.ts';
 import { buildMenu, everythingLayout, type MenuNode } from '../core/menu/build.ts';
 import { contextMenuItems, type ContextTarget } from '../core/menu/context.ts';
+import { ReportShelf } from '../core/content.ts';
 import { PaletteIndex } from '../core/palette/search.ts';
 import { CommandRegistry, type ExecuteResult, type InvocationSource } from '../core/registry.ts';
 import { PermissionPolicy, permissionLabel } from '../core/security/permissions.ts';
@@ -136,6 +137,8 @@ let bookmarks!: BookmarkStore;
 let siteSettings!: SiteSettings;
 let logins!: CredentialStore;
 const readerShelf = new ReaderShelf(randomUUID);
+/** Lists of links and of headers waiting to be shown in an internal page. */
+const reportShelf = new ReportShelf(randomUUID);
 let history!: UrlStore;
 let downloads!: Downloads;
 let readingList!: ReadingList;
@@ -173,6 +176,7 @@ function prepareWebSession(partition: string): void {
     changelog: () => { try { return readFileSync(join(app.getAppPath(), 'CHANGELOG.md'), 'utf8'); } catch { return 'The change log is not included in this build.'; } },
     troubleshooting,
     reader: (id) => readerShelf.get(id),
+    report: (id, kind) => reportShelf.get(id, kind),
   });
   serveRuffle(ses, join(dist, 'ruffle'));
   downloads.attach(ses, partition);
@@ -315,7 +319,7 @@ function newWindow(options: { url?: string; urls?: string[]; saved?: SavedWindow
     changed: refresh,
     closed: (win) => {
       windows.delete(win);
-      if (win.isPrivate) { readerShelf.dropOwner(win.partition); void forgetPrivateSession(win.partition); }
+      if (win.isPrivate) { readerShelf.dropOwner(win.partition); reportShelf.dropOwner(win.partition); void forgetPrivateSession(win.partition); }
     },
   }, { partition, isPrivate });
   windows.add(w);
@@ -430,6 +434,7 @@ async function clearData(w: BrowserWindow): Promise<void> {
   history.clear();
   history.flush();
   readerShelf.clear();
+  reportShelf.clear();
   for (const win of windows) win.clearClosedTabs();
   if (response === 2) {
     const ses = session.fromPartition(WEB_PARTITION);
@@ -691,6 +696,7 @@ if (!app.requestSingleInstanceLock()) {
       removeSiteCookies,
       logins,
       readerShelf,
+      reports: reportShelf,
       previewDir: () => previewDir,
       showMenuBar: (w, at) => {
         menuCache.delete(w);

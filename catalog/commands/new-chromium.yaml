@@ -14,7 +14,7 @@
 - { id: edit.suggest-password, label: Suggest Strong Password, aliases: [Generate Password], category: edit, description: "Fill a new-password field with a strong random password and save it.", status: implement, phase: 5, platforms: [desktop, android] }
 
 # ---- view ----
-- { id: view.theme, label: Themes and Colors, aliases: [Customize Chrome, Appearance], category: view, description: "Choose the browser's colours, theme and new-tab background.", status: implement, phase: 5, platforms: [desktop] }
+- { id: view.theme, label: Themes and Colors, aliases: [Customize Chrome, Appearance], category: view, description: "Choose the colours of the browser's own interface: following the system, light, dark, sepia or high contrast.", status: implement, phase: 5, platforms: [desktop], requires: [settings], args: [{ name: theme, type: string, optional: true, description: "system, light, dark, sepia or contrast; opens Preferences when not given" }] }
 
 # ---- tab ----
 - { id: tab.group-tabs, label: Group Tabs, aliases: [Group Ungrouped Tabs, Group Tabs from This Site, Add All Tabs to New Group], category: tab, description: "Put several tabs into one new tab group: the ungrouped tabs, all tabs, or the tabs of the current site.", status: implement, phase: 5, platforms: [desktop], args: [{ name: which, type: string, optional: true, description: "ungrouped (the default), all or site" }] }
@@ -42,8 +42,8 @@
 
 # ---- page ----
 - { id: page.search-image, label: Search for Image, aliases: [Search Image with Lens, Search Region], category: page, description: "Search the web for an image, a video frame or a selected region of the page.", status: implement, phase: 5, platforms: [desktop], requires: [network] }
-- { id: page.capture-video-frame, label: Copy Video Frame, aliases: [Save Video Frame As], category: page, description: "Copy the current frame of a video as an image, or save it to a file.", status: implement, phase: 5, platforms: [desktop] }
-- { id: page.picture-in-picture, label: Picture in Picture, category: page, description: "Play the video in a small window that floats above other windows.", status: implement, phase: 5, platforms: [desktop, android] }
+- { id: page.capture-video-frame, label: Copy Video Frame, aliases: [Save Video Frame As], category: page, description: "Copy the current frame of a video as an image, or save it to a PNG file. A video from another site that does not allow it is refused.", status: implement, phase: 5, platforms: [desktop], requires: [page-script, clipboard, filesystem], args: [{ name: mode, type: string, optional: true, description: "copy (the default) or save" }, { name: x, type: number, optional: true, description: "window position of the right-click (from the context menu)" }, { name: y, type: number, optional: true }] }
+- { id: page.picture-in-picture, label: Picture in Picture, category: page, description: "Play the video under the pointer (or the one playing) in a small window that floats above other windows; choose again to put it back.", status: implement, phase: 5, platforms: [desktop, android], requires: [page-script], args: [{ name: x, type: number, optional: true, description: "window position of the right-click (from the context menu)" }, { name: y, type: number, optional: true }] }
 - { id: page.cast, label: Cast, aliases: [Cast Tab, Cast Media], category: page, description: "Show this tab or its video on a TV or other screen on the network.", status: implement, phase: 5, platforms: [desktop, android], requires: [network] }
 
 # ---- tools ----

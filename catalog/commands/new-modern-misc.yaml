@@ -16,8 +16,8 @@
 - { id: edit.fill-password, label: Fill Password, category: edit, description: "Fill in the user name and password saved for this site.", status: implement, phase: 3, platforms: [desktop, android], requires: [credentials] }
 
 # ---- view ----
-- { id: view.hide-ui, label: Toggle UI, aliases: [Hide Browser Interface], category: view, description: "Hide every toolbar, panel and tab bar, leaving only the page, without going full screen.", status: implement, phase: 5, platforms: [desktop] }
-- { id: view.animate-images, label: Animated Images, aliases: [Loop Animations, Play Animations Once, No Animations, Pause All Animations], category: view, description: "Choose whether animated images play in a loop, play once or stay still.", status: implement, phase: 5, platforms: [desktop] }
+- { id: view.hide-ui, label: Toggle UI, aliases: [Hide Browser Interface], category: view, description: "Hide every toolbar, panel and tab bar, leaving only the page, without going full screen. Escape brings them back.", status: implement, phase: 5, platforms: [desktop], checked: "ui.hidden" }
+- { id: view.animate-images, label: Animated Images, aliases: [Loop Animations, Play Animations Once, No Animations, Pause All Animations], category: view, description: "Choose whether animated images in this tab play in a loop, play once or stay still.", status: implement, phase: 5, platforms: [desktop], args: [{ name: mode, type: string, optional: true, description: "loop, once or still; the next one when not given" }] }
 - { id: view.start-page, label: Show Start Page, aliases: [Speed Dial], category: view, description: "Show the start page of tiles for favourite sites.", status: implement, phase: 3, platforms: [desktop, android] }
 
 # ---- tab ----

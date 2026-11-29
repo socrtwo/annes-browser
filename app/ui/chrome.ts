@@ -1,5 +1,6 @@
 import type { ExecuteRequest, ListItem, ListKind, SidebarPanel, WindowState } from '../core/ipc.ts';
 import { TEXT_SIZE_LABELS, TEXT_SIZES, TOOLBAR_BUTTONS } from '../core/toolbar.ts';
+import { FONT_SIZES, GENERIC_FONT_LABELS, GENERIC_FONTS, LINK_UNDERLINE_LABELS, LINK_UNDERLINES, THEME_LABELS, THEMES } from '../core/display.ts';
 import type { PaletteHit } from '../core/palette/search.ts';
 import type { AnneApi } from '../preload/chrome.ts';
 
@@ -385,6 +386,20 @@ function renderPrefs(s: WindowState): void {
   action('Reset toolbars…', 'view.reset-toolbars');
   select('Text size', p.textSize, TEXT_SIZES.map((t) => ({ id: t, label: TEXT_SIZE_LABELS[t] })), (id) => run('view.text-size', 'toolbar', { size: id }));
   select('Sidebar position', p.sidebarPosition, [{ id: 'left', label: 'Left' }, { id: 'right', label: 'Right' }, { id: 'floating', label: 'Floating over the page' }], (id) => run('view.sidebar-position', 'toolbar', { position: id }));
+  section('Pages and colours');
+  {
+    const d = p.display;
+    select('Interface colours', d.theme, THEMES.map((t) => ({ id: t, label: THEME_LABELS[t] })), (id) => run('view.theme', 'toolbar', { theme: id }));
+    const fonts = [{ id: 'page', label: "Each page's own" }, ...GENERIC_FONTS.map((f) => ({ id: f, label: GENERIC_FONT_LABELS[f] }))];
+    if (d.fontFamily && !(GENERIC_FONTS as readonly string[]).includes(d.fontFamily)) fonts.push({ id: d.fontFamily, label: d.fontFamily });
+    select('Font', d.fontFamily || 'page', fonts, (id) => run('view.text-font', 'toolbar', { family: id === 'page' ? '' : id }));
+    action('Other font…', 'view.text-font', undefined, '');
+    select('Base text size', String(d.fontSize), FONT_SIZES.map((n) => ({ id: String(n), label: n === 0 ? "Each page's own" : `${n} pixels` })), (id) => run('view.text-font', 'toolbar', { size: Number(id) }));
+    select('Link underlines', d.linkUnderline, LINK_UNDERLINES.map((u) => ({ id: u, label: LINK_UNDERLINE_LABELS[u] })), (id) => run('view.link-underline', 'toolbar', { style: id }));
+    toggle('Use the colours pages ask for', d.pageColors, 'view.page-colors');
+    toggle('Draw pages dark', d.forceDark, 'view.force-dark');
+    toggle('Load pages without images', d.delayImages, 'view.delay-images');
+  }
   section('Start and search');
   action('Use current page', 'nav.set-home-page', p.homePage, 'Home page');
   select('Search engine', p.engine, p.engines, (id) => run('tools.search-engine', 'toolbar', { engine: id }));
@@ -564,6 +579,9 @@ function renderBars(s: WindowState): void {
 }
 
 function apply(s: WindowState): void {
+  // The interface's colour scheme: one of the fixed themes in chrome.css, or the system's.
+  if (s.theme) document.body.dataset['theme'] = s.theme;
+  else delete document.body.dataset['theme'];
   if (statusMode) { statusEl.textContent = s.status ?? (s.loading ? 'Loading…' : ''); return; }
   if (sidebarMode) {
     state = s;

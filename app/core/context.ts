@@ -62,6 +62,15 @@ export const CONTEXT_KEYS = {
   'window.alwaysOnTop': 'boolean',
   /** Links from other programs never open in this window. */
   'window.protected': 'boolean',
+  /** Every bar and panel is hidden (Toggle UI). */
+  'ui.hidden': 'boolean',
+  /** Display settings: pages drawn dark, in their own colours, loaded without images. */
+  'view.forceDark': 'boolean',
+  'view.pageColors': 'boolean',
+  'view.delayImages': 'boolean',
+  /** The active tab shows background images; zoom there changes text only. */
+  'view.backgroundImages': 'boolean',
+  'view.zoomTextOnly': 'boolean',
 } as const;
 
 export type ContextKey = keyof typeof CONTEXT_KEYS;

@@ -1,6 +1,7 @@
 import { app, type Session, type WebContents } from 'electron';
 import { mediaPermission, type PermissionPolicy } from '../core/security/permissions.ts';
 import { withCharset } from '../core/encoding.ts';
+import { redactHeaders } from '../core/content.ts';
 import { NO_SCRIPT_CSP, type SiteSettings } from '../core/security/site-settings.ts';
 import { CHROME_ORIGIN, INTERNAL_SCHEME, RUFFLE_SCHEME } from '../core/security/url-policy.ts';
 
@@ -61,6 +62,17 @@ export function uiPreferences(preload: string) {
  * them to identify the browser.
  */
 export const flashTabs = new Set<number>();
+
+/**
+ * Tabs (by WebContents id) whose page is being loaded without images (Delay Image Loading).
+ * Load Images takes a tab out until its next page.
+ */
+export const heldImageTabs = new Set<number>();
+
+/** The response headers of each tab's last main document, for Show HTTP Headers. Secret values are removed as they arrive. */
+export interface DocumentHeaders { url: string; status: string; headers: [string, string][] }
+export const documentHeaders = new Map<number, DocumentHeaders>();
+const MAX_DOCUMENT_HEADERS = 300;
 
 function originOf(url: string | undefined): string | undefined {
   try { return url ? new URL(url).origin : undefined; } catch { return undefined; }
@@ -129,6 +141,7 @@ export function hardenWebSession(ses: Session, policy: PermissionPolicy<WebConte
     const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(details.url)?.[1]?.toLowerCase();
     if ((scheme === 'http' || scheme === 'https' || scheme === 'ws' || scheme === 'wss') && !(await mayConnect().catch(() => false))) return callback({ cancel: true });
     const type = details.resourceType;
+    if (type === 'image' && heldImageTabs.has(details.webContentsId ?? -1)) return callback({ cancel: true });
     // Gopher opens raw TCP connections: allow it only as a top-level page the user can see,
     // never as an image, frame, script or fetch issued by a page.
     if (scheme === 'gopher' && type !== 'mainFrame') return callback({ cancel: true });
@@ -164,6 +177,12 @@ export function hardenWebSession(ses: Session, policy: PermissionPolicy<WebConte
   // combines by taking the strictest, so this can only ever remove abilities.
   ses.webRequest.onHeadersReceived((details, callback) => {
     if (details.resourceType !== 'mainFrame' && details.resourceType !== 'subFrame') return callback({});
+    if (details.resourceType === 'mainFrame' && details.webContentsId !== undefined) {
+      const id = details.webContentsId;
+      documentHeaders.delete(id);
+      if (documentHeaders.size >= MAX_DOCUMENT_HEADERS) documentHeaders.delete(documentHeaders.keys().next().value!);
+      documentHeaders.set(id, { url: details.url, status: String(details.statusLine ?? '').slice(0, 200), headers: redactHeaders(details.responseHeaders) });
+    }
     const headers = { ...(details.responseHeaders ?? {}) };
     let changed = false;
     // Repair Text Encoding: the charset in the Content-Type header outranks the page's own <meta>.

@@ -105,6 +105,17 @@ The page's part runs only on the user's command, in its own isolated world (1010
 
 Text Size inserts a constant user style sheet (`webContents.insertCSS`, user origin) chosen by size; nothing from a page is put into it.
 
+### Page content and drawing (media, images, frames, forms, links, headers, display)
+
+- Page scripts for these commands run only on the user's command, in isolated world 1012, and return plain data checked in `app/core/content.ts` (types, sizes, schemes). Form properties are read through the isolated world's own `HTMLFormElement.prototype`, so a field named `action` cannot change what is checked. *(smoke: "a field named \"action\" cannot redirect the check")*
+- **Copy Video Frame** draws the frame to a canvas in the isolated world. A video from another site without its permission taints the canvas and the command refuses; it is not worked around. *(smoke: "a video from another site is refused, not worked around")*
+- **Submit Form** sends only to `http`/`https` addresses, asks in a native dialog before an encrypted page's form goes out unencrypted, submits with `requestSubmit` (the page's own checks run) only if the form still goes where it was checked to go, and the navigation passes the tab's guard like any other. *(smoke: "a form that sends to a local file is not sent")*
+- Background images, Reload Image and Print Image accept only `http`/`https` (and, for background images, `data:image/...`) addresses; saving goes through the ordinary download path. Copy Background Image fetches in the tab's session and sends cookies only to the page's own site. *(smoke: "a background image naming a local file is refused", "Print Image opens no local file")*
+- Frame commands act only on the frame of the last right-click, and only while it is still inside the active tab showing the same page. View Frame Source opens only what the page itself could have opened.
+- **List of Links** and **Show HTTP Headers** are script-free internal pages with every page string escaped. Only `http`, `https` and `gopher` links are links there (a local file or internal page is shown as text). Header values whose names look like cookies or credentials are replaced by "(hidden)" when the headers arrive, so they are never kept; request headers are never shown. Both lists live in memory only and a private window's are dropped when it closes. *(smoke: "local files, internal pages and scripts are listed as text, not links", "cookies and tokens are shown as (hidden)")*
+- Display switches (dark mode, page colours, font, underlines, background images, line wrap, text-only zoom) are one user style sheet built in `app/core/display.ts` from settings and per-tab switches; nothing from a page goes into it, and a font name must be plain text. Stored display settings cannot be changed from a private window. *(unit tests; smoke: "a font name that is not plain text is refused", "a private window cannot change the display settings")*
+- **Toggle UI** hides every bar, but Escape (from the page or the interface) and opening the palette always bring them back. *(smoke: "Escape in the page brings it back")*
+
 ### Tabs, groups and windows
 
 - Group and window names are typed by the user but treated as text: `cleanName` (app/core/tabs.ts) removes control, direction-override and invisible characters and bounds the length (40 and 60 characters); the interface shows them with `textContent`, and the window title is set by the main process. The session file is re-validated on load like every other profile file.

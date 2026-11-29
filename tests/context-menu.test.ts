@@ -73,6 +73,21 @@ describe('context menu', () => {
     expect(ids({ inBrowserUi: true })).toEqual([]);
   });
 
+  it('offers media, frame and form commands where they apply', () => {
+    const video = ids({ mediaType: 'video', srcURL: 'https://e.example/v.webm' });
+    for (const id of ['page.media-play-pause', 'page.media-mute', 'page.picture-in-picture', 'page.capture-video-frame']) expect(video).toContain(id);
+    const audio = ids({ mediaType: 'audio', srcURL: 'blob:https://e.example/1' });
+    expect(audio).toContain('page.media-speed');
+    expect(audio).not.toContain('page.picture-in-picture');
+    expect(ids({ inFrame: true })).toContain('page.reload-frame');
+    expect(ids({})).not.toContain('page.reload-frame');
+    expect(ids({ formControl: true }).slice(0, 2)).toEqual(['page.submit-form', 'page.reset-form']);
+    expect(ids({ isEditable: true })).toContain('page.reset-form');
+    expect(ids({ inBrowserUi: true, isEditable: true })).not.toContain('page.reset-form');
+    const img = contextMenuItems({ ...base, mediaType: 'image', srcURL: 'file:///x.png' });
+    expect(img.find((i) => 'id' in i && i.id === 'page.reload-image')).toMatchObject({ enabled: false });
+  });
+
   it('only names commands that exist in the catalog with matching arguments', () => {
     const catalog = loadCatalog();
     expect(checkCatalog(catalog).errors).toEqual([]);
@@ -80,6 +95,7 @@ describe('context menu', () => {
     const targets: Partial<ContextTarget>[] = [
       {}, { linkURL: 'https://e.example/' }, { mediaType: 'image', srcURL: 'https://e.example/i.png', hasImageContents: true },
       { selectionText: 'x' }, { isEditable: true, misspelledWord: 'teh', dictionarySuggestions: ['the'] },
+      { mediaType: 'video', srcURL: 'https://e.example/v.webm' }, { mediaType: 'audio', srcURL: '' }, { inFrame: true }, { formControl: true },
     ];
     for (const t of targets) {
       for (const item of contextMenuItems({ ...base, ...t })) {

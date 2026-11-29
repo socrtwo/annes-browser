@@ -29,6 +29,10 @@ export interface ContextTarget {
   };
   /** The click was in the browser's own interface, not in a page. */
   inBrowserUi: boolean;
+  /** The click was inside a frame of the page, not its top-level document. */
+  inFrame?: boolean;
+  /** The click was on a form control (a field, a button, a list). */
+  formControl?: boolean;
 }
 
 export type ContextItem =
@@ -74,9 +78,11 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       { id: 'edit.select-all', enabled: f.canSelectAll },
     );
     if (t.inBrowserUi) return trimSeparators(items);
-    items.push(SEP);
+    items.push(SEP, { id: 'page.submit-form', args: { x, y } }, { id: 'page.reset-form', args: { x, y } }, SEP);
   } else if (t.inBrowserUi) {
     return [];
+  } else if (t.formControl) {
+    items.push({ id: 'page.submit-form', args: { x, y } }, { id: 'page.reset-form', args: { x, y } }, SEP);
   }
 
   if (t.linkURL && isOpenable(t.linkURL)) {
@@ -103,6 +109,9 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       { id: 'file.save-image', args: { url: src }, enabled: /^https?:/i.test(src) },
       { id: 'edit.copy-image', args: { x, y }, enabled: t.hasImageContents },
       { id: 'edit.copy-image-location', args: { url: src } },
+      { id: 'page.reload-image', args: { url: src, x, y }, enabled: /^https?:/i.test(src) },
+      { id: 'file.print-image', args: { url: src }, enabled: /^https?:/i.test(src) },
+      { id: 'page.image-properties', args: { url: src, x, y } },
       SEP,
     );
   }
@@ -113,6 +122,18 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       { id: 'tab.open-media', args: { url: src }, enabled: isOpenable(src) },
       { id: 'file.save-media', args: { url: src }, enabled: /^https?:/i.test(src) },
       { id: 'edit.copy-media-url', args: { url: src } },
+      SEP,
+    );
+  }
+  if (t.mediaType === 'video' || t.mediaType === 'audio') {
+    items.push(
+      { id: 'page.media-play-pause', args: { x, y } }, { id: 'page.media-mute', args: { x, y } }, { id: 'page.media-loop', args: { x, y } },
+      { id: 'page.media-speed', args: { x, y } }, { id: 'page.media-controls', args: { x, y } },
+      ...(t.mediaType === 'video' ? [
+        { id: 'page.picture-in-picture', args: { x, y } },
+        { id: 'page.capture-video-frame', args: { x, y } },
+        { id: 'page.capture-video-frame', args: { x, y, mode: 'save' }, label: 'Save Video Frame As…' },
+      ] : []),
       SEP,
     );
   }
@@ -134,6 +155,8 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       { id: 'view.page-source' }, { id: 'page.info' }, SEP,
     );
   }
+
+  if (t.inFrame) items.push({ id: 'page.reload-frame' }, { id: 'page.view-frame-source' }, { id: 'file.save-frame-as' }, SEP);
 
   items.push({ id: 'tools.inspect-element', args: { x, y } });
   return trimSeparators(items);

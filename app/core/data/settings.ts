@@ -1,4 +1,5 @@
 import { isLanguageTag } from '../locale.ts';
+import { DEFAULT_DISPLAY, type DisplaySetting, isDisplay } from '../display.ts';
 import { DEFAULT_TOOLBAR, isToolbarOrder, TEXT_SIZES, type TextSize } from '../toolbar.ts';
 import { readJson, writeJsonAtomic } from './storage.ts';
 
@@ -36,6 +37,8 @@ export interface Settings {
   sidebar: SidebarSetting;
   /** The tab strip down the side of the window instead of across the top, and narrowed to icons. */
   tabStrip: TabStripSetting;
+  /** How pages are drawn (font, colours, dark mode, link underlines, delayed images) and the interface's colours. */
+  display: DisplaySetting;
 }
 
 export interface TabStripSetting {
@@ -171,11 +174,12 @@ export const DEFAULT_SETTINGS: Settings = {
   textSize: 'medium',
   sidebar: { position: 'left', webPanel: '' },
   tabStrip: { vertical: false, collapsed: false },
+  display: { ...DEFAULT_DISPLAY },
 };
 
 /** A deep copy, so a caller can never change the store's (or the defaults') nested objects. */
 function copySettings(s: Settings): Settings {
-  return { ...s, bars: { ...s.bars }, proxy: { ...s.proxy }, contact: { ...s.contact }, toolbar: { ...s.toolbar, buttons: [...s.toolbar.buttons] }, sidebar: { ...s.sidebar }, tabStrip: { ...s.tabStrip } };
+  return { ...s, bars: { ...s.bars }, proxy: { ...s.proxy }, contact: { ...s.contact }, toolbar: { ...s.toolbar, buttons: [...s.toolbar.buttons] }, sidebar: { ...s.sidebar }, tabStrip: { ...s.tabStrip }, display: { ...s.display } };
 }
 
 export interface KnownIds {
@@ -237,6 +241,7 @@ export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
   take('textSize', (v) => (TEXT_SIZES as readonly unknown[]).includes(v));
   take('sidebar', isSidebar);
   take('tabStrip', isTabStrip);
+  take('display', isDisplay);
   return { settings: copySettings(out), rejected };
 }
 

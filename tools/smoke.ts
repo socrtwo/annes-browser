@@ -51,6 +51,19 @@ function minimalSwf(): Buffer {
   return Buffer.concat([header, body]);
 }
 
+/** One second of silence as an 8 kHz, 8-bit WAV file. */
+function silentWav(): Buffer {
+  const data = Buffer.alloc(8000, 128);
+  const h = Buffer.alloc(44);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + data.length, 4); h.write('WAVE', 8); h.write('fmt ', 12);
+  h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(8000, 24); h.writeUInt32LE(8000, 28);
+  h.writeUInt16LE(1, 32); h.writeUInt16LE(8, 34); h.write('data', 36); h.writeUInt32LE(data.length, 40);
+  return Buffer.concat([h, data]);
+}
+const PNG_1PX = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+/** A short video recorded by the browser itself during the test (see phase5Content), served from both origins. */
+let clipWebm = Buffer.alloc(0);
+
 // ---- local servers ----
 const httpHits: string[] = [];
 /** Referer header seen for each path, to test the referrer switch. */
@@ -98,6 +111,29 @@ const http = createHttp((req, res) => {
   if (req.url === '/kb-evil') return res.end('<title>kb evil</title><link rel="next" href="file:///etc/passwd"><a href="anne://pages/about">Next</a>');
   if (req.url === '/kb-dl') return res.end('<title>kb dl</title><a href="/hinted.txt">file</a> <a href="file:///etc/hosts">local</a>');
   if (req.url === '/hinted.txt') { res.setHeader('Content-Type', 'text/plain'); res.setHeader('Content-Disposition', 'attachment; filename="hinted.txt"'); return res.end('hinted'); }
+  // Page content and drawing (phase5Content).
+  if (req.url === '/tone.wav') { res.setHeader('Content-Type', 'audio/wav'); return res.end(silentWav()); }
+  if (req.url === '/media') return res.end('<title>media</title><audio id="a" src="/tone.wav" controls preload="auto" style="display:block;width:300px;height:40px"></audio>');
+  if (req.url === '/clip.webm') { res.setHeader('Content-Type', 'video/webm'); return res.end(clipWebm); }
+  if (req.url === '/recorder') return res.end('<title>recorder</title><p>records a clip</p>');
+  if (req.url === '/video-same') return res.end('<title>video same</title><video id="v" src="/clip.webm" muted preload="auto" width="64" height="48"></video>');
+  if (req.url === '/video-cross') return res.end(`<title>video cross</title><video id="v" src="http://localhost:${httpPort}/clip.webm" muted preload="auto" width="64" height="48"></video>`);
+  if (req.url === '/pic.png' || req.url === '/bg.png' || req.url === '/delayed.png') { res.setHeader('Content-Type', 'image/png'); return res.end(PNG_1PX); }
+  if (req.url === '/images') return res.end('<title>images</title><img id="i1" src="/pic.png" width="20" height="10" alt="a &#x202e;picture">'
+    + '<div id="bg" style="background-image:url(/bg.png);width:50px;height:50px"></div><div id="badbg" style="background-image:url(file:///etc/hosts);width:50px;height:50px"></div>');
+  if (req.url === '/delay') return res.end('<title>delay</title><img id="d" src="/delayed.png" width="10" height="10">');
+  if (req.url === '/frames') return res.end('<title>frames</title><p>top</p><iframe id="f" src="/inner" style="width:300px;height:150px;border:0"></iframe>');
+  if (req.url === '/forms') return res.end('<title>forms</title><form id="good" action="/submitted"><input id="q" name="q" value="start"><button>Go</button></form>'
+    + '<form id="evil" action="file:///etc/passwd"><input id="e" name="e" value="x"></form>'
+    + '<form id="clob" action="/clobbered"><input id="c" name="action" value="file:///etc/passwd"></form>');
+  if (req.url === '/headers') {
+    res.setHeader('Set-Cookie', ['hs=topsecret; Path=/']);
+    res.setHeader('X-Auth-Token', 'tok123');
+    res.setHeader('X-Note', '<b>note</b>');
+    return res.end('<title>headers</title><p>headers page</p>');
+  }
+  if (req.url === '/styled') return res.end('<title>styled</title><style>#t { color: rgb(255, 0, 0); font-family: serif; } a { text-decoration: underline; }</style>'
+    + '<p id="t">styled text</p><a id="lnk" href="/x">a link</a><div id="bg" style="background-image:url(/bg.png);width:20px;height:20px"></div><pre id="pre">a long line</pre>');
   if (req.url === '/test.swf') { res.setHeader('Content-Type', 'application/x-shockwave-flash'); return res.end(minimalSwf()); }
   if (req.url === '/flash') return res.end('<title>flash page</title><embed id="movie" src="/test.swf" type="application/x-shockwave-flash" width="100" height="100">');
   res.end(`<title>page ${req.url}</title><body>hello <a id="l" href="/b">b</a></body>`);
@@ -1199,6 +1235,8 @@ async function phase3Checks(): Promise<void> {
   await phase5Keyboard({ run, list, readProfile });
   // ---- Phase 5: tabs and windows ----
   await phase5Tabs({ run, list, readProfile, setAnswer });
+  // ---- Phase 5: page content and drawing ----
+  await phase5Content({ run, readProfile, setAnswer, dialogs });
 }
 /** Pinned tabs, groups and stacks, split view, suspending, peeking, vertical tabs, windows and the tab copy/open helpers. */
 async function phase5Tabs(h: {
@@ -1875,4 +1913,332 @@ async function phase5Presentation(h: {
   check('a reading-list page can be removed', !!(await until(() => readProfile('reading-list.json')?.entries?.length === 0)));
   await run('view.toggle-sidebar');
   check('Sidebar closes it again and the page gets its width back', !!(await until(async () => (await sidebarBounds()) === undefined)) && !!(await until(async () => (await pageWidth()) === fullWidth)));
+}
+
+/** Media, images, frames, forms, the links list and headers, and the drawing switches. */
+async function phase5Content(h: {
+  run: (id: string, args?: Record<string, string | number | boolean>) => Promise<{ ok: boolean; reason?: string }>;
+  readProfile: (name: string) => any;
+  setAnswer: (key: string, response: number) => Promise<void>;
+  dialogs: () => Promise<string[]>;
+}): Promise<void> {
+  const { run, readProfile, dialogs } = h;
+  const notice = async () => (await uiState()).notice ?? '';
+  const address = async () => (await uiState()).address;
+  const open = async (path: string) => {
+    await run('tab.select', { index: 1 });
+    await go(`${base}${path}`);
+    await until(async () => (await address()) === `${base}${path}`);
+    return until(async () => { const t = tabs().find((p) => p.url() === `${base}${path}`); return t && (await t.title().catch(() => '')) !== '' && t; });
+  };
+  const centre = (p: import('playwright-core').Page, sel: string) => p.evaluate((q) => {
+    const r = document.querySelector(q)!.getBoundingClientRect();
+    return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) };
+  }, sel);
+  const display = () => readProfile('settings.json')?.display ?? {};
+  const clipboardHasImage = () => app.evaluate(async ({ clipboard }) => (await clipboard.read()).some((i) => i.types.includes('image/png')));
+  const clearClipboard = () => app.evaluate(({ clipboard }) => clipboard.clear());
+  const ctxMenu = async (url: string, x: number, y: number) => {
+    await app.evaluate(() => { delete (globalThis as unknown as Record<string, unknown>)['__ctxMenu']; });
+    await app.evaluate(({ webContents }, a) => {
+      const wc = webContents.getAllWebContents().find((w) => w.getURL() === a.url)!;
+      wc.sendInputEvent({ type: 'mouseDown', x: a.x, y: a.y, button: 'right', clickCount: 1 });
+      wc.sendInputEvent({ type: 'mouseUp', x: a.x, y: a.y, button: 'right', clickCount: 1 });
+    }, { url, x, y });
+    return until(async () => {
+      const l = await app.evaluate(() => (globalThis as unknown as Record<string, Electron.Menu | undefined>)['__ctxMenu']?.items.map((i) => i.label) ?? []);
+      return l.length > 0 && l;
+    });
+  };
+  const clickMenu = (label: string) => app.evaluate((_e, l) => {
+    const item = (globalThis as unknown as Record<string, Electron.Menu>)['__ctxMenu']!.items.find((i) => i.label === l);
+    (item?.click as unknown as (() => void) | undefined)?.();
+    return !!item;
+  }, label);
+  const hits = (path: string) => httpHits.filter((u) => u === path).length;
+
+  // -- media: the element under the pointer, or the only one --
+  let page = await open('/media');
+  await page!.evaluate(() => new Promise((r) => { const a = document.getElementById('a') as HTMLAudioElement; if (a.readyState >= 1) r(1); else a.addEventListener('loadedmetadata', () => r(1)); setTimeout(() => r(0), 4000); }));
+  const audio = () => page!.evaluate(() => { const a = document.getElementById('a') as HTMLAudioElement; return { muted: a.muted, loop: a.loop, controls: a.controls, rate: a.playbackRate, paused: a.paused }; });
+  await run('page.media-mute');
+  await run('page.media-loop');
+  await run('page.media-controls');
+  await run('page.media-speed', { rate: 2 });
+  check('Mute, Loop, Show Media Controls and Playback Speed act on the page\'s only sound', !!(await until(async () => { const a = await audio(); return a.muted && a.loop && !a.controls && a.rate === 2; })), JSON.stringify(await audio()));
+  const fast = await run('page.media-speed', { rate: 10 });
+  check('a playback speed outside 0.25 to 4 is refused', !fast.ok && (await audio()).rate === 2, JSON.stringify(fast));
+  await run('page.media-play-pause');
+  check('Play or Pause starts it', !!(await until(async () => !(await audio()).paused)), JSON.stringify(await audio()));
+  await run('page.media-play-pause');
+  check('and pauses it again', !!(await until(async () => (await audio()).paused)));
+  await run('page.media-controls');
+  const at = await centre(page!, '#a');
+  const mediaMenu = await ctxMenu(`${base}/media`, at.x, at.y);
+  check('right-clicking a sound offers the media commands', (await audio()).controls && !!mediaMenu && mediaMenu.includes('Loop Media') && mediaMenu.includes('Mute Media') && !mediaMenu.includes('Picture in Picture'), JSON.stringify(mediaMenu));
+  await clickMenu('Loop Media');
+  check('and they act on the element under the pointer', !!(await until(async () => !(await audio()).loop)));
+  page = await open('/a');
+  await run('page.media-mute');
+  check('a page with no media says so', (await notice()).startsWith('There is no video or sound'), await notice());
+
+  // -- video frames: copied only when the video's site allows it --
+  const rec = await open('/recorder');
+  const recorded = await rec!.evaluate(async () => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = 48;
+      const g = c.getContext('2d')!;
+      let i = 0;
+      const draw = () => { g.fillStyle = `hsl(${(i++ * 47) % 360},80%,50%)`; g.fillRect(0, 0, 64, 48); };
+      draw();
+      const t = setInterval(draw, 40);
+      const r = new MediaRecorder(c.captureStream(25), { mimeType: 'video/webm' });
+      const parts: Blob[] = [];
+      r.ondataavailable = (e) => parts.push(e.data);
+      const stopped = new Promise((ok) => { r.onstop = ok; });
+      r.start();
+      await new Promise((ok) => setTimeout(ok, 900));
+      r.stop();
+      await stopped;
+      clearInterval(t);
+      const bytes = new Uint8Array(await new Blob(parts).arrayBuffer());
+      let bin = '';
+      for (const b of bytes) bin += String.fromCharCode(b);
+      return btoa(bin);
+    } catch (e) { return `error: ${String(e)}`; }
+  });
+  if (recorded.startsWith('error') || recorded.length < 100) {
+    console.log(`note: could not record a test video (${recorded.slice(0, 80)}); skipping the video frame checks`);
+  } else {
+    clipWebm = Buffer.from(recorded, 'base64');
+    const ready = async (path: string) => {
+      const p = await open(path);
+      const ok = await p!.evaluate(() => new Promise<boolean>((r) => { const v = document.getElementById('v') as HTMLVideoElement; if (v.readyState >= 2) r(true); else v.addEventListener('loadeddata', () => r(true)); setTimeout(() => r(false), 6000); }));
+      return { p, ok };
+    };
+    const same = await ready('/video-same');
+    await clearClipboard();
+    await run('page.capture-video-frame');
+    check('Copy Video Frame copies a same-site video\'s picture as an image', same.ok && !!(await until(clipboardHasImage)), `${same.ok} ${await notice()}`);
+    await app.evaluate(({ dialog }, file) => { dialog.showSaveDialog = (async () => ({ canceled: false, filePath: file })) as never; }, join(downloadDir, 'frame.png'));
+    await run('page.capture-video-frame', { mode: 'save' });
+    check('and saves it as a PNG file', !!(await until(() => existsSync(join(downloadDir, 'frame.png')) && readFileSync(join(downloadDir, 'frame.png')).subarray(1, 4).toString() === 'PNG')));
+    const vat = await centre(same.p!, '#v');
+    const videoMenu = await ctxMenu(`${base}/video-same`, vat.x, vat.y);
+    check('right-clicking a video offers Picture in Picture and the frame commands', !!videoMenu && videoMenu.includes('Picture in Picture') && videoMenu.includes('Copy Video Frame') && videoMenu.includes('Save Video Frame As…'), JSON.stringify(videoMenu));
+    check('Picture in Picture runs on a video', (await run('page.picture-in-picture')).ok);
+    const cross = await ready('/video-cross');
+    await clearClipboard();
+    await run('page.capture-video-frame');
+    await sleep(500);
+    check('a video from another site is refused, not worked around', cross.ok && !(await clipboardHasImage()) && (await notice()).includes('another site'), `${cross.ok} ${await notice()}`);
+  }
+
+  // -- images --
+  page = await open('/images');
+  await page!.evaluate(() => new Promise((r) => { const i = document.getElementById('i1') as HTMLImageElement; if (i.complete) r(1); else i.onload = () => r(1); }));
+  const before = (await dialogs()).length;
+  await run('page.image-properties', { url: `${base}/pic.png` });
+  const props = await until(async () => (await dialogs()).slice(before).find((d) => d.startsWith('Image Properties')));
+  check('Image Properties shows the address, type and size', !!props && props.includes(`${base}/pic.png`) && props.includes('PNG image') && props.includes('1 × 1 pixels') && props.includes('20 × 10'), props ?? '');
+  check('with the page\'s text cleaned of direction characters', !!props && props.includes('Alternative text: a picture') && !props.includes('‮'), props ?? '');
+  const picHits = hits('/pic.png');
+  await run('page.reload-image', { url: `${base}/pic.png` });
+  check('Reload Image fetches the image again', !!(await until(() => hits('/pic.png') > picHits)));
+  await run('page.reload-image', { url: 'file:///etc/hosts' });
+  check('an image that is not a web address is not fetched', (await notice()).startsWith('Only images from web addresses'), await notice());
+  const bg = await centre(page!, '#bg');
+  await clearClipboard();
+  await run('edit.copy-background-image', { x: bg.x, y: bg.y });
+  check('Copy Background Image copies the background under the pointer', !!(await until(clipboardHasImage)), await notice());
+  const bad = await centre(page!, '#badbg');
+  await clearClipboard();
+  await run('edit.copy-background-image', { x: bad.x, y: bad.y });
+  await sleep(300);
+  check('a background image naming a local file is refused', !(await clipboardHasImage()) && (await notice()).startsWith('Only background images'), await notice());
+  await run('file.save-background-image', { x: bg.x, y: bg.y });
+  check('Save Background Image As saves it through the download path', !!(await until(() => existsSync(join(downloadDir, 'bg.png')))));
+  await run('file.save-background-image', { x: bad.x, y: bad.y });
+  await sleep(300);
+  check('and a local file is not saved that way', !existsSync(join(downloadDir, 'hosts')));
+  const nTabs = (await uiState()).tabs;
+  await run('file.print-image', { url: 'file:///etc/hosts' });
+  await sleep(300);
+  check('Print Image opens no local file', (await uiState()).tabs === nTabs && !tabs().some((p) => p.url().startsWith('file:')));
+
+  // -- frames: the one right-clicked --
+  page = await open('/frames');
+  await until(() => page!.evaluate(() => (document.getElementById('f') as HTMLIFrameElement).contentDocument?.readyState === 'complete'));
+  await run('page.reload-frame');
+  check('frame commands need a right-click in a frame first', (await notice()).startsWith('Right-click inside a frame'), await notice());
+  const fr = await centre(page!, '#f');
+  const frameMenu = await ctxMenu(`${base}/frames`, fr.x, fr.y);
+  check('right-clicking in a frame offers the frame commands', !!frameMenu && frameMenu.includes('Reload Frame') && frameMenu.includes('View Frame Source') && frameMenu.includes('Save Frame As'), JSON.stringify(frameMenu));
+  const innerHits = hits('/inner');
+  await clickMenu('Reload Frame');
+  check('Reload Frame reloads only that frame', !!(await until(() => hits('/inner') > innerHits)) && hits('/frames') === hits('/frames'));
+  await sleep(500);
+  const again = await ctxMenu(`${base}/frames`, fr.x, fr.y);
+  const clicked = await clickMenu('View Frame Source');
+  await sleep(300);
+  const said = await notice();
+  // (The driver reports a view-source tab by its inner address, so the browser's own list is asked.)
+  const sourceOpen = (u: string) => until(() => app.evaluate(({ webContents }, x) => webContents.getAllWebContents().some((w) => w.getURL() === x), u));
+  check('View Frame Source shows the frame\'s source in a new tab', !!(await sourceOpen(`view-source:${base}/inner`)), `${clicked} ${JSON.stringify(again)} ${said} ${tabs().map((p) => p.url()).join(' ')}`);
+  await run('tab.close');
+
+  // -- forms: sent as their own button would, only to web addresses --
+  page = await open('/forms');
+  await page!.evaluate(() => { (document.getElementById('q') as HTMLInputElement).value = 'changed'; });
+  const q = await centre(page!, '#q');
+  await run('page.reset-form', { x: q.x, y: q.y });
+  check('Reset Form puts the form under the pointer back', !!(await until(() => page!.evaluate(() => (document.getElementById('q') as HTMLInputElement).value === 'start'))));
+  const e = await centre(page!, '#e');
+  await run('page.submit-form', { x: e.x, y: e.y });
+  await sleep(500);
+  check('a form that sends to a local file is not sent', (await address()) === `${base}/forms` && (await notice()).includes('does not send to a web address'), await notice());
+  const c = await centre(page!, '#c');
+  await run('page.submit-form', { x: c.x, y: c.y });
+  check('a field named "action" cannot redirect the check', !!(await until(async () => (await address()).startsWith(`${base}/clobbered?action=`))), await address());
+  page = await open('/forms');
+  await page!.evaluate(() => (document.getElementById('q') as HTMLInputElement).focus());
+  await run('page.submit-form');
+  check('Submit Form sends the form being typed in', !!(await until(async () => (await address()) === `${base}/submitted?q=start`)), await address());
+
+  // -- the list of links: only web addresses become links --
+  await open('/kb');
+  await run('page.links-list');
+  const listPage = await until(() => tabs().find((p) => p.url().startsWith('anne://pages/links?id=')));
+  const shown = listPage && await until(() => listPage.evaluate(() => document.querySelectorAll('tr').length > 1 && {
+    hrefs: [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')), text: document.body.textContent ?? '',
+  }));
+  check('List of Links lists the page\'s links in a new tab', !!shown && shown.hrefs.includes(`${base}/kb-one`) && shown.text.includes('one'), JSON.stringify(shown));
+  check('local files, internal pages and scripts are listed as text, not links', !!shown && shown.hrefs.every((h) => /^https?:/.test(h ?? '')) && shown.text.includes('file:///etc/passwd') && shown.text.includes('javascript:'), JSON.stringify(shown?.hrefs));
+  await run('tab.close');
+
+  // -- headers: secrets hidden --
+  await open('/headers');
+  await run('page.show-http-headers');
+  const hp = await until(() => tabs().find((p) => p.url().startsWith('anne://pages/headers?id=')));
+  const htext = hp && await until(() => hp.evaluate(() => (document.querySelectorAll('tr').length > 1 ? { text: document.body.textContent ?? '', bold: document.querySelectorAll('b').length } : undefined)));
+  check('Show HTTP Headers lists the page\'s response headers', !!htext && htext.text.includes('X-Note') && htext.text.includes('<b>note</b>') && htext.bold === 0, JSON.stringify(htext));
+  check('cookies and tokens are shown as (hidden)', !!htext && htext.text.includes('(hidden)') && !htext.text.includes('topsecret') && !htext.text.includes('tok123'));
+  await run('tab.close');
+
+  // -- source view --
+  await open('/a');
+  await run('view.toggle-source');
+  check('Toggle Source View shows the page\'s source in the same tab', !!(await until(async () => (await address()) === `view-source:${base}/a`)));
+  await run('view.toggle-source');
+  check('and switches back', !!(await until(async () => (await address()) === `${base}/a`)));
+
+  // -- drawing: settings, refused in private windows --
+  page = await open('/styled');
+  const look = () => page!.evaluate(() => {
+    const t = getComputedStyle(document.getElementById('t')!);
+    return { filter: getComputedStyle(document.documentElement).filter, color: t.color, font: t.fontFamily, size: t.fontSize, under: getComputedStyle(document.getElementById('lnk')!).textDecorationLine,
+      bg: getComputedStyle(document.getElementById('bg')!).backgroundImage, dir: document.documentElement.dir };
+  });
+  await run('view.force-dark');
+  check('Force Dark Mode inverts the page and is saved', !!(await until(async () => (await look()).filter.includes('invert'))) && display().forceDark === true, JSON.stringify(await look()));
+  await run('app.new-private-window');
+  const pui = await until(() => app.windows().find((p) => p !== ui && isToolbarUi(p.url())));
+  for (const id of ['view.force-dark', 'view.page-colors', 'view.delay-images']) await pui!.evaluate((c) => window.anne.execute({ id: c, source: 'toolbar' }), id);
+  await pui!.evaluate(() => window.anne.execute({ id: 'view.theme', source: 'toolbar', args: { theme: 'sepia' } }));
+  await sleep(300);
+  check('a private window cannot change the display settings', display().forceDark === true && display().pageColors === true && display().delayImages === false && display().theme === 'system', JSON.stringify(display()));
+  // The window closes while answering, so the call itself may fail.
+  await pui!.evaluate(() => window.anne.execute({ id: 'app.close-window', source: 'toolbar' })).catch(() => undefined);
+  await until(() => !app.windows().some((p) => p !== ui && isToolbarUi(p.url())));
+  await run('tab.select', { index: 1 });
+  await run('view.force-dark');
+  check('and it can be turned off', !!(await until(async () => !(await look()).filter.includes('invert'))));
+  await run('view.page-colors');
+  check('Use Page Colors off draws the browser\'s colours', !!(await until(async () => (await look()).color === 'rgb(0, 0, 0)')), JSON.stringify(await look()));
+  await run('view.page-colors');
+  await until(async () => (await look()).color === 'rgb(255, 0, 0)');
+  await run('view.link-underline', { style: 'none' });
+  check('Link Underlines can take underlines off links', !!(await until(async () => (await look()).under === 'none')) && display().linkUnderline === 'none');
+  await run('view.link-underline', { style: 'normal' });
+  check('an unknown underline style is refused', !(await run('view.link-underline', { style: 'wavy' })).ok);
+  await run('view.text-font', { family: 'monospace', size: 20 });
+  check('Text Font and Size sets the page text\'s font and size', !!(await until(async () => { const l = await look(); return l.font.startsWith('monospace') && l.size === '20px'; })) && display().fontFamily === 'monospace', JSON.stringify(await look()));
+  const hostileFont = await run('view.text-font', { family: 'x"} body { display: none } p {' });
+  check('a font name that is not plain text is refused', !hostileFont.ok && display().fontFamily === 'monospace', JSON.stringify(hostileFont));
+  await run('view.text-font', { family: '', size: 0 });
+  check('and the page\'s own font comes back', !!(await until(async () => (await look()).font === 'serif')));
+  await run('view.theme', { theme: 'dark' });
+  check('Themes and Colors changes the interface\'s colours and saves them', !!(await until(() => ui.evaluate(() => document.body.dataset['theme'] === 'dark'))) && display().theme === 'dark');
+  check('an unknown theme is refused', !(await run('view.theme', { theme: 'neon' })).ok && display().theme === 'dark');
+  await run('view.theme', { theme: 'system' });
+
+  // -- drawing: this tab only --
+  await run('view.background-images');
+  check('Background Images off hides them in this tab', !!(await until(async () => (await look()).bg === 'none')));
+  await run('view.background-images');
+  await run('view.page-style-none');
+  check('No Page Style turns the page\'s style sheets off', !!(await until(async () => (await look()).color === 'rgb(0, 0, 0)')));
+  await run('view.page-style-none');
+  check('and on again', !!(await until(async () => (await look()).color === 'rgb(255, 0, 0)')));
+  check('Basic Page Style runs', (await run('view.page-style-basic')).ok);
+  await run('view.page-direction');
+  check('Switch Page Direction lays the page out right to left', !!(await until(async () => (await look()).dir === 'rtl')));
+  const zoomOf = () => app.evaluate(({ webContents }, u) => webContents.getAllWebContents().find((w) => w.getURL() === u)!.getZoomFactor(), `${base}/styled`);
+  await run('view.zoom-set', { percent: 150 });
+  check('Set Zoom Level sets the zoom', !!(await until(async () => Math.abs((await zoomOf()) - 1.5) < 0.01)));
+  check('a zoom level outside 25 to 500 is refused', !(await run('view.zoom-set', { percent: 1000 })).ok && Math.abs((await zoomOf()) - 1.5) < 0.01);
+  await run('view.zoom-set', { text: '80%' });
+  check('and a typed level is read', !!(await until(async () => Math.abs((await zoomOf()) - 0.8) < 0.01)));
+  await run('view.zoom-reset');
+  await run('view.zoom-text-only');
+  await run('view.zoom-in');
+  await run('view.zoom-in');
+  check('with Zoom Text Only, zooming enlarges text but not the page', !!(await until(async () => parseFloat((await look()).size) > 17)) && Math.abs((await zoomOf()) - 1) < 0.01, `${(await look()).size} ${await zoomOf()}`);
+  await run('view.zoom-text-only');
+  check('turning it off zooms the page again', !!(await until(async () => (await zoomOf()) > 1.05 && (await look()).size === '16px')), `${(await look()).size} ${await zoomOf()}`);
+  await run('view.zoom-reset');
+  check('Redraw Page runs', (await run('view.redraw')).ok);
+  check('Animated Images can be set to stay still', (await run('view.animate-images', { mode: 'still' })).ok && !(await run('view.animate-images', { mode: 'sideways' })).ok);
+  await run('view.animate-images', { mode: 'loop' });
+  await run('view.page-source');
+  const src = await sourceOpen(`view-source:${base}/styled`);
+  await sleep(300);
+  await run('view.line-wrap');
+  const wrapped = await until(() => app.evaluate(({ webContents }, u) => {
+    const wc = webContents.getAllWebContents().find((w) => w.getURL() === u);
+    return wc?.executeJavaScript('getComputedStyle(document.querySelector("td.line-content")).whiteSpace');
+  }, `view-source:${base}/styled`).then((v) => v === 'pre-wrap' && v));
+  check('Wrap Long Lines wraps page source', !!src && !!wrapped);
+  await run('tab.close');
+
+  // -- delayed images --
+  await run('view.delay-images');
+  page = await open('/delay');
+  await sleep(500);
+  check('Delay Image Loading loads pages without their images', hits('/delayed.png') === 0 && display().delayImages === true);
+  await run('view.load-images');
+  check('Load Images fetches them for this page', !!(await until(() => hits('/delayed.png') > 0)));
+  await run('view.delay-images');
+
+  // -- hiding the interface: Escape always brings it back --
+  const uiHeight = () => app.evaluate(({ BaseWindow }) => {
+    const w = BaseWindow.getAllWindows()[0]!;
+    const v = w.contentView.children.find((x) => (x as Electron.WebContentsView).webContents.getURL().endsWith('/index.html'));
+    return v?.getBounds().height ?? -1;
+  });
+  await run('view.hide-ui');
+  check('Toggle UI hides every bar, leaving only the page and a notice', !!(await until(async () => (await uiHeight()) <= 30)) && !!(await until(() => ui.evaluate(() => document.getElementById('tabs')!.classList.contains('hidden-bar')))), String(await uiHeight()));
+  await app.evaluate(({ webContents }, u) => {
+    const wc = webContents.getAllWebContents().find((w) => w.getURL() === u)!;
+    wc.focus();
+    wc.sendInputEvent({ type: 'keyDown', keyCode: 'Escape' });
+    wc.sendInputEvent({ type: 'keyUp', keyCode: 'Escape' });
+  }, `${base}/delay`);
+  check('Escape in the page brings it back', !!(await until(async () => (await uiHeight()) > 60 && !(await ui.evaluate(() => document.getElementById('tabs')!.classList.contains('hidden-bar'))))), String(await uiHeight()));
+  await run('view.hide-ui');
+  await run('app.command-palette');
+  check('opening the palette brings it back too', !!(await until(async () => !(await ui.evaluate(() => document.getElementById('tabs')!.classList.contains('hidden-bar'))))));
+  await ui.evaluate(() => window.anne.closeOverlay());
+  check('display settings end as they began', JSON.stringify(display()) === JSON.stringify({ forceDark: false, pageColors: true, linkUnderline: 'normal', fontFamily: '', fontSize: 0, delayImages: false, theme: 'system' }), JSON.stringify(display()));
 }

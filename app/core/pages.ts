@@ -1,5 +1,6 @@
 import type { CommandRecord, Lineage } from './catalog/types.ts';
 import { escapeHtml } from './gopher/render.ts';
+import type { HeadersReport, LinksReport } from './content.ts';
 import { type ReaderDoc, readerSourceUrl } from './reader.ts';
 
 /**
@@ -145,6 +146,31 @@ export function readerPage(doc: ReaderDoc): string {
 export function readerExpiredPage(original: string | null): string {
   const url = readerSourceUrl(original);
   return page('Reader View', `<h1>Reader View</h1><p>This reader view is no longer kept.</p>${url ? `<p><a href="${escapeHtml(url)}">Open the original page</a> and choose Reader View again.</p>` : ''}`);
+}
+
+/**
+ * List of Links: every link the page had, with its text. Only web and Gopher addresses are links
+ * here (followed from this page, under the navigation policy); others are shown as text only.
+ */
+export function linksPage(r: LinksReport): string {
+  const rows = r.links.map((l, i) => `<tr><td class="m">${i + 1}</td><td>${escapeHtml(l.text || '(no text)')}</td><td>${
+    l.openable ? `<a href="${escapeHtml(l.href)}">${escapeHtml(l.href.slice(0, 300))}</a>` : `<code>${escapeHtml(l.href)}</code> <span class="tag">not opened from here</span>`}</td></tr>`);
+  return page(`Links: ${r.title}`, `<h1>Links</h1><p class="m">${r.links.length} link${r.links.length === 1 ? '' : 's'} on <code>${escapeHtml(r.url.slice(0, 300))}</code>`
+    + `${r.truncated ? ' (the first ones only)' : ''}. Only web addresses can be opened from this list.</p>`
+    + (rows.length ? `<table><tr><th>#</th><th>Text</th><th>Address</th></tr>${rows.join('')}</table>` : '<p>This page has no links.</p>'));
+}
+
+/** Show HTTP Headers: the response headers of the page's document. Secret values were removed before they were kept. */
+export function headersPage(r: HeadersReport): string {
+  const rows = r.headers.map(([k, v]) => `<tr><th><code>${escapeHtml(k)}</code></th><td><code>${escapeHtml(v)}</code></td></tr>`);
+  return page(`Headers: ${r.title}`, `<h1>HTTP headers</h1><p class="m">Sent by the server with <code>${escapeHtml(r.url.slice(0, 300))}</code>.`
+    + ' Cookies and credentials are shown as (hidden). Headers your browser sent are not shown.</p>'
+    + `<p><code>${escapeHtml(r.status)}</code></p><table>${rows.join('')}</table>`);
+}
+
+/** Shown when a list of links or headers is no longer kept. */
+export function reportExpiredPage(): string {
+  return page('No longer available', '<h1>No longer available</h1><p>This list is no longer kept. Choose the command again on the page.</p>');
 }
 
 export function notFoundPage(): string {

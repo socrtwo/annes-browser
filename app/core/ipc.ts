@@ -161,6 +161,10 @@ export interface WindowState {
   prompt?: PromptState;
   /** Split view: 'horizontal' is side by side, 'vertical' one above the other; `linked`: links open in the other half. */
   split?: { orientation: 'horizontal' | 'vertical'; linked: boolean; locked: boolean };
+  /** The interface's colour scheme, when it is not the system's. */
+  theme?: 'light' | 'dark' | 'sepia' | 'contrast';
+  /** Every bar and panel is hidden (Toggle UI). */
+  uiHidden?: true;
 }
 
 export interface BookmarkPanel {
@@ -205,6 +209,8 @@ export interface Prefs {
   /** Toolbar arrangement and lock. */
   toolbar: { buttons: string[]; locked: boolean };
   textSize: string;
+  /** How pages are drawn, and the interface's colour scheme. */
+  display: { forceDark: boolean; pageColors: boolean; linkUnderline: 'normal' | 'none' | 'heavy'; fontFamily: string; fontSize: number; delayImages: boolean; theme: 'system' | 'light' | 'dark' | 'sepia' | 'contrast' };
   sidebarPosition: 'left' | 'right' | 'floating';
   /** The current page's site and its exceptions, when the page is a web page. */
   site?: { host: string; rules: Record<'javascript' | 'popups' | 'referrer' | 'httpsOnly', 'default' | 'allow' | 'block'> };

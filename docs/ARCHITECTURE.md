@@ -49,6 +49,8 @@ The rule that matters: **`app/core` never imports Electron.** That is what makes
 | `data/settings.ts` | Settings schema, defaults, validation and the settings store |
 | `data/url-store.ts` | Capped, searchable page list: the model for both bookmarks and history |
 | `menu/context.ts` | Which commands a right-click offers, given what was clicked |
+| `content.ts` | Checks for what page scripts report (media, images, forms, links, headers), the form-sending decision, and the in-memory shelf for the links and headers pages |
+| `display.ts` | Display settings and the one user style sheet put into pages (text size, font, colours, dark mode, underlines, background images, line wrap) |
 | `pages.ts` | Script-free internal pages (home, about, stub explanations, archaeology) |
 
 ## How a command runs
@@ -124,7 +126,7 @@ catalog/census/names/*.yaml + overrides.yaml ──match──▶ items linked t
 
 | File (under `userData/profile/`) | Holds | Written |
 |---|---|---|
-| `settings.json` | Layout, keymap, home page, search template | Immediately on change |
+| `settings.json` | Layout, keymap, home page, search template, display (font, colours, dark mode, delayed images, interface theme) | Immediately on change |
 | `bookmarks.json` | Bookmarks (flat list, up to 10,000) | 200 ms after a change |
 | `history.json` | Visited pages (up to 5,000, oldest dropped) | 1 s after a change, and on quit |
 | `reading-list.json` | Pages kept to read later, with read/unread (up to 2,000) | 200 ms after a change |

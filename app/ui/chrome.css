@@ -5,6 +5,11 @@
 @media (prefers-color-scheme: dark) {
   :root { --bg: #24231f; --bar: #32302b; --ink: #ebe8df; --muted: #a39d8c; --line: #4a473f; --accent: #8fc1ff; --sel: #2b3f5a; }
 }
+/* Themes chosen in Preferences (Interface colours). Built in; nothing is loaded from elsewhere. */
+body[data-theme="light"] { color-scheme: light; --bg: #e9e6dc; --bar: #f7f5ef; --ink: #1c1b18; --muted: #6d675a; --line: #c9c5b8; --accent: #0b4f9c; --sel: #dbe7f7; }
+body[data-theme="dark"] { color-scheme: dark; --bg: #24231f; --bar: #32302b; --ink: #ebe8df; --muted: #a39d8c; --line: #4a473f; --accent: #8fc1ff; --sel: #2b3f5a; }
+body[data-theme="sepia"] { color-scheme: light; --bg: #e8dcc2; --bar: #f4ead3; --ink: #3b2f1e; --muted: #7a6748; --line: #c8b48c; --accent: #8a4b08; --sel: #ead3a8; }
+body[data-theme="contrast"] { color-scheme: dark; --bg: #000; --bar: #000; --ink: #fff; --muted: #ffff00; --line: #fff; --accent: #00ffff; --sel: #1a3fff; }
 /* Private windows: a distinct, darker frame so they are never mistaken for normal ones. */
 body.private { --bg: #2b2438; --bar: #3a3149; --ink: #efeaf7; --muted: #b5aac8; --line: #574b6b; --accent: #c9a8ff; --sel: #4a3d63; }
 * { box-sizing: border-box; }

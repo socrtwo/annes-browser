@@ -80,6 +80,11 @@ const TEXT_SIZE_PERCENT: Record<TextSize, number> = { smallest: 70, smaller: 85,
  * keywords, or not at all) follows; text the page fixes in pixels, and every image,
  * keeps its size. It is a constant per size: nothing from a page goes into it.
  */
+/** How much a text size scales text, in percent (100 for Medium). */
+export function textSizePercent(size: TextSize): number {
+  return TEXT_SIZE_PERCENT[size];
+}
+
 export function textSizeCss(size: TextSize): string | undefined {
   const p = TEXT_SIZE_PERCENT[size];
   return p === 100 ? undefined : `html { font-size: ${p}% !important; }`;

@@ -2,7 +2,7 @@
 # that the catalog did not have. Added 2026-11-28 with catalog/census/overrides/netscape.yaml.
 
 # ---- file ----
-- { id: file.save-frame-as, label: Save Frame As, category: file, description: "Save a copy of the selected frame's page to a file.", status: implement, phase: 5, platforms: [desktop], requires: [filesystem] }
+- { id: file.save-frame-as, label: Save Frame As, category: file, description: "Save a copy of the page in the frame last right-clicked, through the ordinary download dialog. Frames from web addresses only.", status: implement, phase: 5, platforms: [desktop], requires: [filesystem, network] }
 
 # ---- bookmark ----
 - { id: bookmark.new-bookmark, label: New Bookmark, aliases: [Insert Bookmark], category: bookmark, description: "Add a bookmark in the bookmark manager by typing its name and address.", status: implement, phase: 3, platforms: [desktop, android], args: [{ name: name, type: string, optional: true }, { name: url, type: url, optional: true }, { name: parent, type: number, optional: true }] }

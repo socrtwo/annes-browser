@@ -11,6 +11,7 @@ import { DEFAULT_TOOLBAR, parseToolbarOrder, TEXT_SIZE_LABELS, TEXT_SIZES, type 
 import { troubleshootingInfo } from '../core/pages.ts';
 import { type SiteSettings, siteOf, type Switch, SWITCHES } from '../core/security/site-settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
+import type { ReportShelf } from '../core/content.ts';
 import { cleanUsername, type CredentialStore, loginOrigin } from '../core/data/credential-store.ts';
 import { canonicalEncoding, detectEncoding, ENCODING_CHOICES, MAX_DETECT_BYTES } from '../core/encoding.ts';
 import { CONTACT_FIELDS, fillContact, fillLogin, planContact, readLogin } from './forms.ts';
@@ -22,12 +23,11 @@ import type { CommandRegistry } from '../core/registry.ts';
 import { sanitizeFilename } from '../core/security/downloads.ts';
 import { decideNavigation, displayUrl, PAGES_ORIGIN, searchUrl } from '../core/security/url-policy.ts';
 import type { Downloads } from './downloads.ts';
+import { registerContent, setZoom, stepZoom } from './content.ts';
 import { registerKeyNav } from './keynav.ts';
 import { registerTabs } from './tabs.ts';
 import type { SavedWindow } from '../core/data/session.ts';
 import type { BrowserWindow } from './window.ts';
-
-const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
 
 export interface Services {
   settings: SettingsStore;
@@ -36,6 +36,8 @@ export interface Services {
   removeSiteCookies(w: BrowserWindow, row: number): Promise<void>;
   logins: CredentialStore;
   readerShelf: ReaderShelf;
+  /** Lists of links and headers waiting to be shown in an internal page. */
+  reports: ReportShelf;
   /** Folder (inside the profile) that print previews are written to. */
   previewDir(): string;
   /** Show the window's menus as one menu, at its top-left corner or at a point in the window. */
@@ -106,13 +108,10 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     const f = webContents.getFocusedWebContents();
     return f && (w.isUiContents(f) || w.isWebPanel(f)) ? f : w.activeContents;
   };
-  const zoom = (w: BrowserWindow, direction: 1 | -1) => {
-    const wc = w.activeContents;
-    if (!wc) return;
-    const now = wc.getZoomFactor();
-    const next = direction > 0 ? ZOOM_STEPS.find((z) => z > now + 0.001) : ZOOM_STEPS.findLast((z) => z < now - 0.001);
-    if (next !== undefined) wc.setZoomFactor(next);
-  };
+  // Page content and drawing: media, images, frames, forms, links, headers, display switches.
+  registerContent(registry, { settings: s.settings, reports: s.reports });
+  /** Zoom steps; with Zoom Text Only on in the tab, they scale its text instead (content.ts). */
+  const zoom = (w: BrowserWindow, direction: 1 | -1) => stepZoom(w, direction);
   const remember = (w: BrowserWindow, patch: Parameters<SettingsStore['update']>[0]) => {
     // Private windows never write to the profile.
     if (!w.isPrivate) s.settings.update(patch);
@@ -211,7 +210,7 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   // ---- view ----
   on('view.zoom-in', (w) => zoom(w, 1));
   on('view.zoom-out', (w) => zoom(w, -1));
-  on('view.zoom-reset', (w) => w.activeContents?.setZoomFactor(1));
+  on('view.zoom-reset', (w) => setZoom(w, 1));
   on('view.full-screen', (w) => w.win.setFullScreen(!w.win.isFullScreen()));
   on('view.page-source', (w) => {
     const url = w.activeContents?.getURL();

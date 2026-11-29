@@ -6,7 +6,8 @@ import { BAR_ROOT, type BookmarkStore, MENU_ROOT } from '../core/data/bookmark-s
 import { IPC, type FindState, type GroupState, type Overlay, type PromptState, type WindowState, type ListItem, type BookmarkForm, type BookmarkPanel, type ListKind, type SidebarPanel } from '../core/ipc.ts';
 import type { SavedWindow } from '../core/data/session.ts';
 import { cleanName, duplicateIndexes, type GroupColor, MAX_GROUP_NAME, MAX_GROUPS, MAX_WINDOW_NAME, moveInOrder, nextGroup, nextGroupColor, normalizeOrder, sortOrder, tabSite } from '../core/tabs.ts';
-import { securityOf, shownButtons, textSizeCss } from '../core/toolbar.ts';
+import { securityOf, shownButtons, textSizePercent } from '../core/toolbar.ts';
+import { pageCss, type TabDisplay } from '../core/display.ts';
 import { chordFromInput, isTypingChord, type OS } from '../core/keys/chord.ts';
 import { displayBinding, KeyDispatcher, type KeyResult, resolveKeymap, type ResolvedBinding } from '../core/keys/resolver.ts';
 import type { ContextTarget } from '../core/menu/context.ts';
@@ -16,7 +17,7 @@ import {
   type NavigationDecision, PAGES_ORIGIN, RUFFLE_BASE, searchUrl,
 } from '../core/security/url-policy.ts';
 import type { Context } from '../core/when/when.ts';
-import { adopt, flashTabs, uiPreferences, webPreferences } from './security.ts';
+import { adopt, flashTabs, heldImageTabs, uiPreferences, webPreferences } from './security.ts';
 import { SEARCH_ENGINES } from '../core/data/settings.ts';
 import { type SiteSettings, siteOf, SWITCHES } from '../core/security/site-settings.ts';
 
@@ -126,8 +127,16 @@ function shortUrl(full: string): string {
 /** The last address each tab was asked to load, for tabs whose navigation has not committed yet. */
 const requested = new WeakMap<WebContents, string>();
 
-/** The text-size style sheet inserted into each page, so it can be taken out again. */
+/** The user style sheet inserted into each page (text size, font, colours...), so it can be taken out again. */
 const textSheets = new WeakMap<WebContents, { css: string; key: Promise<string> }>();
+
+/** Per-tab drawing switches (background images, line wrap, text-only zoom). Not stored; a suspended tab forgets them. */
+export const tabDisplays = new WeakMap<WebContents, TabDisplay>();
+
+/** The frame of the last right-click in a tab, for the frame commands. Kept while the tab shows the same page. */
+interface ContextFrame { contents: WebContents; frame: Electron.WebFrameMain; pageUrl: string }
+
+const NO_BARS = { tabs: false, toolbar: false, address: false, bookmarks: false, status: false, menu: false };
 
 export class BrowserWindow {
   readonly win: BaseWindow;
@@ -206,6 +215,9 @@ export class BrowserWindow {
   name = '';
   /** Links handed over by other programs never open in this window. */
   protected = false;
+  /** Every bar and panel is hidden, leaving only the page (Toggle UI). Escape brings them back. */
+  uiHidden = false;
+  private contextFrame: ContextFrame | undefined;
 
   private readonly host: WindowHost;
 
@@ -383,6 +395,12 @@ export class BrowserWindow {
       'ui.verticalTabsCollapsed': this.verticalCollapsed,
       'window.alwaysOnTop': this.win.isAlwaysOnTop(),
       'window.protected': this.protected,
+      'ui.hidden': this.uiHidden,
+      'view.forceDark': settings.display.forceDark,
+      'view.pageColors': settings.display.pageColors,
+      'view.delayImages': settings.display.delayImages,
+      'view.backgroundImages': (wc && tabDisplays.get(wc)?.backgroundImages) !== false,
+      'view.zoomTextOnly': (wc && tabDisplays.get(wc)?.zoomTextOnly) === true,
     };
   }
 
@@ -406,7 +424,7 @@ export class BrowserWindow {
     const wc = this.activeContents;
     const url = wc?.getURL() ?? '';
     const settings = this.host.settings.get();
-    const { bars } = settings;
+    const bars = this.shownBars();
     const address = wc && url !== HOME_URL ? displayUrl(url) : '';
     return {
       bars: { tabs: bars.tabs, toolbar: bars.toolbar, address: bars.address, bookmarks: bars.bookmarks, status: bars.status },
@@ -416,7 +434,7 @@ export class BrowserWindow {
       ...(this.bookmarksShown() && { bookmarks: this.bookmarkPanel() }),
       toolbar: { buttons: shownButtons(settings.toolbar.buttons, this.hasMenuButton()), locked: settings.toolbar.locked },
       ...(wc && securityOf(url) !== undefined && { security: securityOf(url)! }),
-      ...(this.sidebarOpen && { sidebar: {
+      ...(this.sidebarOpen && !this.uiHidden && { sidebar: {
         panel: this.sidebarPanel, docked: settings.sidebar.position !== 'floating', position: settings.sidebar.position,
         ...(this.webPanel && { webPanel: displayUrl(this.webPanel.view.webContents.getURL() || requested.get(this.webPanel.view.webContents) || '').slice(0, 500) }),
       } }),
@@ -429,8 +447,9 @@ export class BrowserWindow {
         engine: Object.entries(SEARCH_ENGINES).find(([, e]) => e.template === settings.searchTemplate)?.[0] ?? '',
         engines: Object.entries(SEARCH_ENGINES).map(([id, e]) => ({ id, label: e.label })),
         homePage: displayUrl(settings.homePage),
-        bars: { ...bars },
+        bars: { ...settings.bars },
         fullUrls: settings.fullUrls,
+        display: { ...settings.display },
         readOnly: this.isPrivate,
         toolbar: { buttons: [...settings.toolbar.buttons], locked: settings.toolbar.locked },
         textSize: settings.textSize,
@@ -460,7 +479,9 @@ export class BrowserWindow {
         };
       }),
       ...(this.groups.size > 0 && { groups: this.groupsInOrder().map((g) => this.groupState(g)) }),
-      ...(this.verticalTabs && { verticalTabs: { collapsed: this.verticalCollapsed } }),
+      ...(this.verticalTabs && !this.uiHidden && { verticalTabs: { collapsed: this.verticalCollapsed } }),
+      ...(settings.display.theme !== 'system' && { theme: settings.display.theme }),
+      ...(this.uiHidden && { uiHidden: true as const }),
       ...(this.prompt && { prompt: { ...this.prompt, ...(this.prompt.args && { args: { ...this.prompt.args } }) } }),
       ...(this.split && { split: { orientation: this.split.orientation, linked: this.split.linked, locked: this.split.locked === this.active } }),
       address: wc && url !== HOME_URL ? displayUrl(url) : '',
@@ -503,7 +524,7 @@ export class BrowserWindow {
   applyBars(): void {
     if (this.win.isDestroyed()) return;
     const settings = this.host.settings.get();
-    this.win.setMenuBarVisibility(settings.bars.menu && !this.hasMenuButton());
+    this.win.setMenuBarVisibility(this.shownBars().menu && !this.hasMenuButton());
     // The position was changed from another window: this one's sidebar closes rather than jump.
     if (settings.sidebar.position !== this.sidebarPositionShown) {
       this.sidebarPositionShown = settings.sidebar.position;
@@ -531,7 +552,8 @@ export class BrowserWindow {
    */
   private applyTextSize(wc: WebContents, newDocument: boolean): void {
     if (wc.isDestroyed()) return;
-    const css = textSizeCss(this.host.settings.get().textSize);
+    const settings = this.host.settings.get();
+    const css = pageCss(textSizePercent(settings.textSize), settings.display, tabDisplays.get(wc));
     const previous = textSheets.get(wc);
     if (!newDocument && previous?.css === css) return;
     textSheets.delete(wc);
@@ -541,6 +563,42 @@ export class BrowserWindow {
 
   private changed(): void {
     this.host.changed(this);
+  }
+
+  /** Put a tab's user style sheet in again after its drawing switches changed. */
+  refreshPageStyle(wc: WebContents | undefined = this.activeContents): void {
+    if (wc && this.owns(wc) && !this.isUiContents(wc)) this.applyTextSize(wc, false);
+  }
+
+  /** The bars shown now: the settings, or none while the interface is hidden. */
+  private shownBars(): typeof NO_BARS {
+    return this.uiHidden ? { ...NO_BARS } : this.host.settings.get().bars;
+  }
+
+  /** Hide every bar and panel, leaving only the page, or bring them back. */
+  setUiHidden(hidden: boolean): void {
+    if (this.uiHidden === hidden) return;
+    this.uiHidden = hidden;
+    if (hidden) {
+      this.endPeek();
+      this.activeContents?.focus();
+    }
+    this.relayout();
+    this.changed();
+  }
+
+  /**
+   * The frame of the last right-click in the active tab, if the tab still shows the page it was in
+   * and the frame still exists. Only frames inside that tab are ever returned.
+   */
+  contextFrameOf(): Electron.WebFrameMain | undefined {
+    const c = this.contextFrame;
+    const wc = this.activeContents;
+    if (!c || !wc || c.contents !== wc || wc.isDestroyed() || wc.getURL() !== c.pageUrl) return undefined;
+    try {
+      if (c.frame.isDestroyed() || c.frame.detached) return undefined;
+      return wc.mainFrame.framesInSubtree.some((f) => f.frameToken === c.frame.frameToken && f.processId === c.frame.processId) ? c.frame : undefined;
+    } catch { return undefined; }
   }
 
   keysFor(command: string): string[] | undefined {
@@ -637,7 +695,8 @@ export class BrowserWindow {
   private relayout(): void {
     if (this.win.isDestroyed()) return;
     const { width, height } = this.win.getContentBounds();
-    const { bars, sidebar } = this.host.settings.get();
+    const { sidebar } = this.host.settings.get();
+    const bars = this.shownBars();
     const vertical = this.verticalTabs && bars.tabs;
     const top = (bars.tabs && !vertical ? TABS_HEIGHT : 0) + (bars.toolbar || bars.address ? BAR_HEIGHT : 0) + (bars.bookmarks ? BOOKMARKS_HEIGHT : 0)
       + (this.findOpen ? FIND_HEIGHT : 0) + (this.prompt ? PROMPT_HEIGHT : 0) + (this.notice ? NOTICE_HEIGHT : 0);
@@ -645,7 +704,7 @@ export class BrowserWindow {
     const pageHeight = Math.max(0, height - top - bottom);
     // From the left: the vertical tab strip, a sidebar docked on the left, the page, a sidebar docked on the right.
     const tabsWidth = vertical ? Math.min(this.verticalCollapsed ? VTABS_COLLAPSED : VTABS_WIDTH, Math.max(0, width - 200)) : 0;
-    const docked = this.sidebarOpen && sidebar.position !== 'floating';
+    const docked = this.sidebarOpen && !this.uiHidden && sidebar.position !== 'floating';
     const sideWidth = docked ? Math.min(SIDEBAR_WIDTH, Math.max(0, width - 200 - tabsWidth)) : 0;
     const sideX = sidebar.position === 'left' ? tabsWidth : width - sideWidth;
     const pageX = tabsWidth + (docked && sidebar.position === 'left' ? sideWidth : 0);
@@ -672,7 +731,7 @@ export class BrowserWindow {
       this.win.contentView.removeChildView(this.sidebarView);
       this.sidebarAttached = false;
     }
-    const web = this.sidebarOpen && this.sidebarPanel === 'web' ? this.webPanel?.view : undefined;
+    const web = this.sidebarOpen && !this.uiHidden && this.sidebarPanel === 'web' ? this.webPanel?.view : undefined;
     if (web) {
       this.attachBelowUi(web, this.webPanelAttached);
       this.webPanelAttached = true;
@@ -840,6 +899,8 @@ export class BrowserWindow {
 
   /** Open an overlay (palette or a list panel), or close it with `undefined`. */
   setOverlay(overlay: Overlay | undefined): void {
+    // The palette and panels are part of the interface: opening one brings the rest back too.
+    if (overlay !== undefined && this.uiHidden) { this.uiHidden = false; this.changed(); }
     if (this.overlay === overlay) return;
     this.overlay = overlay;
     // A floating sidebar list is that overlay: it closes with it.
@@ -1800,8 +1861,19 @@ export class BrowserWindow {
     });
     wc.on('before-input-event', (event, input) => this.onKey(event, input, true, wc));
     wc.on('context-menu', (_e, params) => {
-      if (tab === this.active) this.host.contextMenu(this, toTarget(params, false));
+      if (tab !== this.active) return;
+      this.contextFrame = params.frame ? { contents: wc, frame: params.frame, pageUrl: wc.getURL() } : undefined;
+      this.host.contextMenu(this, toTarget(params, false));
     });
+    // Delay Image Loading: each new page in this tab starts with its images held back.
+    const holdImages = () => {
+      if (this.host.settings.get().display.delayImages) heldImageTabs.add(wc.id);
+      else heldImageTabs.delete(wc.id);
+    };
+    holdImages();
+    const wcId = wc.id;
+    wc.once('destroyed', () => heldImageTabs.delete(wcId));
+    wc.on('did-start-navigation', (details) => { if (details.isMainFrame && !details.isSameDocument) holdImages(); });
 
     // History: main-frame loads only, never in private windows.
     // Backstop for the JavaScript switch. A service worker installed while scripts were allowed can
@@ -1858,6 +1930,12 @@ export class BrowserWindow {
         this.endKeyCapture();
       }
     }
+    // While the interface is hidden, Escape always brings it back: the user is never left without a way out.
+    if (this.uiHidden && input.key === 'Escape' && !input.control && !input.alt && !input.meta && !input.shift) {
+      event.preventDefault();
+      this.setUiHidden(false);
+      return;
+    }
     // Pass Next Key: one key from the active page goes to the page untouched.
     if (this.passNext && fromPage && from === this.activeContents && !['Shift', 'Control', 'Alt', 'Meta', 'AltGraph', 'CapsLock'].includes(input.key)) {
       this.passNext = false;
@@ -1892,6 +1970,7 @@ function toTarget(p: Electron.ContextMenuParams, inBrowserUi: boolean): ContextT
   return {
     x: p.x, y: p.y, linkURL: p.linkURL, linkText: p.linkText, srcURL: p.srcURL, mediaType: p.mediaType, hasImageContents: p.hasImageContents,
     selectionText: p.selectionText, isEditable: p.isEditable, misspelledWord: p.misspelledWord,
+    inFrame: !!p.frame && p.frame.parent !== null, formControl: p.formControlType !== 'none' && p.formControlType !== undefined,
     dictionarySuggestions: p.dictionarySuggestions, inBrowserUi,
     editFlags: {
       canUndo: p.editFlags.canUndo, canRedo: p.editFlags.canRedo, canCut: p.editFlags.canCut,
