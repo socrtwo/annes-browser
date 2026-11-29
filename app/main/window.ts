@@ -60,6 +60,21 @@ export interface WindowHost {
   closed(win: BrowserWindow): void;
 }
 
+/**
+ * A key mode that reads the keyboard itself for a while: link hints, a mark's letter. Keys reach it
+ * here in the main process, before the page sees them.
+ */
+export interface KeyCapture {
+  /** Shown in the toolbar's mode badge. */
+  label: string;
+  /** The tab it belongs to. It ends when that tab stops being shown, navigates or closes. */
+  contents: WebContents;
+  /** A key press in that tab. True if the key was used; it then reaches neither the page nor the key dispatcher. */
+  key(input: Input): boolean;
+  /** Called once when the mode ends, for whatever reason. */
+  end(): void;
+}
+
 export interface WindowOptions {
   partition: string;
   isPrivate: boolean;
@@ -127,6 +142,12 @@ export class BrowserWindow {
   private findTab: Tab | undefined;
   overlay: Overlay | undefined;
   modal = false;
+  /** A key mode reading the keyboard (hints, a mark's letter), if one is active. */
+  private capture: KeyCapture | undefined;
+  /** The next key pressed in the page goes to the page, not to the key dispatcher. */
+  private passNext = false;
+  /** The find bar searches as the text is typed (otherwise when Enter is pressed). Per window, not stored. */
+  private findIncremental = true;
   layout: string;
   keymap: string;
 
@@ -258,6 +279,8 @@ export class BrowserWindow {
       'window.isFullScreen': this.win.isFullScreen(),
       'window.isPrivate': this.isPrivate,
       'input.modal': this.modal,
+      'tab.caretBrowsing': wc?.isCaretBrowsingEnabled() ?? false,
+      'ui.findIncremental': this.findIncremental,
       'ui.paletteOpen': this.paletteOpen,
       'ui.overlay': this.overlay ?? '',
       'ui.findOpen': this.findOpen,
@@ -334,13 +357,14 @@ export class BrowserWindow {
       canGoForward: wc?.navigationHistory.canGoForward() ?? false,
       loading: wc?.isLoadingMainFrame() ?? false,
       ...(this.overlay !== undefined && { overlay: this.overlay }),
-      ...(this.findOpen && { find: { ...this.findResult } }),
+      ...(this.findOpen && { find: { ...this.findResult, text: this.findText, ...(!this.findIncremental && { incremental: false as const }) } }),
       focusFind: this.focusFind,
       listVersion: this.host.listVersion(),
       listView: `${this.bookmarkFolder}:${this.historySort}`,
       isPrivate: this.isPrivate,
       isBookmarked: wc ? this.host.bookmarks.has(url) : false,
       modal: this.modal,
+      ...(this.keyMode() !== undefined && { keyMode: this.keyMode()! }),
       focusAddress: this.focusAddress,
       focusBookmarks: this.focusBookmarksBar,
       ...(this.notice !== undefined && { notice: this.notice }),
@@ -416,6 +440,58 @@ export class BrowserWindow {
   setLayout(id: string): void {
     this.layout = id;
     this.changed();
+  }
+
+  /** What the mode badge shows besides MODAL: an active key mode, a pending pass-through key, caret browsing. */
+  private keyMode(): string | undefined {
+    if (this.capture) return this.capture.label.slice(0, 40);
+    if (this.passNext) return 'PASS NEXT KEY';
+    return this.activeContents?.isCaretBrowsingEnabled() ? 'CARET' : undefined;
+  }
+
+  /** Start a key mode, ending any other. Keyboard focus goes to its tab. */
+  setKeyCapture(capture: KeyCapture): void {
+    this.endKeyCapture();
+    this.passNext = false;
+    this.capture = capture;
+    this.keys.reset();
+    capture.contents.focus();
+    this.changed();
+  }
+
+  /** End the active key mode (only `which`, if given). */
+  endKeyCapture(which?: KeyCapture): void {
+    const c = this.capture;
+    if (!c || (which && which !== c)) return;
+    this.capture = undefined;
+    try { c.end(); } catch { /* the page may be gone */ }
+    if (!this.win.isDestroyed()) this.changed();
+  }
+
+  /** Send the next key typed in the page to the page, whatever the keymap binds it to. */
+  passNextKey(): void {
+    this.endKeyCapture();
+    this.passNext = true;
+    this.keys.reset();
+    this.activeContents?.focus();
+    this.changed();
+  }
+
+  /** Run another catalog command for this window, as the browser itself (its own checks still apply). */
+  runCommand(id: string, args?: Record<string, unknown>): void {
+    this.host.execute(this, id, 'internal', args);
+  }
+
+  /** Send the window's state again (after a change the window cannot see, such as caret browsing). */
+  refreshState(): void {
+    this.changed();
+  }
+
+  /** Switch find-as-you-type on or off for this window; turning it on opens the find bar. */
+  toggleFindIncremental(): void {
+    this.findIncremental = !this.findIncremental;
+    this.showNotice(this.findIncremental ? 'Find as you type: the page is searched while you type.' : 'Find as you type is off: press Enter in the find bar to search.');
+    this.openFind();
   }
 
   setModal(on: boolean): void {
@@ -588,6 +664,7 @@ export class BrowserWindow {
     // A floating sidebar list is that overlay: it closes with it.
     if (this.sidebarOpen && this.sidebarPanel !== 'web' && this.sidebarPositionShown === 'floating' && overlay !== this.sidebarPanel) this.sidebarOpen = false;
     if (overlay) {
+      this.endKeyCapture();
       this.win.contentView.addChildView(this.ui); // re-adding raises it above the tab
       this.ui.webContents.focus();
     } else {
@@ -790,6 +867,8 @@ export class BrowserWindow {
   private select(tab: Tab): void {
     const previous = this.active;
     if (previous && previous !== tab) {
+      if (this.capture?.contents === previous.view.webContents) this.endKeyCapture();
+      this.passNext = false;
       this.win.contentView.removeChildView(previous.view);
       if (this.findTab === previous) previous.view.webContents.stopFindInPage('keepSelection');
     }
@@ -825,6 +904,7 @@ export class BrowserWindow {
       if (this.closed.length > MAX_CLOSED) this.closed.shift();
     }
     if (this.findTab === tab) this.findTab = undefined;
+    if (this.capture?.contents === tab.view.webContents) this.endKeyCapture();
     this.tabs.splice(index, 1);
     this.win.contentView.removeChildView(tab.view);
     tab.view.webContents.close();
@@ -983,6 +1063,10 @@ export class BrowserWindow {
       this.navigate(url, 'web-content', from, wc);
     };
     wc.on('will-frame-navigate', (details) => check(details, details.url, details.isMainFrame));
+    // A key mode belongs to the document it was started on.
+    wc.on('did-start-navigation', (details) => {
+      if (details.isMainFrame && !details.isSameDocument && this.capture?.contents === wc) this.endKeyCapture();
+    });
     // The status bar shows where the link under the pointer leads.
     wc.on('update-target-url', (_e, target) => {
       if (tab !== this.active) return;
@@ -1009,7 +1093,7 @@ export class BrowserWindow {
       }
       return { action: 'deny' };
     });
-    wc.on('before-input-event', (event, input) => this.onKey(event, input, true));
+    wc.on('before-input-event', (event, input) => this.onKey(event, input, true, wc));
     wc.on('context-menu', (_e, params) => {
       if (tab === this.active) this.host.contextMenu(this, toTarget(params, false));
     });
@@ -1059,8 +1143,23 @@ export class BrowserWindow {
 
   // ---- keys ----
 
-  private onKey(event: { preventDefault(): void }, input: Input, fromPage: boolean): void {
+  private onKey(event: { preventDefault(): void }, input: Input, fromPage: boolean, from?: WebContents): void {
     if (input.type !== 'keyDown') return;
+    // A key mode (hints, a mark's letter) reads keys typed in its own tab; a key anywhere else ends it.
+    if (this.capture) {
+      if (from === this.capture.contents) {
+        if (this.capture.key(input)) { event.preventDefault(); return; }
+      } else if (!['Shift', 'Control', 'Alt', 'Meta'].includes(input.key)) {
+        this.endKeyCapture();
+      }
+    }
+    // Pass Next Key: one key from the active page goes to the page untouched.
+    if (this.passNext && fromPage && from === this.activeContents && !['Shift', 'Control', 'Alt', 'Meta', 'AltGraph', 'CapsLock'].includes(input.key)) {
+      this.passNext = false;
+      this.keys.reset();
+      this.changed();
+      return;
+    }
     const chord = chordFromInput(input);
     if (!chord) return;
     // Modal single-key commands apply to the page, never to typing in the browser's own fields.

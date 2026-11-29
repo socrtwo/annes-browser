@@ -89,6 +89,15 @@ const http = createHttp((req, res) => {
   if (req.url === '/perm') return res.end(`<title>perm</title><iframe src="http://localhost:${httpPort}/inner"></iframe>`);
   if (req.url === '/inner') return res.end('<title>inner</title><p>inner frame</p>');
   if (req.url === '/links') return res.end('<title>links</title><a id="good" href="/linked" style="display:block;padding:20px">good link</a><a id="bad" href="javascript:alert(1)" style="display:block;padding:20px">bad link</a>');
+  // Keyboard browsing: links in view (two ordinary ones, a local file, an internal page, a script link), one far below, a field.
+  if (req.url === '/kb') return res.end('<!doctype html><title>kb</title><link rel="next" href="/kb-next"><input id="field"><p><a id="l1" href="/kb-one">one</a> <a id="l2" href="/kb-two">two</a>'
+    + ' <a id="l3" href="file:///etc/passwd">local</a> <a id="l4" href="anne://pages/about">internal</a> <a id="l5" href="javascript:document.title=1">js</a></p>'
+    + '<div style="height:5000px;width:3000px"></div><a id="l6" href="/kb-bottom">bottom</a>'
+    + '<script>window.__keys = []; addEventListener("keydown", (e) => __keys.push(e.key), true); document.title = "kb ready";</script>');
+  if (req.url === '/kb-next') return res.end('<title>kb next</title><p><a href="/elsewhere">Home</a> <a href="/kb">« Previous</a></p>');
+  if (req.url === '/kb-evil') return res.end('<title>kb evil</title><link rel="next" href="file:///etc/passwd"><a href="anne://pages/about">Next</a>');
+  if (req.url === '/kb-dl') return res.end('<title>kb dl</title><a href="/hinted.txt">file</a> <a href="file:///etc/hosts">local</a>');
+  if (req.url === '/hinted.txt') { res.setHeader('Content-Type', 'text/plain'); res.setHeader('Content-Disposition', 'attachment; filename="hinted.txt"'); return res.end('hinted'); }
   if (req.url === '/test.swf') { res.setHeader('Content-Type', 'application/x-shockwave-flash'); return res.end(minimalSwf()); }
   if (req.url === '/flash') return res.end('<title>flash page</title><embed id="movie" src="/test.swf" type="application/x-shockwave-flash" width="100" height="100">');
   res.end(`<title>page ${req.url}</title><body>hello <a id="l" href="/b">b</a></body>`);
@@ -732,8 +741,8 @@ async function phase3Checks(): Promise<void> {
   check('an unknown command id gives a plain not-found page', !!nf && (await nf.textContent('body'))!.includes('Not found'));
   await ui.evaluate(() => window.anne.execute({ id: 'app.command-palette', source: 'toolbar' }));
   await until(() => ui.evaluate(() => !document.getElementById('palette')!.hidden));
-  await ui.locator('#palette-input').fill('scroll to top');
-  const planned = await until(() => ui.evaluate(() => [...document.querySelectorAll('#palette-list li')].some((li) => li.querySelector('.planned') && li.textContent!.includes('Scroll to Top'))));
+  await ui.locator('#palette-input').fill('open selection as link');
+  const planned = await until(() => ui.evaluate(() => [...document.querySelectorAll('#palette-list li')].some((li) => li.querySelector('.planned') && li.textContent!.includes('Open Selection as Link'))));
   check('the palette finds catalogued commands and marks the unbuilt ones as planned', !!planned);
   await ui.locator('#palette-input').fill('new tab');
   const firstHit = await until(() => ui.evaluate(() => { const li = document.querySelector('#palette-list li'); return li ? { text: li.textContent, planned: !!li.querySelector('.planned') } : undefined; }));
@@ -1186,6 +1195,260 @@ async function phase3Checks(): Promise<void> {
 
   // ---- Phase 5: toolbars, presentation and the sidebar ----
   await phase5Presentation({ run, list, readProfile, setAnswer, dialogs });
+  // ---- Phase 5: keyboard browsing ----
+  await phase5Keyboard({ run, list, readProfile });
+}
+
+/** Link hints, numbered links, the link walk, modes, marks, scrolling, page-structure navigation, find and field edits. */
+async function phase5Keyboard(h: {
+  run: (id: string, args?: Record<string, string | number | boolean>) => Promise<{ ok: boolean; reason?: string }>;
+  list: (kind: string, query?: string) => Promise<{ id: number; title: string; url: string; detail: string }[]>;
+  readProfile: (name: string) => any;
+}): Promise<void> {
+  const { run, list } = h;
+  // Tab 1's page, put back at the end, and the tabs this section opens are closed again.
+  await run('tab.select', { index: 1 });
+  const firstUrl = tabs().length ? (await uiState()).address : '';
+  const notice = async () => (await uiState()).notice ?? '';
+  const badge = () => ui.evaluate(() => { const e = document.getElementById('mode')!; return e.hidden ? '' : e.textContent ?? ''; });
+  // Keys go to the tab showing exactly /kb (others, such as /kb-one, share its prefix).
+  const key = (k: string, mods: string[] = []) => app.evaluate(({ webContents }, a) => {
+    const wc = webContents.getAllWebContents().find((w) => w.getURL() === a.url);
+    if (!wc) throw new Error(`no contents at ${a.url}`);
+    wc.focus();
+    wc.sendInputEvent({ type: 'keyDown', keyCode: a.k, modifiers: a.mods as never });
+    wc.sendInputEvent({ type: 'keyUp', keyCode: a.k, modifiers: a.mods as never });
+  }, { url: `${base}/kb`, k, mods });
+  const open = async (path: string) => {
+    await run('tab.select', { index: 1 });
+    await go(`${base}${path}`);
+    return until(async () => { const t = tabs().find((p) => p.url() === `${base}${path}`); return t && (await t.title().catch(() => '')) !== '' && t; });
+  };
+  const kb = async () => {
+    const t = await open('/kb');
+    await until(async () => (await t!.title()) === 'kb ready');
+    return t!;
+  };
+  const tabCount = async () => (await uiState()).tabs;
+  const labelsShown = (p: import('playwright-core').Page) => p.evaluate(() => document.documentElement.lastElementChild?.tagName === 'DIV' && document.documentElement.lastElementChild.id === '');
+
+  // -- hints: drawn where the page cannot read them; keys read before the page sees them --
+  let page = await kb();
+  await run('input.hints-open');
+  check('Follow Link by Hint labels the links and shows the mode', !!(await until(async () => (await badge()) === 'HINTS')) && !!(await until(() => labelsShown(page))), await badge());
+  const probe = await page.evaluate(() => ({
+    shadow: [...document.querySelectorAll('*')].some((e) => e.shadowRoot !== null),
+    text: document.documentElement.textContent!.includes('ASDF') || /\b[ASDF]\b/.test(document.documentElement.lastElementChild!.textContent ?? ''),
+  }));
+  check('the page cannot reach the labels through the DOM', !probe.shadow && !probe.text, JSON.stringify(probe));
+  await key('D'); // the local-file link
+  await sleep(600);
+  check('a hint on a local-file link opens nothing, as a click would not', page.url() === `${base}/kb` && !tabs().some((p) => p.url().startsWith('file:')) && (await notice()).startsWith('Blocked'), `${page.url()} ${await notice()}`);
+  check('and the hint mode ends', (await badge()) === '' && !(await labelsShown(page)));
+  check('the keys typed for a hint never reached the page', (await page.evaluate(() => (window as unknown as { __keys: string[] }).__keys.length)) === 0);
+  await key('Q');
+  check('(while keys outside a hint mode do reach it)', !!(await until(() => page.evaluate(() => (window as unknown as { __keys: string[] }).__keys.length === 1))));
+  await run('input.hints-open');
+  await until(async () => (await badge()) === 'HINTS');
+  await key('F'); // the internal page
+  await sleep(600);
+  check('a hint cannot open an internal page from a web page', page.url() === `${base}/kb` && !tabs().some((p) => p.url().startsWith('anne://pages/about')), page.url());
+  await run('input.hints-open');
+  await until(async () => (await badge()) === 'HINTS');
+  await key('Escape');
+  check('Escape cancels hints and takes the labels away', !!(await until(async () => (await badge()) === '' && !(await labelsShown(page)))));
+  await run('input.hints-open');
+  await until(async () => (await badge()) === 'HINTS');
+  await key('A');
+  check('typing a label follows that link', !!(await until(() => tabs().some((p) => p.url() === `${base}/kb-one`))));
+
+  page = await kb();
+  let n = await tabCount();
+  await run('input.hints-new-tab');
+  await until(async () => (await badge()) === 'HINTS');
+  await key('S');
+  check('a hint can open a link in a background tab', !!(await until(async () => (await tabCount()) === n + 1)) && tabs().some((p) => p.url() === `${base}/kb-two`) && page.url() === `${base}/kb`);
+  n = await tabCount();
+  await run('input.hints-new-tab');
+  await until(async () => (await badge()) === 'HINTS');
+  await key('D');
+  await sleep(600);
+  check('but not a local file in a new tab, and no empty tab is left', (await tabCount()) === n && !tabs().some((p) => p.url().startsWith('file:')));
+  n = await tabCount();
+  await run('input.hints-multiple');
+  await until(async () => (await badge()).startsWith('HINTS'));
+  await key('A');
+  await key('S');
+  check('several links can be opened from one set of hints', !!(await until(async () => (await tabCount()) === n + 2)) && (await badge()).startsWith('HINTS'));
+  await key('Escape');
+  await until(async () => (await badge()) === '');
+  await app.evaluate(({ clipboard }) => clipboard.writeText(''));
+  await run('input.hints-copy-link');
+  await until(async () => (await badge()) === 'HINTS');
+  await key('A');
+  check('a hint can copy a link\'s address', !!(await until(async () => (await app.evaluate(({ clipboard }) => clipboard.readText())) === `${base}/kb-one`)));
+
+  // -- numbered links (Lynx) --
+  await run('input.view-numbered-links');
+  check('links can be numbered', (await notice()).startsWith('5 links numbered') && !!(await until(() => labelsShown(page))), await notice());
+  await run('input.follow-link-number');
+  await until(async () => (await badge()) === 'NUMBER');
+  await key('2');
+  check('typing a number follows that link', !!(await until(() => page.url() === `${base}/kb-two`)), page.url());
+
+  // -- downloads by hint: the download rules still apply --
+  const dl = await open('/kb-dl');
+  const hits = httpHits.length;
+  await run('input.hints-download');
+  await until(async () => (await badge()) === 'HINTS');
+  await press(`${base}/kb-dl`, 'S'); // the local file
+  await sleep(600);
+  check('a local file cannot be downloaded by hint', httpHits.length === hits && !existsSync(join(downloadDir, 'hosts')));
+  await run('input.hints-download');
+  await until(async () => (await badge()) === 'HINTS');
+  await press(`${base}/kb-dl`, 'A');
+  check('a web link can be downloaded by hint', !!(await until(() => existsSync(join(downloadDir, 'hinted.txt')))) && dl!.url() === `${base}/kb-dl`);
+
+  // -- the link walk and the first field --
+  page = await kb();
+  const focusedId = () => page.evaluate(() => document.activeElement?.id ?? '');
+  await run('input.first-link');
+  check('First Link focuses the first link', !!(await until(async () => (await focusedId()) === 'l1')), await focusedId());
+  await run('input.next-link');
+  check('Next Link moves on', !!(await until(async () => (await focusedId()) === 'l2')));
+  await run('input.last-link');
+  check('Last Link goes to the end', !!(await until(async () => (await focusedId()) === 'l6')));
+  await run('input.previous-link');
+  await run('input.previous-link');
+  await run('input.previous-link');
+  check('Previous Link moves back', !!(await until(async () => (await focusedId()) === 'l3')), await focusedId());
+  await run('input.follow-link');
+  await sleep(600);
+  check('Follow Link on a local-file link opens nothing', page.url() === `${base}/kb`, page.url());
+  await run('input.first-link');
+  await run('input.follow-link');
+  check('Follow Link opens the highlighted link', !!(await until(() => page.url() === `${base}/kb-one`)), page.url());
+  page = await kb();
+  await run('input.focus-input');
+  check('Focus First Text Field puts the cursor in it', !!(await until(async () => (await focusedId()) === 'field')));
+  await run('edit.text-direction');
+  check('Switch Text Direction turns the field right to left', !!(await until(() => page.evaluate(() => (document.getElementById('field') as HTMLInputElement).dir === 'rtl'))));
+  await run('edit.text-direction');
+  check('and back', !!(await until(() => page.evaluate(() => (document.getElementById('field') as HTMLInputElement).dir === 'ltr'))));
+  await run('edit.check-spelling-now');
+  check('Check Document Now checks the field', !!(await until(async () => /Spelling checked|not being checked/.test(await notice()))), await notice());
+
+  // -- scrolling and marks --
+  const scrolled = () => page.evaluate(() => ({ x: scrollX, y: scrollY, h: innerHeight, max: document.documentElement.scrollHeight - document.documentElement.clientHeight }));
+  await run('view.scroll-bottom');
+  check('Scroll to Bottom', !!(await until(async () => { const s = await scrolled(); return s.y > 0 && Math.abs(s.y - s.max) < 2; })), JSON.stringify(await scrolled()));
+  await run('view.scroll-top');
+  check('Scroll to Top', !!(await until(async () => (await scrolled()).y === 0)));
+  await run('view.scroll-page-down');
+  check('Page Down scrolls by about a screen', !!(await until(async () => { const s = await scrolled(); return s.y > s.h / 2 && s.y <= s.h; })), JSON.stringify(await scrolled()));
+  await run('view.scroll-down');
+  const afterLine = (await scrolled()).y;
+  await run('view.scroll-half-page-up');
+  check('Scroll Down and Half Page Up', !!(await until(async () => (await scrolled()).y < afterLine)));
+  await run('view.scroll-percent', { percent: 50 });
+  check('Scroll to Percentage', !!(await until(async () => { const s = await scrolled(); return Math.abs(s.y - s.max / 2) < 2; })), JSON.stringify(await scrolled()));
+  check('a percentage outside 0 to 100 is refused', !(await run('view.scroll-percent', { percent: 150 })).ok && !(await run('view.scroll-percent', { percent: -1 })).ok);
+  await run('view.scroll-far-right');
+  check('Scroll to Right Edge', !!(await until(async () => (await scrolled()).x > 0)));
+  await run('view.scroll-far-left');
+  const marked = await scrolled();
+  await run('input.set-mark', { letter: 'a' });
+  await run('view.scroll-top');
+  await until(async () => (await scrolled()).y === 0);
+  await run('input.jump-mark', { letter: 'a' });
+  check('a mark brings the scroll position back', !!(await until(async () => (await scrolled()).y === marked.y)), JSON.stringify(await scrolled()));
+  await run('view.scroll-top');
+  await until(async () => (await scrolled()).y === 0);
+  await run('input.jump-mark');
+  await until(async () => (await badge()).startsWith('JUMP'));
+  await key('A');
+  check('Jump to Mark reads its letter from the keyboard', !!(await until(async () => (await scrolled()).y === marked.y)));
+  check('a mark must be one letter', !(await run('input.set-mark', { letter: 'ab' })).ok && !(await run('input.jump-mark', { letter: '1' })).ok);
+
+  // -- modes --
+  await run('input.caret-mode');
+  const caret = () => app.evaluate(({ webContents }, u) => webContents.getAllWebContents().find((w) => w.getURL() === u)!.isCaretBrowsingEnabled(), `${base}/kb`);
+  check('Caret Browsing turns the engine\'s caret on for the tab', (await caret()) && !!(await until(async () => (await badge()) === 'CARET')));
+  await run('input.caret-mode');
+  check('and off', !(await caret()) && !!(await until(async () => (await badge()) === '')));
+  n = await tabCount();
+  await run('input.pass-next-key');
+  check('Pass Next Key shows in the mode badge', !!(await until(async () => (await badge()) === 'PASS NEXT KEY')));
+  await key('T', ['control']);
+  await sleep(500);
+  check('the next key goes to the page, not to its command', (await tabCount()) === n && (await badge()) === '');
+  await key('T', ['control']);
+  check('the key after it works as usual', !!(await until(async () => (await tabCount()) === n + 1)));
+  await run('tab.close');
+  await run('tab.select', { index: 1 });
+  await run('view.scroll-top');
+  await run('view.keymap', { keymap: 'vi' });
+  await key('Escape');
+  check('vi: Escape enters modal mode', !!(await until(async () => (await badge()) === 'MODAL')));
+  await key('F');
+  check('vi: F starts hints', !!(await until(async () => (await badge()) === 'HINTS')));
+  await key('Escape');
+  await until(async () => (await badge()) === 'MODAL');
+  await run('input.insert-mode');
+  check('Insert Mode leaves modal mode', !!(await until(async () => (await badge()) === '')));
+  await run('view.keymap', { keymap: 'default' });
+
+  // -- page structure --
+  await run('nav.next-page');
+  check('Next Page follows rel=next', !!(await until(() => page.url() === `${base}/kb-next`)), page.url());
+  await run('nav.previous-page');
+  check('Previous Page follows a link labelled Previous', !!(await until(() => page.url() === `${base}/kb`)), page.url());
+  const evil = await open('/kb-evil');
+  await run('nav.next-page');
+  await sleep(600);
+  check('a next link to a local file or an internal page is not followed', evil!.url() === `${base}/kb-evil` && !tabs().some((p) => p.url().startsWith('file:') || p.url().startsWith('anne://pages/about')), evil!.url());
+  const deep = await open('/kb-dir/sub/page?x=1');
+  await run('nav.up');
+  check('Up drops the query first', !!(await until(() => deep!.url() === `${base}/kb-dir/sub/page`)), deep!.url());
+  await run('nav.up');
+  check('then a path segment', !!(await until(() => deep!.url() === `${base}/kb-dir/sub/`)), deep!.url());
+  await run('nav.up-to-root');
+  check('Go to Site Root', !!(await until(() => deep!.url() === `${base}/`)), deep!.url());
+  await run('tab.new');
+  await go(`${base}/r1`);
+  const r = await tabWith('/r1');
+  await go(`${base}/r2`);
+  await until(() => r!.url().endsWith('/r2'));
+  await go(`${base}/r3`);
+  await until(() => r!.url().endsWith('/r3'));
+  await run('nav.rewind');
+  check('Rewind goes back to the first page of the site in this tab', !!(await until(() => r!.url() === `${base}/r1`)), r!.url());
+  await sleep(300);
+  await run('nav.fast-forward');
+  check('Fast Forward goes to the last page in the history when there is no next link', !!(await until(() => r!.url() === `${base}/r3`)), r!.url());
+  await run('tab.close');
+
+  // -- find --
+  const findPage = await open('/find');
+  await findPage!.evaluate(() => { const p = document.querySelector('p')!; const t = p.firstChild!; const range = document.createRange(); range.setStart(t, 6); range.setEnd(t, 12); getSelection()!.removeAllRanges(); getSelection()!.addRange(range); });
+  await run('edit.find-selection');
+  const findField = () => ui.evaluate(() => ({ open: !document.getElementById('find')!.hidden, text: (document.getElementById('find-input') as HTMLInputElement).value, count: document.getElementById('find-count')!.textContent }));
+  check('Find Selected Text searches for the selection', !!(await until(async () => { const f = await findField(); return f.open && f.text === 'banana' && f.count === '1 of 1'; })), JSON.stringify(await findField()));
+  await run('edit.find-close');
+  await run('edit.find-incremental');
+  check('Incremental Find can be turned off', (await notice()).includes('off'));
+  await ui.locator('#find-input').fill('cherry');
+  await sleep(500);
+  check('then typing does not search', (await findField()).count === '', JSON.stringify(await findField()));
+  await ui.locator('#find-input').press('Enter');
+  check('but Enter does', !!(await until(async () => (await findField()).count === '1 of 1')), JSON.stringify(await findField()));
+  await run('edit.find-incremental');
+  await run('edit.find-close');
+  await run('tab.search');
+  for (const t of await list('tabs')) if (/\/(kb|r1|r2|r3|hinted)/.test(t.url) && t.detail !== 'Current tab') { await run('tab.select', { id: t.id }); await run('tab.close'); }
+  await ui.evaluate(() => window.anne.closeOverlay());
+  await run('tab.select', { index: 1 });
+  if (firstUrl) await go(firstUrl);
 }
 
 /** Toolbars, text size, the one-button layout, the security indicator and the sidebar. */

@@ -25,3 +25,33 @@ bindings:
   - { keys: Shift+N, command: edit.find-previous, when: input.modal }
   - { keys: B, command: bookmark.show, when: input.modal }
   - { keys: Shift+B, command: bookmark.toggle, when: input.modal }
+  # Keyboard browsing (qutebrowser and Vimium style). Hints read the keys typed after them in the
+  # main process; G I leaves modal mode for the field it focuses.
+  - { keys: F, command: input.hints-open, when: input.modal }
+  - { keys: Shift+F, command: input.hints-new-tab, when: input.modal }
+  - { keys: "; T", command: input.hints-new-tab-foreground, when: input.modal }
+  - { keys: "; P", command: input.hints-private, when: input.modal }
+  - { keys: "; Y", command: input.hints-copy-link, when: input.modal }
+  - { keys: "; D", command: input.hints-download, when: input.modal }
+  - { keys: "; R", command: input.hints-multiple, when: input.modal }
+  - { keys: J, command: view.scroll-down, when: input.modal }
+  - { keys: K, command: view.scroll-up, when: input.modal }
+  - { keys: H, command: view.scroll-left, when: input.modal }
+  - { keys: L, command: view.scroll-right, when: input.modal }
+  - { keys: G G, command: view.scroll-top, when: input.modal }
+  - { keys: Shift+G, command: view.scroll-bottom, when: input.modal }
+  - { keys: "0", command: view.scroll-far-left, when: input.modal }
+  - { keys: "$", command: view.scroll-far-right, when: input.modal }
+  - { keys: Space, command: view.scroll-page-down, when: input.modal }
+  - { keys: Shift+Space, command: view.scroll-page-up, when: input.modal }
+  - { keys: M, command: input.set-mark, when: input.modal }
+  - { keys: "'", command: input.jump-mark, when: input.modal }
+  - { keys: G I, command: input.focus-input, when: input.modal }
+  - { keys: V, command: input.caret-mode, when: input.modal }
+  - { keys: Shift+Escape, command: input.pass-next-key, when: input.modal }
+  - { keys: "] ]", command: nav.next-page, when: input.modal }
+  - { keys: "[ [", command: nav.previous-page, when: input.modal }
+  - { keys: G U, command: nav.up, when: input.modal }
+  - { keys: G Shift+U, command: nav.up-to-root, when: input.modal }
+  - { keys: "*", command: edit.find-selection, when: input.modal }
+  - { keys: "#", command: edit.find-selection-back, when: input.modal }

@@ -22,6 +22,7 @@ import type { CommandRegistry } from '../core/registry.ts';
 import { sanitizeFilename } from '../core/security/downloads.ts';
 import { decideNavigation, displayUrl, PAGES_ORIGIN, searchUrl } from '../core/security/url-policy.ts';
 import type { Downloads } from './downloads.ts';
+import { registerKeyNav } from './keynav.ts';
 import type { BrowserWindow } from './window.ts';
 
 const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
@@ -94,6 +95,8 @@ export const hasCopiedPassword = (): boolean => copiedPassword !== undefined;
 /** Handlers for the shell commands. Each receives the window it was invoked in. */
 export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Services): void {
   const on = registry.register.bind(registry);
+  // Keyboard browsing: hints, link walk, marks, scrolling, page-structure navigation.
+  registerKeyNav(registry);
   /** The view that has focus in this window: the UI or the active tab. */
   const focused = (w: BrowserWindow) => {
     const f = webContents.getFocusedWebContents();

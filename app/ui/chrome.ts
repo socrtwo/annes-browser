@@ -516,7 +516,9 @@ function apply(s: WindowState): void {
   star.textContent = s.isBookmarked ? '★' : '☆';
   star.setAttribute('aria-pressed', String(s.isBookmarked));
   star.title = s.isBookmarked ? 'Remove bookmark' : 'Bookmark this page';
-  mode.hidden = !s.modal;
+  // The badge says which keyboard mode is on: a key mode (hints, caret, pass next key), else MODAL.
+  mode.hidden = !s.modal && s.keyMode === undefined;
+  mode.textContent = s.keyMode ?? 'MODAL';
   notice.hidden = s.notice === undefined;
   notice.textContent = s.notice ?? '';
 
@@ -542,6 +544,8 @@ function apply(s: WindowState): void {
   findBar.hidden = s.find === undefined;
   if (s.find) {
     const { matches, active } = s.find;
+    // A search started elsewhere (Find Selected Text) shows its text, unless the user is typing in the field.
+    if (s.find.text !== undefined && document.activeElement !== findInput && findInput.value !== s.find.text) findInput.value = s.find.text;
     findCount.textContent = matches === undefined || findInput.value === '' ? '' : matches === 0 ? 'No matches' : `${active ?? 0} of ${matches}`;
     findInput.classList.toggle('none', matches === 0 && findInput.value !== '');
   }
@@ -610,7 +614,7 @@ address.addEventListener('focus', () => {
 address.addEventListener('blur', () => { if (!typing && state) address.value = state.addressShort ?? state.address; });
 address.addEventListener('input', () => { typing = true; });
 
-findInput.addEventListener('input', () => run('edit.find-next', 'toolbar', { text: findInput.value.slice(0, 1000) }));
+findInput.addEventListener('input', () => { if (state?.find?.incremental !== false) run('edit.find-next', 'toolbar', { text: findInput.value.slice(0, 1000) }); });
 findInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') run(e.shiftKey ? 'edit.find-previous' : 'edit.find-next', 'toolbar', { text: findInput.value.slice(0, 1000) });
   else if (e.key === 'Escape') run('edit.find-close');

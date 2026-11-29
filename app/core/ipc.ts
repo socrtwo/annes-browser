@@ -61,6 +61,10 @@ export interface FindState {
   matches?: number;
   /** 1-based index of the highlighted match. */
   active?: number;
+  /** Present (false) when the page is searched only on Enter, not as the text is typed. */
+  incremental?: false;
+  /** The text being searched for, so the field shows a search started elsewhere (Find Selected Text). */
+  text?: string;
 }
 
 export interface TabState {
@@ -89,6 +93,8 @@ export interface WindowState {
   isPrivate: boolean;
   isBookmarked: boolean;
   modal: boolean;
+  /** A keyboard mode to show in the mode badge (link hints, caret browsing, pass next key), if one is active. */
+  keyMode?: string;
   /** Incremented each time the address bar should take focus. */
   focusAddress: number;
   /** Incremented each time the bookmarks bar should take focus. */

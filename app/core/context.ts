@@ -12,6 +12,10 @@ export const CONTEXT_KEYS = {
   'page.zoom': 'number',
   'window.isFullScreen': 'boolean',
   'input.modal': 'boolean',
+  /** Caret browsing is on in the active tab. */
+  'tab.caretBrowsing': 'boolean',
+  /** The find bar searches as the text is typed. */
+  'ui.findIncremental': 'boolean',
   'ui.paletteOpen': 'boolean',
   'ui.layout': 'string',
   'ui.keymap': 'string',
