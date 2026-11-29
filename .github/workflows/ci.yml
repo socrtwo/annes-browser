@@ -45,14 +45,21 @@ jobs:
           sudo apt-get install -y -q gnome-keyring dbus-x11 libsecret-1-0
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           dbus-run-session -- tools/ci/keyring-run.sh
+      # End-to-end save, restart and fill (through the driver, so on macOS against the mock keychain).
       - if: runner.os == 'macOS'
         run: node tools/smoke-platform.ts
-        env:
-          ANNE_EXPECT_KEYCHAIN: real
       # On Windows the Playwright driver's launch does not complete (the browser itself starts),
       # so the keychain is tested without the driver: two starts of the browser, checked by exit code.
-      - if: runner.os == 'Windows'
+      # Playwright's Electron loader adds --use-mock-keychain, which on macOS replaces the real
+      # Keychain with a mock. So the keychain itself is tested without the driver on macOS and Windows.
+      - if: runner.os != 'Linux'
         run: node tools/ci/keychain-selftest.ts
+      # Diagnostic: how far Playwright's launch gets on Windows (it has not completed there).
+      - if: runner.os == 'Windows'
+        continue-on-error: true
+        run: node tools/ci/launch-probe.ts
+        env:
+          DEBUG: pw:protocol,pw:browser
   # Re-reads every census source at its pinned commit and checks each cited line. It needs the network
   # and GitHub's raw file host rate-limits, so a failure here is reported but does not block merging.
   census:
