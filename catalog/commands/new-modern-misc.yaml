@@ -31,7 +31,7 @@
 
 # ---- bookmark ----
 - { id: bookmark.add-to-speed-dial, label: Add to Speed Dial, aliases: [Use as Speed Dial, Remove from Speed Dial], category: bookmark, description: "Show a bookmark or bookmark folder as a tile on the start page, or take it off.", status: implement, phase: 5, platforms: [desktop, android] }
-- { id: bookmark.mark-read, label: Mark as Read, aliases: [Mark as Unread], category: bookmark, description: "Mark a reading-list page as read or unread.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: bookmark.mark-read, label: Mark as Read, aliases: [Mark as Unread], category: bookmark, description: "Mark a reading-list page as read or unread.", status: implement, phase: 3, platforms: [desktop, android], args: [{ name: id, type: number, optional: true }] }
 
 # ---- help ----
 - { id: help.introduction, label: Introduction, aliases: [Welcome Tour, Konqueror Introduction], category: help, description: "Open the browser's built-in page that introduces its main features.", status: implement, phase: 3, platforms: [desktop, android] }

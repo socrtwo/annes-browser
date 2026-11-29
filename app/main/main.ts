@@ -4,6 +4,7 @@ import { app, dialog, ipcMain, Menu, session, type WebContents } from 'electron'
 import type { Catalog } from '../core/catalog/types.ts';
 import { SEARCH_ENGINES, SettingsStore } from '../core/data/settings.ts';
 import { UrlStore } from '../core/data/url-store.ts';
+import { BookmarkStore, MENU_ROOT } from '../core/data/bookmark-store.ts';
 import { parseSession, type SavedSession } from '../core/data/session.ts';
 import { readJson, writeJsonAtomic } from '../core/data/storage.ts';
 import { IPC, type ListItem, parseExecuteRequest, parseListRequest, parsePaletteQuery } from '../core/ipc.ts';
@@ -93,7 +94,7 @@ let palette!: PaletteIndex;
 
 // ---- profile data (created once the app is ready and the user-data path is final) ----
 let settings!: SettingsStore;
-let bookmarks!: UrlStore;
+let bookmarks!: BookmarkStore;
 let history!: UrlStore;
 let downloads!: Downloads;
 
@@ -143,11 +144,14 @@ async function execute(w: BrowserWindow, id: string, source: InvocationSource, a
   return result;
 }
 
-function bookmarkEntries(): MenuNode[] {
-  return bookmarks.search('', 30).map((b): MenuNode => ({
-    type: 'command', id: 'bookmark.open', args: { id: b.id }, enabled: true, stub: false,
-    label: b.title.length > 60 ? `${b.title.slice(0, 57)}...` : b.title,
-  }));
+/** The Bookmarks menu: the menu folder as it is arranged, folders as submenus (to a sensible depth and length). */
+function bookmarkEntries(folder = MENU_ROOT, depth = 0): MenuNode[] {
+  const short = (t: string) => (t.length > 60 ? `${t.slice(0, 57)}...` : t);
+  return bookmarks.list(folder).slice(0, 40).flatMap((n): MenuNode[] => {
+    if (n.kind === 'separator') return [{ type: 'separator' }];
+    if (n.kind === 'folder') return depth < 4 ? [{ type: 'submenu', label: short(n.title), items: bookmarkEntries(n.id, depth + 1) }] : [];
+    return [{ type: 'command', id: 'bookmark.open', args: { id: n.id }, enabled: true, stub: false, label: short(n.title) }];
+  });
 }
 
 function menuFor(w: BrowserWindow): MenuNode[] {
@@ -359,17 +363,23 @@ function senderWindow(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent
   return [...windows].find((w) => w.isUiSender(event.sender, frame.url, isMain));
 }
 
-function listItems(kind: 'bookmarks' | 'history' | 'downloads', query: string): ListItem[] {
+function listItems(w: BrowserWindow, kind: 'bookmarks' | 'history' | 'downloads' | 'tabs', query: string): ListItem[] {
   if (kind === 'downloads') return downloads.list(query);
-  const store = kind === 'bookmarks' ? bookmarks : history;
+  if (kind === 'tabs') return w.tabList(query);
+  if (kind === 'bookmarks') return w.bookmarkList(query);
   const when = (t: number) => new Date(t).toLocaleString();
-  return store.search(query, 500).map((e): ListItem => ({
+  const entries = history.search(query, 500);
+  const by = w.historySort;
+  if (by === 'title') entries.sort((a, b) => a.title.localeCompare(b.title));
+  else if (by === 'address') entries.sort((a, b) => a.url.localeCompare(b.url));
+  else if (by === 'visits') entries.sort((a, b) => b.count - a.count || b.time - a.time);
+  return entries.map((e): ListItem => ({
     id: e.id,
     title: e.title,
     url: displayUrl(e.url).slice(0, 500),
-    detail: kind === 'bookmarks' ? `Added ${when(e.time)}` : `${when(e.time)}${e.count > 1 ? ` · ${e.count} visits` : ''}`,
-    open: kind === 'bookmarks' ? 'bookmark.open' : 'history.open',
-    remove: kind === 'bookmarks' ? 'bookmark.remove' : 'history.remove',
+    detail: `${when(e.time)}${e.count > 1 ? ` · ${e.count} visits` : ''}`,
+    open: 'history.open',
+    remove: 'history.remove',
   }));
 }
 
@@ -391,7 +401,7 @@ function installIpc(): void {
     const w = senderWindow(event);
     // A panel can only be read while it is open.
     if (!w || !req || w.overlay !== req.kind) return [];
-    return req.kind === 'tabs' ? w.tabList(req.query) : listItems(req.kind, req.query);
+    return listItems(w, req.kind, req.query);
   });
   ipcMain.on(IPC.ready, (event) => senderWindow(event)?.sendState());
   ipcMain.on(IPC.closeOverlay, (event) => senderWindow(event)?.setOverlay(undefined));
@@ -429,7 +439,7 @@ if (!app.requestSingleInstanceLock()) {
       layouts: layouts.map((l) => l.id),
       keymaps: catalog.keymaps.map((k) => k.id),
     });
-    bookmarks = new UrlStore({ cap: 10_000, path: join(profile, 'bookmarks.json'), writeDelayMs: 200 });
+    bookmarks = new BookmarkStore({ path: join(profile, 'bookmarks.json'), writeDelayMs: 200 });
     history = new UrlStore({ cap: 5_000, path: join(profile, 'history.json') });
     sessionPath = join(profile, 'session.json');
     const saved = readJson(sessionPath);

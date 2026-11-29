@@ -300,7 +300,7 @@
 - { id: page.certificate-info, label: Certificate Information, category: page, description: "Show who issued the site's security certificate and when it expires.", status: implement, phase: 3, platforms: [desktop] }
 
 # ---- bookmark ----
-- { id: bookmark.properties, label: Bookmark Properties, aliases: [Edit Bookmark], category: bookmark, description: "Change the name, address and folder of a bookmark.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: bookmark.properties, label: Bookmark Properties, aliases: [Edit Bookmark], category: bookmark, description: "Change the name, address and folder of a bookmark.", status: implement, phase: 3, platforms: [desktop, android], args: [{ name: id, type: number, optional: true }, { name: title, type: string, optional: true }, { name: url, type: url, optional: true }, { name: folder, type: number, optional: true }] }
 
 # ---- tools ----
 - { id: tools.set-default-browser, label: Make Default Browser, aliases: [Set as Default Browser], category: tools, description: "Make this browser open web links from other programs.", status: implement, phase: 3, platforms: [desktop], requires: [external-app] }

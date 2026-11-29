@@ -154,6 +154,7 @@
   phase: 3
   platforms: [desktop, android]
   checked: "ui.overlay == 'bookmarks'"
+  args: [{ name: id, type: number, optional: true, description: "A folder to open, as the bookmark list gives it" }]
 - id: bookmark.open
   label: Open Bookmark
   category: bookmark

@@ -479,7 +479,7 @@ async function phase3Checks(): Promise<void> {
   const marks = await until(async () => { const l = await list('bookmarks'); return l.length > 0 && l; });
   check('the bookmarks panel lists the page', !!marks && marks[0]!.url === `${base}/find` && marks[0]!.title === 'find page', JSON.stringify(marks));
   check('another panel cannot be read while this one is open', (await list('history')).length === 0);
-  check('bookmarks are written to the profile', !!(await until(() => readProfile('bookmarks.json')?.entries?.[0]?.url === `${base}/find`)));
+  check('bookmarks are written to the profile, as a tree', !!(await until(() => readProfile('bookmarks.json')?.version === 2 && readProfile('bookmarks.json')?.menu?.[0]?.url === `${base}/find`)));
   await run('bookmark.show');
 
   // ---- history ----
@@ -746,6 +746,7 @@ async function phase3Checks(): Promise<void> {
   // ---- Phase 3: bars ----
   const visible = (id: string) => ui.evaluate((i) => { const e = document.getElementById(i)!; return !e.hidden && getComputedStyle(e).display !== 'none'; }, id);
   await run('bookmark.toggle');
+  await run('bookmark.add-to-toolbar');
   await run('view.toggle-bookmarks-bar');
   check('the bookmarks bar shows bookmarks as buttons', !!(await until(async () => (await visible('bookmarks-bar')) && (await ui.evaluate(() => document.querySelectorAll('#bookmarks-bar button').length)) > 0)));
   check('and the choice is saved', readProfile('settings.json')?.bars?.bookmarks === true);
@@ -805,6 +806,40 @@ async function phase3Checks(): Promise<void> {
   const report = await until(async () => { const t = await app.evaluate(({ clipboard }) => clipboard.readText()); return t || undefined; });
   const homeDir = process.env['HOME'] ?? 'no-home';
   check('Diagnostic Report copies versions and no file paths', !!report && report.includes('Electron:') && !report.includes(userData) && !report.includes(homeDir), report ?? '');
+
+  // ---- Phase 3: bookmark manager ----
+  await run('bookmark.show', { id: 1 });
+  await until(() => ui.evaluate(() => !document.getElementById('bm-tools')!.hidden));
+  await run('bookmark.new-folder');
+  check('New Folder with no name opens the form', !!(await until(() => ui.evaluate(() => !document.getElementById('bm-form')!.hidden))));
+  await ui.evaluate(() => {
+    (document.getElementById('bm-title') as HTMLInputElement).value = 'Smoke folder';
+    (document.getElementById('bm-form') as HTMLFormElement).requestSubmit();
+  });
+  const folderRow = await until(async () => (await list('bookmarks')).find((r) => r.title === '▸ Smoke folder'));
+  check('submitting it creates the folder', !!folderRow);
+  if (folderRow) {
+    await run('bookmark.new-bookmark', { name: 'In folder', url: `${base}/find?in-folder`, parent: folderRow.id });
+    await run('bookmark.show', { id: folderRow.id });
+    const inside = await until(async () => { const r = await list('bookmarks'); return r.some((x) => x.title === 'In folder') ? r : undefined; });
+    check('a bookmark added to the folder is listed inside it, with a row to go up', !!inside && inside[0]!.title.startsWith('↑'), JSON.stringify(inside?.map((r) => r.title)));
+    const mark = inside?.find((x) => x.title === 'In folder');
+    if (mark) await run('bookmark.properties', { id: mark.id, title: 'Moved', folder: 2 });
+    await run('view.toggle-bookmarks-bar');
+    check('Edit can move a bookmark to the bookmarks bar', !!(await until(() => ui.evaluate(() => [...document.querySelectorAll('#bookmarks-bar button')].some((b) => b.textContent === 'Moved')))));
+    await run('bookmark.add-to-toolbar', { id: folderRow.id });
+    check('a folder on the bar shows as a folder', !!(await until(() => ui.evaluate(() => [...document.querySelectorAll('#bookmarks-bar button')].some((b) => b.textContent === '▸ Smoke folder')))));
+    await run('view.toggle-bookmarks-bar');
+    await run('bookmark.new-bookmark', { name: 'One', url: `${base}/find?open-all-1`, parent: folderRow.id });
+    await run('bookmark.new-bookmark', { name: 'Two', url: `${base}/find?open-all-2`, parent: folderRow.id });
+    const tabsBefore = (await uiState()).tabs;
+    await run('bookmark.open-all', { id: folderRow.id });
+    check('Open All opens every bookmark of a folder in tabs', !!(await until(async () => (await uiState()).tabs === tabsBefore + 2)), `${tabsBefore} -> ${(await uiState()).tabs}`);
+    await run('tab.close'); await run('tab.close');
+    await run('bookmark.remove', { id: folderRow.id });
+    if (mark) await run('bookmark.remove', { id: mark.id });
+  }
+  await ui.evaluate(() => window.anne.closeOverlay());
 
   // ---- Phase 3: preferences and tab search ----
   await run('tools.preferences');

@@ -5,6 +5,7 @@ import { app, clipboard, dialog, shell, webContents } from 'electron';
 import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
 import { troubleshootingInfo } from '../core/pages.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
+import { BAR_ROOT, type BookmarkStore, type SortKey } from '../core/data/bookmark-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
 import { sanitizeFilename } from '../core/security/downloads.ts';
 import { decideNavigation, displayUrl, PAGES_ORIGIN, searchUrl } from '../core/security/url-policy.ts';
@@ -15,7 +16,7 @@ const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.
 
 export interface Services {
   settings: SettingsStore;
-  bookmarks: UrlStore;
+  bookmarks: BookmarkStore;
   history: UrlStore;
   downloads: Downloads;
   newWindow(options?: { isPrivate?: boolean; url?: string; urls?: string[] }): void;
@@ -181,7 +182,7 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     if (!s.bookmarks.add(url, wc.getTitle(), Date.now())) throw new Error('this page cannot be bookmarked');
     w.showNotice('Page bookmarked.');
   });
-  on('bookmark.show', (w) => w.toggleOverlay('bookmarks'));
+  on('bookmark.show', (w, { id }) => (typeof id === 'number' ? w.showBookmarks(id) : w.toggleOverlay('bookmarks')));
   on('bookmark.open', (w, { id }) => {
     const entry = s.bookmarks.get(Number(id));
     if (!entry) throw new Error('no such bookmark');
@@ -366,6 +367,84 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     if (canceled || !filePath) return;
     await writeFile(filePath, bookmarksToHtml(s.bookmarks.search('', 100_000)), 'utf8');
     w.showNotice('Bookmarks exported.');
+  });
+
+  // ---- bookmark manager (Phase 3) ----
+  const folderArg = (w: BrowserWindow, v: unknown) => {
+    const f = typeof v === 'number' ? v : w.bookmarkFolder;
+    if (!s.bookmarks.isFolder(f)) throw new Error('not a bookmark folder');
+    return f;
+  };
+  /** The current page's bookmark, for commands given no id. */
+  const currentBookmark = (w: BrowserWindow) => {
+    const url = w.activeContents?.getURL() ?? '';
+    return s.bookmarks.search('', 100_000).find((e) => e.url === url)?.id;
+  };
+  on('bookmark.new-folder', (w, { name, parent }) => {
+    const folder = folderArg(w, parent);
+    if (typeof name !== 'string' || !name.trim()) return w.openBookmarkForm({ kind: 'folder', title: '', folder });
+    s.bookmarks.newFolder(name, folder, Date.now());
+    w.showBookmarks(folder);
+  });
+  on('bookmark.new-bookmark', (w, { name, url, parent }) => {
+    const folder = folderArg(w, parent);
+    if (typeof url !== 'string' || !url.trim()) {
+      const page = w.activeContents;
+      return w.openBookmarkForm({ kind: 'bookmark', title: page?.getTitle() ?? '', url: page ? displayUrl(page.getURL()) : '', folder });
+    }
+    s.bookmarks.newBookmark(typeof name === 'string' ? name : '', url.trim(), folder, Date.now());
+    w.showBookmarks(folder);
+  });
+  on('bookmark.new-separator', (w, { parent }) => { s.bookmarks.newSeparator(folderArg(w, parent), Date.now()); });
+  on('bookmark.sort', (w, { parent, by }) => {
+    const key: SortKey = by === 'address' || by === 'added' ? by : 'name';
+    s.bookmarks.sort(folderArg(w, parent), key);
+  });
+  on('bookmark.properties', (w, { id, title, url, folder }) => {
+    const target = typeof id === 'number' ? id : currentBookmark(w);
+    const node = target === undefined ? undefined : s.bookmarks.node(target);
+    if (target === undefined || !node || node.kind === 'separator') throw new Error('no bookmark to edit');
+    if (title === undefined && url === undefined && folder === undefined) {
+      return w.openBookmarkForm({ kind: 'edit', id: target, title: node.title, ...(node.url !== undefined && { url: displayUrl(node.url) }), folder: s.bookmarks.parentOf(target) ?? w.bookmarkFolder });
+    }
+    s.bookmarks.edit(target, { ...(typeof title === 'string' && { title }), ...(typeof url === 'string' && node.kind === 'bookmark' && { url: url.trim() }) });
+    if (typeof folder === 'number' && folder !== s.bookmarks.parentOf(target)) s.bookmarks.move(target, folder);
+    w.closeBookmarkForm();
+  });
+  on('bookmark.add-to-toolbar', (w, { id }) => {
+    if (typeof id === 'number') return s.bookmarks.move(id, BAR_ROOT);
+    const page = w.activeContents;
+    if (!page) return;
+    const existing = currentBookmark(w);
+    if (existing !== undefined) s.bookmarks.move(existing, BAR_ROOT);
+    else if (!s.bookmarks.add(page.getURL(), page.getTitle(), Date.now(), BAR_ROOT)) throw new Error('this page cannot be bookmarked');
+    w.showNotice('Added to the bookmarks bar.');
+  });
+  on('bookmark.open-all', async (w, { id }) => {
+    const entries = s.bookmarks.bookmarksIn(folderArg(w, id));
+    if (entries.length === 0) return w.showNotice('This folder has no bookmarks.');
+    if (entries.length > 15) {
+      const { response } = await dialog.showMessageBox(w.win, {
+        type: 'question', buttons: ['Cancel', `Open ${entries.length} tabs`], defaultId: 0, cancelId: 0, noLink: true,
+        message: `Open all ${entries.length} bookmarks in this folder?`,
+      });
+      if (response !== 1) return;
+    }
+    w.setOverlay(undefined);
+    for (const e of entries.slice(0, 200)) w.newTab(e.url, 'user-command');
+  });
+  on('bookmark.mark-read', (w, { id }) => {
+    const target = typeof id === 'number' ? id : currentBookmark(w);
+    const node = target === undefined ? undefined : s.bookmarks.node(target);
+    if (target === undefined || node?.kind !== 'bookmark') throw new Error('this page is not bookmarked');
+    s.bookmarks.setRead(target, !node.read);
+  });
+  on('history.sort', (w, { by }) => {
+    const order = ['date', 'title', 'address', 'visits'] as const;
+    w.historySort = order.includes(by as never) ? (by as typeof order[number]) : order[(order.indexOf(w.historySort) + 1) % order.length]!;
+    if (w.overlay !== 'history') w.setOverlay('history');
+    else w.sendState();
+    w.showNotice(`History sorted by ${w.historySort}.`);
   });
 
   // ---- help (Phase 3) ----

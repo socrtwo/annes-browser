@@ -35,7 +35,7 @@
 - { id: tab.open-media, label: Open Video in New Tab, aliases: [Open Audio in New Tab], category: tab, description: "Open a video or sound by itself in a new tab.", status: implement, phase: 3, platforms: [desktop], args: [{ name: url, type: url }] }
 
 # ---- bookmark ----
-- { id: bookmark.open-all, label: Open All Bookmarks, aliases: [Open All in New Window, Open All in Tab Group, Open All in Private Window], category: bookmark, description: "Open every bookmark of a folder, in tabs, a new window, a tab group or a private window.", status: implement, phase: 3, platforms: [desktop] }
+- { id: bookmark.open-all, label: Open All Bookmarks, aliases: [Open All in New Window, Open All in Tab Group, Open All in Private Window], category: bookmark, description: "Open every bookmark of a folder, in tabs, a new window, a tab group or a private window.", status: implement, phase: 3, platforms: [desktop], args: [{ name: id, type: number, optional: true }] }
 
 # ---- history ----
 - { id: history.other-devices, label: Tabs from Other Devices, aliases: [Synced Tabs], category: history, description: "List the tabs open on your other signed-in devices and open one here.", status: implement, phase: 5, platforms: [desktop, android], requires: [network] }

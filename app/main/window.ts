@@ -2,7 +2,8 @@ import { BaseWindow, dialog, type Input, shell, type WebContents, WebContentsVie
 import type { Catalog } from '../core/catalog/types.ts';
 import type { SettingsStore } from '../core/data/settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
-import { IPC, type FindState, type Overlay, type WindowState, type ListItem } from '../core/ipc.ts';
+import { BAR_ROOT, type BookmarkStore, MENU_ROOT } from '../core/data/bookmark-store.ts';
+import { IPC, type FindState, type Overlay, type WindowState, type ListItem, type BookmarkForm, type BookmarkPanel } from '../core/ipc.ts';
 import { chordFromInput, isTypingChord, type OS } from '../core/keys/chord.ts';
 import { displayBinding, KeyDispatcher, type KeyResult, resolveKeymap, type ResolvedBinding } from '../core/keys/resolver.ts';
 import type { ContextTarget } from '../core/menu/context.ts';
@@ -37,7 +38,7 @@ export interface WindowHost {
   os: OS;
   preload: string;
   settings: SettingsStore;
-  bookmarks: UrlStore;
+  bookmarks: BookmarkStore;
   history: UrlStore;
   /** Counter that changes whenever bookmarks, history or downloads change. */
   listVersion(): number;
@@ -74,6 +75,11 @@ export class BrowserWindow {
   private readonly statusView: WebContentsView;
   /** Address of the link under the pointer in the active tab. */
   private hover = '';
+  /** The folder the bookmarks panel shows, and its open form. */
+  bookmarkFolder = MENU_ROOT;
+  private bookmarkForm: BookmarkForm | undefined;
+  /** Order of the history list. */
+  historySort: 'date' | 'title' | 'address' | 'visits' = 'date';
   readonly partition: string;
   readonly isPrivate: boolean;
   private readonly tabs: Tab[] = [];
@@ -225,7 +231,9 @@ export class BrowserWindow {
     return {
       bars: { tabs: bars.tabs, toolbar: bars.toolbar, address: bars.address, bookmarks: bars.bookmarks, status: bars.status },
       ...(!settings.fullUrls && address && { addressShort: shortUrl(address) }),
-      ...(bars.bookmarks && { bookmarksBar: this.host.bookmarks.search('', 40).map((b) => ({ id: b.id, title: (b.title || displayUrl(b.url)).slice(0, 60) })) }),
+      ...(bars.bookmarks && { bookmarksBar: this.host.bookmarks.list(BAR_ROOT).filter((n) => n.kind !== 'separator').slice(0, 60)
+        .map((n) => ({ id: n.id, title: (n.title || displayUrl(n.url ?? '')).slice(0, 60), ...(n.kind === 'folder' && { folder: true }) })) }),
+      ...(this.overlay === 'bookmarks' && { bookmarks: this.bookmarkPanel() }),
       ...(bars.status && this.hover && { status: this.hover }),
       ...(this.overlay === 'settings' && { prefs: {
         layout: this.layout,
@@ -253,6 +261,7 @@ export class BrowserWindow {
       ...(this.findOpen && { find: { ...this.findResult } }),
       focusFind: this.focusFind,
       listVersion: this.host.listVersion(),
+      listView: `${this.bookmarkFolder}:${this.historySort}`,
       isPrivate: this.isPrivate,
       isBookmarked: wc ? this.host.bookmarks.has(url) : false,
       modal: this.modal,
@@ -418,6 +427,62 @@ export class BrowserWindow {
     if (options.background && this.active) this.changed();
     else this.select(tab);
     this.navigate(url, initiator, from, wc);
+  }
+
+  private bookmarkPanel(): BookmarkPanel {
+    const b = this.host.bookmarks;
+    if (!b.isFolder(this.bookmarkFolder)) this.bookmarkFolder = MENU_ROOT;
+    const folders: { id: number; path: string }[] = [];
+    const walk = (f: number) => {
+      folders.push({ id: f, path: b.path(f).join(' › ') });
+      for (const n of b.list(f)) if (n.kind === 'folder' && folders.length < 500) walk(n.id);
+    };
+    walk(MENU_ROOT);
+    walk(BAR_ROOT);
+    return { folder: this.bookmarkFolder, path: b.path(this.bookmarkFolder), folders, ...(this.bookmarkForm && { form: { ...this.bookmarkForm } }) };
+  }
+
+  /** Open the bookmarks panel at a folder (and close any form). */
+  showBookmarks(folder?: number): void {
+    if (folder !== undefined) {
+      if (!this.host.bookmarks.isFolder(folder)) throw new Error('not a bookmark folder');
+      this.bookmarkFolder = folder;
+    }
+    this.bookmarkForm = undefined;
+    if (this.overlay === 'bookmarks') this.changed();
+    else this.setOverlay('bookmarks');
+  }
+
+  /** Open the bookmarks panel with a form to fill in. */
+  openBookmarkForm(form: BookmarkForm): void {
+    this.bookmarkForm = form;
+    if (this.overlay === 'bookmarks') this.changed();
+    else this.setOverlay('bookmarks');
+  }
+
+  closeBookmarkForm(): void {
+    this.bookmarkForm = undefined;
+    this.changed();
+  }
+
+  /** The bookmarks panel's rows: the open folder's contents, or every bookmark matching a search. */
+  bookmarkList(query: string): ListItem[] {
+    const b = this.host.bookmarks;
+    const when = (t: number) => (t ? `Added ${new Date(t).toLocaleString()}` : '');
+    const bookmarkRow = (n: { id: number; title: string; url?: string; time: number; read?: boolean }): ListItem => ({
+      id: n.id, title: n.title, url: displayUrl(n.url ?? '').slice(0, 500), detail: `${when(n.time)}${n.read ? ' · read' : ''}`,
+      open: 'bookmark.open', remove: 'bookmark.remove', secondary: { command: 'bookmark.properties', label: 'Edit' },
+    });
+    if (query.trim()) return b.search(query, 500).map((e) => bookmarkRow({ ...e, ...(b.node(e.id)?.read && { read: true }) }));
+    const rows: ListItem[] = [];
+    const up = b.parentOf(this.bookmarkFolder);
+    if (up !== undefined) rows.push({ id: up, title: `↑ ${b.node(up)?.title ?? 'Up'}`, url: '', detail: 'Up one folder', open: 'bookmark.show' });
+    for (const n of b.list(this.bookmarkFolder)) {
+      if (n.kind === 'folder') rows.push({ id: n.id, title: `▸ ${n.title}`, url: '', detail: `Folder · ${b.list(n.id).length} items`, open: 'bookmark.show', remove: 'bookmark.remove', secondary: { command: 'bookmark.properties', label: 'Rename' } });
+      else if (n.kind === 'separator') rows.push({ id: n.id, title: '────────', url: '', detail: 'Separator', remove: 'bookmark.remove' });
+      else rows.push(bookmarkRow(n));
+    }
+    return rows;
   }
 
   /** This window's tabs for the tab list, filtered by every word of `query`. */

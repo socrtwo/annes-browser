@@ -41,6 +41,20 @@
       <button id="panel-clear" hidden>Clear list</button>
       <button id="panel-close" aria-label="Close">&#215;</button>
     </div>
+    <div id="bm-tools" hidden>
+      <span id="bm-path"></span>
+      <button data-cmd="bookmark.new-folder">New folder</button>
+      <button data-cmd="bookmark.new-bookmark">New bookmark</button>
+      <button data-cmd="bookmark.new-separator">Separator</button>
+      <button data-cmd="bookmark.sort">Sort</button>
+      <button data-cmd="bookmark.open-all">Open all</button>
+    </div>
+    <form id="bm-form" hidden>
+      <label>Name <input id="bm-title" type="text" spellcheck="false" autocomplete="off" maxlength="500"></label>
+      <label id="bm-url-row">Address <input id="bm-url" type="text" spellcheck="false" autocomplete="off" maxlength="4096"></label>
+      <label id="bm-folder-row">Folder <select id="bm-folder"></select></label>
+      <div><button type="submit" id="bm-save">Save</button> <button type="button" id="bm-cancel">Cancel</button></div>
+    </form>
     <input id="panel-input" type="text" spellcheck="false" autocomplete="off" aria-label="Search">
     <ul id="panel-list"></ul>
     <p id="panel-empty" hidden>Nothing here.</p>

@@ -79,6 +79,8 @@ export interface WindowState {
   focusFind: number;
   /** Incremented whenever list data (bookmarks, history, downloads) changes. */
   listVersion: number;
+  /** Changes when the open list shows something else (another bookmark folder, another history order). */
+  listView: string;
   isPrivate: boolean;
   isBookmarked: boolean;
   modal: boolean;
@@ -91,11 +93,34 @@ export interface WindowState {
   /** Shortened address shown while the address field is not being edited (only when full addresses are off). */
   addressShort?: string;
   /** Bookmarks bar entries, when it is shown. */
-  bookmarksBar?: { id: number; title: string }[];
+  bookmarksBar?: { id: number; title: string; folder?: boolean }[];
   /** Address of the link under the pointer, for the status bar. */
   status?: string;
   /** The Preferences panel's contents, while it is open. */
   prefs?: Prefs;
+  /** The bookmarks panel: which folder it shows, and the form being filled in, if any. */
+  bookmarks?: BookmarkPanel;
+}
+
+export interface BookmarkPanel {
+  folder: number;
+  /** Folder titles from the root, for the heading. */
+  path: string[];
+  /** Every folder, for moving a bookmark: id and its path as one line. */
+  folders: { id: number; path: string }[];
+  form?: BookmarkForm;
+}
+
+/** An inline form in the bookmarks panel: a new folder, a new bookmark, or editing an item. */
+export interface BookmarkForm {
+  kind: 'folder' | 'bookmark' | 'edit';
+  /** The item being edited. */
+  id?: number;
+  title: string;
+  /** Present for bookmarks. */
+  url?: string;
+  /** The item's folder (edit) or where a new one goes. */
+  folder: number;
 }
 
 export interface Prefs {

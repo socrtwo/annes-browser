@@ -62,6 +62,7 @@ let selected = 0;
 let searchSeq = 0;
 let listSeq = 0;
 let shownListVersion = -1;
+let shownListView = '';
 let shownPanel: ListKind | undefined;
 
 const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs' };
@@ -166,6 +167,50 @@ async function loadList(): Promise<void> {
 
 // ---- state ----
 
+const bmTools = $('bm-tools');
+const bmPath = $('bm-path');
+const bmForm = $<HTMLFormElement>('bm-form');
+const bmTitle = $<HTMLInputElement>('bm-title');
+const bmUrl = $<HTMLInputElement>('bm-url');
+const bmUrlRow = $('bm-url-row');
+const bmFolder = $<HTMLSelectElement>('bm-folder');
+const bmFolderRow = $('bm-folder-row');
+let shownForm = '';
+/** The bookmark manager's heading, buttons and inline form. Every action is an ordinary command. */
+function renderBookmarkTools(s: WindowState): void {
+  const panel = s.overlay === 'bookmarks' ? s.bookmarks : undefined;
+  bmTools.hidden = !panel;
+  if (!panel) { bmForm.hidden = true; shownForm = ''; return; }
+  bmPath.textContent = panel.path.join(' › ');
+  const form = panel.form;
+  const key = JSON.stringify(form ?? null);
+  if (key === shownForm) return;
+  shownForm = key;
+  bmForm.hidden = !form;
+  if (!form) return;
+  bmTitle.value = form.title;
+  bmUrlRow.hidden = form.url === undefined;
+  bmUrl.value = form.url ?? '';
+  bmFolderRow.hidden = form.kind !== 'edit';
+  bmFolder.replaceChildren(...panel.folders.map((f) => { const o = el('option', '', f.path); o.value = String(f.id); return o; }));
+  bmFolder.value = String(form.folder);
+  bmTitle.focus();
+  bmTitle.select();
+}
+for (const b of bmTools.querySelectorAll<HTMLButtonElement>('button[data-cmd]')) {
+  b.addEventListener('click', () => run(b.dataset['cmd']!));
+}
+bmForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const form = state?.bookmarks?.form;
+  if (!form) return;
+  const title = bmTitle.value.slice(0, 500);
+  if (form.kind === 'folder') run('bookmark.new-folder', 'toolbar', { name: title || 'New folder', parent: form.folder });
+  else if (form.kind === 'bookmark') { if (bmUrl.value.trim()) run('bookmark.new-bookmark', 'toolbar', { name: title, url: bmUrl.value.trim(), parent: form.folder }); }
+  else run('bookmark.properties', 'toolbar', { id: form.id!, title, ...(form.url !== undefined && { url: bmUrl.value.trim() }), folder: Number(bmFolder.value) });
+});
+$('bm-cancel').addEventListener('click', () => run('bookmark.show', 'toolbar', { id: state?.bookmarks?.folder ?? 1 }));
+
 let shownPrefs = '';
 /** Preferences: every control runs an ordinary, validated command; the panel itself changes nothing. */
 function renderPrefs(s: WindowState): void {
@@ -238,9 +283,9 @@ function renderBars(s: WindowState): void {
   if (key === shownBookmarks) return;
   shownBookmarks = key;
   bookmarksBar.replaceChildren(...(s.bookmarksBar ?? []).map((b) => {
-    const button = el('button', '', b.title);
+    const button = el('button', '', b.folder ? `▸ ${b.title}` : b.title);
     button.title = b.title;
-    button.addEventListener('click', () => run('bookmark.open', 'toolbar', { id: b.id }));
+    button.addEventListener('click', () => run(b.folder ? 'bookmark.show' : 'bookmark.open', 'toolbar', { id: b.id }));
     return button;
   }));
 }
@@ -313,10 +358,12 @@ function apply(s: WindowState): void {
       panelInput.focus();
       shownListVersion = -1;
     }
-    if (shownListVersion !== s.listVersion) {
+    if (shownListVersion !== s.listVersion || shownListView !== s.listView) {
       shownListVersion = s.listVersion;
+      shownListView = s.listView;
       void loadList();
     }
+    renderBookmarkTools(s);
   } else {
     shownPanel = undefined;
   }
