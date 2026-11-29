@@ -25,7 +25,7 @@ export const MIN_READER_CHARS = 200;
 const CONTROL = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g;
 const tidy = (s: string, pre: boolean) => {
   const t = s.replace(CONTROL, '');
-  return pre ? t.replace(/\s+$/, '') : t.replace(/\s+/g, ' ').trim();
+  return pre ? t.trimEnd() : t.replace(/\s+/g, ' ').trim();
 };
 
 /** The original address, if it is one Reader View may link back to. */
@@ -33,7 +33,11 @@ export function readerSourceUrl(url: unknown): string | undefined {
   if (typeof url !== 'string' || url.length > 4096) return undefined;
   try {
     const u = new URL(url);
-    return u.protocol === 'https:' || u.protocol === 'http:' || u.protocol === 'gopher:' ? u.href : undefined;
+    if (u.protocol !== 'https:' && u.protocol !== 'http:' && u.protocol !== 'gopher:') return undefined;
+    // A user name or password in an address is never shown or linked.
+    u.username = '';
+    u.password = '';
+    return u.href;
   } catch { return undefined; }
 }
 
@@ -68,6 +72,7 @@ export function validateReaderDoc(raw: unknown, pageUrl: string): ReaderDoc | un
 /** Reader documents waiting to be shown, by an unguessable id. Kept in memory only; the oldest are dropped. */
 export class ReaderShelf {
   private readonly docs = new Map<string, ReaderDoc>();
+  private readonly owners = new Map<string, string>();
   private readonly limit: number;
   private readonly newId: () => string;
 
@@ -76,10 +81,12 @@ export class ReaderShelf {
     this.limit = limit;
   }
 
-  add(doc: ReaderDoc): string {
+  /** `owner` names who the text belongs to (a private window's session), so it can be dropped with it. */
+  add(doc: ReaderDoc, owner = ''): string {
     const id = this.newId();
     this.docs.set(id, doc);
-    while (this.docs.size > this.limit) this.docs.delete(this.docs.keys().next().value as string);
+    this.owners.set(id, owner);
+    while (this.docs.size > this.limit) { const old = this.docs.keys().next().value as string; this.docs.delete(old); this.owners.delete(old); }
     return id;
   }
 
@@ -87,7 +94,13 @@ export class ReaderShelf {
     return id ? this.docs.get(id) : undefined;
   }
 
+  /** Forget everything that belongs to `owner`. */
+  dropOwner(owner: string): void {
+    for (const [id, o] of this.owners) if (o === owner) { this.docs.delete(id); this.owners.delete(id); }
+  }
+
   clear(): void {
+    this.owners.clear();
     this.docs.clear();
   }
 }

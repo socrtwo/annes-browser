@@ -257,7 +257,7 @@ export class BrowserWindow {
         fullUrls: settings.fullUrls,
         readOnly: this.isPrivate,
         proxy: { ...settings.proxy },
-        contact: { ...settings.contact },
+        contactSet: Object.fromEntries(Object.entries(settings.contact).map(([k, v]) => [k, v !== ''])) as never,
         privacy: this.host.site.defaults(),
         ...(siteOf(url) !== undefined && { site: {
           host: siteOf(url)!,
@@ -741,16 +741,20 @@ export class BrowserWindow {
 
   /** Attach the navigation, window-open, history and key rules to a tab. */
   private guard(wc: WebContents, tab: Tab): void {
-    const check = (event: { preventDefault(): void }, url: string, isMainFrame: boolean) => {
+    const check = (event: { preventDefault(): void }, url: string, isMainFrame: boolean, redirect = false) => {
       if (!isMainFrame) {
         if (decideFrameNavigation(url, wc.getURL()).action !== 'allow') event.preventDefault();
         return;
       }
-      const decision = decideNavigation({ url, initiator: 'web-content', from: wc.getURL() });
+      // A redirect is the web server speaking, whatever page the tab still shows. While a tab shows an
+      // internal page (the home page), its address must not lend a redirect the rights of that page.
+      const shown = wc.getURL();
+      const from = redirect && !/^https?:/i.test(shown) ? 'http://redirect.invalid/' : shown;
+      const decision = decideNavigation({ url, initiator: 'web-content', from });
       if (decision.action === 'allow') return;
       event.preventDefault();
       // Route the refused navigation through the same path as everything else (prompt, command or notice).
-      this.navigate(url, 'web-content', wc.getURL(), wc);
+      this.navigate(url, 'web-content', from, wc);
     };
     wc.on('will-frame-navigate', (details) => check(details, details.url, details.isMainFrame));
     // The status bar shows where the link under the pointer leads.
@@ -759,7 +763,7 @@ export class BrowserWindow {
       this.hover = target ? displayUrl(target).slice(0, 500) : '';
       this.changed();
     });
-    wc.on('will-redirect', (details) => check(details, details.url, details.isMainFrame));
+    wc.on('will-redirect', (details) => check(details, details.url, details.isMainFrame, true));
     // When the user last clicked or typed in this page: a window opened right after is one they asked for.
     let lastInput: number | undefined;
     wc.on('input-event', (_e, input) => {
@@ -785,7 +789,24 @@ export class BrowserWindow {
     });
 
     // History: main-frame loads only, never in private windows.
+    // Backstop for the JavaScript switch. A service worker installed while scripts were allowed can
+    // answer for a page without the response passing the check that adds the no-script policy. So a
+    // page of a site with scripts off that turns out to be under a worker has that origin's workers
+    // removed and is loaded again (from the network this time). Twice at most, so it cannot loop.
+    let workerPurges = 0;
+    wc.on('dom-ready', () => {
+      const url = wc.getURL();
+      if (!/^https?:/i.test(url) || !this.host.site.blocksScripts(url) || workerPurges >= 2) return;
+      void (async () => {
+        const controlled = await wc.executeJavaScriptInIsolatedWorld(1005, [{ code: '!!(navigator.serviceWorker && navigator.serviceWorker.controller)' }], false).catch(() => false);
+        if (controlled !== true || wc.isDestroyed() || wc.getURL() !== url) return;
+        workerPurges++;
+        await wc.session.clearStorageData({ origin: new URL(url).origin, storages: ['serviceworkers', 'cachestorage'] });
+        if (!wc.isDestroyed() && wc.getURL() === url) wc.reloadIgnoringCache();
+      })();
+    });
     wc.on('did-navigate', (_e, url, httpResponseCode) => {
+      if (!/^https?:/i.test(url) || !this.host.site.blocksScripts(url)) workerPurges = 0;
       if (!this.isPrivate && httpResponseCode < 400) this.host.history.visit(url, wc.getTitle(), Date.now());
     });
     wc.on('page-title-updated', (_e, title) => {

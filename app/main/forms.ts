@@ -9,8 +9,11 @@ import type { WebContents } from 'electron';
  *    script objects, so a page cannot replace the functions it uses or read its variables.
  *  - Only the top-level document is touched, never a frame: an embedded third-party frame
  *    gets nothing.
- *  - Only fields a person can see are read or filled (not hidden, tiny, transparent or
- *    off-screen ones), so a page cannot harvest details into fields the user never saw.
+ *  - Only fields a person can see are filled: not hidden, tiny, transparent or off-screen
+ *    ones, and not ones covered by another element (tested by asking the engine what is on
+ *    top at fifteen points of the field; a label or an icon over part of it is tolerated).
+ *    A cover that ignores the mouse (`pointer-events: none`) cannot be detected this way,
+ *    which is why contact details are also named to the user before they are filled.
  *  - Filling a login checks the document's origin again inside the page, in the same step
  *    that writes the values, so a navigation in between cannot redirect a password.
  */
@@ -24,12 +27,37 @@ const HELPERS = `
     const r = el.getBoundingClientRect();
     if (r.width < 8 || r.height < 8) return false;
     if (r.right + scrollX <= 0 || r.bottom + scrollY <= 0) return false;
+    if (r.left >= document.documentElement.scrollWidth || r.top + scrollY >= document.documentElement.scrollHeight) return false;
+    if (typeof el.checkVisibility === 'function' && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) return false;
+    // Opacity multiplies down the tree: three ancestors at 0.3 are as good as invisible.
+    let opacity = 1;
     for (let n = el; n instanceof HTMLElement; n = n.parentElement) {
       const st = getComputedStyle(n);
-      if (st.display === 'none' || st.visibility !== 'visible' || Number(st.opacity) < 0.1) return false;
+      if (st.display === 'none' || st.visibility !== 'visible') return false;
+      opacity *= Number(st.opacity);
     }
-    return true;
+    return opacity >= 0.5;
   };
+  // Is the field what the engine would hit at most of its surface? Scrolls it into view to find out.
+  const uncovered = (el) => {
+    const sample = () => {
+      const r = el.getBoundingClientRect();
+      let n = 0, hit = 0;
+      for (const fx of [0.1, 0.3, 0.5, 0.7, 0.9]) for (const fy of [0.25, 0.5, 0.75]) {
+        const x = r.left + r.width * fx, y = r.top + r.height * fy;
+        if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+        n++;
+        const top = document.elementFromPoint(x, y);
+        const label = top && top.closest ? top.closest('label') : null;
+        if (top === el || (label && label.control === el)) hit++;
+      }
+      return { n, hit };
+    };
+    let s = sample();
+    if (s.n < 15) { el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); s = sample(); }
+    return s.n >= 10 && s.hit * 3 >= s.n * 2;
+  };
+  const keepScroll = (work) => { const x = scrollX, y = scrollY; try { return work(); } finally { scrollTo({ left: x, top: y, behavior: 'instant' }); } };
   const isText = (el) => el instanceof HTMLInputElement && ['text', 'email', 'tel', ''].includes((el.getAttribute('type') || '').toLowerCase());
   const setValue = (el, v) => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v);
@@ -76,9 +104,9 @@ export async function fillLogin(wc: WebContents, origin: string, username: strin
   const r = await run(wc, `
     if (location.origin !== ${JSON.stringify(origin)}) return 'origin';
     const field = passwordField(false);
-    if (!field) return 'no-field';
+    if (!field || !uncovered(field)) return 'no-field';
     const user = userFieldFor(field);
-    if (user && !user.readOnly && ${JSON.stringify(username)}) setValue(user, ${JSON.stringify(username)});
+    if (user && !user.readOnly && uncovered(user) && ${JSON.stringify(username)}) setValue(user, ${JSON.stringify(username)});
     setValue(field, ${JSON.stringify(password)});
     return 'filled';
   `).catch(() => 'failed');
@@ -89,13 +117,8 @@ export const CONTACT_FIELDS = ['name', 'email', 'phone', 'address', 'city', 'pos
 export type ContactField = (typeof CONTACT_FIELDS)[number];
 export type Contact = Record<ContactField, string>;
 
-/**
- * Fill the form the cursor is in with contact details: empty, visible text fields only,
- * matched by their `autocomplete` hint or, failing that, their name. Returns what was filled.
- */
-export async function fillContact(wc: WebContents, contact: Contact): Promise<ContactField[] | 'no-form'> {
-  const r = await run(wc, `
-    const data = ${JSON.stringify(contact)};
+/** Finds, in the form the cursor is in, the empty visible fields each detail would go into. */
+const MATCH = `
     const active = document.activeElement;
     const form = active && active.form;
     if (!form) return 'no-form';
@@ -109,14 +132,42 @@ export async function fillContact(wc: WebContents, contact: Contact): Promise<Co
       for (const [re, k] of NAMES) if (re.test(label)) return k;
       return undefined;
     };
-    const filled = [];
-    for (const el of form.elements) {
-      if (!isText(el) || !visible(el, false) || el.value) continue;
-      const k = kindOf(el);
-      if (k && data[k]) { setValue(el, data[k]); filled.push(k); }
-    }
-    return filled;
+    const targets = keepScroll(() => {
+      const found = [];
+      for (const el of [...form.elements].slice(0, 400)) {
+        if (!isText(el) || !visible(el, false) || el.value) continue;
+        const k = kindOf(el);
+        if (k && allowed.includes(k) && uncovered(el)) found.push([el, k]);
+      }
+      return found;
+    });
+`;
+
+const kinds = (r: unknown): ContactField[] =>
+  Array.isArray(r) ? [...new Set(r.filter((k): k is ContactField => (CONTACT_FIELDS as readonly string[]).includes(k as string)))] : [];
+
+/**
+ * Which of the user's details the focused form has visible, empty fields for. Nothing is
+ * filled: the caller names these to the user first.
+ */
+export async function planContact(wc: WebContents, have: readonly ContactField[]): Promise<ContactField[] | 'no-form'> {
+  const r = await run(wc, `const allowed = ${JSON.stringify(have)}; ${MATCH} return targets.map((t) => t[1]);`).catch(() => []);
+  return r === 'no-form' ? 'no-form' : kinds(r);
+}
+
+/**
+ * Fill the form the cursor is in, with only the details in `approved`: empty, visible,
+ * uncovered text fields, matched by their `autocomplete` hint or, failing that, their name.
+ * Returns what was filled.
+ */
+export async function fillContact(wc: WebContents, contact: Contact, approved: readonly ContactField[]): Promise<ContactField[] | 'no-form'> {
+  const data = Object.fromEntries(approved.filter((k) => (CONTACT_FIELDS as readonly string[]).includes(k) && contact[k]).map((k) => [k, contact[k]]));
+  const r = await run(wc, `
+    const data = ${JSON.stringify(data)};
+    const allowed = Object.keys(data);
+    ${MATCH}
+    for (const [el, k] of targets) setValue(el, data[k]);
+    return targets.map((t) => t[1]);
   `).catch(() => []);
-  if (r === 'no-form') return 'no-form';
-  return Array.isArray(r) ? r.filter((k): k is ContactField => (CONTACT_FIELDS as readonly string[]).includes(k as string)) : [];
+  return r === 'no-form' ? 'no-form' : kinds(r);
 }

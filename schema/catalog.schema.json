@@ -54,7 +54,7 @@
         "requires": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "enum": ["network", "filesystem", "clipboard", "external-app", "page-script", "history", "credentials"] }
+          "items": { "enum": ["network", "filesystem", "clipboard", "external-app", "page-script", "history", "credentials", "settings"] }
         },
         "args": {
           "type": "array",

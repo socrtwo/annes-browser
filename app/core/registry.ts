@@ -141,6 +141,8 @@ export class CommandRegistry<H> {
     if (!record.platforms.includes(this.options.platform)) return fail('platform', `${id} is not available on this platform`);
 
     const grants = SOURCE_GRANTS[inv.source];
+    // No per-extension grant model exists yet, so an extension may run nothing, whatever a command declares.
+    if (inv.source === 'extension') return fail('forbidden', `${id} may not be run by an extension`);
     const denied = grants === 'all' ? undefined : (record.requires ?? []).find((c) => !grants.includes(c));
     if (denied) return fail('forbidden', `${id} needs "${denied}", which a ${inv.source} may not use`);
 

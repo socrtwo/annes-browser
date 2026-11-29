@@ -51,6 +51,9 @@ export function loginOrigin(url: string | undefined): string | undefined {
 // eslint-disable-next-line no-control-regex
 const clean = (s: string) => s.replace(/[\u0000-\u001f\u007f]/g, '');
 
+/** A user name as it is stored: no control characters, bounded. */
+export const cleanUsername = (s: string): string => clean(s).slice(0, MAX_USERNAME);
+
 export class CredentialUnavailable extends Error {
   constructor() {
     super('this computer has no keychain to protect passwords with');
@@ -138,7 +141,7 @@ export class CredentialStore {
     if (!this.cipher.available()) throw new CredentialUnavailable();
     const origin = loginOrigin(url);
     if (origin === undefined) throw new Error('passwords are saved only for HTTPS sites');
-    const user = clean(username).slice(0, MAX_USERNAME);
+    const user = cleanUsername(username);
     if (typeof password !== 'string' || password.length === 0 || password.length > MAX_PASSWORD) throw new Error('there is no password to save');
     const secret = this.cipher.encrypt(password).toString('base64');
     if (secret.length > MAX_SECRET) throw new Error('that password is too long to save');

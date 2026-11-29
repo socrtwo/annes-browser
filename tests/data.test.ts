@@ -162,7 +162,7 @@ describe('proxy setting', async () => {
     expect(parseSettings({ proxy: { mode: 'manual', server: 'http://x.example:1/evil' } }, known).rejected).toContain('proxy');
     expect(parseSettings({ proxy: { mode: 'manual', server: 'socks5://127.0.0.1:9050' } }, known).settings.proxy).toEqual({ mode: 'manual', server: 'socks5://127.0.0.1:9050' });
     expect(parseSettings({ proxy: { mode: 'direct', server: 'http://x.example:1' } }, known).rejected).toContain('proxy');
-    expect(proxyConfig({ mode: 'manual', server: 'socks5://127.0.0.1:9050' })).toEqual({ mode: 'fixed_servers', proxyRules: 'socks5://127.0.0.1:9050', proxyBypassRules: '<local>' });
+    expect(proxyConfig({ mode: 'manual', server: 'socks5://127.0.0.1:9050' })).toEqual({ mode: 'fixed_servers', proxyRules: 'socks5://127.0.0.1:9050' });
     expect(proxyConfig({ mode: 'system', server: '' })).toEqual({ mode: 'system' });
   });
 });

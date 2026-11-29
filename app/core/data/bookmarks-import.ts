@@ -23,10 +23,25 @@ const MAX_DEPTH = 32;
 
 const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
+/** Remove `<...>` runs in one pass. (A regular expression for this goes quadratic on a run of `<`.) */
+function stripTags(s: string): string {
+  if (!s.includes('<')) return s;
+  let out = '';
+  let from = 0;
+  for (;;) {
+    const open = s.indexOf('<', from);
+    if (open < 0) return out + s.slice(from);
+    const close = s.indexOf('>', open + 1);
+    // An unclosed `<` is kept as text, as the pattern this replaces did.
+    if (close < 0) return out + s.slice(from);
+    out += s.slice(from, open);
+    from = close + 1;
+  }
+}
+
 /** Text content: tags removed, the few entities bookmark files use decoded, whitespace collapsed. */
 export function decodeText(s: string): string {
-  return s
-    .replace(/<[^>]*>/g, '')
+  return stripTags(s)
     .replace(/&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z]{2,6});/gi, (whole, body: string) => {
       if (body[0] === '#') {
         const code = body[1]!.toLowerCase() === 'x' ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
@@ -55,15 +70,29 @@ export function parseBookmarksHtml(text: string): { nodes: ImportedNode[]; trunc
   let pendingFolder: ImportedNode | undefined;
   let count = 0;
   let truncated = false;
-  // Attributes are bounded so a file of unclosed tags cannot make each attempt scan to the end.
-  const tag = /<(\/?)(dl|h3|a|hr)\b([^>]{0,4096})>/gi;
+  // Tags are found by hand with indexOf, so each character of the file is looked at a bounded
+  // number of times whatever the file contains. `tag.lastIndex` is where the scan continues.
+  const NAME = /^(\/?)(dl|h3|a|hr)(?![a-z0-9])/i;
+  const tag = { lastIndex: 0 };
   const lower = text.toLowerCase();
   const noCloser = new Set<string>();
-  for (let m = tag.exec(text); m; m = tag.exec(text)) {
+  let lastGt = -2;
+  for (;;) {
+    const open = text.indexOf('<', tag.lastIndex);
+    if (open < 0) break;
+    const head = NAME.exec(text.slice(open + 1, open + 5));
+    if (!head) { tag.lastIndex = open + 1; continue; }
+    // The end of this tag. Once no `>` is left in the file, no tag can end: stop.
+    if (lastGt !== -1 && lastGt < open) lastGt = text.indexOf('>', open);
+    if (lastGt === -1) break;
+    const attrStart = open + 1 + head[0].length;
+    // A tag with absurdly long attributes is not a bookmark; step past its start.
+    if (lastGt - attrStart > 4096) { tag.lastIndex = open + 1; continue; }
+    tag.lastIndex = lastGt + 1;
     if (count >= MAX_NODES) { truncated = true; break; }
-    const closing = m[1] === '/';
-    const name = m[2]!.toLowerCase();
-    const attrs = m[3] ?? '';
+    const closing = head[1] === '/';
+    const name = head[2]!.toLowerCase();
+    const attrs = text.slice(attrStart, lastGt);
     const here = stack.at(-1)!;
     if (name === 'hr' && !closing) { here.push({ kind: 'separator' }); count++; continue; }
     if (name === 'dl') {

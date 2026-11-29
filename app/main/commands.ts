@@ -8,9 +8,11 @@ import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, isV
 import { troubleshootingInfo } from '../core/pages.ts';
 import { type SiteSettings, siteOf, type Switch, SWITCHES } from '../core/security/site-settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
-import { type CredentialStore, loginOrigin } from '../core/data/credential-store.ts';
-import { CONTACT_FIELDS, fillContact, fillLogin, readLogin } from './forms.ts';
-import { type ReaderShelf, validateReaderDoc } from '../core/reader.ts';
+import { cleanUsername, type CredentialStore, loginOrigin } from '../core/data/credential-store.ts';
+import { canonicalEncoding, detectEncoding, ENCODING_CHOICES, MAX_DETECT_BYTES } from '../core/encoding.ts';
+import { CONTACT_FIELDS, fillContact, fillLogin, planContact, readLogin } from './forms.ts';
+import { type ReaderShelf, readerSourceUrl, validateReaderDoc } from '../core/reader.ts';
+import { encodingOverrides } from './security.ts';
 import { extractReaderText, writePrintPreview } from './reader.ts';
 import { BAR_ROOT, type BookmarkStore, MENU_ROOT, type SortKey } from '../core/data/bookmark-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
@@ -28,6 +30,14 @@ export interface Services {
   removeSiteCookies(w: BrowserWindow, row: number): Promise<void>;
   logins: CredentialStore;
   readerShelf: ReaderShelf;
+  /** Folder (inside the profile) that print previews are written to. */
+  previewDir(): string;
+  /** Show the window's menus as a menu at its top-left corner. */
+  showMenuBar(w: BrowserWindow): void;
+  /** Accept a word as spelled correctly until the browser closes. */
+  ignoreWord(w: BrowserWindow, word: string): Promise<'ignored' | 'known' | 'unavailable'>;
+  /** Interface languages there are translations for. */
+  languages(): { code: string; name: string }[];
   bookmarks: BookmarkStore;
   history: UrlStore;
   downloads: Downloads;
@@ -57,6 +67,24 @@ function downloadable(url: unknown): string {
   if (typeof url !== 'string' || !/^https?:\/\//i.test(url) || !URL.canParse(url)) throw new Error('only web addresses can be saved');
   return url;
 }
+
+/** A password put on the clipboard by Copy Password: only its hash is kept, until it is cleared. */
+let copiedPassword: { mark: string; timer: NodeJS.Timeout } | undefined;
+const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
+async function clipboardHoldsPassword(): Promise<boolean> {
+  if (!copiedPassword) return false;
+  const now = await Promise.resolve(clipboard.readText()).catch(() => '');
+  return sha256(now) === copiedPassword.mark;
+}
+/** Clear a copied password from the clipboard now, if it is still there. Also called when the browser quits. */
+export async function clearCopiedPassword(): Promise<void> {
+  const pending = copiedPassword;
+  if (!pending) return;
+  clearTimeout(pending.timer);
+  if (await clipboardHoldsPassword()) clipboard.clear();
+  if (copiedPassword === pending) copiedPassword = undefined;
+}
+export const hasCopiedPassword = (): boolean => copiedPassword !== undefined;
 
 /** Handlers for the shell commands. Each receives the window it was invoked in. */
 export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Services): void {
@@ -113,11 +141,20 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   on('file.print-preview', async (w) => {
     const wc = w.activeContents;
     if (!wc) return;
+    // A preview is a file on disk, which a private window never leaves behind.
+    if (w.isPrivate) return w.showNotice('Print Preview is not available in a private window, because it writes the page to a file. Print works.');
     // Rendered to a PDF and handed to the system's PDF viewer: the browser itself keeps plugins off.
-    const file = await writePrintPreview(wc, app.getPath('temp'));
+    const file = await writePrintPreview(wc, s.previewDir());
     const problem = await shell.openPath(file);
     if (problem) return w.showNotice(`The preview was written to ${file}, but no PDF viewer opened it.`);
     w.showNotice('The print preview opened in your PDF viewer. The preview file is deleted when the browser closes.');
+  });
+  on('input.focus-menubar', (w) => s.showMenuBar(w));
+  on('edit.spelling-ignore', async (w, { text }) => {
+    const word = String(text).trim();
+    if (!word || word.length > 100 || /\s/.test(word)) throw new Error('not a single word');
+    const r = await s.ignoreWord(w, word);
+    w.showNotice(r === 'ignored' ? `"${word}" is accepted until the browser is closed.` : r === 'known' ? `"${word}" is already in the dictionary.` : 'Words cannot be ignored in a private window.');
   });
   on('view.reader-mode', async (w) => {
     const wc = w.activeContents;
@@ -126,14 +163,14 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     if (here.startsWith(`${PAGES_ORIGIN}/reader?`)) {
       // Already in Reader View: go back to the page it was made from.
       if (wc.navigationHistory.canGoBack()) return wc.navigationHistory.goBack();
-      const original = new URL(here).searchParams.get('url');
-      return original ? w.navigate(original, 'internal') : undefined;
+      const original = readerSourceUrl(new URL(here).searchParams.get('url'));
+      return original ? w.navigate(original, 'user-command') : undefined;
     }
     // The page's text comes back as plain data and is checked before anything is shown.
     const doc = validateReaderDoc(await extractReaderText(wc), here);
     if (wc.getURL() !== here) return;
     if (!doc) return w.showNotice('Reader View found no article text on this page.');
-    w.navigate(`${PAGES_ORIGIN}/reader?id=${s.readerShelf.add(doc)}&url=${encodeURIComponent(doc.url)}`, 'internal');
+    w.navigate(`${PAGES_ORIGIN}/reader?id=${s.readerShelf.add(doc, w.isPrivate ? w.partition : '')}&url=${encodeURIComponent(doc.url)}`, 'internal');
   });
 
   // ---- edit ----
@@ -141,7 +178,15 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   on('edit.redo', (w) => focused(w)?.redo());
   on('edit.cut', (w) => focused(w)?.cut());
   on('edit.copy', (w) => focused(w)?.copy());
-  on('edit.paste', (w) => focused(w)?.paste());
+  // A password copied from Saved Passwords may be pasted into pages, not into the browser's own
+  // interface: that is a web page too, and must not be able to collect the password by asking for a paste.
+  const pasteInto = async (w: BrowserWindow, paste: (wc: Electron.WebContents) => void) => {
+    const wc = focused(w);
+    if (!wc) return;
+    if (wc === w.ui.webContents && await clipboardHoldsPassword()) return w.showNotice('The clipboard holds a copied password. It can be pasted into a page, not into the address bar.');
+    paste(wc);
+  };
+  on('edit.paste', (w) => pasteInto(w, (wc) => wc.paste()));
   on('edit.select-all', (w) => focused(w)?.selectAll());
   on('edit.find', (w) => w.openFind());
   on('edit.find-next', (w, { text }) => w.find(typeof text === 'string' ? text : undefined, true));
@@ -317,8 +362,9 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   // ---- clipboard and editing (Phase 3) ----
   on('edit.delete', (w) => focused(w)?.delete());
   on('edit.unselect', (w) => focused(w)?.unselect());
-  on('edit.paste-match-style', (w) => focused(w)?.pasteAndMatchStyle());
+  on('edit.paste-match-style', (w) => pasteInto(w, (wc) => wc.pasteAndMatchStyle()));
   on('edit.paste-and-go', async (w) => {
+    if (await clipboardHoldsPassword()) return w.showNotice('The clipboard holds a copied password; it was not used as an address.');
     const text = (await clipboard.readText()).trim().slice(0, 8192);
     if (!text) return w.showNotice('The clipboard holds no text.');
     w.go(text);
@@ -333,7 +379,8 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   on('edit.copy-plain-text', async (w) => {
     const wc = focused(w);
     if (!wc) return;
-    const text = await wc.executeJavaScript('String(getSelection())', false).catch(() => '');
+    // In an isolated world: the page cannot swap getSelection or String for its own.
+    const text = await wc.executeJavaScriptInIsolatedWorld(1004, [{ code: 'String(getSelection()).slice(0, 2000000)' }], false).catch(() => '');
     if (typeof text === 'string' && text) clipboard.writeText(text);
   });
   on('edit.spell-check', (w) => {
@@ -506,23 +553,35 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   });
 
   // ---- privacy switches (Phase 3) ----
+  /** Scripts were just turned off: remove installed service workers, which could go on answering for pages. */
+  const dropWorkers = async (host?: string, pageOrigin?: string) => {
+    const sessions = new Set(s.windows().flatMap((x) => (x.activeContents ? [x.activeContents.session] : [])));
+    // Workers are stored per origin (scheme, host and port). The page's own origin and the standard
+    // ports are cleared here; one on another port is caught when a page of it is next opened (window.ts).
+    const origins = host === undefined ? [undefined] : [...new Set([pageOrigin, `https://${host}`, `http://${host}`])].filter((o) => o !== undefined);
+    for (const ses of sessions) {
+      for (const origin of origins) await ses.clearStorageData({ ...(origin !== undefined && { origin }), storages: ['serviceworkers', 'cachestorage'] });
+    }
+  };
   const toggleSwitch = (w: BrowserWindow, sw: Switch, on: string, off: string) => {
     if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
     const next = !s.site.defaults()[sw];
     s.site.setDefault(sw, next);
+    if (sw === 'javascript' && !next) void dropWorkers();
     w.showNotice(next ? on : off);
   };
   on('privacy.javascript', (w) => toggleSwitch(w, 'javascript', 'Scripts are allowed. Reload a page for this to apply to it.', 'Scripts are blocked on every site without an exception. Reload a page for this to apply to it.'));
   on('privacy.referrer', (w) => toggleSwitch(w, 'referrer', 'Sites are told which page you came from.', 'Other sites are no longer told which page you came from.'));
   on('privacy.popups', (w) => toggleSwitch(w, 'popups', 'Pages may open pop-up windows by themselves.', 'Pop-ups you did not ask for are blocked.'));
   on('privacy.force-https', (w) => toggleSwitch(w, 'httpsOnly', 'HTTPS-Only Mode is on: pages load over encrypted connections only.', 'HTTPS-Only Mode is off.'));
-  on('privacy.site-preferences', (w, { setting, value }) => {
+  on('privacy.site-preferences', async (w, { setting, value }) => {
     if (setting === undefined && value === undefined) return w.setOverlay('settings');
     if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
     const host = siteOf(w.activeContents?.getURL());
     if (!host) throw new Error('this page is not a web site');
     if (!SWITCHES.includes(setting as Switch) || !['default', 'allow', 'block'].includes(String(value))) throw new Error('unknown site setting');
     s.site.setSite(host, setting as Switch, value === 'default' ? undefined : value === 'allow');
+    if (setting === 'javascript' && s.site.blocksScripts(`https://${host}/`)) await dropWorkers(host, new URL(w.activeContents!.getURL()).origin);
   });
   // ---- saved passwords and autofill (Phase 3) ----
   // Every one of these is marked `credentials` in the catalog, so macros and extensions cannot run them.
@@ -541,6 +600,8 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     if (!login) return w.showNotice('Type the password into the page first, then choose Save Password.');
     // The page's own report of where it is must agree with the address bar.
     if (login.origin !== origin || loginOrigin(wc.getURL()) !== origin) throw new Error('the page changed while its form was being read');
+    // The user name comes from the page: store and show it only in its cleaned form.
+    login.username = cleanUsername(login.username);
     const replacing = s.logins.forUrl(origin).some((c) => c.username === login.username);
     const { response } = await dialog.showMessageBox(w.win, {
       type: 'question', buttons: ['Cancel', replacing ? 'Replace Password' : 'Save Password'], defaultId: 1, cancelId: 0, noLink: true,
@@ -590,9 +651,10 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     if (response !== 1) return;
     const password = s.logins.reveal(c.id);
     await clipboard.writeText(password);
-    const mark = sha(password);
-    // Clear it afterwards, but only if it still holds this password. Only a hash is kept meanwhile.
-    setTimeout(() => { void Promise.resolve(clipboard.readText()).then((now) => { if (sha(now) === mark) clipboard.clear(); }).catch(() => undefined); }, 30_000).unref();
+    // Clear it afterwards (or when the browser quits), but only if it still holds this password.
+    // Only a hash is kept meanwhile.
+    if (copiedPassword) clearTimeout(copiedPassword.timer);
+    copiedPassword = { mark: sha(password), timer: setTimeout(() => void clearCopiedPassword(), 30_000) };
     w.showNotice('Password copied. The clipboard is cleared in 30 seconds.');
   });
   on('tools.password-remove', async (w, { id }) => {
@@ -614,8 +676,12 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
   });
   on('tools.autofill-data', (w, args) => {
     const given = CONTACT_FIELDS.filter((k) => args[k] !== undefined);
-    if (given.length === 0) return w.setOverlay('settings');
+    if (given.length === 0 && args['clear'] !== true) return w.setOverlay('settings');
     if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
+    if (args['clear'] === true) {
+      s.settings.update({ contact: { ...DEFAULT_SETTINGS.contact } });
+      return w.showNotice('AutoFill details forgotten.');
+    }
     const contact = { ...s.settings.get().contact };
     for (const k of given) {
       const v = String(args[k]).trim();
@@ -631,9 +697,94 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     if (!wc || !/^https?:\/\//i.test(wc.getURL())) return w.showNotice('AutoFill works on web pages only.');
     const contact = s.settings.get().contact;
     if (CONTACT_FIELDS.every((k) => !contact[k])) { w.showNotice('Enter your details under Preferences first.'); return w.setOverlay('settings'); }
-    const r = await fillContact(wc, contact);
-    if (r === 'no-form') return w.showNotice('Click in the form you want filled, then choose AutoFill Form.');
-    w.showNotice(r.length === 0 ? 'No empty fields in this form match your details.' : `Filled: ${[...new Set(r)].join(', ')}.`);
+    const here = wc.getURL();
+    const plan = await planContact(wc, CONTACT_FIELDS.filter((k) => contact[k]));
+    if (plan === 'no-form') return w.showNotice('Click in the form you want filled, then choose AutoFill Form.');
+    if (plan.length === 0) return w.showNotice('No empty fields in this form match your details.');
+    // Name exactly what the page will receive. A page can hide a field from the eye in ways that
+    // cannot all be detected; it cannot hide a line of this dialog.
+    const site = (() => { try { return new URL(here).host; } catch { return 'this page'; } })();
+    const { response } = await dialog.showMessageBox(w.win, {
+      type: 'question', buttons: ['Cancel', 'Fill'], defaultId: 1, cancelId: 0, noLink: true,
+      message: `Give ${site} these details?`,
+      detail: plan.map((k) => `${k}: ${contact[k]}`).join('\n') + (here.startsWith('http://') ? '\n\nThis page is not encrypted (http): others on the network can read what you send.' : ''),
+    });
+    if (response !== 1 || wc.isDestroyed() || wc.getURL() !== here) return;
+    const r = await fillContact(wc, contact, plan);
+    if (r === 'no-form') return w.showNotice('The form changed, so nothing was filled.');
+    w.showNotice(r.length === 0 ? 'The form changed, so nothing was filled.' : `Filled: ${r.join(', ')}.`);
+  });
+  // ---- text encoding and language (Phase 3) ----
+  on('view.repair-text-encoding', async (w, { encoding }) => {
+    const wc = w.activeContents;
+    const url = wc?.getURL();
+    if (!wc || !url || !/^https?:\/\//i.test(url)) return w.showNotice('Text encoding can be changed on web pages only.');
+    const current = canonicalEncoding(await wc.executeJavaScriptInIsolatedWorld(1003, [{ code: 'document.characterSet' }], false).catch(() => undefined));
+    let charset: string | undefined;
+    if (encoding !== undefined) {
+      charset = canonicalEncoding(encoding);
+      if (!charset) throw new Error('unknown text encoding');
+    } else {
+      // Read the start of the page again (from the cache when it is there) and look at the bytes.
+      // Only the encoding's name is taken from them; nothing in the page is run or shown from here.
+      const bytes = await (async () => {
+        const res = await wc.session.fetch(url, { cache: 'force-cache', signal: AbortSignal.timeout(15_000) });
+        const reader = res.body?.getReader();
+        const parts: Uint8Array[] = [];
+        let size = 0;
+        while (reader && size < MAX_DETECT_BYTES) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          parts.push(value); size += value.length;
+        }
+        void reader?.cancel().catch(() => undefined);
+        return Buffer.concat(parts);
+      })().catch(() => undefined);
+      if (!bytes) return w.showNotice('The page could not be read again to work out its encoding.');
+      if (wc.isDestroyed() || wc.getURL() !== url) return;
+      charset = detectEncoding(bytes);
+      if (charset === undefined || charset === current) {
+        // Nothing to repair automatically: let the user name the encoding.
+        const choices = ENCODING_CHOICES.filter((c) => c.charset !== current);
+        const { response } = await dialog.showMessageBox(w.win, {
+          type: 'question', buttons: ['Cancel', ...choices.map((c) => c.label)], defaultId: 0, cancelId: 0, noLink: true,
+          message: 'Show this page in which text encoding?',
+          detail: `It is being read as ${current ?? 'an unknown encoding'}${charset === current ? ', which is also what its text looks like' : ''}.`,
+        });
+        if (response < 1) return;
+        charset = choices[response - 1]!.charset;
+      }
+    }
+    if (wc.isDestroyed() || wc.getURL() !== url) return;
+    const id = wc.id;
+    if (!encodingOverrides.has(id)) wc.once('destroyed', () => encodingOverrides.delete(id));
+    encodingOverrides.set(id, { url, charset });
+    wc.reloadIgnoringCache();
+    w.showNotice(`Showing this page as ${charset}.`);
+  });
+  on('app.switch-language', async (w, { language }) => {
+    if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
+    const languages = [{ code: '', name: 'English' }, ...s.languages()];
+    let code: string;
+    if (language === undefined) {
+      const shown = languages.slice(0, 8);
+      const { response } = await dialog.showMessageBox(w.win, {
+        type: 'question', buttons: ['Cancel', ...shown.map((l) => l.name)], defaultId: 0, cancelId: 0, noLink: true,
+        message: 'Language of the menus', detail: 'Also the language web sites are asked for. Messages and dialogs stay in English. Translations are machine-made and have not been reviewed.',
+      });
+      if (response < 1) return;
+      code = shown[response - 1]!.code;
+    } else {
+      code = language === 'en' ? '' : String(language);
+      if (!languages.some((l) => l.code === code)) throw new Error('there is no translation for that language');
+    }
+    if (code === s.settings.get().locale) return w.showNotice('That is already the language.');
+    s.settings.update({ locale: code });
+    const { response } = await dialog.showMessageBox(w.win, {
+      type: 'question', buttons: ['Later', 'Restart Now'], defaultId: 1, cancelId: 0, noLink: true,
+      message: 'The language changes when the browser restarts.',
+    });
+    if (response === 1) s.restart();
   });
   on('page.certificate-info', (w) => s.certificateInfo(w));
   on('privacy.cookies', (w) => w.setOverlay('cookies'));
@@ -648,7 +799,8 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
       const { response } = await dialog.showMessageBox(w.win, {
         type: 'warning', buttons: ['Cancel', 'Use This Proxy'], defaultId: 0, cancelId: 0, noLink: true,
         message: `Send all browsing through ${server}?`,
-        detail: 'The proxy can see which sites you visit, and the contents of pages that are not HTTPS. If it stops working, pages will not load. Gopher is turned off while a proxy is set.',
+        detail: 'The proxy can see which sites you visit, and the contents of pages that are not HTTPS. If it stops working, pages will not load. Gopher is turned off while a proxy is set.'
+          + (String(server).startsWith('socks4:') ? '\n\nWith SOCKS4, this computer still looks up site names itself, so your network can see which sites you ask for. SOCKS5 avoids that.' : ''),
       });
       if (response !== 1) return;
     }

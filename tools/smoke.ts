@@ -21,6 +21,10 @@ const require = createRequire(import.meta.url);
 const { _electron } = require('playwright-core') as typeof import('playwright-core');
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+// A Japanese sentence in Shift_JIS, served with the wrong charset to test Repair Text Encoding.
+const SJIS_TEXT = 'これは日本語のテキストです。文字コードを確認します。';
+const SJIS = Buffer.from('82b182ea82cd93fa967b8cea82cc8365834c8358836782c582b7814295b68e9a8352815b836882f08a6d944682b582dc82b78142', 'hex');
+
 let failures = 0;
 function check(name: string, ok: boolean, detail = ''): void {
   if (!ok) failures++;
@@ -60,14 +64,21 @@ const http = createHttp((req, res) => {
   if (req.url === '/cookie') { res.setHeader('Set-Cookie', ['smoke=1; Path=/', 'smoke2=2; Path=/']); return res.end('<title>cookie page</title>'); }
   if (req.url === '/script') return res.end('<title>no script</title><script>document.title = "script ran"</script><p>scripted page</p>');
   if (req.url === '/cross') return res.end(`<title>cross</title><img src="http://localhost:${httpPort}/pixel-${Date.now()}">`);
+  if (req.url === '/sw.js') { res.setHeader('Content-Type', 'application/javascript'); return res.end('self.addEventListener("install", () => self.skipWaiting()); self.addEventListener("activate", (e) => e.waitUntil(clients.claim()));'
+    + 'self.addEventListener("fetch", (e) => { if (new URL(e.request.url).pathname === "/sw-page") e.respondWith(new Response("<title>from worker</title><script>document.title = \\"worker script ran\\"</script>", { headers: { "Content-Type": "text/html" } })); });'); }
+  if (req.url === '/sw-register') return res.end('<title>registering</title><script>navigator.serviceWorker.register("/sw.js").then(() => navigator.serviceWorker.ready).then(() => { const done = () => { document.title = "registered"; }; if (navigator.serviceWorker.controller) done(); else navigator.serviceWorker.addEventListener("controllerchange", done); })</script>');
+  if (req.url === '/sw-page') return res.end('<title>from server</title>');
+  if (req.url === '/sjis') { res.setHeader('Content-Type', 'text/html; charset=iso-8859-1'); return res.end(Buffer.concat([Buffer.from('<title>'), SJIS, Buffer.from('</title><p>'), SJIS, Buffer.from('</p>')])); }
   if (req.url === '/article') return res.end('<title>Article &lt;b&gt;title</title><nav><p>NAVIGATION LINKS that are not the article, repeated to be long. NAVIGATION LINKS that are not the article.</p></nav>'
     + '<article><h1>Big story</h1><p>First paragraph of the story, which is long enough to count as real article text for the reader. It goes on and on for a while.</p>'
     + '<p style="display:none">HIDDEN TEXT</p><p>Second paragraph with &lt;script&gt;alert(1)&lt;/script&gt; written as text, and <a href="javascript:alert(2)">a script link</a>, and more words to pad it out further.</p>'
     + '<ul><li>Point one</li><li>Point two</li></ul><script>document.title = "changed by script"</script><img src="/pixel-reader"></article><footer><p>FOOTER TEXT</p></footer>');
   if (req.url === '/login') return res.end('<title>login page</title><form id="f"><input name="user" id="user"><input type="password" name="pw" id="pw">'
     + '<input type="password" id="trap" style="position:absolute;left:-5000px"><input name="email" id="hidden-email" style="opacity:0"></form>'
-    + '<form id="c"><input name="fullname" id="cname"><input autocomplete="email" id="cmail"><input name="zip" id="czip"><input name="note" id="cnote"><input type="password" id="cpw"></form>'
+    + '<form id="c"><input name="fullname" id="cname"><input autocomplete="email" id="cmail"><input name="zip" id="czip"><input name="note" id="cnote"><input type="password" id="cpw">'
+    + '<span style="position:relative;display:inline-block"><input name="phone" id="cphone"><span style="position:absolute;inset:0;background:#fff"></span></span></form>'
     + '<iframe src="/login-frame"></iframe>');
+  if (req.url === '/covered') return res.end('<title>covered</title><form><input name="user"><span style="position:relative;display:inline-block"><input type="password" id="pw"><span style="position:absolute;inset:0;background:#fff"></span></span></form>');
   if (req.url === '/login-frame') return res.end('<form><input name="user"><input type="password" id="fpw"></form>');
   if (req.url === '/find') return res.end('<title>find page</title><p>apple banana apple cherry apple</p>');
   if (req.url === '/file.txt') { res.setHeader('Content-Type', 'text/plain'); res.setHeader('Content-Disposition', 'attachment; filename="notes.txt"'); return res.end('plain text'); }
@@ -844,6 +855,59 @@ async function phase3Checks(): Promise<void> {
   await run('privacy.site-preferences', { setting: 'javascript', value: 'default' });
   await run('nav.reload');
   check('and run again once the exception is removed', !!(await until(async () => (await titleOf('/script')) === 'script ran')));
+  // A service worker answers for pages without the response passing the script switch.
+  await go(`${base}/sw-register`);
+  const registered = await until(async () => (await titleOf('/sw-register')) === 'registered', 15000);
+  await go(`${base}/sw-page`);
+  const served = await until(async () => (await titleOf('/sw-page')) === 'worker script ran');
+  check('(setup) a service worker serves a page with a script', !!registered && !!served, `${await titleOf('/sw-page')}`);
+  await run('privacy.site-preferences', { setting: 'javascript', value: 'block' });
+  await sleep(500);
+  await run('nav.reload');
+  const afterBlock = await until(async () => { const t = await titleOf('/sw-page'); return t === 'from server' || t === 'from worker' ? t : undefined; });
+  check('blocking scripts for the site also removes its service worker', afterBlock === 'from server', `${await titleOf('/sw-page')}`);
+  await go(`${base}/sw-register`);
+  await sleep(1200);
+  await go(`${base}/sw-page`);
+  await sleep(600);
+  check('and none can be installed while scripts are blocked', (await titleOf('/sw-page')) === 'from server', `${await titleOf('/sw-page')}`);
+  await run('privacy.site-preferences', { setting: 'javascript', value: 'default' });
+
+  // A redirect met while the tab shows an internal page gets no more rights than any web page.
+  await run('tab.new');
+  await until(async () => (await uiState()).address === '' || /^anne:/.test((await uiState()).address));
+  await go(`${base}/redirect-internal`);
+  await sleep(900);
+  check('a redirect from a new tab cannot reach an internal page', !tabs().some((p) => p.url().startsWith('anne://pages/about')), tabs().map((p) => p.url()).join());
+  await run('tab.close');
+
+  // Repair Text Encoding
+  await go(`${base}/sjis`);
+  const sjisTab = await tabWith('/sjis');
+  const charsetOf = () => sjisTab?.evaluate(() => document.characterSet).catch(() => undefined);
+  await until(async () => (await charsetOf()) === 'windows-1252');
+  const garbled = await sjisTab?.title();
+  await run('view.repair-text-encoding');
+  check('Repair Text Encoding re-reads a mislabelled page in its real encoding', !!(await until(async () => (await charsetOf()) === 'Shift_JIS')) && (await sjisTab?.title()) === SJIS_TEXT && garbled !== SJIS_TEXT, `${await charsetOf()} ${await sjisTab?.title()}`);
+  const badEncoding = await run('view.repair-text-encoding', { encoding: 'utf-8\r\nX-Evil: 1' });
+  check('an encoding name that is not one is refused', !badEncoding.ok);
+
+  // Focus Menu Bar, Ignore Spelling, Switch Language
+  await app.evaluate(() => { delete (globalThis as unknown as Record<string, unknown>)['__ctxMenu']; });
+  await run('input.focus-menubar');
+  const barMenu = await until(async () => { const m = await app.evaluate(() => (globalThis as unknown as Record<string, Electron.Menu | undefined>)['__ctxMenu']?.items.map((i) => i.label)); return m?.length ? m : undefined; });
+  check('Focus Menu Bar opens the menus as a menu', !!barMenu && barMenu.includes('Layout') && barMenu.length >= 4, JSON.stringify(barMenu));
+  await run('edit.spelling-ignore', { text: 'annesmokeword' });
+  const dictionary = () => app.evaluate(({ session }) => session.fromPartition('persist:web').listWordsInSpellCheckerDictionary());
+  check('Ignore Spelling accepts the word, and notes it for removal', !!(await until(async () => (await dictionary()).includes('annesmokeword'))) && readProfile('ignored-words.json')?.words?.includes('annesmokeword'), JSON.stringify(readProfile('ignored-words.json')));
+  await setAnswer('changes when the browser restarts', 0);
+  await run('app.switch-language', { language: 'es' });
+  check('Switch Language saves the language for the next start', !!(await until(() => readProfile('settings.json')?.locale === 'es')));
+  const noSuch = await run('app.switch-language', { language: 'xx' });
+  check('a language with no translation is refused', !noSuch.ok && readProfile('settings.json')?.locale === 'es');
+  await run('app.switch-language', { language: 'en' });
+  await until(() => readProfile('settings.json')?.locale === '');
+
   const badSetting = await run('privacy.site-preferences', { setting: 'everything', value: 'allow' });
   check('an unknown site setting is refused', !badSetting.ok);
 
@@ -920,6 +984,9 @@ async function phase3Checks(): Promise<void> {
       await setAnswer('Copy the password', 1);
       await run('tools.password-copy', { id: rows[0].id });
       check('confirming copies it', !!(await until(async () => (await app.evaluate(({ clipboard }) => clipboard.readText())) === 'tr0ub4dor&3')));
+      const addressBefore = (await uiState()).address;
+      await run('edit.paste-and-go');
+      check('a copied password is not accepted as an address', !!(await until(async () => /copied password/.test((await uiState()).notice ?? ''))) && (await uiState()).address === addressBefore, (await uiState()).notice ?? '');
       await app.evaluate(({ clipboard }) => clipboard.writeText('after'));
     }
     await ui.evaluate(() => window.anne.closeOverlay());
@@ -932,17 +999,37 @@ async function phase3Checks(): Promise<void> {
     await go(`${base}/login`);
     await until(async () => (await uiState()).address === `${base}/login`);
 
+    // A password field hidden under another element is not filled.
+    await go(`${base}/covered`);
+    const coveredTab = await tabWith('/covered');
+    await until(async () => (await uiState()).address === `${base}/covered`);
+    await run('edit.fill-password');
+    check('a covered password field is not filled', !!(await until(async () => /no visible password field/.test((await uiState()).notice ?? ''))) && (await coveredTab?.evaluate(() => (document.getElementById('pw') as HTMLInputElement).value)) === '', (await uiState()).notice ?? '');
+    await go(`${base}/login`);
+    await until(async () => (await uiState()).address === `${base}/login`);
+
     // AutoFill
     const badContact = await run('tools.autofill-data', { email: 'x'.repeat(300) });
     check('over-long contact details are refused', !badContact.ok);
-    await run('tools.autofill-data', { name: 'Anne Example', email: 'anne@example.test', postcode: '12345' });
+    await run('tools.autofill-data', { name: 'Anne Example', email: 'anne@example.test', postcode: '12345', phone: '555 0100' });
     check('contact details are saved to settings', !!(await until(() => readProfile('settings.json')?.contact?.email === 'anne@example.test')));
+    await run('tools.autofill-data');
+    const shownToUi = await until(async () => { const h = await ui.evaluate(() => { const b = document.getElementById('prefs-body')!; return b.innerHTML + [...b.querySelectorAll('input')].map((i) => `${i.value}|${i.placeholder}`).join(); }); return h.includes('Saved. Type to replace') ? h : undefined; });
+    check('saved contact details are not sent back to the interface', !!shownToUi && !shownToUi.includes('anne@example.test') && !shownToUi.includes('555 0100'));
+    await ui.evaluate(() => window.anne.closeOverlay());
     await run('edit.autofill');
     check('AutoFill without a form in focus fills nothing', !!(await until(async () => /Click in the form/.test((await uiState()).notice ?? ''))) && (await field('cmail')) === '');
     await loginTab.evaluate(() => document.getElementById('cname')!.focus());
+    await clearDialogs();
+    await setAnswer('these details', 0);
+    await run('edit.autofill');
+    const asked = (await dialogs()).find((d) => d.includes('these details'));
+    check('AutoFill names the site before filling, and declining fills nothing', !!asked && asked.includes('127.0.0.1') && (await field('cmail')) === '', JSON.stringify(await dialogs()));
+    await setAnswer('these details', 1);
     await run('edit.autofill');
     check('AutoFill fills the matching fields of the focused form', !!(await until(async () => (await field('cmail')) === 'anne@example.test')) && (await field('cname')) === 'Anne Example' && (await field('czip')) === '12345', `${await field('cname')}|${await field('cmail')}|${await field('czip')}`);
     check('other fields, other forms and invisible fields are left alone', (await field('cnote')) === '' && (await field('cpw')) === '' && (await field('hidden-email')) === '', `${await field('cnote')}|${await field('hidden-email')}`);
+    check('a field covered by another element is not filled', (await field('cphone')) === '', await field('cphone'));
 
     if (rows?.[0]) {
       await setAnswer('Remove the saved password', 1);

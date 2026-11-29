@@ -1,3 +1,4 @@
+import { isLanguageTag } from '../locale.ts';
 import { readJson, writeJsonAtomic } from './storage.ts';
 
 /**
@@ -22,6 +23,8 @@ export interface Settings {
   fullUrls: boolean;
   /** How web traffic leaves the computer. */
   proxy: ProxySetting;
+  /** Interface language tag (`es`, `fr`), or '' for English. Takes effect when the browser starts. */
+  locale: string;
   /** Details AutoFill Form may put into a form, when asked. Empty strings mean "not given". */
   contact: ContactDetails;
 }
@@ -67,7 +70,8 @@ const isProxy = (v: unknown): v is ProxySetting => {
 
 /** The proxy configuration Chromium takes. Manual mode has no direct fallback: if the proxy is down, pages fail to load. */
 export function proxyConfig(p: ProxySetting): { mode: 'system' | 'direct' | 'fixed_servers'; proxyRules?: string; proxyBypassRules?: string } {
-  if (p.mode === 'manual') return { mode: 'fixed_servers', proxyRules: p.server, proxyBypassRules: '<local>' };
+  // No bypass list: with a manual proxy, names on the local network go through it too. (Chromium itself keeps this computer's own addresses direct.)
+  if (p.mode === 'manual') return { mode: 'fixed_servers', proxyRules: p.server };
   return { mode: p.mode };
 }
 
@@ -109,6 +113,7 @@ export const DEFAULT_SETTINGS: Settings = {
   fullUrls: true,
   proxy: { mode: 'system', server: '' },
   contact: { ...EMPTY_CONTACT },
+  locale: '',
 };
 
 export interface KnownIds {
@@ -165,6 +170,7 @@ export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
   take('proxy', isProxy);
   out.proxy = { ...out.proxy };
   take('contact', isContact);
+  take('locale', (v) => v === '' || isLanguageTag(v));
   out.contact = { ...out.contact };
   return { settings: out, rejected };
 }

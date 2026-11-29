@@ -288,6 +288,7 @@
 
 # ---- privacy ----
 - id: privacy.clear-data
+  requires: [settings]
   label: Clear Browsing Data
   aliases: [Clear Recent History, Delete Browsing History, Clear Private Data]
   category: privacy

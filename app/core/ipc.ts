@@ -139,8 +139,8 @@ export interface Prefs {
   /** Settings cannot be changed from a private window. */
   readOnly: boolean;
   proxy: { mode: 'system' | 'direct' | 'manual'; server: string };
-  /** Contact details for AutoFill Form. */
-  contact: Record<'name' | 'email' | 'phone' | 'address' | 'city' | 'postcode' | 'country', string>;
+  /** Which contact details are saved for AutoFill Form. The details themselves are not sent to the interface. */
+  contactSet: Record<'name' | 'email' | 'phone' | 'address' | 'city' | 'postcode' | 'country', boolean>;
   /** Defaults of the privacy switches. */
   privacy: { javascript: boolean; popups: boolean; referrer: boolean; httpsOnly: boolean };
   /** The current page's site and its exceptions, when the page is a web page. */

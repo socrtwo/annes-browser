@@ -9,6 +9,7 @@ import { SiteSettings } from '../core/security/site-settings.ts';
 import { CredentialStore } from '../core/data/credential-store.ts';
 import { randomUUID } from 'node:crypto';
 import { ReaderShelf } from '../core/reader.ts';
+import { isLanguageTag, type Locale, localizeCommands, localizeLayout, pickLocale } from '../core/locale.ts';
 import { removePrintPreviews } from './reader.ts';
 import { parseSession, type SavedSession } from '../core/data/session.ts';
 import { readJson, writeJsonAtomic } from '../core/data/storage.ts';
@@ -20,7 +21,7 @@ import { CommandRegistry, type ExecuteResult, type InvocationSource } from '../c
 import { PermissionPolicy, permissionLabel } from '../core/security/permissions.ts';
 import { hasUnsafeSwitches } from '../core/security/startup.ts';
 import { displayUrl, PAGES_ORIGIN } from '../core/security/url-policy.ts';
-import { registerHandlers } from './commands.ts';
+import { clearCopiedPassword, hasCopiedPassword, registerHandlers } from './commands.ts';
 import { Downloads } from './downloads.ts';
 import { toElectronMenu } from './menu.ts';
 import { registerSchemes, serveRuffle, serveUi, serveWeb } from './protocols.ts';
@@ -65,6 +66,25 @@ registerSchemes();
 installGlobalGuards();
 
 const catalog = JSON.parse(readFileSync(join(dist, 'catalog.json'), 'utf8')) as Catalog;
+
+// ---- interface language ----
+// Chosen in settings and applied here, before the app is ready, because the engine takes its
+// language only at startup. The settings file is read directly for this one value.
+const locales: Locale[] = (() => { try { return JSON.parse(readFileSync(join(dist, 'locales.json'), 'utf8')) as Locale[]; } catch { return []; } })();
+const localeTag = (() => {
+  try {
+    const v = (JSON.parse(readFileSync(join(app.getPath('userData'), 'profile', 'settings.json'), 'utf8')) as { locale?: unknown }).locale;
+    return isLanguageTag(v) ? v : '';
+  } catch { return ''; }
+})();
+const locale = localeTag ? pickLocale(locales, localeTag) : undefined;
+if (locale) {
+  // Also the language asked of web sites and used by the engine's own texts. (macOS ignores this switch and follows the system.)
+  app.commandLine.appendSwitch('lang', locale.language);
+  catalog.commands = localizeCommands(catalog.commands, locale);
+  // Only the browser's own arrangement is translated; layouts of historic browsers keep their wording.
+  catalog.layouts = catalog.layouts.map((l) => (l.id === 'modern' ? localizeLayout(l, locale) : l));
+}
 const windows = new Set<BrowserWindow>();
 /** Windows and tabs saved by the previous run, offered by Restore Previous Session. */
 let previousSession: SavedSession = { version: 1, windows: [] };
@@ -92,7 +112,7 @@ const registry = new CommandRegistry<BrowserWindow>(catalog, {
   onError: (record, error) => console.error(`command ${record.id} failed:`, error),
 });
 
-const layouts = [...catalog.layouts, everythingLayout(registry.visible())];
+const layouts = [...catalog.layouts, locale ? localizeLayout(everythingLayout(registry.visible()), locale) : everythingLayout(registry.visible())];
 // The palette lists only commands that can run without arguments. Built after the handlers are
 // registered, so it can tell which commands exist yet.
 let palette!: PaletteIndex;
@@ -126,7 +146,7 @@ function prepareWebSession(partition: string): void {
     return w ? w.askPermission(origin, permission) : false;
   });
   policies.set(partition, policy);
-  hardenWebSession(ses, policy, siteSettings);
+  hardenWebSession(ses, policy, siteSettings, () => (proxyApplied.get(partition) ?? Promise.resolve(true)).then((ok) => ok || settings.get().proxy.mode !== 'manual'));
   applyProxy(partition);
   serveWeb(ses, {
     visibleCommands: () => registry.visible(),
@@ -204,12 +224,32 @@ function menuFor(w: BrowserWindow): MenuNode[] {
   return nodes;
 }
 
+const menus = new WeakMap<BrowserWindow, Menu>();
+let previewDir = '';
+let ignoredPath = '';
+let ignoredWords: string[] = [];
+/** Take the words accepted "until the browser closes" back out of the spelling dictionary. */
+function forgetIgnoredWords(fromFile: boolean): void {
+  if (!ignoredPath) return;
+  if (fromFile) {
+    const read = readJson(ignoredPath);
+    const list = read.kind === 'ok' ? (read.value as { words?: unknown }).words : undefined;
+    ignoredWords = Array.isArray(list) ? list.filter((x): x is string => typeof x === 'string' && x.length > 0 && x.length <= 100 && !/\s/.test(x)).slice(0, 5000) : [];
+  }
+  if (ignoredWords.length === 0) return;
+  const ses = session.fromPartition(WEB_PARTITION);
+  for (const word of ignoredWords) ses.removeWordFromSpellCheckerDictionary(word);
+  ignoredWords = [];
+  try { writeJsonAtomic(ignoredPath, { version: 1, words: [] }); } catch { /* tried again at the next start */ }
+}
+
 function applyMenu(w: BrowserWindow): void {
   const nodes = menuFor(w);
   const key = JSON.stringify(nodes);
   if (menuCache.get(w) === key) return;
   menuCache.set(w, key);
   const menu = toElectronMenu(nodes, os, (id, args) => void execute(w, id, 'menu', args));
+  menus.set(w, menu);
   if (os === 'mac') Menu.setApplicationMenu(menu);
   else w.win.setMenu(menu);
 }
@@ -260,7 +300,7 @@ function newWindow(options: { url?: string; urls?: string[]; isPrivate?: boolean
     changed: refresh,
     closed: (win) => {
       windows.delete(win);
-      if (win.isPrivate) void forgetPrivateSession(win.partition);
+      if (win.isPrivate) { readerShelf.dropOwner(win.partition); void forgetPrivateSession(win.partition); }
     },
   }, { partition, isPrivate });
   windows.add(w);
@@ -444,8 +484,21 @@ async function removeSiteCookies(w: BrowserWindow, row: number): Promise<void> {
 }
 
 /** Send a session's traffic the way the proxy setting says. */
+const proxyApplied = new Map<string, Promise<boolean>>();
+const proxyInForce = new Map<string, string>();
+/**
+ * Send a session's traffic the way the proxy setting says. Requests in that session wait for this
+ * to finish (see `hardenWebSession`), and connections opened under the old setting are closed, so
+ * nothing keeps going the old way. If a manual proxy cannot be applied, requests are refused.
+ */
 function applyProxy(partition: string): void {
-  void session.fromPartition(partition).setProxy(proxyConfig(settings.get().proxy));
+  const config = proxyConfig(settings.get().proxy);
+  const key = JSON.stringify(config);
+  if (proxyInForce.get(partition) === key) return;
+  const first = !proxyInForce.has(partition);
+  proxyInForce.set(partition, key);
+  const ses = session.fromPartition(partition);
+  proxyApplied.set(partition, ses.setProxy(config).then(async () => { if (!first) await ses.closeAllConnections(); return true; }, () => false));
 }
 
 function installIpc(): void {
@@ -498,7 +551,13 @@ if (!app.requestSingleInstanceLock()) {
     for (const url of urls) w.newTab(url, 'user-command');
     w.win.focus();
   });
-  app.on('will-quit', removePrintPreviews);
+  app.on('will-quit', () => removePrintPreviews());
+  // A password copied from Saved Passwords does not stay on the clipboard after the browser is gone.
+  app.on('before-quit', (event) => {
+    if (!hasCopiedPassword()) return;
+    event.preventDefault();
+    void clearCopiedPassword().finally(() => app.quit());
+  });
   app.on('window-all-closed', () => { if (os !== 'mac') app.quit(); });
   app.on('activate', () => { if (windows.size === 0) newWindow(); });
   app.on('before-quit', () => {
@@ -532,7 +591,15 @@ if (!app.requestSingleInstanceLock()) {
     const saved = readJson(sessionPath);
     previousSession = parseSession(saved.kind === 'ok' ? saved.value : undefined);
     app.on('before-quit', saveSession);
-    reportLoadProblems([...settings.loadProblems, ...bookmarks.loadProblems, ...history.loadProblems]);
+    reportLoadProblems([...settings.loadProblems, ...bookmarks.loadProblems, ...history.loadProblems, ...siteSettings.loadProblems, ...logins.loadProblems]);
+    previewDir = join(app.getPath('userData'), 'print-previews');
+    removePrintPreviews(previewDir);
+    // Words ignored last time were to last only until the browser closed. If it did not close cleanly, take them out now.
+    ignoredPath = join(profile, 'ignored-words.json');
+    forgetIgnoredWords(true);
+    app.on('before-quit', () => forgetIgnoredWords(false));
+    // Where scripts are off for every site, no service worker installed earlier may go on answering for pages.
+    if (!siteSettings.defaults().javascript) void session.fromPartition(WEB_PARTITION).clearStorageData({ storages: ['serviceworkers', 'cachestorage'] });
     bookmarks.onDidChange(dataChanged);
     history.onDidChange(dataChanged);
     settings.onDidChange(() => { for (const p of policies.keys()) applyProxy(p); for (const w of windows) refresh(w); });
@@ -549,6 +616,24 @@ if (!app.requestSingleInstanceLock()) {
       removeSiteCookies,
       logins,
       readerShelf,
+      previewDir: () => previewDir,
+      showMenuBar: (w) => {
+        menuCache.delete(w);
+        applyMenu(w);
+        (os === 'mac' ? Menu.getApplicationMenu() : menus.get(w))?.popup({ window: w.win as Electron.BrowserWindow, x: 0, y: 0 });
+      },
+      ignoreWord: async (w, word) => {
+        const ses = w.activeContents?.session;
+        // The engine keeps its word list only for sessions that are stored, which a private window's is not.
+        if (!ses || !ses.isPersistent()) return 'unavailable';
+        if ((await ses.listWordsInSpellCheckerDictionary()).includes(word)) return 'known';
+        // Written down before it is added, so a crash cannot leave the word in the dictionary for good.
+        ignoredWords.push(word);
+        writeJsonAtomic(ignoredPath, { version: 1, words: ignoredWords });
+        ses.addWordToSpellCheckerDictionary(word);
+        return 'ignored';
+      },
+      languages: () => locales.map((l) => ({ code: l.language, name: l.name })),
       newWindow: (o) => void newWindow(o ?? {}),
       windows: () => [...windows],
       reopenWindow: () => {

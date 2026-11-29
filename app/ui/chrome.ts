@@ -313,7 +313,7 @@ function renderPrefs(s: WindowState): void {
       box.type = 'text';
       box.spellcheck = false;
       box.maxLength = 200;
-      box.value = p.contact[key];
+      box.placeholder = p.contactSet[key] ? 'Saved. Type to replace it.' : '';
       box.disabled = p.readOnly;
       inputs[key] = box;
       row.append(el('span', '', label), box);
@@ -323,11 +323,20 @@ function renderPrefs(s: WindowState): void {
     const save = el('button', 'action', 'Save details');
     save.type = 'button';
     save.disabled = p.readOnly;
-    save.addEventListener('click', () => run('tools.autofill-data', 'toolbar', Object.fromEntries(Object.entries(inputs).map(([k, v]) => [k, v.value.trim()]))));
-    row.append(el('span', '', ''), save);
+    // Saved details are not sent back to this page; only what is typed now is sent, to be saved.
+    save.addEventListener('click', () => {
+      const typed = Object.fromEntries(Object.entries(inputs).map(([k, v]) => [k, v.value.trim()]).filter(([, v]) => v !== ''));
+      if (Object.keys(typed).length > 0) run('tools.autofill-data', 'toolbar', typed);
+    });
+    const forget = el('button', 'action', 'Forget details');
+    forget.type = 'button';
+    forget.disabled = p.readOnly;
+    forget.addEventListener('click', () => run('tools.autofill-data', 'toolbar', { clear: true }));
+    row.append(el('span', '', ''), save, forget);
     nodes.push(row);
   }
   section('Data and reset');
+  action('Language…', 'app.switch-language');
   action('Saved passwords…', 'tools.view-passwords');
   action('Cookies…', 'privacy.cookies');
   action('Clear browsing data…', 'privacy.clear-data');

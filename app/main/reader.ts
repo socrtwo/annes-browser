@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { WebContents } from 'electron';
 import { MAX_READER_BLOCK_CHARS, MAX_READER_BLOCKS } from '../core/reader.ts';
@@ -52,26 +52,26 @@ export async function extractReaderText(wc: WebContents): Promise<unknown> {
   return wc.executeJavaScriptInIsolatedWorld(WORLD, [{ code: EXTRACT }], false).catch(() => undefined);
 }
 
-let previewDir: string | undefined;
-let previewCount = 0;
+let previewRoot: string | undefined;
 
 /**
- * Render the page as it would print and write the PDF to a private temporary
- * folder. Returns the file. The PDF is produced by the browser engine and is
- * opened by the system's PDF viewer, never inside the browser (plugins stay off).
+ * Render the page as it would print and write the PDF into a new private folder inside the
+ * browser's own data folder (not the shared temporary folder, where another user of the computer
+ * could prepare a file of the same name). Returns the file. The PDF is produced by the browser
+ * engine and is opened by the system's PDF viewer, never inside the browser (plugins stay off).
  */
-export async function writePrintPreview(wc: WebContents, tempRoot: string): Promise<string> {
+export async function writePrintPreview(wc: WebContents, root: string): Promise<string> {
   const pdf = await wc.printToPDF({ printBackground: true, generateTaggedPDF: false });
-  if (pdf.length > 200 * 1024 * 1024) throw new Error('the preview is too large');
-  previewDir ??= mkdtempSync(join(tempRoot, 'anne-preview-'));
-  const file = join(previewDir, `print-preview-${++previewCount}.pdf`);
-  writeFileSync(file, pdf, { mode: 0o600 });
+  mkdirSync(root, { recursive: true, mode: 0o700 });
+  previewRoot = root;
+  const file = join(mkdtempSync(join(root, 'p-')), 'print-preview.pdf');
+  // `wx`: the file must not exist yet, so nothing already there is written through.
+  writeFileSync(file, pdf, { mode: 0o600, flag: 'wx' });
   return file;
 }
 
-/** Delete every preview written this run. Called when the browser quits. */
-export function removePrintPreviews(): void {
-  if (!previewDir) return;
-  try { rmSync(previewDir, { recursive: true, force: true }); } catch { /* best effort */ }
-  previewDir = undefined;
+/** Delete every preview: called when the browser starts (in case it crashed last time) and when it quits. */
+export function removePrintPreviews(root: string | undefined = previewRoot): void {
+  if (!root) return;
+  try { rmSync(root, { recursive: true, force: true }); } catch { /* best effort */ }
 }

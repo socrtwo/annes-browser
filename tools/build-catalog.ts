@@ -13,6 +13,7 @@ import { Ajv } from 'ajv';
 import { parse } from 'yaml';
 import type { Catalog } from '../app/core/catalog/types.ts';
 import { validateCatalog } from '../app/core/catalog/validate.ts';
+import { type Locale, validateLocale } from '../app/core/locale.ts';
 import { lineageFor, loadNames, loadOverrides, matchCensus } from './census/merge.ts';
 import { loadAllCensus } from './census-load.ts';
 
@@ -46,6 +47,26 @@ export function applyCensus(catalog: Catalog): { problems: string[]; matched: nu
   return { problems: result.problems, matched: result.matches.length, unmatched: result.unmatched.length };
 }
 
+/** Interface translations (catalog/locales/*.yaml), checked against the commands. */
+export function loadLocales(catalog: Catalog): { locales: Locale[]; errors: string[]; notes: string[] } {
+  const ids = new Set(catalog.commands.map((c) => c.id));
+  const locales: Locale[] = [];
+  const errors: string[] = [];
+  const notes: string[] = [];
+  let files: string[] = [];
+  try { files = readdirSync(join(root, 'catalog/locales')).filter((f) => f.endsWith('.yaml')).sort(); } catch { /* no translations yet */ }
+  for (const f of files) {
+    const { locale, problems } = validateLocale(readYaml(join(root, 'catalog/locales', f)), ids);
+    for (const p of problems) errors.push(`locale ${f}: ${p}`);
+    if (!locale) continue;
+    if (`${locale.language}.yaml` !== f) errors.push(`locale ${f}: \`language\` is ${locale.language}, which does not match the file name`);
+    const missing = catalog.commands.filter((c) => c.status !== 'omit' && !Object.hasOwn(locale.commands, c.id)).length;
+    if (missing > 0) notes.push(`locale ${f}: ${missing} commands have no translation and stay in English`);
+    locales.push(locale);
+  }
+  return { locales, errors, notes };
+}
+
 export function checkCatalog(catalog: Catalog): { errors: string[]; warnings: string[] } {
   const schema = JSON.parse(readFileSync(join(root, 'schema/catalog.schema.json'), 'utf8'));
   const ajv = new Ajv({ allErrors: true, allowUnionTypes: true });
@@ -64,6 +85,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const census = applyCensus(catalog);
   const { errors, warnings } = checkCatalog(catalog);
   for (const p of census.problems) errors.push(`census: ${p}`);
+  const translations = loadLocales(catalog);
+  errors.push(...translations.errors);
+  for (const n of translations.notes) console.warn(`note: ${n}`);
   for (const w of warnings) console.warn(`warning: ${w}`);
   if (errors.length > 0) {
     for (const e of errors) console.error(`error: ${e}`);
@@ -72,5 +96,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   mkdirSync(join(root, 'dist'), { recursive: true });
   writeFileSync(join(root, 'dist/catalog.json'), JSON.stringify(catalog));
+  writeFileSync(join(root, 'dist/locales.json'), JSON.stringify(translations.locales));
   console.log(`catalog: ${catalog.commands.length} commands, ${catalog.layouts.length} layouts, ${catalog.keymaps.length} keymaps; census ${census.matched} items linked, ${census.unmatched} not yet`);
 }

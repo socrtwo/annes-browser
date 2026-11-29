@@ -20,7 +20,7 @@ export type Platform = 'desktop' | 'android';
  * source is allowed every capability it requires (see registry.ts).
  */
 export const CAPABILITIES = [
-  'network', 'filesystem', 'clipboard', 'external-app', 'page-script', 'history', 'credentials',
+  'network', 'filesystem', 'clipboard', 'external-app', 'page-script', 'history', 'credentials', 'settings',
 ] as const;
 export type Capability = (typeof CAPABILITIES)[number];
 

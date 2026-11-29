@@ -1,5 +1,6 @@
 import { app, type Session, type WebContents } from 'electron';
 import { mediaPermission, type PermissionPolicy } from '../core/security/permissions.ts';
+import { withCharset } from '../core/encoding.ts';
 import { NO_SCRIPT_CSP, type SiteSettings } from '../core/security/site-settings.ts';
 import { CHROME_ORIGIN, INTERNAL_SCHEME, RUFFLE_SCHEME } from '../core/security/url-policy.ts';
 
@@ -83,7 +84,17 @@ export function certificateFor(hostname: string): CertificateSummary | undefined
   return certificates.get(hostname.toLowerCase());
 }
 
-export function hardenWebSession(ses: Session, policy: PermissionPolicy<WebContents>, site: SiteSettings): void {
+/**
+ * Repair Text Encoding: tabs (by WebContents id) whose page is to be read in a chosen encoding.
+ * Applies to that one address in that one tab.
+ */
+export const encodingOverrides = new Map<number, { url: string; charset: string }>();
+
+/**
+ * `mayConnect` resolves once the session's proxy setting has been applied: true if traffic may
+ * flow. Requests wait for it, so nothing leaves directly while a proxy is still being set.
+ */
+export function hardenWebSession(ses: Session, policy: PermissionPolicy<WebContents>, site: SiteSettings, mayConnect: () => Promise<boolean>): void {
   // Present as the underlying engine. Naming the app adds a fingerprint and breaks user-agent checks.
   ses.setUserAgent(ses.getUserAgent().replace(/\s(Electron|annes-browser)\/\S+/gi, ''));
 
@@ -114,8 +125,9 @@ export function hardenWebSession(ses: Session, policy: PermissionPolicy<WebConte
   });
 
   // Requests the navigation policy cannot see (subresources) get a second check here.
-  ses.webRequest.onBeforeRequest((details, callback) => {
+  ses.webRequest.onBeforeRequest(async (details, callback) => {
     const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(details.url)?.[1]?.toLowerCase();
+    if ((scheme === 'http' || scheme === 'https' || scheme === 'ws' || scheme === 'wss') && !(await mayConnect().catch(() => false))) return callback({ cancel: true });
     const type = details.resourceType;
     // Gopher opens raw TCP connections: allow it only as a top-level page the user can see,
     // never as an image, frame, script or fetch issued by a page.
@@ -138,6 +150,10 @@ export function hardenWebSession(ses: Session, policy: PermissionPolicy<WebConte
   // Referrer switch: cross-site requests from a site with it off carry no Referer header.
   ses.webRequest.onBeforeSendHeaders((details, callback) => {
     const headers = details.requestHeaders;
+    // A service worker can answer for a page without the response passing the script switch below.
+    // Where scripts are off, no worker script is fetched, so none can be installed or updated.
+    const worker = Object.keys(headers).find((h) => h.toLowerCase() === 'service-worker');
+    if (worker && site.blocksScripts(details.url)) return callback({ cancel: true });
     const name = Object.keys(headers).find((h) => h.toLowerCase() === 'referer');
     if (name && site.stripsReferrer(details.url, headers[name] || details.referrer)) delete headers[name];
     callback({ requestHeaders: headers });
@@ -148,12 +164,25 @@ export function hardenWebSession(ses: Session, policy: PermissionPolicy<WebConte
   // combines by taking the strictest, so this can only ever remove abilities.
   ses.webRequest.onHeadersReceived((details, callback) => {
     if (details.resourceType !== 'mainFrame' && details.resourceType !== 'subFrame') return callback({});
-    const top = details.resourceType === 'subFrame' ? details.webContents?.getURL() : undefined;
-    if (!site.blocksScripts(details.url) && !(top && site.blocksScripts(top))) return callback({});
     const headers = { ...(details.responseHeaders ?? {}) };
-    const name = Object.keys(headers).find((h) => h.toLowerCase() === 'content-security-policy') ?? 'Content-Security-Policy';
-    headers[name] = [...(headers[name] ?? []), NO_SCRIPT_CSP];
-    callback({ responseHeaders: headers });
+    let changed = false;
+    // Repair Text Encoding: the charset in the Content-Type header outranks the page's own <meta>.
+    const override = details.resourceType === 'mainFrame' ? encodingOverrides.get(details.webContentsId ?? -1) : undefined;
+    if (override) {
+      if (override.url !== details.url) encodingOverrides.delete(details.webContentsId ?? -1);
+      else {
+        const type = Object.keys(headers).find((h) => h.toLowerCase() === 'content-type');
+        const value = withCharset(type ? headers[type]?.[0] : undefined, override.charset);
+        if (value) { if (type) delete headers[type]; headers['Content-Type'] = [value]; changed = true; }
+      }
+    }
+    const top = details.resourceType === 'subFrame' ? details.webContents?.getURL() : undefined;
+    if (site.blocksScripts(details.url) || (top && site.blocksScripts(top))) {
+      const name = Object.keys(headers).find((h) => h.toLowerCase() === 'content-security-policy') ?? 'Content-Security-Policy';
+      headers[name] = [...(headers[name] ?? []), NO_SCRIPT_CSP];
+      changed = true;
+    }
+    callback(changed ? { responseHeaders: headers } : {});
   });
 }
 

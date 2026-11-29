@@ -62,7 +62,7 @@ export function contextMenuItems(t: ContextTarget): ContextItem[] {
       const suggestions = t.dictionarySuggestions.filter((s) => s.length > 0 && s.length <= 100).slice(0, MAX_SUGGESTIONS);
       for (const s of suggestions) items.push({ id: 'edit.replace-misspelling', args: { text: s }, label: s });
       if (suggestions.length === 0) items.push({ id: 'edit.replace-misspelling', args: { text: '' }, label: 'No suggestions', enabled: false });
-      items.push({ id: 'edit.spelling-learn', args: { text: t.misspelledWord.slice(0, 100) } }, SEP);
+      items.push({ id: 'edit.spelling-learn', args: { text: t.misspelledWord.slice(0, 100) } }, { id: 'edit.spelling-ignore', args: { text: t.misspelledWord.slice(0, 100) } }, SEP);
     }
     const f = t.editFlags;
     items.push(

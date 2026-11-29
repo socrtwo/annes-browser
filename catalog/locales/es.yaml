@@ -1,0 +1,444 @@
+language: es
+name: Español
+note: Machine translation, not reviewed by a native speaker.
+menus:
+  File: Archivo
+  Edit: Editar
+  View: Ver
+  History: Historial
+  Bookmarks: Marcadores
+  Tools: Herramientas
+  Legacy: Heredado
+  Window: Ventana
+  Help: Ayuda
+  Application: Aplicación
+  Navigate: Navegar
+  Tabs: Pestañas
+  Page: Página
+  Privacy: Privacidad
+  Input: Entrada
+  Extract: Extraer
+  Modules: Módulos
+  Layout: Disposición
+  Search Engine: Buscador
+commands:
+  app.close-window: Cerrar ventana
+  app.minimize-window: Minimizar ventana
+  app.maximize-window: Maximizar ventana
+  app.hide: Ocultar aplicación
+  file.send-link: Enviar enlace por correo
+  file.page-setup: Configurar página
+  file.print-preview: Vista previa de impresión
+  edit.delete: Eliminar
+  edit.paste-and-go: Pegar e ir
+  edit.paste-match-style: Pegar con el mismo estilo
+  edit.copy-page-url: Copiar dirección de la página
+  edit.text-direction: Cambiar dirección del texto
+  view.page-style-none: Sin estilo de página
+  view.page-style-basic: Estilo de página básico
+  view.page-direction: Cambiar dirección de la página
+  view.reader-mode: Vista de lectura
+  view.status-bar: Barra de estado
+  view.toggle-sidebar: Barra lateral
+  view.toggle-bookmarks-bar: Barra de marcadores
+  view.scroll-up: Desplazar hacia arriba
+  view.scroll-down: Desplazar hacia abajo
+  view.scroll-left: Desplazar a la izquierda
+  view.scroll-right: Desplazar a la derecha
+  view.scroll-page-up: Retroceder página
+  view.scroll-page-down: Avanzar página
+  nav.up: Subir un nivel
+  tab.close-others: Cerrar las demás pestañas
+  tab.move-left: Mover pestaña a la izquierda
+  tab.move-right: Mover pestaña a la derecha
+  tab.move-to-new-window: Mover pestaña a una ventana nueva
+  tab.select-last: Última pestaña
+  tab.open-link-in-window: Abrir enlace en una ventana nueva
+  tab.toggle-vertical: Pestañas verticales
+  bookmark.add-all-tabs: Añadir todas las pestañas a marcadores
+  history.restore-session: Restaurar sesión anterior
+  page.translate: Traducir página
+  tools.task-manager: Administrador de tareas
+  tools.take-screenshot: Hacer captura de pantalla
+  tools.manage-extensions: Extensiones
+  tools.preferences: Preferencias
+  tools.search-engines: Administrar buscadores
+  tools.import-settings: Importar desde otro navegador
+  tools.view-passwords: Contraseñas guardadas
+  tools.work-offline: Trabajar sin conexión
+  tools.dev-tools-console: Consola de JavaScript
+  input.focus-search: Ir al cuadro de búsqueda
+  input.focus-toolbar: Ir a la barra de herramientas
+  input.focus-menubar: Ir a la barra de menús
+  input.focus-bookmarks: Ir a la barra de marcadores
+  input.focus-next-pane: Ir al panel siguiente
+  input.focus-previous-pane: Ir al panel anterior
+  help.feedback: Enviar comentarios
+  app.duplicate-window: Duplicar ventana
+  app.close-other-windows: Cerrar las demás ventanas
+  view.redraw: Redibujar página
+  view.customize-toolbar: Personalizar barra de herramientas
+  view.zoom-text-only: Ampliar solo el texto
+  view.repair-text-encoding: Reparar codificación de texto
+  view.menu-bar: Barra de menús
+  view.tab-bar: Barra de pestañas
+  view.force-dark: Forzar modo oscuro
+  view.text-font: Fuente y tamaño del texto
+  view.link-underline: Subrayado de enlaces
+  view.page-colors: Usar colores de la página
+  view.background-images: Imágenes de fondo
+  view.delay-images: Retrasar carga de imágenes
+  view.load-images: Cargar imágenes
+  nav.rewind: Rebobinar
+  nav.fast-forward: Avance rápido
+  tab.new-private: Nueva pestaña privada
+  tab.show-all: Mostrar todas las pestañas
+  tab.search: Buscar pestañas
+  tab.close-to-end: Cerrar pestañas a la derecha
+  tab.split-horizontal: Vista dividida izquierda/derecha
+  tab.split-vertical: Vista dividida arriba/abajo
+  tab.close-split: Cerrar vista dividida
+  tab.open-image-in-window: Abrir imagen en una ventana nueva
+  bookmark.link: Añadir este enlace a marcadores
+  bookmark.search: Buscar en marcadores
+  history.clear: Limpiar historial
+  history.search: Buscar en el historial
+  history.most-visited: Más visitados
+  history.save-session: Guardar sesión
+  history.manage-sessions: Administrar sesiones
+  page.annotate: Anotar
+  page.annotation-edit: Editar esta anotación
+  page.annotation-delete: Eliminar esta anotación
+  page.links-list: Lista de enlaces
+  page.edit-source: Editar código fuente
+  page.submit-form: Enviar formulario
+  page.reset-form: Restablecer formulario
+  edit.copy-image-location: Copiar dirección de la imagen
+  tools.proxy-settings: Configuración de proxy
+  tools.safe-mode: Modo de resolución de problemas
+  privacy.clear-cache: Vaciar caché
+  privacy.clear-passwords: Borrar inicios de sesión guardados
+  privacy.cookies: Cookies
+  privacy.cookie-remove: Eliminar cookies del sitio
+  privacy.force-https: Modo solo HTTPS
+  privacy.report-deceptive-site: Informar de sitio engañoso
+  help.contents: Contenido de la ayuda
+  help.whats-new: Novedades
+  help.faq: Preguntas frecuentes
+  help.report-broken-site: Informar de sitio que no funciona
+  help.troubleshooting-info: Información para solucionar problemas
+  module.read-feeds: Leer canales
+  module.manage-feeds: Administrar canales
+  view.scroll-top: Ir al principio de la página
+  view.scroll-bottom: Ir al final de la página
+  view.scroll-half-page-up: Desplazar media página hacia arriba
+  view.scroll-half-page-down: Desplazar media página hacia abajo
+  view.scroll-far-left: Desplazar al borde izquierdo
+  view.scroll-far-right: Desplazar al borde derecho
+  view.scroll-percent: Desplazar a un porcentaje
+  view.zoom-set: Establecer nivel de zoom
+  nav.up-to-root: Ir a la raíz del sitio
+  nav.next-page: Página siguiente
+  nav.previous-page: Página anterior
+  file.open-location-new-tab: Abrir dirección en una pestaña nueva
+  file.edit-url: Editar dirección
+  edit.find-selection: Buscar texto seleccionado
+  edit.find-selection-back: Buscar texto seleccionado hacia atrás
+  tab.open-copied-url: Abrir dirección copiada en una pestaña nueva
+  tab.visit-previous: Última pestaña visitada
+  tab.select-first: Primera pestaña
+  tab.pin: Fijar pestaña
+  tab.mute: Silenciar pestaña
+  tab.close-left: Cerrar pestañas a la izquierda
+  bookmark.quick-add: Añadir quickmark
+  bookmark.quick-open: Abrir quickmark
+  bookmark.quick-delete: Eliminar quickmark
+  history.load-session: Cargar sesión
+  history.delete-session: Eliminar sesión
+  tools.download-retry: Reintentar descarga
+  tools.download-delete: Eliminar archivo descargado
+  tools.run-external: Ejecutar orden externa
+  tools.run-javascript: Ejecutar JavaScript
+  tools.macro-record: Grabar macro
+  tools.macro-run: Ejecutar macro
+  app.restart: Reiniciar navegador
+  input.insert-mode: Modo de inserción
+  input.caret-mode: Navegación con cursor
+  input.pass-next-key: Pasar la siguiente tecla a la página
+  input.focus-input: Ir al primer campo de texto
+  input.hints-open: Seguir enlace por etiqueta
+  input.hints-new-tab: Seguir enlace por etiqueta en una pestaña nueva
+  input.hints-new-tab-foreground: Seguir enlace por etiqueta en una pestaña nueva y cambiar a ella
+  input.hints-multiple: Seguir varios enlaces por etiqueta
+  input.hints-download: Descargar enlace por etiqueta
+  input.hints-private: Seguir enlace por etiqueta en una ventana privada
+  input.hints-copy-link: Copiar enlace por etiqueta
+  input.set-mark: Establecer marca
+  input.jump-mark: Saltar a la marca
+  input.next-link: Enlace siguiente
+  input.previous-link: Enlace anterior
+  input.first-link: Primer enlace
+  input.last-link: Último enlace
+  input.follow-link: Seguir enlace
+  view.toggle-source: Alternar vista de código fuente
+  view.line-wrap: Ajustar líneas largas
+  edit.find-incremental: Búsqueda incremental
+  edit.external-editor: Editar campo en un editor externo
+  file.open-external: Abrir en otro programa
+  app.suspend: Suspender navegador
+  app.tile-windows: Organizar ventanas en mosaico
+  app.cascade-windows: Organizar ventanas en cascada
+  app.reopen-window: Reabrir ventana cerrada
+  app.always-on-top: Siempre visible
+  app.switch-language: Cambiar idioma
+  tab.peek: Echar un vistazo a la pestaña
+  tab.suspend: Suspender pestaña
+  tab.clear-history: Borrar historial de la pestaña
+  tab.close-private: Cerrar pestañas privadas
+  tab.close-private-now: Cerrar pestañas privadas ahora
+  tab.reload-all: Recargar todas las pestañas
+  tab.new-right: Nueva pestaña a la derecha
+  tab.send-to-device: Enviar pestaña a tus dispositivos
+  tab.open-link-background: Abrir enlace en una pestaña en segundo plano
+  tab.open-link-private-tab: Abrir enlace en una pestaña privada
+  tab.open-link-private-window: Abrir enlace en una ventana privada
+  tab.open-selection: Abrir selección como enlace
+  nav.scheduled-reload: Recargar cada
+  nav.stop-scheduled-reload: Detener recarga programada
+  edit.copy-plain-text: Copiar como texto sin formato
+  edit.copy-media-url: Copiar dirección del contenido multimedia
+  edit.unselect: Anular selección
+  edit.spell-check: Revisar ortografía
+  file.save-media: Guardar vídeo como
+  file.print-system: Imprimir con el diálogo del sistema
+  view.toolbar: Barra de herramientas
+  view.lock-toolbars: Bloquear barras de herramientas
+  view.reset-toolbars: Restablecer barras de herramientas
+  view.show-full-urls: Mostrar siempre direcciones completas
+  view.live-captions: Subtítulos automáticos
+  page.link-qr-code: Mostrar enlace como código QR
+  page.view-frame-source: Ver código fuente del marco
+  page.reload-frame: Recargar marco
+  page.reload-image: Recargar imagen
+  page.image-properties: Propiedades de la imagen
+  page.media-play-pause: Reproducir o pausar
+  page.media-mute: Silenciar contenido multimedia
+  page.media-loop: Repetir contenido multimedia
+  page.media-speed: Velocidad de reproducción
+  page.media-controls: Mostrar controles multimedia
+  page.certificate-info: Información del certificado
+  bookmark.properties: Propiedades del marcador
+  tools.set-default-browser: Establecer como navegador predeterminado
+  tools.create-shortcut: Crear acceso directo
+  tools.quick-preferences: Preferencias rápidas
+  tools.keyboard-shortcuts: Atajos de teclado
+  privacy.javascript: JavaScript
+  privacy.referrer: Enviar referente
+  privacy.content-blocking: Bloqueo de contenido
+  privacy.site-preferences: Preferencias del sitio
+  input.focus-content: Ir a la página
+  input.follow-link-number: Seguir enlace por número
+  input.view-numbered-links: Numerar los enlaces
+  module.notes: Notas
+  help.check-for-updates: Buscar actualizaciones
+  help.diagnostic-report: Informe de diagnóstico
+  page.show-http-headers: Mostrar cabeceras HTTP
+  view.address-bar: Barra de direcciones
+  nav.search-page: Página de búsqueda
+  page.whats-related: Sitios relacionados
+  page.look-up: Consultar
+  page.speak: Empezar a leer
+  page.stop-speaking: Detener lectura
+  edit.spelling-learn: Aprender ortografía
+  edit.spelling-ignore: Ignorar ortografía
+  edit.check-spelling-now: Revisar documento ahora
+  edit.copy-link-to-highlight: Copiar enlace al texto resaltado
+  legacy.directory-pages: Páginas de directorio
+  module.compose-mail: Nuevo mensaje de correo
+  module.read-mail: Leer correo
+  module.read-news: Leer noticias
+  module.address-book: Libreta de direcciones
+  module.new-page: Nueva página en blanco en el editor
+  legacy.java-console: Consola de Java
+  legacy.ftp-upload: Subir archivo al sitio FTP
+  help.about-plugins: Acerca de los plugins
+  help.support: Obtener ayuda
+  help.tip-of-the-day: Consejo del día
+  view.text-size: Tamaño del texto
+  edit.copy-background-image: Copiar imagen de fondo
+  file.save-background-image: Guardar imagen de fondo como
+  page.set-desktop-background: Establecer como fondo de escritorio
+  file.print-link: Imprimir página enlazada
+  file.print-image: Imprimir imagen
+  file.send-image: Enviar imagen por correo
+  tools.reset-settings: Restablecer configuración
+  tools.update-offline-pages: Sincronizar páginas sin conexión
+  privacy.popups: Bloqueador de ventanas emergentes
+  tools.user-agent: Modo de compatibilidad
+  tab.close-all: Cerrar todas las pestañas
+  bookmark.export: Exportar marcadores
+  bookmark.add-to-reading-list: Añadir a la lista de lectura
+  view.reading-list: Lista de lectura
+  file.share: Compartir
+  file.export-pdf: Exportar como PDF
+  tab.new-group: Nuevo grupo de pestañas
+  page.hide-distracting-items: Ocultar elementos que distraen
+  edit.autofill: Autorrellenar formulario
+  edit.transform-case: Cambiar mayúsculas y minúsculas
+  privacy.report: Informe de privacidad
+  app.new-profile: Crear perfil
+  app.new-window: Nueva ventana
+  app.command-palette: Paleta de comandos
+  app.quit: Salir
+  file.open-location: Abrir dirección
+  file.open-file: Abrir archivo
+  file.save-page-as: Guardar página como
+  file.print: Imprimir
+  edit.undo: Deshacer
+  edit.redo: Rehacer
+  edit.cut: Cortar
+  edit.copy: Copiar
+  edit.paste: Pegar
+  edit.select-all: Seleccionar todo
+  edit.find: Buscar en la página
+  view.zoom-in: Ampliar
+  view.zoom-out: Reducir
+  view.zoom-reset: Tamaño real
+  view.full-screen: Pantalla completa
+  view.page-source: Código fuente de la página
+  view.menu-layout: Disposición de menús
+  view.keymap: Perfil de teclado
+  nav.back: Atrás
+  nav.forward: Adelante
+  nav.reload: Recargar
+  nav.reload-hard: Recargar sin caché
+  nav.stop: Detener
+  nav.home: Inicio
+  nav.go: Ir a la dirección
+  tab.new: Nueva pestaña
+  tab.close: Cerrar pestaña
+  tab.next: Pestaña siguiente
+  tab.previous: Pestaña anterior
+  tab.duplicate: Duplicar pestaña
+  tab.reopen-closed: Reabrir pestaña cerrada
+  tab.select: Cambiar a la pestaña
+  tools.dev-tools: Herramientas para desarrolladores
+  input.modal-mode: Modo de teclado modal
+  help.menu-archaeology: Arqueología de menús
+  help.about: Acerca de Anne's Browser
+  legacy.gopher-open: Abrir servidor Gopher
+  legacy.ftp-open: Abrir sitio FTP
+  legacy.flash: Ejecutar contenido Flash
+  legacy.java-applets: Activar Java
+  legacy.activex: Activar controles ActiveX
+  page.edit-in-composer: Editar página
+  app.open-as-profile: Abrir ventana como perfil
+  app.manage-profiles: Administrar perfiles
+  app.guest-window: Abrir ventana de invitado
+  app.name-window: Asignar nombre a la ventana
+  app.merge-windows: Combinar todas las ventanas
+  edit.copy-link-text: Copiar texto del enlace
+  edit.copy-text-from-image: Copiar texto de la imagen
+  edit.suggest-password: Sugerir contraseña segura
+  view.theme: Temas y colores
+  tab.group-tabs: Agrupar pestañas
+  tab.new-in-group: Nueva pestaña en el grupo
+  tab.rename-group: Asignar nombre al grupo de pestañas
+  tab.collapse-group: Contraer grupo de pestañas
+  tab.ungroup: Desagrupar pestañas
+  tab.close-group: Cerrar grupo de pestañas
+  tab.move-group-to-new-window: Mover grupo a una ventana nueva
+  tab.next-group: Grupo de pestañas siguiente
+  tab.close-duplicates: Cerrar pestañas duplicadas
+  tab.close-unpinned: Cerrar pestañas no fijadas
+  tab.close-outside-group: Cerrar pestañas fuera del grupo
+  tab.mute-all: Silenciar todas las pestañas
+  tab.collapse-vertical: Contraer pestañas verticales
+  tab.swap-split: Intercambiar vista dividida
+  tab.new-in-container: Nueva pestaña en contenedor
+  tab.open-media: Abrir vídeo en una pestaña nueva
+  bookmark.open-all: Abrir todos los marcadores
+  history.other-devices: Pestañas de otros dispositivos
+  page.search-image: Buscar imagen
+  page.capture-video-frame: Copiar fotograma del vídeo
+  page.picture-in-picture: Imagen en imagen
+  page.cast: Enviar a pantalla
+  tools.sync: Sincronizar
+  tools.autofill-data: Datos de autorrelleno
+  app.new-session: Nueva ventana de sesión
+  input.panning-hand: Mano de desplazamiento
+  app.protect-window: Proteger ventana
+  app.close-all-windows: Cerrar todas las ventanas
+  file.print-frame: Imprimir marco
+  edit.copy-tab-urls: Copiar direcciones de las pestañas
+  edit.copy-clean-url: Copiar dirección limpia
+  edit.copy-frame-url: Copiar dirección del marco
+  edit.fill-password: Rellenar contraseña
+  view.hide-ui: Mostrar u ocultar la interfaz
+  view.animate-images: Imágenes animadas
+  view.start-page: Mostrar página de inicio
+  tab.stack: Apilar pestañas
+  tab.unstack: Desapilar pestañas
+  tab.untile: Quitar mosaico de pestañas
+  tab.open-link-in-group: Abrir enlace en grupo de pestañas
+  tab.sort: Ordenar pestañas por
+  tab.clear-closed: Borrar cerradas recientemente
+  tab.link-split-views: Vincular vistas divididas
+  bookmark.add-to-speed-dial: Añadir a acceso rápido
+  bookmark.mark-read: Marcar como leído
+  help.introduction: Introducción
+  file.save-frame-as: Guardar marco como
+  bookmark.new-bookmark: Nuevo marcador
+  bookmark.new-folder: Nueva carpeta de marcadores
+  bookmark.new-separator: Nuevo separador
+  bookmark.sort: Ordenar marcadores
+  bookmark.add-to-toolbar: Añadir a la barra de marcadores
+  bookmark.make-alias: Crear alias
+  bookmark.set-special-folder: Definir carpeta especial de marcadores
+  bookmark.open-file: Abrir archivo de marcadores
+  bookmark.check-updates: Actualizar marcadores
+  history.sort: Ordenar historial
+  module.preview-page: Ver página en el navegador
+  module.publish-page: Publicar página
+  view.fit-to-width: Ajustar al ancho
+  view.small-screen: Pantalla pequeña
+  view.user-style: Modo de autor / Modo de usuario
+  view.sidebar-position: Posición de la barra lateral
+  view.web-panel: Añadir panel web
+  nav.site-navigation: Navegación del sitio
+  bookmark.speed-dial-edit: Editar acceso rápido
+  tools.validate-page: Validar página
+  tools.view-cache: Contenido de la caché
+  page.show-only-frame: Mostrar solo este marco
+  tools.save-password: Guardar contraseña de este sitio
+  tools.password-copy: Copiar contraseña guardada
+  tools.password-remove: Eliminar contraseña guardada
+  app.new-private-window: Nueva ventana privada
+  edit.find-next: Buscar siguiente
+  edit.find-previous: Buscar anterior
+  edit.find-close: Cerrar barra de búsqueda
+  edit.copy-link: Copiar dirección del enlace
+  edit.copy-image: Copiar imagen
+  edit.replace-misspelling: Reemplazar palabra mal escrita
+  file.save-link: Guardar enlace como
+  file.save-image: Guardar imagen como
+  nav.set-home-page: Usar página actual como página de inicio
+  tab.open-link: Abrir enlace en una pestaña nueva
+  tab.open-image: Abrir imagen en una pestaña nueva
+  bookmark.toggle: Añadir esta página a marcadores
+  bookmark.show: Mostrar todos los marcadores
+  bookmark.open: Abrir marcador
+  bookmark.remove: Eliminar marcador
+  history.show: Mostrar historial
+  history.open: Abrir entrada del historial
+  history.remove: Eliminar entrada del historial
+  page.info: Información de la página
+  page.search-selection: Buscar selección
+  tools.downloads: Descargas
+  tools.download-open: Abrir archivo descargado
+  tools.download-show: Mostrar descarga en la carpeta
+  tools.download-dismiss: Cancelar o quitar descarga
+  tools.downloads-clear: Limpiar lista de descargas
+  tools.inspect-element: Inspeccionar elemento
+  tools.search-engine: Buscador
+  privacy.clear-data: Borrar datos de navegación
