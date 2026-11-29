@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { bookmarksToHtml } from '../core/data/bookmarks-html.ts';
@@ -7,6 +8,8 @@ import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, isV
 import { troubleshootingInfo } from '../core/pages.ts';
 import { type SiteSettings, siteOf, type Switch, SWITCHES } from '../core/security/site-settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
+import { type CredentialStore, loginOrigin } from '../core/data/credential-store.ts';
+import { CONTACT_FIELDS, fillContact, fillLogin, readLogin } from './forms.ts';
 import { BAR_ROOT, type BookmarkStore, MENU_ROOT, type SortKey } from '../core/data/bookmark-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
 import { sanitizeFilename } from '../core/security/downloads.ts';
@@ -21,6 +24,7 @@ export interface Services {
   site: SiteSettings;
   certificateInfo(w: BrowserWindow): Promise<void>;
   removeSiteCookies(w: BrowserWindow, row: number): Promise<void>;
+  logins: CredentialStore;
   bookmarks: BookmarkStore;
   history: UrlStore;
   downloads: Downloads;
@@ -491,6 +495,117 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     if (!host) throw new Error('this page is not a web site');
     if (!SWITCHES.includes(setting as Switch) || !['default', 'allow', 'block'].includes(String(value))) throw new Error('unknown site setting');
     s.site.setSite(host, setting as Switch, value === 'default' ? undefined : value === 'allow');
+  });
+  // ---- saved passwords and autofill (Phase 3) ----
+  // Every one of these is marked `credentials` in the catalog, so macros and extensions cannot run them.
+  // Anything that reveals, saves or deletes a password is confirmed in a native dialog, which no page
+  // and not even the browser's own interface can answer.
+  const NO_KEYCHAIN = 'Passwords cannot be saved on this computer: it has no system keychain to encrypt them with.';
+  const siteName = (origin: string) => origin.replace(/^https:\/\//, '');
+  const sha = (text: string) => createHash('sha256').update(text).digest('hex');
+  on('tools.save-password', async (w) => {
+    if (w.isPrivate) return w.showNotice('Passwords are not saved from a private window.');
+    if (!s.logins.available) return w.showNotice(NO_KEYCHAIN);
+    const wc = w.activeContents;
+    const origin = loginOrigin(wc?.getURL());
+    if (!wc || origin === undefined) return w.showNotice('Passwords are saved only for HTTPS sites.');
+    const login = await readLogin(wc);
+    if (!login) return w.showNotice('Type the password into the page first, then choose Save Password.');
+    // The page's own report of where it is must agree with the address bar.
+    if (login.origin !== origin || loginOrigin(wc.getURL()) !== origin) throw new Error('the page changed while its form was being read');
+    const replacing = s.logins.forUrl(origin).some((c) => c.username === login.username);
+    const { response } = await dialog.showMessageBox(w.win, {
+      type: 'question', buttons: ['Cancel', replacing ? 'Replace Password' : 'Save Password'], defaultId: 1, cancelId: 0, noLink: true,
+      message: `${replacing ? 'Replace the saved password' : 'Save this password'} for ${siteName(origin)}?`,
+      detail: `User name: ${login.username || '(none)'}\nThe password is encrypted by the system keychain and offered only on ${siteName(origin)}.`,
+    });
+    if (response !== 1) return;
+    s.logins.put(origin, login.username, login.password);
+    w.showNotice(`Password ${replacing ? 'replaced' : 'saved'} for ${siteName(origin)}.`);
+  });
+  on('edit.fill-password', async (w) => {
+    if (!s.logins.available) return w.showNotice(NO_KEYCHAIN);
+    const wc = w.activeContents;
+    const origin = loginOrigin(wc?.getURL());
+    const saved = origin === undefined ? [] : s.logins.forUrl(origin);
+    if (!wc || origin === undefined || saved.length === 0) return w.showNotice('No password is saved for this site.');
+    let pick = saved[0]!;
+    if (saved.length > 1) {
+      const shown = saved.slice(0, 6);
+      const { response } = await dialog.showMessageBox(w.win, {
+        type: 'question', buttons: ['Cancel', ...shown.map((c) => c.username || '(no user name)')], defaultId: 0, cancelId: 0, noLink: true,
+        message: `Which login for ${siteName(origin)}?`,
+        ...(saved.length > shown.length && { detail: `${saved.length - shown.length} more are in Saved Passwords.` }),
+      });
+      if (response < 1) return;
+      pick = shown[response - 1]!;
+    }
+    // The origin is checked again inside the page in the same step that writes the password.
+    const r = await fillLogin(wc, origin, pick.username, s.logins.reveal(pick.id));
+    w.showNotice(r === 'filled' ? `Filled the login for ${siteName(origin)}.`
+      : r === 'no-field' ? 'This page has no visible password field to fill.'
+        : r === 'origin' ? 'The page changed, so nothing was filled.' : 'The login could not be filled.');
+  });
+  on('tools.view-passwords', (w) => {
+    if (!s.logins.available && s.logins.size === 0) w.showNotice(NO_KEYCHAIN);
+    w.setOverlay('passwords');
+  });
+  on('tools.password-copy', async (w, { id }) => {
+    const c = s.logins.get(Number(id));
+    if (!c) throw new Error('that login is no longer saved');
+    if (!s.logins.available) return w.showNotice(NO_KEYCHAIN);
+    const { response } = await dialog.showMessageBox(w.win, {
+      type: 'warning', buttons: ['Cancel', 'Copy Password'], defaultId: 0, cancelId: 0, noLink: true,
+      message: `Copy the password for ${siteName(c.origin)} to the clipboard?`,
+      detail: `User name: ${c.username || '(none)'}\nAny program on this computer can read the clipboard. It is cleared again after 30 seconds.`,
+    });
+    if (response !== 1) return;
+    const password = s.logins.reveal(c.id);
+    await clipboard.writeText(password);
+    const mark = sha(password);
+    // Clear it afterwards, but only if it still holds this password. Only a hash is kept meanwhile.
+    setTimeout(() => { void Promise.resolve(clipboard.readText()).then((now) => { if (sha(now) === mark) clipboard.clear(); }).catch(() => undefined); }, 30_000).unref();
+    w.showNotice('Password copied. The clipboard is cleared in 30 seconds.');
+  });
+  on('tools.password-remove', async (w, { id }) => {
+    const c = s.logins.get(Number(id));
+    if (!c) throw new Error('that login is no longer saved');
+    const { response } = await dialog.showMessageBox(w.win, {
+      type: 'question', buttons: ['Cancel', 'Remove'], defaultId: 0, cancelId: 0, noLink: true,
+      message: `Remove the saved password for ${siteName(c.origin)}?`, detail: `User name: ${c.username || '(none)'}`,
+    });
+    if (response !== 1) return;
+    s.logins.remove(c.id);
+    w.sendState();
+  });
+  on('privacy.clear-passwords', async (w) => {
+    // The catalog's meaning: the logins typed into "this site needs a password" prompts this session.
+    const wc = w.activeContents ?? w.ui.webContents;
+    for (const ses of new Set([wc.session, ...s.windows().map((x) => x.activeContents?.session).filter((x) => x !== undefined)])) await ses.clearAuthCache();
+    w.showNotice('Logins given to sites this session were forgotten. Saved passwords are kept; remove those in Saved Passwords.');
+  });
+  on('tools.autofill-data', (w, args) => {
+    const given = CONTACT_FIELDS.filter((k) => args[k] !== undefined);
+    if (given.length === 0) return w.setOverlay('settings');
+    if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
+    const contact = { ...s.settings.get().contact };
+    for (const k of given) {
+      const v = String(args[k]).trim();
+      // eslint-disable-next-line no-control-regex
+      if (v.length > 200 || /[\u0000-\u001f\u007f]/.test(v)) throw new Error(`that ${k} cannot be saved`);
+      contact[k] = v;
+    }
+    s.settings.update({ contact });
+    w.showNotice('AutoFill details saved.');
+  });
+  on('edit.autofill', async (w) => {
+    const wc = w.activeContents;
+    if (!wc || !/^https?:\/\//i.test(wc.getURL())) return w.showNotice('AutoFill works on web pages only.');
+    const contact = s.settings.get().contact;
+    if (CONTACT_FIELDS.every((k) => !contact[k])) { w.showNotice('Enter your details under Preferences first.'); return w.setOverlay('settings'); }
+    const r = await fillContact(wc, contact);
+    if (r === 'no-form') return w.showNotice('Click in the form you want filled, then choose AutoFill Form.');
+    w.showNotice(r.length === 0 ? 'No empty fields in this form match your details.' : `Filled: ${[...new Set(r)].join(', ')}.`);
   });
   on('page.certificate-info', (w) => s.certificateInfo(w));
   on('privacy.cookies', (w) => w.setOverlay('cookies'));

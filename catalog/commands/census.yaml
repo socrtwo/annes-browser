@@ -65,7 +65,7 @@
 - { id: tools.preferences, label: Preferences, aliases: [Options, Settings, Internet Options], category: tools, description: "Open the browser settings.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: tools.search-engines, label: Manage Search Engines, aliases: [Edit Search Engines], category: tools, description: "Add, edit and remove the search engines the address bar can use.", status: implement, phase: 3, platforms: [desktop] }
 - { id: tools.import-settings, label: Import from Another Browser, aliases: [Import Bookmarks and Settings], category: tools, description: "Bring in bookmarks from the bookmarks file another browser exports (every browser can write one). History and passwords are not imported.", status: implement, phase: 3, platforms: [desktop], requires: [filesystem] }
-- { id: tools.view-passwords, label: Saved Passwords, aliases: [Password Manager], category: tools, description: "Show and manage saved passwords.", status: implement, phase: 3, platforms: [desktop, android], requires: [credentials] }
+- { id: tools.view-passwords, label: Saved Passwords, aliases: [Password Manager], category: tools, description: "List saved logins by site and user name; copy or delete one. Passwords are never displayed.", status: implement, phase: 3, platforms: [desktop, android], requires: [credentials] }
 - { id: tools.work-offline, label: Work Offline, category: tools, description: "Stop using the network and show only pages already saved on this computer.", status: implement, phase: 5, platforms: [desktop] }
 - { id: tools.dev-tools-console, label: JavaScript Console, aliases: [Error Console, Web Console], category: tools, description: "Open the developer tools at the console.", status: implement, phase: 3, platforms: [desktop] }
 
@@ -144,7 +144,7 @@
 
 # ---- privacy ----
 - { id: privacy.clear-cache, label: Clear Cache, aliases: [Flush Image Cache], category: privacy, description: "Delete the saved copies of pages and images.", status: implement, phase: 3, platforms: [desktop, android] }
-- { id: privacy.clear-passwords, label: Clear Saved Logins, aliases: [Flush Password Cache], category: privacy, description: "Forget the user names and passwords given for web sites this session.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: privacy.clear-passwords, label: Clear Saved Logins, aliases: [Flush Password Cache], category: privacy, description: "Forget the user names and passwords given for web sites this session.", status: implement, phase: 3, platforms: [desktop, android], requires: [credentials] }
 - { id: privacy.cookies, label: Cookies, aliases: [Cookies Manager, Cookie Jar], category: privacy, description: "List the sites that have stored cookies, search them, and delete a site's cookies. Cookie contents are never shown.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: privacy.cookie-remove, label: Remove Site Cookies, category: privacy, description: "Delete every cookie a site has stored.", status: implement, phase: 3, platforms: [desktop, android], args: [{ name: id, type: number, description: "A row of the cookie list" }] }
 - { id: privacy.force-https, label: HTTPS-Only Mode, aliases: [Force HTTPS], category: privacy, description: "Open web pages over encrypted connections only. A site without HTTPS fails to load until you make an exception for it.", status: implement, phase: 3, platforms: [desktop, android], checked: "privacy.httpsOnly" }

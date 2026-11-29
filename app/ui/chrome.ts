@@ -66,8 +66,8 @@ let shownListVersion = -1;
 let shownListView = '';
 let shownPanel: ListKind | undefined;
 
-const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs', cookies: 'Cookies' };
-const isListKind = (o: string | undefined): o is ListKind => o === 'bookmarks' || o === 'history' || o === 'downloads' || o === 'tabs' || o === 'cookies';
+const PANEL_TITLES: Record<ListKind, string> = { bookmarks: 'Bookmarks', history: 'History', downloads: 'Downloads', tabs: 'Tabs', cookies: 'Cookies', passwords: 'Saved passwords' };
+const isListKind = (o: string | undefined): o is ListKind => o === 'bookmarks' || o === 'history' || o === 'downloads' || o === 'tabs' || o === 'cookies' || o === 'passwords';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -304,7 +304,31 @@ function renderPrefs(s: WindowState): void {
     row2.append(el('span', '', ''), server, apply);
     nodes.push(row, row2);
   }
+  section('My details (used only when you choose AutoFill Form)');
+  {
+    const inputs: Record<string, HTMLInputElement> = {};
+    for (const [key, label] of [['name', 'Name'], ['email', 'E-mail'], ['phone', 'Phone'], ['address', 'Address'], ['city', 'City'], ['postcode', 'Postcode'], ['country', 'Country']] as const) {
+      const row = el('label', '');
+      const box = el('input', 'text');
+      box.type = 'text';
+      box.spellcheck = false;
+      box.maxLength = 200;
+      box.value = p.contact[key];
+      box.disabled = p.readOnly;
+      inputs[key] = box;
+      row.append(el('span', '', label), box);
+      nodes.push(row);
+    }
+    const row = el('label', '');
+    const save = el('button', 'action', 'Save details');
+    save.type = 'button';
+    save.disabled = p.readOnly;
+    save.addEventListener('click', () => run('tools.autofill-data', 'toolbar', Object.fromEntries(Object.entries(inputs).map(([k, v]) => [k, v.value.trim()]))));
+    row.append(el('span', '', ''), save);
+    nodes.push(row);
+  }
   section('Data and reset');
+  action('Saved passwords…', 'tools.view-passwords');
   action('Cookies…', 'privacy.cookies');
   action('Clear browsing data…', 'privacy.clear-data');
   action('Reset all settings…', 'tools.reset-settings');

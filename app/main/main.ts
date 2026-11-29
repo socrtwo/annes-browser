@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { app, dialog, ipcMain, Menu, session, type WebContents } from 'electron';
+import { app, dialog, ipcMain, Menu, safeStorage, session, type WebContents } from 'electron';
 import type { Catalog } from '../core/catalog/types.ts';
 import { proxyConfig, SEARCH_ENGINES, SettingsStore } from '../core/data/settings.ts';
 import { UrlStore } from '../core/data/url-store.ts';
 import { BookmarkStore, MENU_ROOT } from '../core/data/bookmark-store.ts';
 import { SiteSettings } from '../core/security/site-settings.ts';
+import { CredentialStore } from '../core/data/credential-store.ts';
 import { parseSession, type SavedSession } from '../core/data/session.ts';
 import { readJson, writeJsonAtomic } from '../core/data/storage.ts';
 import { IPC, type ListItem, parseExecuteRequest, parseListRequest, parsePaletteQuery } from '../core/ipc.ts';
@@ -97,6 +98,7 @@ let palette!: PaletteIndex;
 let settings!: SettingsStore;
 let bookmarks!: BookmarkStore;
 let siteSettings!: SiteSettings;
+let logins!: CredentialStore;
 let history!: UrlStore;
 let downloads!: Downloads;
 
@@ -359,7 +361,7 @@ async function clearData(w: BrowserWindow): Promise<void> {
     detail: [
       'History Only: the list of pages you visited, and recently closed tabs.',
       'Everything: also cookies (you will be signed out of sites), cached files, site storage, site permissions and the download list.',
-      'Bookmarks, settings and downloaded files are kept.',
+      'Bookmarks, settings, saved passwords and downloaded files are kept.',
       w.isPrivate ? 'This clears your normal browsing data. This private window is erased when it closes.' : '',
     ].filter(Boolean).join('\n\n'),
   });
@@ -458,6 +460,13 @@ function installIpc(): void {
     const w = senderWindow(event);
     // A panel can only be read while it is open.
     if (!w || !req || w.overlay !== req.kind) return [];
+    if (req.kind === 'passwords') {
+      // Site and user name only. A password leaves the store through Copy or Fill, each after its own check.
+      return logins.list(req.query).slice(0, 500).map((c): ListItem => ({
+        id: c.id, title: c.origin.replace(/^https?:\/\//, ''), url: c.origin, detail: c.username ? `User: ${c.username}` : 'No user name',
+        secondary: { command: 'tools.password-copy', label: 'Copy password' }, remove: 'tools.password-remove',
+      }));
+    }
     return req.kind === 'cookies' ? cookieList(w, req.query) : listItems(w, req.kind, req.query);
   });
   ipcMain.on(IPC.ready, (event) => senderWindow(event)?.sendState());
@@ -498,6 +507,18 @@ if (!app.requestSingleInstanceLock()) {
     });
     bookmarks = new BookmarkStore({ path: join(profile, 'bookmarks.json'), writeDelayMs: 200 });
     siteSettings = new SiteSettings(join(profile, 'site-settings.json'));
+    // Development and tests only: a machine with no keychain may use Electron's fixed-key fallback.
+    const weakKeychain = dev && process.platform === 'linux' && process.env['ANNE_DEV_WEAK_KEYCHAIN'] === '1';
+    if (weakKeychain) safeStorage.setUsePlainTextEncryption(true);
+    logins = new CredentialStore({
+      // Only a real keychain counts. On Linux without one, Electron falls back to a fixed key
+      // ("basic_text"), which protects nothing; passwords are then not saved at all.
+      available: () => safeStorage.isEncryptionAvailable()
+        && (process.platform !== 'linux' || safeStorage.getSelectedStorageBackend() !== 'basic_text' || weakKeychain),
+      encrypt: (plain) => safeStorage.encryptString(plain),
+      decrypt: (data) => safeStorage.decryptString(data),
+    }, join(profile, 'logins.json'));
+    logins.onDidChange(dataChanged);
     siteSettings.onDidChange(() => { for (const w of windows) refresh(w); });
     history = new UrlStore({ cap: 5_000, path: join(profile, 'history.json') });
     sessionPath = join(profile, 'session.json');
@@ -519,6 +540,7 @@ if (!app.requestSingleInstanceLock()) {
       settings, bookmarks, history, downloads, site: siteSettings,
       certificateInfo,
       removeSiteCookies,
+      logins,
       newWindow: (o) => void newWindow(o ?? {}),
       windows: () => [...windows],
       reopenWindow: () => {

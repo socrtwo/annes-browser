@@ -257,6 +257,7 @@ export class BrowserWindow {
         fullUrls: settings.fullUrls,
         readOnly: this.isPrivate,
         proxy: { ...settings.proxy },
+        contact: { ...settings.contact },
         privacy: this.host.site.defaults(),
         ...(siteOf(url) !== undefined && { site: {
           host: siteOf(url)!,

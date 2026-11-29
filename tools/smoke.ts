@@ -60,6 +60,11 @@ const http = createHttp((req, res) => {
   if (req.url === '/cookie') { res.setHeader('Set-Cookie', ['smoke=1; Path=/', 'smoke2=2; Path=/']); return res.end('<title>cookie page</title>'); }
   if (req.url === '/script') return res.end('<title>no script</title><script>document.title = "script ran"</script><p>scripted page</p>');
   if (req.url === '/cross') return res.end(`<title>cross</title><img src="http://localhost:${httpPort}/pixel-${Date.now()}">`);
+  if (req.url === '/login') return res.end('<title>login page</title><form id="f"><input name="user" id="user"><input type="password" name="pw" id="pw">'
+    + '<input type="password" id="trap" style="position:absolute;left:-5000px"><input name="email" id="hidden-email" style="opacity:0"></form>'
+    + '<form id="c"><input name="fullname" id="cname"><input autocomplete="email" id="cmail"><input name="zip" id="czip"><input name="note" id="cnote"><input type="password" id="cpw"></form>'
+    + '<iframe src="/login-frame"></iframe>');
+  if (req.url === '/login-frame') return res.end('<form><input name="user"><input type="password" id="fpw"></form>');
   if (req.url === '/find') return res.end('<title>find page</title><p>apple banana apple cherry apple</p>');
   if (req.url === '/file.txt') { res.setHeader('Content-Type', 'text/plain'); res.setHeader('Content-Disposition', 'attachment; filename="notes.txt"'); return res.end('plain text'); }
   if (req.url === '/tool.exe') { res.setHeader('Content-Type', 'application/octet-stream'); res.setHeader('Content-Disposition', 'attachment; filename="tool.exe"'); return res.end('MZ fake'); }
@@ -112,7 +117,7 @@ const launch = (env: Record<string, string>) => _electron.launch({
   executablePath: require('electron') as unknown as string,
   // --no-sandbox only because CI containers run as root; the app itself enables the sandbox.
   args: [...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), root],
-  env: { ...process.env, ANNE_DEV_USER_DATA: userData, ANNE_DEV_DOWNLOAD_DIR: downloadDir, ...env } as Record<string, string>,
+  env: { ...process.env, ANNE_DEV_WEAK_KEYCHAIN: '1', ANNE_DEV_USER_DATA: userData, ANNE_DEV_DOWNLOAD_DIR: downloadDir, ...env } as Record<string, string>,
 });
 const app = await launch({ ANNE_DEV_GOPHER_PRIVATE: '1' });
 const pages = () => app.windows();
@@ -873,6 +878,77 @@ async function phase3Checks(): Promise<void> {
   await run('bookmark.show', { id: 1 });
   for (const r of await list('bookmarks')) if (r.title.startsWith('▸ Imported ')) await run('bookmark.remove', { id: r.id });
   await ui.evaluate(() => window.anne.closeOverlay());
+
+  // ---- Phase 3: saved passwords and autofill ----
+  // (This container has no keychain; ANNE_DEV_WEAK_KEYCHAIN lets a development build use Electron's fallback.)
+  await run('tab.new'); await go(`${base}/login`);
+  const loginTab = await tabWith('/login');
+  await until(async () => (await uiState()).address === `${base}/login`);
+  if (loginTab) {
+    const field = (id: string) => loginTab.evaluate((i) => (document.getElementById(i) as HTMLInputElement).value, id);
+    const frameField = () => loginTab.frames().find((f) => f.url().endsWith('/login-frame'))?.evaluate(() => (document.getElementById('fpw') as HTMLInputElement).value);
+    await run('tools.save-password');
+    check('Save Password with nothing typed saves nothing', !!(await until(async () => /Type the password/.test((await uiState()).notice ?? ''))) && !existsSync(join(profile, 'logins.json')), (await uiState()).notice ?? '');
+    await loginTab.evaluate(() => { (document.getElementById('user') as HTMLInputElement).value = 'anne'; (document.getElementById('pw') as HTMLInputElement).value = 'tr0ub4dor&3'; });
+    await setAnswer('Save this password', 0);
+    await run('tools.save-password');
+    check('declining the confirmation saves nothing', !existsSync(join(profile, 'logins.json')));
+    await setAnswer('Save this password', 1);
+    await run('tools.save-password');
+    const stored = await until(() => readProfile('logins.json')?.entries?.[0]);
+    check('confirming saves the login for the exact origin', stored?.origin === base && stored?.username === 'anne', JSON.stringify(stored));
+    check('the password is not in the profile in the clear', !readFileSync(join(profile, 'logins.json'), 'utf8').includes('tr0ub4dor'));
+
+    await loginTab.reload();
+    await until(async () => (await field('pw')) === '');
+    await run('edit.fill-password');
+    check('Fill Password fills the visible login form', !!(await until(async () => (await field('pw')) === 'tr0ub4dor&3' && (await field('user')) === 'anne')), `${await field('user')}/${await field('pw')}`);
+    check('hidden fields and frames get nothing', (await field('trap')) === '' && (await field('cpw')) === '' && (await frameField()) === '', `${await field('trap')}|${await field('cpw')}|${await frameField()}`);
+
+    await run('tools.view-passwords');
+    const rows = await until(async () => { const r = await list('passwords'); return r.length ? r : undefined; });
+    check('Saved Passwords lists site and user name, never the password', rows?.length === 1 && rows[0]!.detail === 'User: anne' && !JSON.stringify(rows).includes('tr0ub4dor'), JSON.stringify(rows));
+    if (rows?.[0]) {
+      await setAnswer('Copy the password', 0);
+      await app.evaluate(({ clipboard }) => clipboard.writeText('before'));
+      await run('tools.password-copy', { id: rows[0].id });
+      check('declining Copy Password leaves the clipboard alone', (await app.evaluate(({ clipboard }) => clipboard.readText())) === 'before');
+      await setAnswer('Copy the password', 1);
+      await run('tools.password-copy', { id: rows[0].id });
+      check('confirming copies it', !!(await until(async () => (await app.evaluate(({ clipboard }) => clipboard.readText())) === 'tr0ub4dor&3')));
+      await app.evaluate(({ clipboard }) => clipboard.writeText('after'));
+    }
+    await ui.evaluate(() => window.anne.closeOverlay());
+
+    // The same server under another host name is another origin: nothing is offered there.
+    await go(`http://localhost:${httpPort}/login`);
+    await until(async () => (await uiState()).address === `http://localhost:${httpPort}/login`);
+    await run('edit.fill-password');
+    check('no login is offered on a different origin', !!(await until(async () => /No password is saved/.test((await uiState()).notice ?? ''))), (await uiState()).notice ?? '');
+    await go(`${base}/login`);
+    await until(async () => (await uiState()).address === `${base}/login`);
+
+    // AutoFill
+    const badContact = await run('tools.autofill-data', { email: 'x'.repeat(300) });
+    check('over-long contact details are refused', !badContact.ok);
+    await run('tools.autofill-data', { name: 'Anne Example', email: 'anne@example.test', postcode: '12345' });
+    check('contact details are saved to settings', !!(await until(() => readProfile('settings.json')?.contact?.email === 'anne@example.test')));
+    await run('edit.autofill');
+    check('AutoFill without a form in focus fills nothing', !!(await until(async () => /Click in the form/.test((await uiState()).notice ?? ''))) && (await field('cmail')) === '');
+    await loginTab.evaluate(() => document.getElementById('cname')!.focus());
+    await run('edit.autofill');
+    check('AutoFill fills the matching fields of the focused form', !!(await until(async () => (await field('cmail')) === 'anne@example.test')) && (await field('cname')) === 'Anne Example' && (await field('czip')) === '12345', `${await field('cname')}|${await field('cmail')}|${await field('czip')}`);
+    check('other fields, other forms and invisible fields are left alone', (await field('cnote')) === '' && (await field('cpw')) === '' && (await field('hidden-email')) === '', `${await field('cnote')}|${await field('hidden-email')}`);
+
+    if (rows?.[0]) {
+      await setAnswer('Remove the saved password', 1);
+      await run('tools.password-remove', { id: rows[0].id });
+      check('Remove deletes the saved login', !!(await until(() => readProfile('logins.json')?.entries?.length === 0)));
+    }
+    const cleared = await run('privacy.clear-passwords');
+    check('Clear Saved Logins forgets session logins', cleared.ok);
+  }
+  await run('tab.close');
 
   // ---- Phase 3: cookies and proxy ----
   await run('tab.new'); await go(`${base}/cookie`);

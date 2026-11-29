@@ -13,7 +13,7 @@
 - { id: edit.copy-tab-urls, label: Copy Tab Addresses, aliases: [Copy Links, Copy All Links], category: edit, description: "Copy the addresses of the chosen tabs, or of every tab in the window, one per line.", status: implement, phase: 5, platforms: [desktop] }
 - { id: edit.copy-clean-url, label: Copy Clean Address, aliases: [Copy Filtered], category: edit, description: "Copy the page address with tracking parameters removed.", status: implement, phase: 5, platforms: [desktop, android] }
 - { id: edit.copy-frame-url, label: Copy Frame Address, category: edit, description: "Copy the address of the frame the pointer is over.", status: implement, phase: 6, platforms: [desktop] }
-- { id: edit.fill-password, label: Fill Password, category: edit, description: "Fill in the user name and password saved for this site.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: edit.fill-password, label: Fill Password, category: edit, description: "Fill in the user name and password saved for this site.", status: implement, phase: 3, platforms: [desktop, android], requires: [credentials] }
 
 # ---- view ----
 - { id: view.hide-ui, label: Toggle UI, aliases: [Hide Browser Interface], category: view, description: "Hide every toolbar, panel and tab bar, leaving only the page, without going full screen.", status: implement, phase: 5, platforms: [desktop] }

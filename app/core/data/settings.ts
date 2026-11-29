@@ -22,7 +22,19 @@ export interface Settings {
   fullUrls: boolean;
   /** How web traffic leaves the computer. */
   proxy: ProxySetting;
+  /** Details AutoFill Form may put into a form, when asked. Empty strings mean "not given". */
+  contact: ContactDetails;
 }
+
+export const CONTACT_KEYS = ['name', 'email', 'phone', 'address', 'city', 'postcode', 'country'] as const;
+export type ContactDetails = Record<(typeof CONTACT_KEYS)[number], string>;
+const EMPTY_CONTACT: ContactDetails = { name: '', email: '', phone: '', address: '', city: '', postcode: '', country: '' };
+
+// eslint-disable-next-line no-control-regex
+const isContactValue = (v: unknown) => typeof v === 'string' && v.length <= 200 && !/[\u0000-\u001f\u007f]/.test(v);
+const isContact = (v: unknown): v is ContactDetails =>
+  typeof v === 'object' && v !== null && !Array.isArray(v) && Object.keys(v).length === CONTACT_KEYS.length
+  && CONTACT_KEYS.every((k) => isContactValue((v as Record<string, unknown>)[k]));
 
 export interface ProxySetting {
   /** `system`: the operating system's setting. `direct`: never a proxy. `manual`: everything through `server`. */
@@ -96,6 +108,7 @@ export const DEFAULT_SETTINGS: Settings = {
   bars: { tabs: true, toolbar: true, address: true, bookmarks: false, status: true, menu: true },
   fullUrls: true,
   proxy: { mode: 'system', server: '' },
+  contact: { ...EMPTY_CONTACT },
 };
 
 export interface KnownIds {
@@ -133,7 +146,7 @@ export interface ParsedSettings {
 }
 
 export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
-  const out: Settings = { ...DEFAULT_SETTINGS, bars: { ...DEFAULT_SETTINGS.bars }, proxy: { ...DEFAULT_SETTINGS.proxy } };
+  const out: Settings = { ...DEFAULT_SETTINGS, bars: { ...DEFAULT_SETTINGS.bars }, proxy: { ...DEFAULT_SETTINGS.proxy }, contact: { ...DEFAULT_SETTINGS.contact } };
   const rejected: string[] = [];
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return { settings: out, rejected: raw === undefined ? [] : ['(file)'] };
   const r = raw as Record<string, unknown>;
@@ -151,6 +164,8 @@ export function parseSettings(raw: unknown, known: KnownIds): ParsedSettings {
   out.bars = { ...out.bars };
   take('proxy', isProxy);
   out.proxy = { ...out.proxy };
+  take('contact', isContact);
+  out.contact = { ...out.contact };
   return { settings: out, rejected };
 }
 
@@ -177,7 +192,7 @@ export class SettingsStore {
   }
 
   get(): Settings {
-    return { ...this.current, bars: { ...this.current.bars }, proxy: { ...this.current.proxy } };
+    return { ...this.current, bars: { ...this.current.bars }, proxy: { ...this.current.proxy }, contact: { ...this.current.contact } };
   }
 
   /** Validate and apply a change, then write the file. Throws SettingsError and changes nothing if any field is invalid. */

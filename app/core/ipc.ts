@@ -31,8 +31,8 @@ export interface ExecuteRequest {
 }
 
 /** Full-window overlays drawn by the UI. */
-export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'cookies' | 'settings';
-export const LIST_KINDS = ['bookmarks', 'history', 'downloads', 'tabs', 'cookies'] as const;
+export type Overlay = 'palette' | 'bookmarks' | 'history' | 'downloads' | 'tabs' | 'cookies' | 'passwords' | 'settings';
+export const LIST_KINDS = ['bookmarks', 'history', 'downloads', 'tabs', 'cookies', 'passwords'] as const;
 export type ListKind = (typeof LIST_KINDS)[number];
 
 /** One row in a list panel. Every string is display text; the UI never parses it. */
@@ -139,6 +139,8 @@ export interface Prefs {
   /** Settings cannot be changed from a private window. */
   readOnly: boolean;
   proxy: { mode: 'system' | 'direct' | 'manual'; server: string };
+  /** Contact details for AutoFill Form. */
+  contact: Record<'name' | 'email' | 'phone' | 'address' | 'city' | 'postcode' | 'country', string>;
   /** Defaults of the privacy switches. */
   privacy: { javascript: boolean; popups: boolean; referrer: boolean; httpsOnly: boolean };
   /** The current page's site and its exceptions, when the page is a web page. */
