@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { app, dialog, ipcMain, Menu, safeStorage, session, type WebContents } from 'electron';
 import type { Catalog } from '../core/catalog/types.ts';
@@ -607,8 +607,12 @@ if (!app.requestSingleInstanceLock()) {
         if (selftest === 'save') { if (logins.available) { logins.put('https://selftest.example/', 'anne', secret); code = 0; } else code = 5; }
         else { const c = logins.forUrl('https://selftest.example/')[0]; code = c && logins.reveal(c.id) === secret ? 0 : 6; }
       } catch (e) { console.error(`ANNE-SELFTEST ${String(e)}`); }
-      console.error(`ANNE-SELFTEST ${selftest} exit ${code}`);
-      app.exit(code);
+      console.error(`ANNE-SELFTEST ${selftest} result ${code}`);
+      // The result goes to a file and the app quits the ordinary way. (A hard exit a moment after the
+      // first start can lose the key Windows keeps in the profile's "Local State", which is only
+      // written a little later or on a clean shutdown; that would be the test's fault, not the store's.)
+      writeFileSync(join(app.getPath('userData'), `selftest-${selftest}.txt`), String(code));
+      setTimeout(() => app.quit(), selftest === 'save' ? 3000 : 0);
       return;
     }
     siteSettings.onDidChange(() => { for (const w of windows) refresh(w); });

@@ -6,7 +6,7 @@
  *   npm run build && node tools/ci/keychain-selftest.ts
  *
  * Used on Windows, where the Playwright driver's launch does not complete (the browser itself
- * starts). Exit codes from the browser: 0 ok, 5 no keychain, 6 password not recovered.
+ * starts). The browser writes its result to a file in the profile: 0 ok, 5 no keychain, 6 password not recovered, 4 error.
  */
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
@@ -24,8 +24,10 @@ const start = (phase: string) => {
   const env = { ...process.env, ANNE_DEV_USER_DATA: userData, ANNE_DEV_KEYCHAIN_SELFTEST: phase } as Record<string, string>;
   delete env['ANNE_DEV_WEAK_KEYCHAIN'];
   const r = spawnSync(electron, args, { env, timeout: 120_000, encoding: 'utf8' });
-  console.log(`${phase}: exit ${r.status}${r.error ? ` (${r.error.message})` : ''} ${(r.stderr ?? '').split('\n').filter((l) => l.includes('ANNE-SELFTEST')).join(' | ')}`);
-  return r.status;
+  let result: number | undefined;
+  try { result = Number(readFileSync(join(userData, `selftest-${phase}.txt`), 'utf8')); } catch { /* the browser did not get that far */ }
+  console.log(`${phase}: result ${result}, process exit ${r.status}${r.error ? ` (${r.error.message})` : ''} ${(r.stderr ?? '').split('\n').filter((l) => l.includes('ANNE-SELFTEST')).join(' | ')}`);
+  return result;
 };
 
 let ok = start('save') === 0;
