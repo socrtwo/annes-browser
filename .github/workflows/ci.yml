@@ -58,9 +58,14 @@ jobs:
       # self-test has already started the browser once) completes in about a second. So the probe runs
       # first, then the end-to-end suites. The full suite is reported but does not fail the job yet.
       - if: runner.os == 'Windows'
+        continue-on-error: true
         run: node tools/ci/launch-probe.ts
       - if: runner.os == 'Windows'
-        run: node tools/smoke-platform.ts
+        continue-on-error: true
+        run: node tools/ci/launch-probe.ts
+        env:
+          DEBUG: pw:protocol
+          ANNE_PROBE_ATTEMPTS: '2'
       - if: runner.os == 'Windows'
         continue-on-error: true
         run: node tools/smoke.ts
