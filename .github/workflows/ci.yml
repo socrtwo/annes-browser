@@ -22,6 +22,33 @@ jobs:
       # Lifting the restriction lets the smoke test run with the sandbox ON, as users will run it.
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: xvfb-run -a npm run smoke
+  # Saved passwords against each system's real keychain (macOS Keychain, Windows DPAPI, libsecret),
+  # and the interface language across a restart. See tools/smoke-platform.ts.
+  platform:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q gnome-keyring dbus-x11 libsecret-1-0
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          dbus-run-session -- tools/ci/keyring-run.sh
+      - if: runner.os != 'Linux'
+        run: node tools/smoke-platform.ts
+        env:
+          ANNE_EXPECT_KEYCHAIN: real
   # Re-reads every census source at its pinned commit and checks each cited line. It needs the network
   # and GitHub's raw file host rate-limits, so a failure here is reported but does not block merging.
   census:

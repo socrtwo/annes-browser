@@ -15,7 +15,8 @@
     "test": "vitest run",
     "build": "npm run catalog && node tools/build.ts",
     "start": "npm run build && electron .",
-    "smoke": "npm run build && node tools/smoke.ts",
+    "smoke": "npm run build && node tools/smoke.ts && node tools/smoke-platform.ts",
+    "smoke:platform": "npm run build && node tools/smoke-platform.ts",
     "check": "npm run typecheck && npm run catalog && npm test",
     "census": "node tools/census.ts",
     "census:verify": "node tools/census.ts verify"
