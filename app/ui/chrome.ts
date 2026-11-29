@@ -267,7 +267,22 @@ function renderPrefs(s: WindowState): void {
   toggle('Status bar', p.bars.status, 'view.status-bar');
   toggle('Menu bar', p.bars.menu, 'view.menu-bar');
   toggle('Show full addresses', p.fullUrls, 'view.show-full-urls');
-  section('Privacy and reset');
+  section('Privacy (every site)');
+  toggle('Allow JavaScript', p.privacy.javascript, 'privacy.javascript');
+  toggle('Block pop-ups I did not ask for', !p.privacy.popups, 'privacy.popups');
+  toggle('Tell sites which page I came from', p.privacy.referrer, 'privacy.referrer');
+  toggle('HTTPS-Only Mode', p.privacy.httpsOnly, 'privacy.force-https');
+  if (p.site) {
+    section(`This site: ${p.site.host}`);
+    const choices = (allow: string, block: string) => [{ id: 'default', label: 'Use the setting above' }, { id: 'allow', label: allow }, { id: 'block', label: block }];
+    const site = (label: string, key: 'javascript' | 'popups' | 'referrer' | 'httpsOnly', allow: string, block: string) =>
+      select(label, p.site!.rules[key], choices(allow, block), (value) => run('privacy.site-preferences', 'toolbar', { setting: key, value }));
+    site('JavaScript', 'javascript', 'Allow', 'Block');
+    site('Pop-ups', 'popups', 'Allow', 'Block unrequested');
+    site('Referrer', 'referrer', 'Send', 'Do not send');
+    site('HTTPS only', 'httpsOnly', 'Require HTTPS', 'Allow plain HTTP');
+  }
+  section('Data and reset');
   action('Clear browsing data…', 'privacy.clear-data');
   action('Reset all settings…', 'tools.reset-settings');
   prefsBody.replaceChildren(...nodes);

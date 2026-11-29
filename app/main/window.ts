@@ -15,6 +15,7 @@ import {
 import type { Context } from '../core/when/when.ts';
 import { adopt, flashTabs, uiPreferences, webPreferences } from './security.ts';
 import { SEARCH_ENGINES } from '../core/data/settings.ts';
+import { type SiteSettings, siteOf, SWITCHES } from '../core/security/site-settings.ts';
 
 /** Heights in the UI view; they must match app/ui/chrome.css. */
 const TABS_HEIGHT = 34;
@@ -39,6 +40,7 @@ export interface WindowHost {
   preload: string;
   settings: SettingsStore;
   bookmarks: BookmarkStore;
+  site: SiteSettings;
   history: UrlStore;
   /** Counter that changes whenever bookmarks, history or downloads change. */
   listVersion(): number;
@@ -192,6 +194,7 @@ export class BrowserWindow {
   context(): Context {
     const settings = this.host.settings.get();
     const { bars } = settings;
+    const site = this.host.site.defaults();
     const wc = this.activeContents;
     let scheme = '';
     try { scheme = wc ? new URL(wc.getURL()).protocol.slice(0, -1) : ''; } catch { /* no page yet */ }
@@ -220,6 +223,10 @@ export class BrowserWindow {
       'bar.status': bars.status,
       'bar.menu': bars.menu,
       'ui.fullUrls': settings.fullUrls,
+      'privacy.javascript': site.javascript,
+      'privacy.referrer': site.referrer,
+      'privacy.popupsBlocked': !site.popups,
+      'privacy.httpsOnly': site.httpsOnly,
     };
   }
 
@@ -247,6 +254,11 @@ export class BrowserWindow {
         bars: { ...bars },
         fullUrls: settings.fullUrls,
         readOnly: this.isPrivate,
+        privacy: this.host.site.defaults(),
+        ...(siteOf(url) !== undefined && { site: {
+          host: siteOf(url)!,
+          rules: Object.fromEntries(SWITCHES.map((k) => { const v = this.host.site.rule(siteOf(url)!)[k]; return [k, v === undefined ? 'default' : v ? 'allow' : 'block']; })) as Record<typeof SWITCHES[number], 'default' | 'allow' | 'block'>,
+        } }),
       } }),
       tabs: this.tabs.map((t) => ({
         id: t.id,
@@ -744,9 +756,20 @@ export class BrowserWindow {
       this.changed();
     });
     wc.on('will-redirect', (details) => check(details, details.url, details.isMainFrame));
+    // When the user last clicked or typed in this page: a window opened right after is one they asked for.
+    let lastInput: number | undefined;
+    wc.on('input-event', (_e, input) => {
+      if (input.type === 'mouseDown' || input.type === 'keyDown' || input.type === 'touchEnd' || input.type === 'gestureTap') lastInput = Date.now();
+    });
+    // Key presses are also seen here, before the page gets them.
+    wc.on('before-input-event', (_e, input) => { if (input.type === 'keyDown') lastInput = Date.now(); });
     wc.setWindowOpenHandler(({ url }) => {
       // Pop-ups become tabs, subject to the same policy; the engine never creates a window itself.
       const from = wc.getURL();
+      if (!this.host.site.allowsPopup(from, lastInput === undefined ? undefined : Date.now() - lastInput)) {
+        this.showNotice(`Pop-up blocked from ${siteOf(from) ?? 'this page'}. To allow them, open Preferences and change "This site".`);
+        return { action: 'deny' };
+      }
       if (decideNavigation({ url, initiator: 'web-content', from }).action === 'allow') {
         setImmediate(() => { if (!this.win.isDestroyed()) this.newTab(url, 'web-content', from); });
       }
@@ -775,7 +798,9 @@ export class BrowserWindow {
     }
     wc.on('did-fail-load', (_e, code, description, url, isMainFrame) => {
       // -3 is a cancelled load (including ones this policy cancelled).
-      if (isMainFrame && code !== -3) this.showNotice(`Could not load ${displayUrl(url).slice(0, 120)}: ${description}`);
+      if (!isMainFrame || code === -3) return;
+      const httpsOnly = url.startsWith('https:') && this.host.site.allows('httpsOnly', siteOf(url));
+      this.showNotice(`Could not load ${displayUrl(url).slice(0, 120)}: ${description}${httpsOnly ? '. HTTPS-Only Mode is on; if this site has no HTTPS, make an exception for it in Preferences.' : ''}`);
     });
     wc.on('render-process-gone', (_e, details) => this.showNotice(`A page stopped working (${details.reason}).`));
   }

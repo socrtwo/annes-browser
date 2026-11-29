@@ -4,6 +4,7 @@ import { bookmarksToHtml } from '../core/data/bookmarks-html.ts';
 import { app, clipboard, dialog, shell, webContents } from 'electron';
 import { type BarName, DEFAULT_HOME_PAGE, DEFAULT_SETTINGS, isValidHomePage, SEARCH_ENGINES, type SettingsStore } from '../core/data/settings.ts';
 import { troubleshootingInfo } from '../core/pages.ts';
+import { type SiteSettings, siteOf, type Switch, SWITCHES } from '../core/security/site-settings.ts';
 import type { UrlStore } from '../core/data/url-store.ts';
 import { BAR_ROOT, type BookmarkStore, type SortKey } from '../core/data/bookmark-store.ts';
 import type { CommandRegistry } from '../core/registry.ts';
@@ -16,6 +17,8 @@ const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.
 
 export interface Services {
   settings: SettingsStore;
+  site: SiteSettings;
+  certificateInfo(w: BrowserWindow): Promise<void>;
   bookmarks: BookmarkStore;
   history: UrlStore;
   downloads: Downloads;
@@ -446,6 +449,27 @@ export function registerHandlers(registry: CommandRegistry<BrowserWindow>, s: Se
     else w.sendState();
     w.showNotice(`History sorted by ${w.historySort}.`);
   });
+
+  // ---- privacy switches (Phase 3) ----
+  const toggleSwitch = (w: BrowserWindow, sw: Switch, on: string, off: string) => {
+    if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
+    const next = !s.site.defaults()[sw];
+    s.site.setDefault(sw, next);
+    w.showNotice(next ? on : off);
+  };
+  on('privacy.javascript', (w) => toggleSwitch(w, 'javascript', 'Scripts are allowed. Reload a page for this to apply to it.', 'Scripts are blocked on every site without an exception. Reload a page for this to apply to it.'));
+  on('privacy.referrer', (w) => toggleSwitch(w, 'referrer', 'Sites are told which page you came from.', 'Other sites are no longer told which page you came from.'));
+  on('privacy.popups', (w) => toggleSwitch(w, 'popups', 'Pages may open pop-up windows by themselves.', 'Pop-ups you did not ask for are blocked.'));
+  on('privacy.force-https', (w) => toggleSwitch(w, 'httpsOnly', 'HTTPS-Only Mode is on: pages load over encrypted connections only.', 'HTTPS-Only Mode is off.'));
+  on('privacy.site-preferences', (w, { setting, value }) => {
+    if (setting === undefined && value === undefined) return w.setOverlay('settings');
+    if (w.isPrivate) return w.showNotice('Settings cannot be changed from a private window.');
+    const host = siteOf(w.activeContents?.getURL());
+    if (!host) throw new Error('this page is not a web site');
+    if (!SWITCHES.includes(setting as Switch) || !['default', 'allow', 'block'].includes(String(value))) throw new Error('unknown site setting');
+    s.site.setSite(host, setting as Switch, value === 'default' ? undefined : value === 'allow');
+  });
+  on('page.certificate-info', (w) => s.certificateInfo(w));
 
   // ---- help (Phase 3) ----
   const page = (w: BrowserWindow, path: string) => w.newTab(`${PAGES_ORIGIN}/${path}`, 'internal');

@@ -5,6 +5,7 @@ import type { Catalog } from '../core/catalog/types.ts';
 import { SEARCH_ENGINES, SettingsStore } from '../core/data/settings.ts';
 import { UrlStore } from '../core/data/url-store.ts';
 import { BookmarkStore, MENU_ROOT } from '../core/data/bookmark-store.ts';
+import { SiteSettings } from '../core/security/site-settings.ts';
 import { parseSession, type SavedSession } from '../core/data/session.ts';
 import { readJson, writeJsonAtomic } from '../core/data/storage.ts';
 import { IPC, type ListItem, parseExecuteRequest, parseListRequest, parsePaletteQuery } from '../core/ipc.ts';
@@ -95,6 +96,7 @@ let palette!: PaletteIndex;
 // ---- profile data (created once the app is ready and the user-data path is final) ----
 let settings!: SettingsStore;
 let bookmarks!: BookmarkStore;
+let siteSettings!: SiteSettings;
 let history!: UrlStore;
 let downloads!: Downloads;
 
@@ -118,7 +120,7 @@ function prepareWebSession(partition: string): void {
     return w ? w.askPermission(origin, permission) : false;
   });
   policies.set(partition, policy);
-  hardenWebSession(ses, policy);
+  hardenWebSession(ses, policy, siteSettings);
   serveWeb(ses, {
     visibleCommands: () => registry.visible(),
     command: (id) => registry.get(id),
@@ -240,7 +242,7 @@ function newWindow(options: { url?: string; urls?: string[]; isPrivate?: boolean
   const partition = isPrivate ? newPrivatePartition() : WEB_PARTITION;
   prepareWebSession(partition);
   const w = new BrowserWindow({
-    catalog, os, settings, bookmarks, history,
+    catalog, os, settings, bookmarks, history, site: siteSettings,
     preload: join(dist, 'preload', 'chrome.cjs'),
     listVersion: () => listVersion,
     downloadCount: () => downloads.count,
@@ -321,6 +323,28 @@ async function pageInfo(w: BrowserWindow): Promise<void> {
   });
 }
 
+/** Certificate details in a native dialog: the facts come from Chromium's own verification, and a page cannot draw over or imitate the dialog's frame. */
+async function certificateInfo(w: BrowserWindow): Promise<void> {
+  const url = w.activeContents?.getURL() ?? '';
+  let u: URL | undefined;
+  try { u = new URL(url); } catch { /* blank tab */ }
+  const day = (t: number) => new Date(t).toISOString().slice(0, 10);
+  const cert = u?.protocol === 'https:' ? certificateFor(u.hostname) : undefined;
+  const detail = u?.protocol !== 'https:'
+    ? 'This page was not loaded over HTTPS, so there is no certificate. Nothing proves who sent it, and it was not encrypted.'
+    : !cert
+      ? 'No certificate was recorded for this site in this run of the browser (the page may have come from the cache). Reload the page and try again.'
+      : [
+        `Site: ${u.hostname}`,
+        `Issued to: ${cert.subject}`,
+        `Issued by: ${cert.issuer}`,
+        `Valid from ${day(cert.validFrom)} to ${day(cert.validTo)}${cert.validTo < Date.now() ? '  (EXPIRED)' : ''}`,
+        `SHA-256 fingerprint: ${cert.fingerprint}`,
+        `Chromium's verification: ${cert.verification === 'net::OK' ? 'passed' : `FAILED (${cert.verification})`}`,
+      ].join('\n');
+  await dialog.showMessageBox(w.win, { type: 'info', title: 'Certificate Information', buttons: ['OK'], noLink: true, message: u?.hostname || 'No site', detail });
+}
+
 async function clearData(w: BrowserWindow): Promise<void> {
   const { response } = await dialog.showMessageBox(w.win, {
     type: 'warning',
@@ -348,6 +372,7 @@ async function clearData(w: BrowserWindow): Promise<void> {
     await ses.clearAuthCache();
     await ses.clearHostResolverCache();
     policies.get(WEB_PARTITION)?.forget();
+    siteSettings.forgetSites();
     downloads.clearFinished();
   }
   if (!w.win.isDestroyed()) w.showNotice(response === 2 ? 'Browsing data cleared.' : 'History cleared.');
@@ -440,6 +465,8 @@ if (!app.requestSingleInstanceLock()) {
       keymaps: catalog.keymaps.map((k) => k.id),
     });
     bookmarks = new BookmarkStore({ path: join(profile, 'bookmarks.json'), writeDelayMs: 200 });
+    siteSettings = new SiteSettings(join(profile, 'site-settings.json'));
+    siteSettings.onDidChange(() => { for (const w of windows) refresh(w); });
     history = new UrlStore({ cap: 5_000, path: join(profile, 'history.json') });
     sessionPath = join(profile, 'session.json');
     const saved = readJson(sessionPath);
@@ -457,7 +484,8 @@ if (!app.requestSingleInstanceLock()) {
     hardenUiSession(session.fromPartition(UI_PARTITION));
     serveUi(session.fromPartition(UI_PARTITION), join(dist, 'ui'));
     registerHandlers(registry, {
-      settings, bookmarks, history, downloads,
+      settings, bookmarks, history, downloads, site: siteSettings,
+      certificateInfo,
       newWindow: (o) => void newWindow(o ?? {}),
       windows: () => [...windows],
       reopenWindow: () => {

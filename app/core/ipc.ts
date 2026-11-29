@@ -138,6 +138,10 @@ export interface Prefs {
   fullUrls: boolean;
   /** Settings cannot be changed from a private window. */
   readOnly: boolean;
+  /** Defaults of the privacy switches. */
+  privacy: { javascript: boolean; popups: boolean; referrer: boolean; httpsOnly: boolean };
+  /** The current page's site and its exceptions, when the page is a web page. */
+  site?: { host: string; rules: Record<'javascript' | 'popups' | 'referrer' | 'httpsOnly', 'default' | 'allow' | 'block'> };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>

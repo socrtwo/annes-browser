@@ -29,6 +29,11 @@ export const CONTEXT_KEYS = {
   'bar.status': 'boolean',
   'bar.menu': 'boolean',
   'ui.fullUrls': 'boolean',
+  /** The privacy switches' defaults (site-settings). */
+  'privacy.javascript': 'boolean',
+  'privacy.referrer': 'boolean',
+  'privacy.popupsBlocked': 'boolean',
+  'privacy.httpsOnly': 'boolean',
 } as const;
 
 export type ContextKey = keyof typeof CONTEXT_KEYS;

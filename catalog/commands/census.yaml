@@ -146,7 +146,7 @@
 - { id: privacy.clear-cache, label: Clear Cache, aliases: [Flush Image Cache], category: privacy, description: "Delete the saved copies of pages and images.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: privacy.clear-passwords, label: Clear Saved Logins, aliases: [Flush Password Cache], category: privacy, description: "Forget the user names and passwords given for web sites this session.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: privacy.cookies, label: Cookies, aliases: [Cookies Manager, Cookie Jar], category: privacy, description: "Show, search and delete cookies.", status: implement, phase: 3, platforms: [desktop, android] }
-- { id: privacy.force-https, label: Force HTTPS, category: privacy, description: "Use encrypted connections for every site that offers them.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: privacy.force-https, label: HTTPS-Only Mode, aliases: [Force HTTPS], category: privacy, description: "Open web pages over encrypted connections only. A site without HTTPS fails to load until you make an exception for it.", status: implement, phase: 3, platforms: [desktop, android], checked: "privacy.httpsOnly" }
 - { id: privacy.report-deceptive-site, label: Report Deceptive Site, aliases: [Report Phishing], category: privacy, description: "Tell the browser maker that this site is trying to trick people.", status: implement, phase: 5, platforms: [desktop] }
 
 # ---- help ----
@@ -309,10 +309,10 @@
 - { id: tools.keyboard-shortcuts, label: Keyboard Shortcuts, aliases: [Key Bindings, Keybinding Manager], category: tools, description: "View and change keyboard shortcuts.", status: implement, phase: 3, platforms: [desktop] }
 
 # ---- privacy ----
-- { id: privacy.javascript, label: JavaScript, aliases: [Enable JavaScript], category: privacy, description: "Allow or block scripts on pages.", status: implement, phase: 3, platforms: [desktop, android] }
-- { id: privacy.referrer, label: Send Referrer, aliases: [Enable Referrer], category: privacy, description: "Allow or block telling a site which page you came from.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: privacy.javascript, label: JavaScript, aliases: [Enable JavaScript], category: privacy, description: "Allow or block scripts on pages.", status: implement, phase: 3, platforms: [desktop, android], checked: "privacy.javascript" }
+- { id: privacy.referrer, label: Send Referrer, aliases: [Enable Referrer], category: privacy, description: "Allow or block telling a site which page you came from.", status: implement, phase: 3, platforms: [desktop, android], checked: "privacy.referrer" }
 - { id: privacy.content-blocking, label: Content Blocking, aliases: [Ad Blocker], category: privacy, description: "Block advertisements and trackers.", status: implement, phase: 5, platforms: [desktop, android] }
-- { id: privacy.site-preferences, label: Site Preferences, aliases: [Website Preferences], category: privacy, description: "Choose settings that apply only to the current site.", status: implement, phase: 5, platforms: [desktop] }
+- { id: privacy.site-preferences, label: Site Preferences, aliases: [Website Preferences], category: privacy, description: "Choose settings that apply only to the current site.", status: implement, phase: 5, platforms: [desktop], args: [{ name: setting, type: string, optional: true }, { name: value, type: string, optional: true }] }
 
 # ---- input ----
 - { id: input.focus-content, label: Focus Page, aliases: [Focus Web Contents], category: input, description: "Move keyboard focus into the page.", status: implement, phase: 3, platforms: [desktop] }
@@ -360,7 +360,7 @@
 - { id: file.send-image, label: Send Image by E-mail, aliases: [E-mail Picture], category: file, description: "Attach the image to a new message in the system mail program.", status: emulate, status_reason: "Built-in mail clients are out of scope.", phase: 6, platforms: [desktop], requires: [external-app] }
 - { id: tools.reset-settings, label: Reset Settings, aliases: [Reset Web Settings], category: tools, description: "Put the home page, search engine and other settings back to their defaults.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: tools.update-offline-pages, label: Synchronize Offline Pages, aliases: [Synchronize], category: tools, description: "Download the latest copies of pages kept for offline reading.", status: implement, phase: 7, platforms: [desktop] }
-- { id: privacy.popups, label: Pop-up Blocker, aliases: [Block Pop-up Windows, Enable Pop-up Windows], category: privacy, description: "Choose whether pages may open pop-up windows.", status: implement, phase: 3, platforms: [desktop, android] }
+- { id: privacy.popups, label: Pop-up Blocker, aliases: [Block Pop-up Windows, Enable Pop-up Windows], category: privacy, description: "Choose whether pages may open pop-up windows.", status: implement, phase: 3, platforms: [desktop, android], checked: "privacy.popupsBlocked" }
 - { id: tools.user-agent, label: Compatibility Mode, aliases: [Compatibility View, Identify As], category: tools, description: "Change how the browser identifies itself to a site, for pages that refuse unfamiliar browsers.", status: implement, phase: 5, platforms: [desktop, android] }
 - { id: tab.close-all, label: Close All Tabs, aliases: [Close All], category: tab, description: "Close every tab in the window.", status: implement, phase: 3, platforms: [desktop, android] }
 - { id: bookmark.export, label: Export Bookmarks, aliases: [Export Bookmarks to HTML], category: bookmark, description: "Save all bookmarks to an HTML file other browsers can import.", status: implement, phase: 3, platforms: [desktop], requires: [filesystem] }

@@ -49,11 +49,16 @@ function minimalSwf(): Buffer {
 
 // ---- local servers ----
 const httpHits: string[] = [];
+/** Referer header seen for each path, to test the referrer switch. */
+const referers = new Map<string, string>();
 const http = createHttp((req, res) => {
   httpHits.push(req.url ?? '');
+  referers.set(req.url ?? '', String(req.headers.referer ?? ''));
   res.setHeader('Content-Type', 'text/html');
   if (req.url === '/redirect-file') { res.statusCode = 302; res.setHeader('Location', 'file:///etc/passwd'); return res.end(); }
   if (req.url === '/redirect-internal') { res.statusCode = 302; res.setHeader('Location', 'anne://pages/about'); return res.end(); }
+  if (req.url === '/script') return res.end('<title>no script</title><script>document.title = "script ran"</script><p>scripted page</p>');
+  if (req.url === '/cross') return res.end(`<title>cross</title><img src="http://localhost:${httpPort}/pixel-${Date.now()}">`);
   if (req.url === '/find') return res.end('<title>find page</title><p>apple banana apple cherry apple</p>');
   if (req.url === '/file.txt') { res.setHeader('Content-Type', 'text/plain'); res.setHeader('Content-Disposition', 'attachment; filename="notes.txt"'); return res.end('plain text'); }
   if (req.url === '/tool.exe') { res.setHeader('Content-Type', 'application/octet-stream'); res.setHeader('Content-Disposition', 'attachment; filename="tool.exe"'); return res.end('MZ fake'); }
@@ -213,6 +218,17 @@ await go(`${base}/a`);
 await until(() => web.url() === `${base}/a`);
 
 const before = tabs().length;
+await web.evaluate((b) => { window.open(`${b}/popup-unasked`); }, base);
+await sleep(500);
+check('a pop-up the user did not ask for is blocked, and said so', tabs().length === before && ((await uiState()).notice ?? '').startsWith('Pop-up blocked'), (await uiState()).notice ?? '');
+// A real key press in the page counts as the user asking.
+await app.evaluate(({ webContents }, prefix) => {
+  const wc = webContents.getAllWebContents().find((w) => w.getURL().startsWith(prefix))!;
+  wc.focus();
+  wc.sendInputEvent({ type: 'keyDown', keyCode: 'Shift' });
+  wc.sendInputEvent({ type: 'keyUp', keyCode: 'Shift' });
+}, `${base}/a`);
+await sleep(200);
 await web.evaluate((b) => { window.open(`${b}/popup`); window.open('file:///etc/passwd'); window.open('anne://pages/about'); }, base);
 const popup = await tabWith('/popup');
 await sleep(500);
@@ -806,6 +822,35 @@ async function phase3Checks(): Promise<void> {
   const report = await until(async () => { const t = await app.evaluate(({ clipboard }) => clipboard.readText()); return t || undefined; });
   const homeDir = process.env['HOME'] ?? 'no-home';
   check('Diagnostic Report copies versions and no file paths', !!report && report.includes('Electron:') && !report.includes(userData) && !report.includes(homeDir), report ?? '');
+
+  // ---- Phase 3: privacy switches ----
+  const titleOf = async (part: string) => (await tabWith(part))?.title();
+  await run('tab.new'); await go(`${base}/script`);
+  check('scripts run by default', !!(await until(async () => (await titleOf('/script')) === 'script ran')));
+  await run('privacy.site-preferences', { setting: 'javascript', value: 'block' });
+  check('the site exception is saved', !!(await until(() => readProfile('site-settings.json')?.sites?.['127.0.0.1']?.javascript === false)));
+  await run('nav.reload');
+  check('with JavaScript blocked for the site, its scripts do not run', !!(await until(async () => (await titleOf('/script')) === 'no script')), (await titleOf('/script')) ?? '');
+  await run('privacy.site-preferences', { setting: 'javascript', value: 'default' });
+  await run('nav.reload');
+  check('and run again once the exception is removed', !!(await until(async () => (await titleOf('/script')) === 'script ran')));
+  const badSetting = await run('privacy.site-preferences', { setting: 'everything', value: 'allow' });
+  check('an unknown site setting is refused', !badSetting.ok);
+
+  const pixel = () => [...referers.entries()].filter(([k]) => k.startsWith('/pixel-')).at(-1)?.[1];
+  await go(`${base}/cross`);
+  check('a cross-site request carries the referrer by default', !!(await until(() => pixel()?.startsWith(base))), pixel() ?? '(none)');
+  referers.clear();
+  await run('privacy.referrer');
+  await run('nav.reload');
+  check('with Send Referrer off, cross-site requests carry none', !!(await until(() => pixel() === '')), pixel() ?? '(no request)');
+  await run('privacy.referrer');
+  check('the switch is saved and can be turned back on', !!(await until(() => readProfile('site-settings.json')?.defaults?.referrer === true)));
+
+  await clearDialogs();
+  await run('page.certificate-info');
+  check('Certificate Information says a plain HTTP page has no certificate', !!(await until(async () => (await dialogs()).some((d) => d.includes('not loaded over HTTPS')))), JSON.stringify(await dialogs()));
+  await run('tab.close');
 
   // ---- Phase 3: bookmark manager ----
   await run('bookmark.show', { id: 1 });
