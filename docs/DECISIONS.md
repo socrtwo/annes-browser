@@ -75,6 +75,19 @@ D2 and D4 were adopted by building on them, following the roadmap's recommendati
 | S15 | Translations cover command labels and the browser's own menu titles only; historic layouts keep their wording | A 1996 menu in translation would no longer be that menu | Low |
 | S16 | Words ignored by the spell checker are written down before they are added, and removed at quit or next start | The engine only has a permanent dictionary; this keeps "ignore" from becoming "learn" after a crash | Low |
 
+## Decisions made in Phases 4 and 5
+
+| # | Decision | Why | Cost to change later |
+|---|---|---|---|
+| P1 | Keyboard and hint commands open a link's address; they never synthesize a click | Every choice then passes the navigation policy as a link click would; a page cannot make a hint do more than its link | Medium: single-page-app links that only run script do nothing |
+| P2 | The sidebar and the vertical tab strip are further views of the browser's own page, each with an IPC role that limits what it may read | One page, one preload, one session; the roles keep a new view from reaching lists it does not show | Low |
+| P3 | The web panel is an ordinary guarded tab view in the window's web session, never in the interface session | It shows web content, so it gets a tab's rules | Low |
+| P4 | Display options are one user style sheet per tab (text size, fonts, colours, dark filter) | One place to compose and test; user-origin sheets cannot be overridden by pages | Low |
+| P5 | Suspend closes a tab's web contents and recreates them on return | Electron has no discard API; this frees the memory, at the cost of history and form contents | Low |
+| P6 | Selected text opened as an address gets the page's authority; clipboard text gets typed authority | A page cannot get a local file opened by having the user select its path; the clipboard is the user's own | Low |
+| P7 | Reports and image search open a web form in a tab after a confirmation showing exactly what is sent; nothing is submitted by the browser | The user sees and sends it; the browser makes no request of its own to a third party | Low |
+| P8 | Test launchers retry a stalled driver launch (30 s, three attempts) | Playwright's Electron launch races on Windows runners; the app itself starts | Low |
+
 ## Decisions made in Phase 1 (command census)
 
 | # | Decision | Why | Cost to reverse |

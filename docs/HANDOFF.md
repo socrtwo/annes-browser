@@ -1,6 +1,6 @@
 # Handoff: what to do next, and with which model
 
-Written at the end of the Phase 2 foundation session (2026-11-25); updated after the first Phase 3 session (2026-11-26).
+Written at the end of the Phase 2 foundation session (2026-11-25); last updated after Phases 4 and 5 (2026-11-29). The newest state is in the Phase 4 and 5 section below.
 
 ## Where things stand
 
@@ -102,6 +102,62 @@ Two things learned on Windows:
 - On Windows the encryption key lives in the profile's `Local State` file, which the engine writes a little after startup or on a clean exit. A process killed within about a second of the very first start loses that key. No password can have been saved by then, so nothing is lost, but a test that hard-exits will see "cannot decrypt"; the self-test quits cleanly for that reason.
 
 KDE's KWallet is untested.
+
+## Phases 4 and 5 (built 2026-11-29)
+
+357 of 424 commands now work. Phase 4 is complete (6 of 6) and Phase 5 has 169 of 183. Phases 6 and 7 are not started (2 of 32 and 0 of 21). The work was done in five batches, one at a time on this branch, each with the gate and the full end-to-end run before its commit:
+
+| Commit | Batch |
+|---|---|
+| `251a2c9` | Toolbars (customize, lock, reset), text size, a one-button "Hamburger" layout, throbber and security indicator, the sidebar (docked or floating), reading list, notes, web panel |
+| `b4ffcc9` | Keyboard browsing: link hints (all variants), numbered links, link walk, marks, caret browsing, pass-next-key, all scroll commands, next/previous page, up, rewind, fast forward, find selection, find as you type |
+| `71e970a` | Tabs and windows: pins, mute, groups, stacks, split view, vertical tabs, suspend, peek, show all, sort, close variants; always on top, cascade, tile, merge, name and protect windows |
+| `95eaba7` | Page content and drawing: media controls, picture-in-picture, video frames, image properties, background images, frames, forms, links list, response headers, view source, force dark, page colours, fonts, image loading and animation, page styles, hide UI, themes |
+| `22aa144` | Files and tools: export PDF, print link, share, open in default browser, desktop shortcuts, clean links, links to highlights, named sessions, most visited, quickmarks, Speed Dial, scheduled reload, screenshots, task manager, user agent, work offline, quick preferences, cache size, reports, image search |
+
+Tests: 299 unit tests; 492 end-to-end checks plus the platform test. CI runs the end-to-end suite on Linux and Windows and the keychain tests on Linux, macOS and Windows.
+
+Windows: the driver's launch stalls intermittently on the Windows runner while the browser itself starts (a race in Playwright's Electron launch: it passed with protocol logging on and stalled with it off). Both test launchers now use a 30-second timeout and up to three attempts. The full suite passes on Windows.
+
+macOS keychain correction: Playwright's Electron loader appends `--use-mock-keychain`. The earlier "macOS Keychain passed" result therefore came from a mock keychain. The real Keychain is now tested by `tools/ci/keychain-selftest.ts`, which runs without the driver; it passes.
+
+Compromises stated in the batches (details in each commit message and in `SECURITY-MODEL.md`):
+
+- **No events in pages.** Hints and Follow Link open the link's address instead of clicking, so a link that only runs page script does nothing.
+- **Text-size and font-family limits.** Text Size and Zoom Text Only cannot change text a page sets in pixels. Font family excludes `code` and `pre`.
+- **Force Dark is a filter.** It inverts the page, because Electron has no switch for Chromium's automatic dark mode. Pages that are already dark become light.
+- **Suspend loses state.** A suspended tab loses its back and forward history, scroll position and form contents, because Electron has no discard API.
+- **Moving tabs reloads them.** Merged windows and groups moved to a new window reload their pages.
+- **Cache viewer shows size only.** Electron cannot list cache entries, so the viewer shows the size and offers Clear Cache.
+- **User agent is per tab.** Client Hints still report Chromium.
+- **Share falls back to copying.** Outside macOS it copies the address.
+- **Not proven on a desktop.** Print Link prints from a view never shown on screen. Neither that nor Picture in Picture has been confirmed on a real desktop.
+- **Not run.** The macOS Share menu and the `.url`/`.webloc` shortcut files have not been run.
+
+## Security pass for Fable after Phases 4 and 5
+
+**Not built: needs the security pass.**
+
+| Command | Why |
+|---|---|
+| `app.new-profile`, `app.manage-profiles`, `app.open-as-profile`, `app.guest-window`, `app.new-session`, `tab.new-in-container` | Separate cookie jars and storage; a mistake mixes identities between profiles or containers |
+| `edit.suggest-password` | Generates and saves a password; builds on the password store |
+| `tools.manage-extensions`, `tools.safe-mode` | Extensions are a new trust boundary; there is no grant model yet (extensions may run no command) |
+| `privacy.content-blocking` | Filter lists are large untrusted input applied to every request |
+| `tools.sync`, `history.other-devices` | Need a server and an account design; send bookmarks, history and passwords off the machine |
+| `page.translate` | Sends page content or addresses to a third-party service; needs a decision on which, and when |
+
+`page.cast` is also unbuilt; Electron has no casting API.
+
+**Built, but worth a security review (new boundaries these batches added):**
+
+- **More views can send commands.** IPC now accepts commands from two more views of the browser's own page: the docked sidebar (`#sidebar`) and the vertical tab strip (`#vtabs`). Each has a role in `main.ts`/`window.ts` limiting what it may read (the sidebar only the list it shows; the strip no lists). The rules are in `uiRole()` and the IPC handlers.
+- **Requests the browser makes for a page.** Reload Image and Copy Background Image fetch an address the page chose, in the tab's session, sending cookies only to the page's own origin (`app/main/content.ts`).
+- **Header display redaction.** Response headers are hidden by name pattern (cookie, authorization, token, key, secret, session, password). Anything named otherwise is shown.
+- **Hidden view for Print Link.** It loads the link in a hidden view in the window's session (`app/main/extras.ts`), with the frame and redirect rules of a tab.
+- **Work Offline blocks requests itself.** `enableNetworkEmulation` alone did not stop requests, so `security.ts` also cancels http/https/ws/wss while offline.
+- **Desktop shortcut files.** Their content is built in `app/core/tools.ts`; it is escaped and unit-tested, and needs a second read for each format's injection rules.
+- **Older, noticed during batch 2.** The Flash emulator (Ruffle) is injected with `executeJavaScript` in the page's main world (`window.ts`). It predates these batches.
 
 ## Work to bring back to Fable 5.2 (or a human reviewer)
 

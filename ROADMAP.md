@@ -1,6 +1,6 @@
 # Anne's Browser: Roadmap
 
-Last updated: 2026-11-29. Status: Phase 2 built; Phase 3 built; Phase 1 first pass done.
+Last updated: 2026-11-29. Status: Phase 2 built; Phase 3 built; Phase 4 built; Phase 5 built except its security group; Phase 1 first pass done.
 
 | Phase | State |
 |---|---|
@@ -79,7 +79,7 @@ The commands every current browser has: navigation, tabs and windows, reopen clo
 
 ## Phase 4: Era layouts and personalities *(~0.4M)*
 
-> Status (2026-11-28): started. Layouts are generated from the census (`tools/era-layout.ts`): Mosaic Netscape 0.91, Navigator 3, Communicator 4.7, Internet Explorer 5, 8 and 11, Vivaldi 6.9, Safari, Edge and Opera, each in the browser's own order and wording. Toolbars and throbbers not started.
+> Status (2026-11-29): built. Layouts generated from the census (13 browsers) plus a one-button "Hamburger" layout; customizable, lockable toolbars with original glyphs; text size; a loading throbber and a security indicator.
 
 - Menu layouts as data: *1994 Minimal* (File/Edit/View/Go/Bookmarks/Options/Directory/Help), *1999 Suite* (Communicator-style with Tasks and Window menus), *2001 Classic* (IE6-style Favorites/Tools), *2005 Power* (Opera-style Tools/Widgets/Panels), *2008 Tabbed*, *2012 Hamburger*, and *Everything* (all commands, grouped).
 - Toolbar presets with generic, original icons. No logos or trade dress.
@@ -105,6 +105,8 @@ The commands every current browser has: navigation, tabs and windows, reopen clo
 | Brave | Shields-style per-site blocking panel, Tor-proxied private window (via external Tor) |
 
 **Exit criteria:** each command marked `implement` in the catalog for this phase passes its test.
+
+> Status (2026-11-29): 169 of 183 built, each with end-to-end checks. Not built: the security group left for a security pass (profiles, containers, guest and session windows, suggest password, extensions, safe mode, content blocking, sync, other devices, translate) and Cast (no Electron API). See docs/HANDOFF.md.
 
 ---
 
